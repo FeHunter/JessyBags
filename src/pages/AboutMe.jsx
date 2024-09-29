@@ -62,19 +62,18 @@ export function AboutMe() {
                     <img
                         className={style.presentationImage}
                         src={aboutMeImage ? aboutMeImage : defaultImage}
-                        alt="Busy binder About Me Image"
+                        alt="La Lune Jessy's Bag About Me Image"
                     />
                     <div className={style.presentationTextContent}>
                         <h2>A few words about me</h2>
                         {aboutMeText ? (
                             <p style={{ whiteSpace: 'pre-wrap' }}>{aboutMeText.description}</p>
                         ) : (
-                            <p><i className="fa-solid fa-gear"></i> working on that...</p>
+                            <p><i className="fa-solid fa-gear"></i> carregando...</p>
                         )}
                     </div>
                 </div>
                 <div className={style.sliderContent}>
-                    <h2>Photo Gallery</h2>
                     <SliderShow gallery={true} contentToShow={gallery} />
                 </div>
             </section>

@@ -88,11 +88,11 @@ export function ProductsList() {
                 <div className={style.headerContent}>
                     <h2>Albums</h2>
                     <select className={style.selectionButton} value={filter} onChange={(e) => setFilter(e.target.value)}>
-                        <option value="default">Default</option>
-                        <option value="popularity">Popularity</option>
-                        <option value="lastpost">Last post</option>
-                        <option value="lowprice">Low price</option>
-                        <option value="highprice">High price</option>
+                        <option value="default">Pardão</option>
+                        <option value="popularity">Popularidade</option>
+                        <option value="lastpost">Ultimas</option>
+                        <option value="lowprice">Menor Preço</option>
+                        <option value="highprice">Maior Preço</option>
                     </select>
                 </div>
                 {/* Product List */}

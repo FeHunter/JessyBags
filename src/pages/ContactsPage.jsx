@@ -58,19 +58,19 @@ export function ContactsPage () {
                         validationSchema={validationSchema}
                     >
                         <Form className={style.formContact}>
-                            <p className={style.pageTitle}>Send me a message</p>
+                            <p className={style.pageTitle}>Faça seu pedido</p>
                             <div className={style.inputField}>
-                                <label htmlFor="name">Name*</label>
+                                <label htmlFor="name">Nome*</label>
                                 <Field id="name" name="name" className={style.input} />
                                 <ErrorMessage name="name" component="p" className={style.erroForm} />
                             </div>
                             <div className={style.inputField}>
-                                <label htmlFor="phone">Phone*</label>
+                                <label htmlFor="phone">Telefone/WhatsApp*</label>
                                 <Field id="phone" name="phone" className={style.input} />
                                 <ErrorMessage name="phone" component="p" className={style.erroForm} />
                             </div>
                             <div className={style.inputField}>
-                                <label htmlFor="msg">Mensage*</label>
+                                <label htmlFor="msg">Mensagem*</label>
                                 <Field id="msg" name="msg" as="textArea" className={style.input} />
                                 <ErrorMessage name="msg" component="p" className={style.erroForm} />
                             </div>
