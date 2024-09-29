@@ -136,66 +136,71 @@ export function ProductPage (){
     return (
         <>
             <Header/>
-            <section className={style.productPage}>
-                {/* Product Information */}
-                <div className={style.headerInformations}>
-                    <img
-                        className={style.productImage}
-                        src={proudctCover ? proudctCover : product.imgCoverLink ? product.imgCoverLink : ""}
-                        alt={`${product.name}_image`}
-                    />
-                    <div className={style.productInformation}>
-                        <>
-                            <p className={style.productType}>{product.type}</p>
-                            <p className={style.productName}>{product.name}</p>
-                            <p className={style.productPrice}>${product.price}</p>
-                            <p className={style.productDescription}>{product.description}</p>
-                        </>
-                        <div className={style.productActionsContent}>
-                            <FieldNumber
-                                type="number" 
-                                min="1" 
-                                placeholder="amt" 
-                                value={amount} 
-                                onChange={(e)=>{setAmount(e.target.value)}}
-                            />
-                            <ButtonToBuy label={"Buy"} onClick={AddToCart} />
+            {
+                product ?
+                    <section className={style.productPage}>
+                    {/* Product Information */}
+                    <div className={style.headerInformations}>
+                        <img
+                            className={style.productImage}
+                            src={proudctCover ? proudctCover : product.imgCoverLink ? product.imgCoverLink : ""}
+                            alt={`${product.name}_image`}
+                        />
+                        <div className={style.productInformation}>
+                            <>
+                                <p className={style.productType}>{product.type}</p>
+                                <p className={style.productName}>{product.name}</p>
+                                <p className={style.productPrice}>${product.price}</p>
+                                <p className={style.productDescription}>{product.description}</p>
+                            </>
+                            <div className={style.productActionsContent}>
+                                <FieldNumber
+                                    type="number" 
+                                    min="1" 
+                                    placeholder="amt" 
+                                    value={amount} 
+                                    onChange={(e)=>{setAmount(e.target.value)}}
+                                />
+                                <ButtonToBuy label={"Buy"} onClick={AddToCart} />
+                            </div>
                         </div>
                     </div>
-                </div>
-                {/* Product Images */}
-                <div className={style.imagesContent}>
-                    <div className={style.allImagesContent}>
-                        {
-                            productImages && productImages.length > 0 ?
-                                productImages.map((img, index) => {
-                                    return <img src={img.url} alt={`product_image`} width={'20%'} key={`img_product_${index}`} />
-                                })
-                            :
-                                <></>
-                        }
+                    {/* Product Images */}
+                    <div className={style.imagesContent}>
+                        <div className={style.allImagesContent}>
+                            {
+                                productImages && productImages.length > 0 ?
+                                    productImages.map((img, index) => {
+                                        return <img src={img.url} alt={`product_image`} width={'20%'} key={`img_product_${index}`} />
+                                    })
+                                :
+                                    <></>
+                            }
+                        </div>
                     </div>
-                </div>
-                {/* Similar Products */}
-                <div className={style.similarProductsContent}>
-                    <h2>Similar Products</h2>
-                    <div className={style.productsContent}>
-                        {
-                            allItems ?
-                                allItems.map((item, index) => {
-                                    if (item){
-                                        return <ProdcutCard
-                                            key={`Product_Card_${index}`}
-                                            item={item}
-                                        />
-                                    }
-                                })
-                            :
-                            <Loading/>
-                        }
+                    {/* Similar Products */}
+                    <div className={style.similarProductsContent}>
+                        <h2>Similar Products</h2>
+                        <div className={style.productsContent}>
+                            {
+                                allItems ?
+                                    allItems.map((item, index) => {
+                                        if (item){
+                                            return <ProdcutCard
+                                                key={`Product_Card_${index}`}
+                                                item={item}
+                                            />
+                                        }
+                                    })
+                                :
+                                <Loading/>
+                            }
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            :
+            <Loading/>
+            }
             <Footer/>
         </>
     );

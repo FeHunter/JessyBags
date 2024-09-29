@@ -119,7 +119,7 @@ export function CartPage() {
                         <ButtonToDelete onClick={() => removeFromCart(item)} />
                       </td>
                       <td>
-                        <img src={imgSrc} alt={`${index}_${item.name}_image`} title={`${item.name}`} />
+                        <img src={imgSrc} alt={`${index}_${item.name}_image`} title={`${item.name}`} style={{width: '50px', height: '50px'}} />
                       </td>
                       <td>{item.name}</td>
                       <td>${item.price}</td>

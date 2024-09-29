@@ -41,6 +41,8 @@ export async function loadFromStorage(route) {
             return null;
         }
     }
+    // return null
+    return null
 }
 
 /* UPLOAD IMAGE TO */
