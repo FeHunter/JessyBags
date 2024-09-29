@@ -53,7 +53,7 @@ export function HomePageForm({ initialValues, getValues }) {
 
     const validation = yup.object({
         briefPresentation: yup.string().max(50).required(),
-        briefAboutMe: yup.string().max(300).required(),
+        briefAboutMe: yup.string().max(1000).required(),
     });
 
     return (
