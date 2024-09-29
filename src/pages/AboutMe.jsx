@@ -65,7 +65,7 @@ export function AboutMe() {
                         alt="La Lune Jessy's Bag About Me Image"
                     />
                     <div className={style.presentationTextContent}>
-                        <h2>A few words about me</h2>
+                        <h2>Sobre Nós</h2>
                         {aboutMeText ? (
                             <p style={{ whiteSpace: 'pre-wrap' }}>{aboutMeText.description}</p>
                         ) : (

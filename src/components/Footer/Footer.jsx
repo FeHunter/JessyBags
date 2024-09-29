@@ -32,13 +32,13 @@ export function Footer (){
                 <LogoFooter/>
             </div>
             <div className={style.sectionContent}>
-                <p className={style.footerTitle}>Informations</p>
-                <LinkToPage children={<p>About me</p>} to={PagesRoutes.AboutMe} />
-                <LinkToPage children={<p>Contacts</p>} to={PagesRoutes.Contacts} />
-                <LinkToPage children={<p>Delivery and Payment</p>} to={PagesRoutes.AboutMe} />
+                <p className={style.footerTitle}>Informações</p>
+                <LinkToPage children={<p>Sobre Nós</p>} to={PagesRoutes.AboutMe} />
+                <LinkToPage children={<p>Contatos</p>} to={PagesRoutes.Contacts} />
+                <LinkToPage children={<p>Entrega e Pagamento</p>} to={PagesRoutes.AboutMe} />
             </div>
             <div className={style.sectionContent}>
-                <p className={style.footerTitle}>Contacts</p>
+                <p className={style.footerTitle}>Contatos</p>
                 <ButtonToFooter label={contacts ? contacts.email : ''} />
                 <ButtonToFooter label={contacts ? contacts.phone1 : ''} />
                 <ButtonToFooter label={contacts ? contacts.phone2 : ''} />
