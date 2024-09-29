@@ -15,8 +15,8 @@ const firebaseConfig = {
 export const app = initializeApp(firebaseConfig);
 
 // Define Firebase routes
-const root = "https://testes-2998d-default-rtdb.firebaseio.com/"
-// busyBinder: https://busybinder-b494f-default-rtdb.firebaseio.com/
+const root = "https://lalunejessybags-default-rtdb.firebaseio.com/"
+// LaLune: https://lalunejessybags-default-rtdb.firebaseio.com/
 // test: https://testes-2998d-default-rtdb.firebaseio.com/
 
 export const firebaseRoutes = {
