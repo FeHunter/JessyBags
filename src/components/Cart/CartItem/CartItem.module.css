@@ -1,0 +1,68 @@
+.CartItemContent {
+    display: grid;
+    grid-auto-columns: 10% 20% 28% 16% 10% 16%;
+    grid-auto-rows: 100%;
+    grid-template-areas: 'delete image itemName ItemPrice ItemAmount ItemTotal';
+    width: 100%;
+    height: 80px;
+    margin: .5% 0;
+}
+
+.CartItemContent input{
+    width: 100%;
+    text-align: center;
+}
+
+/* All items */
+.ItemRevome, .ItemImage, .ItemName, .ItemPrice, .ItemAmount, .ItemTotal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 2%;
+    border-top: 1px solid gray;
+    border-bottom: 1px solid gray;
+}
+
+.ItemRevome {
+    grid-area: delete;
+}
+
+.ItemImage {
+    grid-area: image;
+}
+.ItemImage img {
+    width: 80%;
+    height: 90%;
+}
+
+.ItemName {
+    grid-area: itemName;
+}
+
+.ItemPrice {
+    grid-area: ItemPrice;
+}
+
+.ItemAmount {
+    grid-area: ItemAmount;
+}
+
+.ItemTotal {
+    grid-area: ItemTotal;
+}
+
+
+@media screen and (min-width: 900px) {
+    .CartItemContent {
+        width: 80%;
+        height: 100px;
+        margin: .2% 0;
+    }
+    .ItemImage img {
+        width: 30%;
+        height: 100%;
+    }
+}

@@ -1,0 +1,132 @@
+.productPage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2%;
+}
+
+/* Header Informations */
+.headerInformations {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+    grid-template-areas: 
+        'pImage' 
+        'imagesSelection' 
+        'pInfos';
+}
+
+.productImage {
+    grid-area: pImage;
+    width: 100%;
+    border-radius: 5px;
+}
+
+.productInformation {
+    grid-area: pInfos;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1%;
+}
+.productInformation p {
+    margin: 3% 2%;
+}
+
+/* Text Informaitons */
+.productType {
+    color: gray;
+    font-style: italic;
+}
+.productName {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin: 0;
+}
+.productPrice {
+    font-style: italic;
+}
+
+.productActionsContent {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin: 2% 0;
+}
+.productActionsContent input {
+    width: 30%;
+    padding: 1%;
+    margin-right: 10%;
+    text-align: center;
+    border: 1px solid gray;
+}
+
+
+/* ALL IMAGES */
+.imagesContent {
+    grid-area: imagesSelection;
+    display: flex;
+    width: 100%;
+    margin-bottom: 5%;
+}
+.allImagesContent {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.allImagesContent img {
+    margin: 1%;
+    width: 10%;
+    border-radius: 10px;
+}
+
+/* Similar Products */
+.similarProductsContent {
+    display: flex;
+    flex-direction: column;
+    padding: 5% 1% 0 1%;
+}
+.productsContent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+
+@media screen and (min-width: 900px) {
+    .productPage {
+        padding: 2% 10%;
+    }
+    .headerInformations {
+        display: grid;
+        grid-template-columns: 60% 40%;
+        grid-template-rows: 60% 40%;
+        grid-template-areas:
+            'pImage pInfos'
+            'images images';
+    }
+    .productImage {
+        width: 80%;
+        margin: 0;
+    }
+    .imagesContent {
+        width: 40%;
+        margin: 0;
+    }
+    .allImagesContent {
+        justify-content: flex-start;
+    }
+    .allImagesContent img {
+        width: 20%;
+    }
+    .productInformation {
+        grid-area: pInfos;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 100%;
+        padding: 1%;
+    }
+}

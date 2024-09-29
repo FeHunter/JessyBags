@@ -1,0 +1,96 @@
+.sliderShow {
+    display: grid;
+    grid-template-columns: 10% 80% 10%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'left center right';
+    width: 100%;
+    min-height: 150px;
+    margin: 1% auto;
+}
+
+.left, .center, .right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1%;
+}
+
+.left:hover, .right:hover {
+    cursor: pointer;
+}
+.left:active, .right:active {
+    cursor: progress;
+}
+
+.left {
+    grid-area: left;
+}
+.center {
+    grid-area: center;
+    flex-direction: column;
+}
+.right {
+    grid-area: right;
+}
+
+/* ANIMATIONS */
+.sliderContent, .animationComingLeft, .animationComingRight {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.sliderContent {
+    transition: .3s;
+}
+
+.animationComingLeft {
+    margin-left: 10%;
+    transition: .3s;
+    opacity: 0;
+}
+
+.animationComingRight {
+    margin-right: 10%;
+    transition: .3s;
+    opacity: 0;
+}
+
+/* IMAGE */
+.sliderImages {
+    width: 30%;
+    box-sizing: border-box;
+    background-size: cover;
+    margin: 0 1%;
+}
+
+/* NAVEGATION DOTS */
+.navigationDots {
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 10px;
+    width: 100%;
+  }
+  
+  .dot {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background-color: #ccc;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .activeDot {
+    background-color: #333; /* Cor para o ponto ativo */
+  }
+  
+
+@media screen and (min-width: 900px) {
+    .sliderShow {
+        grid-template-columns: 10% auto 10%;
+        width: 100%;
+    }
+}
+
