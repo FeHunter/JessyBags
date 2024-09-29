@@ -1,7 +1,7 @@
 import { deleteObject, getDownloadURL, listAll, ref, uploadBytes  } from 'firebase/storage';
 import { storage } from '../Firebase';
 
-const rootUrl = "gs://lalunejessybags.appspot.com"
+const rootUrl = "gs://lalunejessybags.appspot.com/"
 
 export const storageUploaddRoutes = {
     defaultFolder: `${rootUrl}Default`,
