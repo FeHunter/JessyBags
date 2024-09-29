@@ -13,15 +13,6 @@ import { useNavigate } from "react-router-dom";
 import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../assets/FBStorage/FirebaseStorageLoad";
 import { Loading } from "../assets/Loading";
 
-/*
-LAYOUT:
-- Imagens e frase de apresentação
-- Produção do autor
-- Slider de images
-- Avaliações
-- Entrar em contato (Perguntas)
-*/
-
 export function HomePage() {
     
     const navigate = useNavigate();
@@ -85,14 +76,14 @@ export function HomePage() {
         <>
             <Header />
             <section className={style.homePage}>
-                <PageTitle title={"Busy Binder"} />
+                <PageTitle title={"Jessy's Bags"} />
                 {/* Cover content - ABOUT */}
                 <section>
                     <div className={style.aboutUsContent}>
                         <div className={style.aboutUsImages}>
-                            <ImagesContent src={storageImages.length > 0 ? storageImages.presentationImage1 : defaultImage} alt={"BusyBinder image 1"} />
-                            <ImagesContent src={storageImages.length > 0 ? storageImages.presentationImage2 : defaultImage} alt={"BusyBinder image 2"} />
-                            <ImagesContent src={storageImages.length > 0 ? storageImages.presentationImage3 : defaultImage} alt={"BusyBinder image 3"} />
+                            <ImagesContent src={storageImages.length > 0 ? storageImages.presentationImage1 : defaultImage} alt={"Jessy'Bag FronPage image 1"} />
+                            <ImagesContent src={storageImages.length > 0 ? storageImages.presentationImage2 : defaultImage} alt={"Jessy'Bag FronPage image 2"} />
+                            <ImagesContent src={storageImages.length > 0 ? storageImages.presentationImage3 : defaultImage} alt={"Jessy'Bag FronPage image 3"} />
                         </div>
                         <div className={style.aboutUsContentText}>
                             <p>{homePage ? homePage.briefPresentation : <></>}</p>
@@ -118,9 +109,9 @@ export function HomePage() {
                             <img src={storageImages.length > 0 ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" />
                         </div>
                         <div className={style.myWorkText}>
-                            <h2>My art work</h2>
+                            <h2>Nossas Bolsas</h2>
                             <p>{homePage ? homePage.briefAboutMe : '...'}</p>
-                            <button onClick={() => navigate(PagesRoutes.AboutMe)}>Read more</button>
+                            <button onClick={() => navigate(PagesRoutes.AboutMe)}>Ver mais...</button>
                         </div>
                         <div className={style.myWorkGallery}>
                             <SliderShow

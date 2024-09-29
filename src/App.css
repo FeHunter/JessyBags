@@ -1,11 +1,21 @@
+/*
+Cores 
+1 Bege Claro              #F5F5DC
+2 Bege Amarelado Claro    #EED9B6
+3 Creme                   #FFFDD0
+4 Terracota               #D96A5E
+5 Verde Musgo Suave       #556B2F
+*/
+
 :root {
-  --background-color: #F3ECE2;
-  --header-color: #F3DECA;
-
-  --button-border: #B48257;
-
-  --i-color: #62412E;
+  --background-color: #FFFFFF; /* Fundo principal branco */
+  --header-color: #EED9B6; /* Bege Amarelado Claro para o cabeçalho */
+  --button-border: #E2725B; /* Terracota Claro para bordas de botões */
+  --button-color: #FFFDD0; /* Creme suave para os botões */
+  --text-color: #556B2F; /* Verde Musgo Suave para o texto */
+  --i-color: #F78CA0; /* Rosa Suave para ícones e pequenos detalhes */
 }
+
 
 * {
   padding: 0;
@@ -18,6 +28,7 @@
 
 html, body, section {
   background-color: var(--background-color);
+  color: var(--text-color);
 }
 
 i {
