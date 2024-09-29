@@ -81,9 +81,13 @@ export function HomePage() {
                 <section>
                     <div className={style.aboutUsContent}>
                         <div className={style.aboutUsImages}>
-                            <ImagesContent src={storageImages.length > 0 ? storageImages.presentationImage1 : defaultImage} alt={"Jessy'Bag FronPage image 1"} />
-                            <ImagesContent src={storageImages.length > 0 ? storageImages.presentationImage2 : defaultImage} alt={"Jessy'Bag FronPage image 2"} />
-                            <ImagesContent src={storageImages.length > 0 ? storageImages.presentationImage3 : defaultImage} alt={"Jessy'Bag FronPage image 3"} />
+                            {storageImages &&
+                                <>
+                                    <ImagesContent src={storageImages.presentationImage1 ? storageImages.presentationImage1 : defaultImage} alt={"Jessy'Bag FronPage image 1"} />
+                                    <ImagesContent src={storageImages.presentationImage2 ? storageImages.presentationImage2 : defaultImage} alt={"Jessy'Bag FronPage image 2"} />
+                                    <ImagesContent src={storageImages.presentationImage3 ? storageImages.presentationImage3 : defaultImage} alt={"Jessy'Bag FronPage image 3"} />
+                                </>
+                            }
                         </div>
                         <div className={style.aboutUsContentText}>
                             <p>{homePage ? homePage.briefPresentation : <></>}</p>
