@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://busybinder-b494f-default-rtdb.firebaseio.com',
+        target: 'https://lalunejessybags-b494f-default-rtdb.firebaseio.com',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, '')
       }
