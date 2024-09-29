@@ -4,13 +4,12 @@ import { getStorage } from "firebase/storage";
 import { toast } from "react-toastify";
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyD-2Tk85fwpl1hcf4cboQjFWQ-f_a2UUR0",
-  authDomain: "testes-2998d.firebaseapp.com",
-  databaseURL: "https://testes-2998d-default-rtdb.firebaseio.com",
-  projectId: "testes-2998d",
-  storageBucket: "testes-2998d.appspot.com",
-  messagingSenderId: "368784317342",
-  appId: "1:368784317342:web:9b6406fdcf56aa8168548f"
+  apiKey: "AIzaSyAMB6tOUDDyqulGoJoOLIYS-a9i_m5RoNw",
+  authDomain: "lalunejessybags.firebaseapp.com",
+  projectId: "lalunejessybags",
+  storageBucket: "lalunejessybags.appspot.com",
+  messagingSenderId: "748327107861",
+  appId: "1:748327107861:web:10f2069491cf20ca1c3d1c"
 };
 // Initialize Firebase
 export const app = initializeApp(firebaseConfig);
