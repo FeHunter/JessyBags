@@ -1,1 +1,2 @@
 rodar: firebase emulators:start
+deploy: firebase deploy
