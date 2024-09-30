@@ -1,9 +1,11 @@
+// import { useEffect } from "react"
 import style from "./Logo.module.css"
 
 export function Logo ({onClick}){
-    return <img src="/src/assets/img/logo/Jessy'sBag_Logo.png" alt="Jessy' Bags Logo" onClick={onClick} className={style.logo}/>
+    // useEffect(()=>{})
+    return <img src="assets/Jessy'sBag_Logo-eHyQ9BGQ.png" alt="Jessy' Bags Logo" onClick={onClick} className={style.logo}/>
 }
 
 export function LogoFooter ({onClick}){
-    return <img src="/src/assets/img/logo/Jessy'sBag_Logo.png" alt="Jessy' Bags Logo" onClick={onClick} className={style.logoFooter}/>
+    return <img src="assets/Jessy'sBag_Logo-eHyQ9BGQ.png" alt="Jessy' Bags Logo" onClick={onClick} className={style.logoFooter}/>
 }

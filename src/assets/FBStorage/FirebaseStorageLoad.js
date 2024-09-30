@@ -10,7 +10,7 @@ export const storageUploaddRoutes = {
     productsSliderImages: `${rootUrl}ProductsSliderImages`,
 }
 export const storageLoadRoutes = {
-    defaultImage: `${rootUrl}Default/no-image.png`,
+    defaultImages: `${rootUrl}Default/`,
     presentationImage1: `${storageUploaddRoutes.pagesImages}/HomePageImg1.png`,
     presentationImage2: `${storageUploaddRoutes.pagesImages}/HomePageImg2.png`,
     presentationImage3: `${storageUploaddRoutes.pagesImages}/HomePageImg3.png`,
