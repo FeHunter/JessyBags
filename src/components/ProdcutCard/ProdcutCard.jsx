@@ -69,7 +69,8 @@ export function ProdcutCard ({item}){
 
     return (
         <div className={style.prodcutCard}>
-            <ImagesContent
+            <img
+                className={style.productImage}
                 src={proudctCover ? proudctCover : item.imgCoverLink ? item.imgCoverLink : ""}
                 alt={`${item.name}_image`} onClick={goToDetails}
             />

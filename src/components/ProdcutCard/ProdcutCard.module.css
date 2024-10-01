@@ -1,9 +1,21 @@
+:root {
+    --product-size: 200px;
+}
+
 .prodcutCard {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 50%;
     margin: 3% 2%;
+}
+
+.productImage {
+    width: var(--product-size);
+    height: var(--product-size);
+    border-radius: 20px;
+}
+.productImage:hover {
+    cursor: pointer;
 }
 
 .prodcutInfos {
@@ -26,6 +38,9 @@
 }
 
 @media screen and (min-width: 900px) {
+    :root {
+        --product-size: 300px;
+    }
     .prodcutCard {
         width: 18%;
     }

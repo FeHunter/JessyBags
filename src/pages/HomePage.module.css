@@ -26,6 +26,9 @@
 .aboutUsImages img:nth-child(3) {
     display: none;
 }
+.imgBanner {
+    width: 100%;
+}
 .aboutUsContentText {
     grid-area: text;
     display: flex;
@@ -145,6 +148,9 @@
     }
     .aboutUsImages img:nth-child(3) {
         display: block;
+    }
+    .imgBanner {
+        width: 500px;
     }
 
     .myWorkContent {

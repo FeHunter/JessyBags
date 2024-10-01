@@ -83,9 +83,9 @@ export function HomePage() {
                         <div className={style.aboutUsImages}>
                             {storageImages &&
                                 <>
-                                    <ImagesContent src={storageImages.presentationImage1 ? storageImages.presentationImage1 : defaultImage} alt={"Jessy'Bag FronPage image 1"} />
-                                    <ImagesContent src={storageImages.presentationImage2 ? storageImages.presentationImage2 : defaultImage} alt={"Jessy'Bag FronPage image 2"} />
-                                    <ImagesContent src={storageImages.presentationImage3 ? storageImages.presentationImage3 : defaultImage} alt={"Jessy'Bag FronPage image 3"} />
+                                    <img className={style.imgBanner} src={storageImages.presentationImage1 ? storageImages.presentationImage1 : defaultImage} alt={"Jessy'Bag FronPage image 1"} />
+                                    <img className={style.imgBanner} src={storageImages.presentationImage2 ? storageImages.presentationImage2 : defaultImage} alt={"Jessy'Bag FronPage image 2"} />
+                                    <img className={style.imgBanner} src={storageImages.presentationImage3 ? storageImages.presentationImage3 : defaultImage} alt={"Jessy'Bag FronPage image 3"} />
                                 </>
                             }
                         </div>
