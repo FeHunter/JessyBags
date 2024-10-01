@@ -7,6 +7,14 @@ Cores
 5 Verde Musgo Suave       #556B2F
 */
 
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+.josefin-sans-JessyFonts {
+  font-family: "Raleway", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: normal;
+  font-style: normal;
+}
+
 :root {
   --background-color: #FFFFFF; /* Fundo principal branco */
   --header-color: #EED9B6; /* Bege Amarelado Claro para o cabeçalho */
@@ -21,9 +29,10 @@ Cores
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-size: 1.02em;
+  font-size: 1.03em;
   font-family: sans-serif;
   scroll-behavior:  smooth;
+  font-family: josefin-sans-JessyFonts;
 }
 
 html, body, section {

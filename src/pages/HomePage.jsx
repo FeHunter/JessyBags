@@ -110,7 +110,7 @@ export function HomePage() {
                 <section className={style.highlightsProducts}>
                     <div className={style.myWorkContent}>
                         <div className={style.myWorkPhoto}>
-                            <img src={storageImages.length > 0 ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" />
+                            <img src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" />
                         </div>
                         <div className={style.myWorkText}>
                             <h2>Nossas Bolsas</h2>
