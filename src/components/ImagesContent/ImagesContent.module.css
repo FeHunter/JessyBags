@@ -6,7 +6,6 @@
     background-position: center;
     background-repeat: no-repeat;
     border-radius: 5px;
-    /* border: 1px solid var(--button-border); */
     aspect-ratio: 16 / 9; /* Mantém a proporção da imagem */
     overflow: hidden; /* Garante que a imagem não exceda o container */
     opacity: 0;
