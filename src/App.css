@@ -7,21 +7,15 @@ Cores
 5 Verde Musgo Suave       #556B2F
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-.josefin-sans-JessyFonts {
-  font-family: "Raleway", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: normal;
-  font-style: normal;
-}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
 
 :root {
-  --background-color: #FFFFFF; /* Fundo principal branco */
-  --header-color: #EED9B6; /* Bege Amarelado Claro para o cabeçalho */
-  --button-border: #E2725B; /* Terracota Claro para bordas de botões */
-  --button-color: #FFFDD0; /* Creme suave para os botões */
-  --text-color: #556B2F; /* Verde Musgo Suave para o texto */
-  --i-color: #F78CA0; /* Rosa Suave para ícones e pequenos detalhes */
+  --background-color: #FFFFFF; /* Fundo principal branco, clean e elegante */
+  --header-color: #F9E4C6; /* Um bege claro e suave para o cabeçalho */
+  --button-border: #E6B89C; /* Um tom de pêssego suave para bordas de botões */
+  --button-color: #F4D1B5; /* Um creme mais claro e iluminado para os botões */
+  --text-color: #5B4B3A; /* Um marrom suave e elegante para o texto */
+  --i-color: #D6B1A0; /* Um rosa claro e amarronzado para ícones e detalhes */
 }
 
 
@@ -29,10 +23,10 @@ Cores
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-size: 1.03em;
+  font-size: 1em;
   font-family: sans-serif;
   scroll-behavior:  smooth;
-  font-family: josefin-sans-JessyFonts;
+  font-family: "Cinzel", serif;
 }
 
 html, body, section {

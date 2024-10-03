@@ -1,2 +1,13 @@
 rodar: firebase emulators:start
 deploy: firebase deploy
+
+
+Original palete:
+:root {
+  --background-color: #FFFFFF; /* Fundo principal branco */
+  --header-color: #EED9B6; /* Bege Amarelado Claro para o cabeçalho */
+  --button-border: #E2725B; /* Terracota Claro para bordas de botões */
+  --button-color: #FFFDD0; /* Creme suave para os botões */
+  --text-color: #556B2F; /* Verde Musgo Suave para o texto */
+  --i-color: #F78CA0; /* Rosa Suave para ícones e pequenos detalhes */
+}

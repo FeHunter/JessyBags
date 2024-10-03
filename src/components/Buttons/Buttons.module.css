@@ -14,7 +14,7 @@
 /* BUTTON BUY */
 .buttonToBuy {
     width: 90%;
-    padding: 4% 2%;
+    padding: 2%;
     border-radius: 5px;
     transition: .2s;
 }
