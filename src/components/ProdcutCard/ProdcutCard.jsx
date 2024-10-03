@@ -75,7 +75,7 @@ export function ProdcutCard ({item}){
                 alt={`${item.name}_image`} onClick={goToDetails}
             />
             <div className={style.prodcutInfos}>
-                <div>
+                <div className={style.textContent}>
                     <p className={style.productType}>{item.type}</p>
                     <p className={style.productName} onClick={goToDetails}>{item.name}</p>
                     <p className={style.productPrice}>${item.price}</p>

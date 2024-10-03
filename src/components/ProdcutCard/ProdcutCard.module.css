@@ -1,19 +1,19 @@
 :root {
-    --product-width: 200px;
-    --product-height: 400px;
+    --product-width: 35%;
+    --product-height: 260px;
     --transition-time: .3s;
 }
 
 .prodcutCard {
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 70% 30%;
+    grid-template-rows: 50% 50%;
     grid-template-areas: 'img' 'info';
     align-items: flex-start;
     justify-content: space-between;
     width: var(--product-width);
     height: var(--product-height);
-    margin: 3% 2%;
+    margin: 10% 1%;
     padding: 1%;
     box-shadow: 2px 2px 10px var(--header-color);
     border-radius: 10px;
@@ -46,11 +46,18 @@
     grid-area: info;
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
     width: 100%;
     height: 100%;
-    padding: 2%;
+    padding: 1%;
+}
+.textContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
 }
 
 .productName, .productType, .productPrice{
@@ -60,7 +67,7 @@
     padding: 0; margin: 0;
 }
 .productName {
-    font-size: 1.2em;
+    font-size: 1em;
     font-weight: bold;
 }
 .productName:hover {
@@ -78,5 +85,13 @@
 @media screen and (min-width: 900px) {
     :root {
         --product-width: 300px;
+        --product-height: 420px;
+    }
+    .prodcutCard {
+        grid-template-columns: 100%;
+        grid-template-rows: 60% 40%;
+    }
+    .productName {
+        font-size: 1.2em;
     }
 }
