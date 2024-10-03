@@ -76,16 +76,16 @@ export function HomePage() {
         <>
             <Header />
             <section className={style.homePage}>
-                <PageTitle title={"Jessy's Bags"} />
+                <PageTitle title={"La Lune Jessy's Bags"} />
                 {/* Cover content - ABOUT */}
                 <section>
                     <div className={style.aboutUsContent}>
                         <div className={style.aboutUsImages}>
                             {storageImages &&
                                 <>
-                                    <img className={style.imgBanner} src={storageImages.presentationImage1 ? storageImages.presentationImage1 : defaultImage} alt={"Jessy'Bag FronPage image 1"} />
-                                    <img className={style.imgBanner} src={storageImages.presentationImage2 ? storageImages.presentationImage2 : defaultImage} alt={"Jessy'Bag FronPage image 2"} />
-                                    <img className={style.imgBanner} src={storageImages.presentationImage3 ? storageImages.presentationImage3 : defaultImage} alt={"Jessy'Bag FronPage image 3"} />
+                                    <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
+                                    <ImagesContent src={storageImages.presentationImage2} alt={"Jessy'Bag FronPage image 2"} />
+                                    <ImagesContent src={storageImages.presentationImage3} alt={"Jessy'Bag FronPage image 3"} size={'30%'} />
                                 </>
                             }
                         </div>
@@ -110,7 +110,8 @@ export function HomePage() {
                 <section className={style.highlightsProducts}>
                     <div className={style.myWorkContent}>
                         <div className={style.myWorkPhoto}>
-                            <img src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" />
+                            <ImagesContent src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" />
+                            {/* <img src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" /> */}
                         </div>
                         <div className={style.myWorkText}>
                             <h2>Nossas Bolsas</h2>
@@ -127,9 +128,9 @@ export function HomePage() {
                 </section>
 
                 {/* Ask a Question */}
-                <section className={style.GetInTouchArea}>
+                {/* <section className={style.GetInTouchArea}>
                     <GetInTouchForm />
-                </section>
+                </section> */}
             </section>
             <Footer />
         </>

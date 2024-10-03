@@ -31,7 +31,7 @@ export function GetInTouchForm () {
             onSubmit={handleSubmit}
         >
             <Form className={style.formContent}>
-                <p className={style.pageTitle}>Send me a message</p>
+                <p className={style.pageTitle}>Faça seu pedido</p>
                 <div className={style.itemForm}>
                     <label htmlFor="name">Name*</label>
                     <Field id="name" name="name" className={style.fieldInput} />

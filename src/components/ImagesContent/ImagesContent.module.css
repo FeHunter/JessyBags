@@ -1,23 +1,24 @@
 .imageContent {
-    border-radius: 10px;
-    /* width: var(--img-size); */
-    /* height: var(--img-size); */
-    width: 50%;
-    background-size: contain;
+    display: block;
+    width: 100%;
+    /* height: 100%; */
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    border-radius: 5px;
+    /* border: 1px solid var(--button-border); */
+    aspect-ratio: 16 / 9; /* Mantém a proporção da imagem */
+    overflow: hidden; /* Garante que a imagem não exceda o container */
+    opacity: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease; /* Transições suaves */
+    animation: fadeIn 2s ease-in-out forwards; /* Animação suave de entrada */
 }
 
-.imageContent:hover {
-    cursor: pointer;
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
-
-/* @media screen and (min-width: 900px) {
-    :root {
-        --img-size: 300px;
-    }
-    .imageContent {
-        width: var(--img-size);
-        height: var(--img-size);
-    }
-} */
