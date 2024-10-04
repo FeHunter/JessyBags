@@ -19,7 +19,11 @@
 .productImage {
     grid-area: pImage;
     width: 100%;
+    overflow: hidden;
     border-radius: 5px;
+    background-position: top;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 .productInformation {
@@ -40,7 +44,7 @@
     font-style: italic;
 }
 .productName {
-    font-size: 1.5em;
+    font-size: 2em;
     font-weight: bold;
     margin: 0;
 }
@@ -78,8 +82,8 @@
 }
 .allImagesContent img {
     margin: 1%;
-    width: 10%;
-    border-radius: 10px;
+    width: 30%;
+    border-radius: 5px;
 }
 
 /* Similar Products */
@@ -109,17 +113,25 @@
     }
     .productImage {
         width: 80%;
+        height: 450px;
         margin: 0;
     }
     .imagesContent {
-        width: 40%;
+        width: 100%;
         margin: 0;
     }
     .allImagesContent {
         justify-content: flex-start;
     }
     .allImagesContent img {
-        width: 20%;
+        width: 10%;
+        transition: .5s;
+    }
+    .allImagesContent img:hover {
+        cursor: pointer;
+        width: 10%;
+        transform: scale(1.1);
+        transition: .5s;
     }
     .productInformation {
         grid-area: pInfos;

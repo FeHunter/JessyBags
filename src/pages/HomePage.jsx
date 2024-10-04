@@ -50,7 +50,6 @@ export function HomePage() {
             const data = await loadAllImagesFromFolder(storageLoadRoutes.sliderHomePage);
             // Extrai apenas os caminhos dos objetos recebidos
             const paths = data.map(item => item.url);
-            console.log(paths)
             // Define o estado com os caminhos extraídos
             setGallery(paths);
         } catch (error) {

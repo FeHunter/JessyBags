@@ -1,6 +1,6 @@
 :root {
-    --product-width: 33%;
-    --product-height: 260px;
+    --product-width: 40%;
+    --product-height: 280px;
     --transition-time: .3s;
 }
 
@@ -93,7 +93,6 @@
     align-items: center;
     gap: 5%;
     width: 100%;
-    z-index: 2;
 }
 .actions i {
     font-size: 1.1em;

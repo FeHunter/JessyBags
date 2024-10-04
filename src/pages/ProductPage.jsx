@@ -10,6 +10,7 @@ import { localStorageRoutes } from "../assets/localStorageRoutes";
 import { loadProducts } from "../assets/Firebase";
 import { Loading } from "../assets/Loading";
 import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../assets/FBStorage/FirebaseStorageLoad";
+import { ImagesContent } from "../components/ImagesContent/ImagesContent";
 
 /*
 To fix:
@@ -26,8 +27,13 @@ export function ProductPage (){
     const [allItems, setAllItems] = useState([])
     const [allProducts, setAllProducts] = useState({})
     const [product, setProduct] = useState({})
-    const [productImages, setProductImages] = useState([])
     const [amount, setAmount] = useState(1)
+
+    // Images
+    const [currentImg, setCurrentImg] = useState(null)
+    const [proudctCover, setProductCover] = useState(null)
+    const [productImages, setProductImages] = useState([])
+
 
     useEffect(()=>{
         getProducts()
@@ -39,17 +45,6 @@ export function ProductPage (){
             loadProductImage()
         }
     },[loading])
-
-    // load product images
-    useEffect(()=>{
-        loadProductImages()
-    },[product])
-    const loadProductImages = async () => {
-        if (product){
-            const images = await loadAllImagesFromFolder(`${storageLoadRoutes.productsSliderImages}/${product.name}/`)
-            setProductImages(images)
-        }
-    }
 
     // Load Requested product
     const getProducts = async () => {
@@ -117,20 +112,33 @@ export function ProductPage (){
         navigate(PagesRoutes.Cart);
     };
 
-    const [proudctCover, setProductCover] = useState(null)
+    // Images Funcs
     async function loadProductImage() {
         const coverUrl = `${storageLoadRoutes.productsImages}${product.name+product.id}.png`
         try {
             setLoading(true)
-            const urlImgage = await loadFromStorage(coverUrl);
-            setProductCover(urlImgage);
+            const urlImgage = await loadFromStorage(coverUrl)
+            setCurrentImg(urlImgage)
+            setProductCover(urlImgage)
         } catch (error) {
-            console.error("Error loading default image:", error);
+            console.error("Error loading default image:", error)
             return './src/Images/no-image.png'
         }
         finally {
             setLoading(false)
         }
+    }
+    useEffect(()=>{
+        loadProductImages()
+    },[product])
+    const loadProductImages = async () => {
+        if (product){
+            const images = await loadAllImagesFromFolder(`${storageLoadRoutes.productsSliderImages}/${product.name}/`)
+            setProductImages(images)
+        }
+    }
+    const changeCurrentImg = (img) => {
+        setCurrentImg(img)
     }
 
     return (
@@ -141,9 +149,9 @@ export function ProductPage (){
                     <section className={style.productPage}>
                     {/* Product Information */}
                     <div className={style.headerInformations}>
-                        <img
-                            className={style.productImage}
-                            src={proudctCover ? proudctCover : product.imgCoverLink ? product.imgCoverLink : ""}
+                        <ImagesContent
+                            customStyle={style.productImage}
+                            src={currentImg}
                             alt={`${product.name}_image`}
                         />
                         <div className={style.productInformation}>
@@ -171,7 +179,7 @@ export function ProductPage (){
                             {
                                 productImages && productImages.length > 0 ?
                                     productImages.map((img, index) => {
-                                        return <img src={img.url} alt={`product_image`} width={'20%'} key={`img_product_${index}`} />
+                                        return <img src={img.url} alt={`product_image`} width={'20%'} key={`img_product_${index}`} onClick={()=>{changeCurrentImg(img.url)}} />
                                     })
                                 :
                                     <></>
@@ -180,7 +188,7 @@ export function ProductPage (){
                     </div>
                     {/* Similar Products */}
                     <div className={style.similarProductsContent}>
-                        <h2>Similar Products</h2>
+                        <h2>Mais Bolsas</h2>
                         <div className={style.productsContent}>
                             {
                                 allItems ?
