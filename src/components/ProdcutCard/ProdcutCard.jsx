@@ -69,6 +69,7 @@ export function ProdcutCard ({item}){
 
     return (
         <div className={style.prodcutCard}>
+            
             <img
                 className={style.productImage}
                 src={proudctCover ? proudctCover : item.imgCoverLink ? item.imgCoverLink : ""}
@@ -77,10 +78,14 @@ export function ProdcutCard ({item}){
             <div className={style.prodcutInfos}>
                 <div className={style.textContent}>
                     <p className={style.productType}>{item.type}</p>
-                    <p className={style.productName} onClick={goToDetails}>{item.name}</p>
                     <p className={style.productPrice}>${item.price}</p>
+                    <p className={style.productName} onClick={goToDetails}>{item.name}</p>
                 </div>
-                <ButtonToBuy label={"Buy"} onClick={AddToCart} />
+                <div className={style.actions}>
+                    <ButtonToBuy label={"Buy"} onClick={AddToCart} />
+                    <span> <i class="fa-regular fa-heart"></i> </span>
+                    <span> <i class="fa-solid fa-cart-plus"></i> </span>
+                </div>
             </div>
         </div>
     );

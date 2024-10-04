@@ -1,5 +1,5 @@
 :root {
-    --product-width: 35%;
+    --product-width: 33%;
     --product-height: 260px;
     --transition-time: .3s;
 }
@@ -15,15 +15,17 @@
     height: var(--product-height);
     margin: 10% 1%;
     padding: 1%;
-    box-shadow: 2px 2px 10px var(--header-color);
     border-radius: 10px;
     margin-top: 1.5%;
+    box-shadow: 0px 0px 5px var(--header-color);
+    transition-delay: 1s;
     transition: var(--transition-time);
 }
 .prodcutCard:hover {
-    box-shadow: 0px 0px 5px var(--header-color);
+    box-shadow: 2px 2px 10px var(--header-color);
     border-radius: 0px;
     margin-top: 0;
+    transition-delay: 1s;
     transition: var(--transition-time);
 }
 .prodcutCard:hover > img {
@@ -54,37 +56,56 @@
 }
 .textContent {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     justify-content: space-between;
     height: 100%;
     width: 100%;
+    padding: 2%;
 }
 
 .productName, .productType, .productPrice{
     display: inline-block;
-    text-align: center;
-    width: 100%;
+    width: 50%;
     padding: 0; margin: 0;
-}
+} 
 .productName {
+    text-align: center;
     font-size: 1em;
     font-weight: bold;
+    width: 100%;
 }
 .productName:hover {
     cursor: pointer;
     text-decoration: underline;
 }
 .productPrice {
+    text-align: right;
     font-style: italic;
     color: var(--button-border);
+    font-size: 1.2em;
 }
 .productType {
     color: rgb(170, 170, 170);
 }
 
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 5%;
+    width: 100%;
+    z-index: 2;
+}
+.actions i {
+    font-size: 1.1em;
+}
+.actions i:hover {
+    cursor: pointer;
+    color: var(--header-color);
+}
+
 @media screen and (min-width: 900px) {
     :root {
-        --product-width: 300px;
+        --product-width: 270px;
         --product-height: 420px;
     }
     .prodcutCard {
@@ -93,5 +114,8 @@
     }
     .productName {
         font-size: 1.2em;
+    }
+    .actions i {
+        font-size: 2em;
     }
 }
