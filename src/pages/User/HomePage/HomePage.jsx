@@ -1,17 +1,16 @@
-import { Header } from "../components/Header/Header";
-import { ImagesContent } from "../components/ImagesContent/ImagesContent";
-import { PageTitle } from "../components/PageTitle/PageTitle";
-import { ProdcutCard } from "../components/ProdcutCard/ProdcutCard";
+import { Header } from "../../../components/Header/Header";
+import { ImagesContent } from "../../../components/ImagesContent/ImagesContent";
+import { PageTitle } from "../../../components/PageTitle/PageTitle";
+import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
 import style from "./HomePage.module.css";
 import { useEffect, useState } from "react";
-import { Footer } from "../components/Footer/Footer";
-import { SliderShow } from "../components/SliderShow/SliderShow";
-import { firebaseRoutes, loadFromtFirebase } from "../assets/Firebase";
-import { GetInTouchForm } from "../components/Forms/GetInTouchForm/GetInTouchForm";
-import PagesRoutes from "../assets/PagesRoutes";
+import { Footer } from "../../../components/Footer/Footer";
+import { SliderShow } from "../../../components/SliderShow/SliderShow";
+import { firebaseRoutes, loadFromtFirebase } from "../../../assets/Firebase";
+import PagesRoutes from "../../../assets/PagesRoutes";
 import { useNavigate } from "react-router-dom";
-import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../assets/FBStorage/FirebaseStorageLoad";
-import { Loading } from "../assets/Loading";
+import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
+import { Loading } from "../../../assets/Loading";
 
 export function HomePage() {
     
@@ -133,11 +132,6 @@ export function HomePage() {
                         </div>
                     </div>
                 </section>
-
-                {/* Ask a Question */}
-                {/* <section className={style.GetInTouchArea}>
-                    <GetInTouchForm />
-                </section> */}
             </section>
             <Footer />
         </>

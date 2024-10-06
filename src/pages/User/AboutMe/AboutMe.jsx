@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
-import { Footer } from "../components/Footer/Footer";
-import { Header } from "../components/Header/Header";
+import { Footer } from "../../../components/Footer/Footer";
+import { Header } from "../../../components/Header/Header";
 import style from "./AboutMe.module.css";
-import { firebaseRoutes, loadFromtFirebase } from "../assets/Firebase";
-import { SliderShow } from "../components/SliderShow/SliderShow";
-import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../assets/FBStorage/FirebaseStorageLoad";
-import { Loading } from "../assets/Loading";
+import { firebaseRoutes, loadFromtFirebase } from "../../../assets/Firebase";
+import { SliderShow } from "../../../components/SliderShow/SliderShow";
+import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 
 export function AboutMe() {
 

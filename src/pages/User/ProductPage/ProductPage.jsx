@@ -1,21 +1,16 @@
 import style from "./ProductPage.module.css";
-import { Header } from "../components/Header/Header";
-import { Footer } from "../components/Footer/Footer";
-import { ButtonToBuy, FieldNumber } from "../components/Buttons/Buttons";
+import { Header } from "../../../components/Header/Header";
+import { Footer } from "../../../components/Footer/Footer";
+import { ButtonToBuy, FieldNumber } from "../../../components/Buttons/Buttons";
 import { useEffect, useState } from "react";
-import { ProdcutCard } from "../components/ProdcutCard/ProdcutCard";
+import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
 import { useNavigate, useParams } from "react-router-dom";
-import PagesRoutes from "../assets/PagesRoutes";
-import { localStorageRoutes } from "../assets/localStorageRoutes";
-import { loadProducts } from "../assets/Firebase";
-import { Loading } from "../assets/Loading";
-import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../assets/FBStorage/FirebaseStorageLoad";
-import { ImagesContent } from "../components/ImagesContent/ImagesContent";
-
-/*
-To fix:
-- Se não tiver images adicionar esconder botões para trocar de imagens
-*/
+import PagesRoutes from "../../../assets/PagesRoutes";
+import { localStorageRoutes } from "../../../assets/localStorageRoutes";
+import { loadProducts } from "../../../assets/Firebase";
+import { Loading } from "../../../assets/Loading";
+import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
+import { ImagesContent } from "../../../components/ImagesContent/ImagesContent";
 
 export function ProductPage (){
 

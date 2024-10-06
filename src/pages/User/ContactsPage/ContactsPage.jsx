@@ -1,11 +1,11 @@
 import { Formik, Form, Field, ErrorMessage } from "formik"
-import { ButtonToConfirm, ButtonWebLink } from "../components/Buttons/Buttons"
-import { Footer } from "../components/Footer/Footer"
-import { Header } from "../components/Header/Header"
+import { ButtonToConfirm, ButtonWebLink } from "../../../components/Buttons/Buttons"
+import { Footer } from "../../../components/Footer/Footer"
+import { Header } from "../../../components/Header/Header"
 import style from "./ContactsPage.module.css"
 import * as yup from 'yup'
 import { useEffect, useState } from "react"
-import { firebaseRoutes, loadFromtFirebase } from "../assets/Firebase"
+import { firebaseRoutes, loadFromtFirebase } from "../../../assets/Firebase"
 
 export function ContactsPage () {
 

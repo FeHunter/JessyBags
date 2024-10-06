@@ -1,14 +1,14 @@
 import style from "./CartPage.module.css";
-import { Header } from "../components/Header/Header";
+import { Header } from "../../../components/Header/Header";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { PaymentForm } from "../components/Forms/PaymentForm/PaymentForm";
-import { AdressForm } from "../components/Forms/AdressForm/AdressForm";
-import { ButtonToConfirm, ButtonToDelete } from "../components/Buttons/Buttons";
-import { DeliveryOptionForm } from "../components/Forms/DeliveryOptionForm/DeliveryOptionForm";
-import { Footer } from "../components/Footer/Footer";
-import { localStorageRoutes } from "../assets/localStorageRoutes";
-import { loadFromStorage, storageLoadRoutes } from "../assets/FBStorage/FirebaseStorageLoad";
+import { PaymentForm } from "../../../components/Forms/PaymentForm/PaymentForm";
+import { AdressForm } from "../../../components/Forms/AdressForm/AdressForm";
+import { ButtonToConfirm, ButtonToDelete } from "../../../components/Buttons/Buttons";
+import { DeliveryOptionForm } from "../../../components/Forms/DeliveryOptionForm/DeliveryOptionForm";
+import { Footer } from "../../../components/Footer/Footer";
+import { localStorageRoutes } from "../../../assets/localStorageRoutes";
+import { loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 
 export function CartPage() {
   const navigate = useNavigate(); // site navigation

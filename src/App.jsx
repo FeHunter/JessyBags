@@ -1,16 +1,16 @@
-import { unstable_HistoryRouter as HistoryRouter, Route, Routes } from 'react-router-dom';
-import { history } from './history';
+import { unstable_HistoryRouter as HistoryRouter, Route, Routes } from 'react-router-dom'
+import { history } from './history'
 
-import './App.css';
-import { HomePage } from './pages/HomePage';
-import PagesRoutes from './assets/PagesRoutes';
-import { AdmPage } from './pages/Adm/AdmPage';
-import { CartPage } from './pages/CartPage';
-import { ProductPage } from './pages/ProductPage';
-import { ProductsList } from './pages/ProductsList';
-import { AboutMe } from './pages/AboutMe';
-import { ContactsPage } from './pages/ContactsPage';
-import { RegisterProductPage } from './pages/Adm/RegisterProductPage';
+import './App.css'
+import PagesRoutes from './assets/PagesRoutes'
+import { AdmPage } from './pages/Adm/AdmPage'
+import { RegisterProductPage } from './pages/Adm/RegisterProductPage'
+import { HomePage } from './pages/User/HomePage/HomePage'
+import { ProductPage } from './pages/User/ProductPage/ProductPage'
+import { CartPage } from './pages/User/CartPage/CartPage'
+import { ProductsList } from './pages/User/ProductsList/ProductsList'
+import { AboutMe } from './pages/User/AboutMe/AboutMe'
+import { ContactsPage } from './pages/User/ContactsPage/ContactsPage'
 
 
 function App() {

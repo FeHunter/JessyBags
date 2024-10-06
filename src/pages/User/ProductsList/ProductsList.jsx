@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Footer } from "../components/Footer/Footer";
-import { Header } from "../components/Header/Header";
+import { Footer } from "../../../components/Footer/Footer";
+import { Header } from "../../../components/Header/Header";
 import style from "./ProductsList.module.css";
-import { ProdcutCard } from "../components/ProdcutCard/ProdcutCard";
-import { ButtonListChange } from "../components/Buttons/Buttons";
-import { loadProducts } from "../assets/Firebase";
-import { Loading } from "../assets/Loading";
+import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
+import { ButtonListChange } from "../../../components/Buttons/Buttons";
+import { loadProducts } from "../../../assets/Firebase";
+import { Loading } from "../../../assets/Loading";
 
 export function ProductsList() {
     // Local list navigation
