@@ -12,3 +12,7 @@
 .icon i {
     font-size: 1.5em;
 }
+.profileImg {
+    width: 100%;
+    border-radius: 50%;
+}
