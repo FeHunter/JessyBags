@@ -1,0 +1,14 @@
+.profileContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.profileContent:hover {
+    cursor: pointer;
+}
+.profileContent p {
+    font-size: .8em;
+}
+.icon i {
+    font-size: 1.5em;
+}

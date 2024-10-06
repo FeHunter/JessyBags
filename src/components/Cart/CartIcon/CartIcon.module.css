@@ -15,6 +15,6 @@
     width: 25px;
     height: 25px;
     padding: 2%;
-    background-color: white;
+    background-color: var(--background-color);
     border-radius: 50%;
 }

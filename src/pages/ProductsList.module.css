@@ -2,7 +2,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 2% 5% 0 5%;
+    padding: 2%;
 }
 .selectionButton {
     padding: .3% 2%;
@@ -16,7 +16,7 @@
 
 .listContent {
     display: flex;
-    justify-content: space-around;
+    justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
 }
@@ -32,4 +32,10 @@
     flex-wrap: wrap;
     align-items: center;
     margin: 1%;
+}
+
+@media screen and (min-width: 900px) {
+    .listContent {
+        justify-content: space-evenly;
+    }
 }

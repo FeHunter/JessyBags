@@ -6,6 +6,7 @@ import { LinkToPage } from "../Link/LinkToPage";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CartIcon } from "../Cart/CartIcon/CartIcon";
+import { UserLogin } from "../UserLogin/UserLogin";
 
 export function Header () {
 
@@ -43,6 +44,7 @@ export function Header () {
             {/* cart */}
             <div className={style.cart}>
                 <CartIcon/>
+                <UserLogin/>
             </div>
 
             {/* floating window */}
@@ -71,6 +73,7 @@ export function Header () {
                     =
                 </div>
                 <div className={style.buttonsMobileMenu}>
+                    <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.HomePage}>Perfil</LinkToPage></span>
                     <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage></span>
                     <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.ProductsList}>Bolsas</LinkToPage></span>
                     <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.AboutMe}>Sobre Nós</LinkToPage></span>
