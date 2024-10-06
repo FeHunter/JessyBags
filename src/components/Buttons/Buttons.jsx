@@ -26,16 +26,20 @@ export function ButtonAdmHeader ({label, onClick}){
     return <button className={style.buttonAdmHeader} onClick={onClick} >{label}</button>
 }
 
-export function ButtonFormValidation ({isValid, onClick}){
+export function ButtonFormValidation ({isValid, label, onClick}){
     return <button className={style.ButtonFormValidation} type="submit">{
         !isValid
-        ? <><i class="fa-regular fa-circle-xmark"></i> <p>Validate information</p></>
+        ? <><i class="fa-regular fa-circle-xmark"></i> <p>{label ? label : 'Validar Dados'}</p></>
         : <i class="fa-regular fa-circle-check"></i>
     }</button>
 }
 
 export function ButtonWebLink ({label, icon, link}){
     return <a className={style.buttonWebLink} href={link} target="_blank">{icon}{label}</a>
+}
+
+export function ButtonText ({label, icon, onClick}){
+    return <button className={style.buttonText} onClick={onClick}>{icon}{label}</button>
 }
 
 export function FieldNumber ({onClick, onChange, value, min, placeholder}){

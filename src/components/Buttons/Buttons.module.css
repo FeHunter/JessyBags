@@ -10,6 +10,17 @@
     transition: .5s;
 }
 
+/* BUTTON LIKE A TEXT */
+.buttonText {
+    background-color: transparent;
+    border: none;
+    padding: 1%;
+    margin: 1%;
+    color: var(--text-color);
+}
+.buttonText:hover {
+    text-decoration: underline;
+}
 
 /* BUTTON BUY */
 .buttonToBuy {

@@ -74,7 +74,7 @@ export function HomePage() {
         <>
             <Header />
             <section className={style.homePage}>
-                <PageTitle title={"La Lune Jessy's Bags"} />
+                <PageTitle/>
                 {/* Cover content - ABOUT */}
                 <section>
                     <div className={style.aboutUsContent}>

@@ -73,7 +73,7 @@ export function Header () {
                     =
                 </div>
                 <div className={style.buttonsMobileMenu}>
-                    <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.HomePage}>Perfil</LinkToPage></span>
+                    <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.LoginPage}>Perfil</LinkToPage></span>
                     <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage></span>
                     <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.ProductsList}>Bolsas</LinkToPage></span>
                     <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.AboutMe}>Sobre Nós</LinkToPage></span>

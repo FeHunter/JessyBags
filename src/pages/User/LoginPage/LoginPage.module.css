@@ -1,0 +1,18 @@
+.formContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5% 0;
+    width: 100%;
+}
+.textContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.textContent h2 {
+    width: 100%;
+    text-align: center;
+    font-size: 1.5em;
+}

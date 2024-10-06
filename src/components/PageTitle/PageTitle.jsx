@@ -1,5 +1,5 @@
 import style from './PageTitle.module.css';
 
-export function PageTitle ({title}){
-    return <h1 className={style.titlePage}>{title}</h1>
+export function PageTitle (){
+    return <h1 className={style.titlePage}>La Lune Jessy's Bags</h1>
 }
