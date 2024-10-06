@@ -19,6 +19,7 @@
     color: var(--text-color);
 }
 .buttonText:hover {
+    cursor: pointer;
     text-decoration: underline;
 }
 

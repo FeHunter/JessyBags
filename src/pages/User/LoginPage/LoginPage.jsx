@@ -11,19 +11,26 @@ export function LoginPage (){
 
     const [loginForm, setLoginForm] = useState(true)
 
+    function scrollToTop () {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        })
+    }
+
     return (
         <>
             <Header/>
             <section>
                 <div className={style.textContent}>
                     <PageTitle/>
-                    { loginForm ? <h2>Login</h2> : <h2>Criar Conta</h2> }
+                    { loginForm ? <h2>Fazer Login</h2> : <h2>Criar Conta</h2> }
                 </div>
                 <div className={style.formContent}>
                     { loginForm ? <LoginForm/> : <SignInForm/> }
                     { loginForm
-                        ? <ButtonText label="Criar conta" onClick={()=>{setLoginForm(false)}} />
-                        : <ButtonText label="Login" onClick={()=>{setLoginForm(true)}} />
+                        ? <ButtonText label="Criar conta" onClick={()=>{setLoginForm(false); scrollToTop()}} />
+                        : <ButtonText label="Login" onClick={()=>{setLoginForm(true); scrollToTop()}} />
                     }
                 </div>
             </section>
