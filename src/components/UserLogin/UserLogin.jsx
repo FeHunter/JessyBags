@@ -17,6 +17,7 @@ export function UserLogin (){
         onAuthStateChanged(auth, (getUser) => {
             if (getUser && !user){
                 setUser(getUser)
+                setProfileImg(getUser.providerData[0].photoURL)
             }
         })
     }, [])

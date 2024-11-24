@@ -12,9 +12,10 @@
     margin: auto;
 }
 .icon i {
+    padding: 0 40%;
     font-size: 1.5em;
 }
 .profileImg {
-    width: 100%;
+    width: 35%;
     border-radius: 50%;
 }
