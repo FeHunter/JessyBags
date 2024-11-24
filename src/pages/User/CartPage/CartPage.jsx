@@ -5,40 +5,36 @@ import { useEffect, useState } from "react";
 import { PaymentForm } from "../../../components/Forms/PaymentForm/PaymentForm";
 import { AdressForm } from "../../../components/Forms/AdressForm/AdressForm";
 import { ButtonToConfirm, ButtonToDelete } from "../../../components/Buttons/Buttons";
-import { DeliveryOptionForm } from "../../../components/Forms/DeliveryOptionForm/DeliveryOptionForm";
+import { getDatabase, ref, onValue, set } from "firebase/database";
 import { Footer } from "../../../components/Footer/Footer";
-import { localStorageRoutes } from "../../../assets/localStorageRoutes";
 import { loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 
 export function CartPage() {
-  const navigate = useNavigate(); // site navigation
+  const navigate = useNavigate(); // Navegação do site
   const [items, setItems] = useState([]);
   const [totalValue, setTotalValue] = useState(0);
   const [imageLinks, setImageLinks] = useState({}); // Estado para armazenar links de imagens
   const DELIVERYFEE = 25;
 
-  // Login with Google
-  const [user, setUser] = useState(null)
+  // Login com Google
+  const [user, setUser] = useState(null);
   const auth = getAuth();
-  useEffect(()=>{
-    onAuthStateChanged(auth, (getUser) => {
-      if (getUser && !user){
-        console.log("Logado com sucesso!")
-        setUser(getUser)
-      }else {
-        console.log("Erro: login was falied")
-      }
-    })
-  }, [])
-
-  // Forms verify
-  const [paymentForm, setPaymentForm] = useState(false);
-  const [adressForm, setAdressForm] = useState(false);
 
   useEffect(() => {
-    loadCartItems();
+    onAuthStateChanged(auth, (getUser) => {
+      if (getUser && !user) {
+        setUser(getUser);
+        loadCartItems(getUser.uid);
+      } else {
+        console.log("Erro: login falhou");
+      }
+    });
   }, []);
+
+  // Verificação de formulários
+  const [paymentForm, setPaymentForm] = useState(false);
+  const [adressForm, setAdressForm] = useState(false);
 
   useEffect(() => {
     getTotalValue();
@@ -47,15 +43,25 @@ export function CartPage() {
   useEffect(() => {
     // Carregar imagens dos produtos quando os itens mudarem
     items.forEach((item) => {
-      if (!item.imgCoverLink || item.imgCoverLink === '') {
+      if (!item.imgCoverLink || item.imgCoverLink === "") {
         loadProductImage(item);
       }
     });
   }, [items]);
 
-  const loadCartItems = () => {
-    const loadedItems = JSON.parse(localStorage.getItem(localStorageRoutes.myCart));
-    setItems(loadedItems || []);
+  // Função para carregar os itens do carrinho do Firebase
+  const loadCartItems = (uid) => {
+    const db = getDatabase();
+    const userRef = ref(db, `users/${uid}/cart`);
+
+    onValue(userRef, (snapshot) => {
+      if (snapshot.exists()) {
+        setItems(snapshot.val() || []);
+      } else {
+        setItems([]);
+        console.log("Nenhum dado encontrado no carrinho.");
+      }
+    });
   };
 
   async function loadProductImage(item) {
@@ -64,7 +70,10 @@ export function CartPage() {
       const url = await loadFromStorage(coverUrl);
       setImageLinks((prevLinks) => ({ ...prevLinks, [item.id]: url })); // Salva a URL da imagem
     } catch (error) {
-      setImageLinks((prevLinks) => ({ ...prevLinks, [item.id]: './src/Images/no-image.png' })); // Imagem padrão
+      setImageLinks((prevLinks) => ({
+        ...prevLinks,
+        [item.id]: "./src/Images/no-image.png",
+      })); // Imagem padrão
     }
   }
 
@@ -78,64 +87,104 @@ export function CartPage() {
     setTotalValue(count);
   };
 
-  const changeAmount = (itemToChange, newAmount) => {
+  const changeAmount = async (itemToChange, newAmount) => {
     if (newAmount >= 1) {
-      const index = items.findIndex((item) => item.id + item.name === itemToChange.id + itemToChange.name);
+      const index = items.findIndex(
+        (item) => item.id + item.name === itemToChange.id + itemToChange.name
+      );
       let update = [...items];
       update[index].amount = parseInt(newAmount);
-      localStorage.setItem(localStorageRoutes.myCart, JSON.stringify(update));
+
+      if (user) {
+        const db = getDatabase();
+        const userRef = ref(db, `users/${user.uid}/cart`);
+        await set(userRef, update);
+      }
+
       setItems(update);
     } else {
-      alert("Invalid input, amount cannot be less then 1."); // Change to toastContainer notify
+      alert("Quantidade inválida, deve ser pelo menos 1."); // Substituir por toastContainer notify
     }
   };
 
-  const removeFromCart = (itemToRemove) => {
-    const index = items.findIndex((item) => item.id + item.name === itemToRemove.id + itemToRemove.name);
+  const removeFromCart = async (itemToRemove) => {
+    const index = items.findIndex(
+      (item) => item.id + item.name === itemToRemove.id + itemToRemove.name
+    );
     let updateItems = [...items];
     updateItems.splice(index, 1);
+
+    if (user) {
+      const db = getDatabase();
+      const userRef = ref(db, `users/${user.uid}/cart`);
+      await set(userRef, updateItems);
+    }
+
     setItems(updateItems);
-    localStorage.setItem(localStorageRoutes.myCart, JSON.stringify(updateItems));
+  };
+
+  const saveData = async () => {
+    if (!user) {
+      alert("Você precisa estar autenticado para salvar dados.");
+      return;
+    }
+
+    try {
+      const db = getDatabase();
+      const userRef = ref(db, `users/${user.uid}/cart`);
+      await set(userRef, items);
+      alert("Dados salvos com sucesso!");
+    } catch (error) {
+      console.error("Erro ao salvar dados:", error);
+      alert("Ocorreu um erro ao salvar os dados.");
+    }
   };
 
   return (
     <>
       <Header />
       <section className={style.CartPage}>
-        {/* My Order - Cart */}
         <section className={style.sectionContentCart}>
           <p className={style.contentTitle}>
-            <i className="fa-solid fa-cart-shopping"></i> Carinho: {" "} 
+            <i className="fa-solid fa-cart-shopping"></i> Carrinho:{" "}
             {user && user.displayName}
           </p>
           <table className={style.tableCart}>
             <thead>
               <tr>
-                <th>Remove</th>
+                <th>Remover</th>
                 <th></th>
-                <th style={{textAlign: 'left'}}>Produto</th>
+                <th style={{ textAlign: "left", paddingLeft: "1%" }}>Produto</th>
                 <th>Preço</th>
-                <th title="Amount">QTD</th>
+                <th title="Quantidade">QTD</th>
                 <th>Valor Total</th>
               </tr>
             </thead>
             <tbody>
               {items && items.length > 0 ? (
                 items.map((item, index) => {
-                  const imgSrc = imageLinks[item.id] || item.imgCoverLink || './src/Images/no-image.png';
+                  const imgSrc =
+                    imageLinks[item.id] ||
+                    item.imgCoverLink ||
+                    "./src/Images/no-image.png";
                   return (
                     <tr key={`tr_item_${index}`} className={style.tableRow}>
                       <td>
                         <ButtonToDelete onClick={() => removeFromCart(item)} />
                       </td>
                       <td>
-                        <img src={imgSrc} alt={`${index}_${item.name}_image`} title={`${item.name}`} style={{width: '50px', height: '50px'}} />
+                        <img
+                          src={imgSrc}
+                          alt={`${index}_${item.name}_image`}
+                          title={`${item.name}`}
+                          style={{ width: "50px", height: "50px" }}
+                        />
                       </td>
-                      <td>{item.name}</td>
+                      <td style={{ paddingLeft: "1%" }}>{item.name}</td>
                       <td>${item.price}</td>
                       <td>
                         <input
-                          style={{ width: '50%', textAlign: 'center' }}
+                          style={{ width: "50%", textAlign: "center" }}
                           type="number"
                           min="1"
                           value={item.amount}
@@ -155,30 +204,15 @@ export function CartPage() {
           </table>
         </section>
 
-        {/* Payment Form */}
         <section className={style.sectionContentPaymentForm}>
-          <p className={style.contentTitle}>
-            {" "}
-            <i className="fa-solid fa-bag-shopping"></i> Informações de pagamento
-          </p>
           <PaymentForm />
         </section>
 
-        {/* Adress Form */}
         <section className={style.sectionContentAdressForm}>
-          <p className={style.contentTitle}>
-            {" "}
-            <i className="fa-solid fa-truck"></i> Endereço de entrega
-          </p>
           <AdressForm />
         </section>
 
-        {/* Order - Resume */}
         <section className={style.sectionContentOrderResume}>
-          <p className={style.contentTitle}>
-            {" "}
-            <i className="fa-solid fa-bag-shopping"></i> Seus pedidos
-          </p>
           <table className={style.OrderResumeTable}>
             <thead style={{ textAlign: "left" }}>
               <tr>
@@ -193,7 +227,12 @@ export function CartPage() {
                     <td style={{ borderBottom: "1px dashed gray" }}>
                       {item.name} x {item.amount}
                     </td>
-                    <td style={{ textAlign: "center", borderBottom: "1px dashed gray" }}>
+                    <td
+                      style={{
+                        textAlign: "center",
+                        borderBottom: "1px dashed gray",
+                      }}
+                    >
                       ${item.price * item.amount}
                     </td>
                   </tr>
@@ -207,7 +246,7 @@ export function CartPage() {
               </tr>
             </tbody>
           </table>
-          <ButtonToConfirm icon={"Confirmar pedido"} />
+          <ButtonToConfirm icon={"Confirmar pedido"} onClick={saveData} />
         </section>
       </section>
       <Footer />

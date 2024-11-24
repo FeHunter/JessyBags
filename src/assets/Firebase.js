@@ -25,6 +25,7 @@ export const firebaseRoutes = {
     aboutMeTxt: `${root}AboutMeText.json`,
     socialNetworks: `${root}SocialNetworks.json`,
     contacts: `${root}Contacts.json`,
+    userCart: `${root}UserCart.json`,
 };
 
 
@@ -115,5 +116,34 @@ function convertData(data) {
     return objs.map((obj, i) => {
       return { id: ids[i], ...obj };
     });
+  }
+}
+
+export async function loadCart() {
+  try {
+      const response = await fetch(firebaseRoutes.userCart, { method: 'GET' });
+      const data = await response.json();
+      if (response.ok) {
+          return data || {}; // Retorna o carrinho ou um objeto vazio se não houver dados
+      }
+      throw new Error("Failed to fetch cart data");
+  } catch (error) {
+      console.error("Error loading cart:", error);
+      return null;
+  }
+}
+
+// Função para atualizar o carrinho no Firebase
+export async function updateCart(cartData) {
+  try {
+      await fetch(firebaseRoutes.userCart, {
+          method: 'PUT',
+          headers: {
+              'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(cartData),
+      });
+  } catch (error) {
+      console.error("Error updating cart:", error);
   }
 }

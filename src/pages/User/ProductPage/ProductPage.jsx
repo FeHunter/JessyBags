@@ -6,11 +6,12 @@ import { useEffect, useState } from "react";
 import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
 import { useNavigate, useParams } from "react-router-dom";
 import PagesRoutes from "../../../assets/PagesRoutes";
-import { localStorageRoutes } from "../../../assets/localStorageRoutes";
 import { loadProducts } from "../../../assets/Firebase";
 import { Loading } from "../../../assets/Loading";
 import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 import { ImagesContent } from "../../../components/ImagesContent/ImagesContent";
+import { getDatabase, ref, get, set, update } from "firebase/database";
+import { getAuth, onAuthStateChanged } from "firebase/auth";
 
 export function ProductPage (){
 
@@ -79,33 +80,50 @@ export function ProductPage (){
 
     // Local cart handling
     const AddToCart = async () => {
-        // Load the cart from localStorage
-        const loadCart = localStorage.getItem(localStorageRoutes.myCart) 
-            ? JSON.parse(localStorage.getItem(localStorageRoutes.myCart)) 
-            : [];
-    
-        // Check if the product is already in the cart
-        const productIndex = loadCart.findIndex(item => item.id === product.id);
-    
-        let updatedCart;
-    
-        if (productIndex !== -1) {
-            // Product is already in the cart, increment the amount by the selected amount
-            updatedCart = loadCart.map((item, index) => 
-                index === productIndex 
-                    ? { ...item, amount: parseInt(item.amount) + parseInt(amount) } 
-                    : item
-            );
-        } else {
-            // Product is not in the cart, add it with the selected amount
-            const newProduct = { ...product, amount: parseInt(amount) };
-            updatedCart = [...loadCart, newProduct];
+        const user = getAuth();  // Obter a instância do usuário autenticado
+        if (!user.currentUser) {
+            alert("Você precisa estar autenticado para adicionar itens ao carrinho.");
+            return;
         }
     
-        // Update the state and save to localStorage
-        localStorage.setItem(localStorageRoutes.myCart, JSON.stringify(updatedCart));
-        navigate(PagesRoutes.Cart);
-    };
+        const item = product; // Usar o produto carregado para adicionar ao carrinho
+        
+        try {
+            const db = getDatabase();
+            const userCartRef = ref(db, `users/${user.currentUser.uid}/cart`);
+            
+            // Obter o carrinho atual do usuário
+            const cartSnapshot = await get(userCartRef);
+            const currentCart = cartSnapshot.exists() ? cartSnapshot.val() : [];
+    
+            // Verificar se o produto já está no carrinho
+            const productIndex = currentCart.findIndex(cartItem => (cartItem.id === item.id));
+    
+            let updatedCart;
+    
+            if (productIndex !== -1) {
+                // Produto já está no carrinho, incrementa a quantidade
+                updatedCart = currentCart.map((cartItem, index) =>
+                    index === productIndex
+                        ? { ...cartItem, amount: cartItem.amount + amount }
+                        : cartItem
+                );
+            } else {
+                // Produto ainda não está no carrinho, adiciona ao carrinho
+                const newProduct = { ...item, amount: amount };
+                updatedCart = [...currentCart, newProduct];
+            }
+    
+            // Atualiza o carrinho no Firebase
+            await set(userCartRef, updatedCart);
+    
+            // alert("Produto adicionado ao carrinho com sucesso!");
+            navigate(PagesRoutes.Cart);
+        } catch (error) {
+            console.error("Erro ao adicionar produto ao carrinho:", error);
+            // alert("Ocorreu um erro ao adicionar o produto ao carrinho.");
+        }
+    }
 
     // Images Funcs
     async function loadProductImage() {
