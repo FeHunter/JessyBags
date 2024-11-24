@@ -1,15 +1,38 @@
+/*
+    Documentação login com Google: https://firebase.google.com/docs/auth/web/google-signin
+*/
+
 import style from './LoginForm.module.css'
+import { useState } from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import { ButtonFormValidation } from '../../Buttons/Buttons'
-import { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
+
+
+// Google Login
+import { getAuth, signInWithPopup, getRedirectResult, GoogleAuthProvider } from "firebase/auth";
+import { SaveOnLocalStorage } from '../../../assets/LocalStorage/ManagerLocalStorage';
+import PagesRoutes from '../../../assets/PagesRoutes';
 
 export function LoginForm (){
+
+    const navigate = useNavigate()
 
     const [isValid, setIsValid] = useState(false)
 
     // login with Google
+    const provider = new GoogleAuthProvider();
     function LoginGoogle(){
-
+        const auth = getAuth();
+        signInWithPopup(auth, provider)
+        .then((result) => {
+          const credential = GoogleAuthProvider.credentialFromResult(result);
+          const user = result.user;
+          navigate(PagesRoutes.Cart)
+        }).catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+        })
     }
 
     return (

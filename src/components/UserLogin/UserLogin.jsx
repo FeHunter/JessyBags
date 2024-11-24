@@ -1,18 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import style from './UserLogin.module.css'
 import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../assets/PagesRoutes'
+import { getAuth, onAuthStateChanged } from 'firebase/auth'
 
 export function UserLogin (){
 
     const navigate = useNavigate()
 
-    const [logged, setLogged] = useState(false)
-    const [useName, setUseName] = useState('login')
     const [profileImg, setProfileImg] = useState(null)
 
+    // Google Login
+    const [user, setUser] = useState(null)
+    const auth = getAuth()
+    useEffect(()=>{
+        onAuthStateChanged(auth, (getUser) => {
+            if (getUser && !user){
+                setUser(getUser)
+            }
+        })
+    }, [])
+
     const loginOrProfile = () => {
-        if (logged){
+        if (user){
             navigate() // go to profile page
         }else {
             navigate(PagesRoutes.LoginPage)
@@ -28,7 +38,7 @@ export function UserLogin (){
                 ? <img className={style.profileImg} src={profileImg} alt='user profile image'/>
                 : <span className={style.icon}> <i class="fa-solid fa-circle-user"></i> </span>
             }
-            <p>{useName}</p>
+            <p>{user && user.displayName}</p>
         </div>
     )
 }

@@ -88,7 +88,6 @@
         display: flex;
         justify-content: space-between;
         align-items: last baseline;
-        width: 7%;
     }
     .floatWindow {
         display: none !important;

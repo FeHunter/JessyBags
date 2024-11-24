@@ -7,7 +7,9 @@
     cursor: pointer;
 }
 .profileContent p {
-    font-size: .8em;
+    text-align: center;
+    font-size: .9em;
+    margin: auto;
 }
 .icon i {
     font-size: 1.5em;

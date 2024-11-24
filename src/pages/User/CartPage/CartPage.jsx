@@ -9,14 +9,28 @@ import { DeliveryOptionForm } from "../../../components/Forms/DeliveryOptionForm
 import { Footer } from "../../../components/Footer/Footer";
 import { localStorageRoutes } from "../../../assets/localStorageRoutes";
 import { loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
+import { getAuth, onAuthStateChanged } from "firebase/auth";
 
 export function CartPage() {
   const navigate = useNavigate(); // site navigation
   const [items, setItems] = useState([]);
   const [totalValue, setTotalValue] = useState(0);
-  const [isDelivery, setIsDelivery] = useState(true);
   const [imageLinks, setImageLinks] = useState({}); // Estado para armazenar links de imagens
   const DELIVERYFEE = 25;
+
+  // Login with Google
+  const [user, setUser] = useState(null)
+  const auth = getAuth();
+  useEffect(()=>{
+    onAuthStateChanged(auth, (getUser) => {
+      if (getUser && !user){
+        console.log("Logado com sucesso!")
+        setUser(getUser)
+      }else {
+        console.log("Erro: login was falied")
+      }
+    })
+  }, [])
 
   // Forms verify
   const [paymentForm, setPaymentForm] = useState(false);
@@ -28,7 +42,7 @@ export function CartPage() {
 
   useEffect(() => {
     getTotalValue();
-  }, [items, isDelivery]);
+  }, [items]);
 
   useEffect(() => {
     // Carregar imagens dos produtos quando os itens mudarem
@@ -61,11 +75,7 @@ export function CartPage() {
         count += parseFloat(items[i].price * items[i].amount);
       }
     }
-    if (isDelivery) {
-      setTotalValue(count + DELIVERYFEE);
-    } else {
-      setTotalValue(count);
-    }
+    setTotalValue(count);
   };
 
   const changeAmount = (itemToChange, newAmount) => {
@@ -95,18 +105,18 @@ export function CartPage() {
         {/* My Order - Cart */}
         <section className={style.sectionContentCart}>
           <p className={style.contentTitle}>
-            {" "}
-            <i className="fa-solid fa-cart-shopping"></i> My Order
+            <i className="fa-solid fa-cart-shopping"></i> Carinho: {" "} 
+            {user && user.displayName}
           </p>
           <table className={style.tableCart}>
             <thead>
               <tr>
                 <th>Remove</th>
                 <th></th>
-                <th style={{textAlign: 'left'}}>Item</th>
-                <th>Price</th>
-                <th title="Amount">Amt</th>
-                <th>Total</th>
+                <th style={{textAlign: 'left'}}>Produto</th>
+                <th>Preço</th>
+                <th title="Amount">QTD</th>
+                <th>Valor Total</th>
               </tr>
             </thead>
             <tbody>
@@ -138,7 +148,7 @@ export function CartPage() {
                 })
               ) : (
                 <tr>
-                  <td colSpan="6">Empty cart</td>
+                  <td colSpan="6">Carrinho Vazio</td>
                 </tr>
               )}
             </tbody>
@@ -149,7 +159,7 @@ export function CartPage() {
         <section className={style.sectionContentPaymentForm}>
           <p className={style.contentTitle}>
             {" "}
-            <i className="fa-solid fa-bag-shopping"></i> Payment Informations
+            <i className="fa-solid fa-bag-shopping"></i> Informações de pagamento
           </p>
           <PaymentForm />
         </section>
@@ -158,36 +168,22 @@ export function CartPage() {
         <section className={style.sectionContentAdressForm}>
           <p className={style.contentTitle}>
             {" "}
-            <i className="fa-solid fa-truck"></i> Delivery adress
+            <i className="fa-solid fa-truck"></i> Endereço de entrega
           </p>
-          <DeliveryOptionForm getOption={(value) => setIsDelivery(value)} />
-          {isDelivery ? (
-            <AdressForm />
-          ) : (
-            <div className={style.pickUpContent}>
-              <div>
-                <p style={{ fontWeight: 'bold' }}>Adress:</p>
-                <p style={{ color: 'gray' }}>North end, Winnipeg - Birchwood, St. James, Winnipeg</p>
-              </div>
-              <br />
-              <p>
-                Contact me for pick up details, <a href="mailto:">e-mail</a>.
-              </p>
-            </div>
-          )}
+          <AdressForm />
         </section>
 
         {/* Order - Resume */}
         <section className={style.sectionContentOrderResume}>
           <p className={style.contentTitle}>
             {" "}
-            <i className="fa-solid fa-bag-shopping"></i> Your Order
+            <i className="fa-solid fa-bag-shopping"></i> Seus pedidos
           </p>
           <table className={style.OrderResumeTable}>
             <thead style={{ textAlign: "left" }}>
               <tr>
-                <th>Product</th>
-                <th>Subtotal</th>
+                <th>Produto</th>
+                <th>Total</th>
               </tr>
             </thead>
             <tbody>
@@ -205,23 +201,13 @@ export function CartPage() {
               ) : (
                 <></>
               )}
-              {isDelivery ? (
-                <tr>
-                  <td style={{ borderBottom: "1px dashed gray" }}>Delivery Fee</td>
-                  <td style={{ textAlign: "center", borderBottom: "1px dashed gray" }}>
-                    ${DELIVERYFEE}
-                  </td>
-                </tr>
-              ) : (
-                <></>
-              )}
               <tr>
                 <td>Total</td>
                 <td style={{ textAlign: "center" }}>${totalValue}</td>
               </tr>
             </tbody>
           </table>
-          <ButtonToConfirm icon={"Confirm Order"} />
+          <ButtonToConfirm icon={"Confirmar pedido"} />
         </section>
       </section>
       <Footer />
