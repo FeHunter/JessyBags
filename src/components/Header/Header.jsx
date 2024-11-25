@@ -31,7 +31,8 @@ export function Header () {
             <div className={style.mobileContent}>
                 <CartIcon/>
                 <div className={style.buttons} onClick={() => { setMobileMenu(!mobileMenu) }}>
-                    =
+                    {/* Estilo definido aqui para toggle que abre o menur */}
+                    <p style={{ fontSize: '2.5em', marginLeft: '30%', textAlign: 'center'}}>=</p>
                 </div>
             </div>
             <div className={style.buttonsDesktop}>
@@ -69,10 +70,12 @@ export function Header () {
                     stiffness: 150,
                 }}
             >
-                <div className={style.buttons} onClick={() => { setMobileMenu(!mobileMenu) }}>
-                    =
+                <div className={style.buttons}>
+                    <UserLogin/>
+                    <p className={style.buttonsToggleMenu} onClick={() => { setMobileMenu(!mobileMenu) }}>=</p>
                 </div>
                 <div className={style.buttonsMobileMenu}>
+                    
                     <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.LoginPage}>Perfil</LinkToPage></span>
                     <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage></span>
                     <span className={style.buttonsMobileMenuLink}><LinkToPage to={PagesRoutes.ProductsList}>Bolsas</LinkToPage></span>

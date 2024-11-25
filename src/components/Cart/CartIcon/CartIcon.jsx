@@ -17,7 +17,7 @@ export function CartIcon (){
     const loadCartItems = () => {
         // localStorage.removeItem(localStorageRoutes.myCart)
         const loadCart = localStorage.getItem(localStorageRoutes.myCart)
-        setCartItems(loadCart != null ? JSON.parse(loadCart) : [])
+        setCartItems(loadCart != null ? JSON.parse(loadCart) : 0)
     }
 
     const cartIconSVG = <svg width={30} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
@@ -26,7 +26,7 @@ export function CartIcon (){
 
     return (
         <div className={style.cartContent} onClick={()=>{navigate(PagesRoutes.Cart)}}>
-            <div className={style.qtdContent}>{cartItems.length}</div>
+            <div className={style.qtdContent}>{cartItems}</div>
             <div style={{fontSize: '1.3em'}}>{<i class="fa-solid fa-bag-shopping"></i>}</div>
         </div>
     );

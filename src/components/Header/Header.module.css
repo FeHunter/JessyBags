@@ -20,12 +20,19 @@
 
 .buttons {
     display: flex;
-    justify-content: center;
-    font-size: 2em;
-    margin-right: 5%;
-    padding: 2%;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
 }
-.buttons:hover {
+.buttonsToggleMenu {
+    display: block;
+    width: 20%;
+    text-align: center;
+    align-items: left;
+    font-size: 3em;
+    margin: 0;
+}
+.buttonsToggleMenu:hover {
     cursor: pointer;
 }
 .buttonsMobileMenu {
@@ -76,7 +83,7 @@
     .mobileContent {
         display: none;
     }
-    .buttons {
+    .buttons, .buttonsToggleMenu {
         display: none;
     }
     .buttonsDesktop {

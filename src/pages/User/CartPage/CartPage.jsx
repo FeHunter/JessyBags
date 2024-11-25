@@ -9,6 +9,8 @@ import { getDatabase, ref, onValue, set } from "firebase/database";
 import { Footer } from "../../../components/Footer/Footer";
 import { loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { toast, ToastContainer } from "react-toastify";
+import { localStorageRoutes } from "../../../assets/localStorageRoutes";
 
 export function CartPage() {
   const navigate = useNavigate(); // Navegação do site
@@ -36,18 +38,27 @@ export function CartPage() {
   const [paymentForm, setPaymentForm] = useState(false);
   const [adressForm, setAdressForm] = useState(false);
 
+  // calcular valor total do carrinho
   useEffect(() => {
     getTotalValue();
   }, [items]);
 
+  // Carregar imagens dos produtos quando os itens mudarem
   useEffect(() => {
-    // Carregar imagens dos produtos quando os itens mudarem
     items.forEach((item) => {
       if (!item.imgCoverLink || item.imgCoverLink === "") {
         loadProductImage(item);
       }
     });
   }, [items]);
+
+  // atualizar tamanho do carrinho
+  useEffect(()=>{
+    updateCartSize()
+  },[items])
+  const updateCartSize = () => {
+    localStorage.setItem(localStorageRoutes.myCart, JSON.stringify(items ? items.length : 0))
+  }
 
   // Função para carregar os itens do carrinho do Firebase
   const loadCartItems = (uid) => {
@@ -125,7 +136,7 @@ export function CartPage() {
 
   const saveData = async () => {
     if (!user) {
-      alert("Você precisa estar autenticado para salvar dados.");
+      toast("Você precisa estar autenticado para salvar dados.")
       return;
     }
 
@@ -133,15 +144,16 @@ export function CartPage() {
       const db = getDatabase();
       const userRef = ref(db, `users/${user.uid}/cart`);
       await set(userRef, items);
-      alert("Dados salvos com sucesso!");
+      // toast("Dados salvos com sucesso!");
     } catch (error) {
       console.error("Erro ao salvar dados:", error);
-      alert("Ocorreu um erro ao salvar os dados.");
+      toast("Ocorreu um erro ao salvar os dados.");
     }
   };
 
   return (
     <>
+      <ToastContainer/>
       <Header />
       <section className={style.CartPage}>
         <section className={style.sectionContentCart}>

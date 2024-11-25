@@ -12,6 +12,7 @@ import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../
 import { ImagesContent } from "../../../components/ImagesContent/ImagesContent";
 import { getDatabase, ref, get, set, update } from "firebase/database";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { toast, ToastContainer } from "react-toastify";
 
 export function ProductPage (){
 
@@ -117,7 +118,7 @@ export function ProductPage (){
             // Atualiza o carrinho no Firebase
             await set(userCartRef, updatedCart);
     
-            // alert("Produto adicionado ao carrinho com sucesso!");
+            // toast("Produto adicionado ao carrinho com sucesso!");
             navigate(PagesRoutes.Cart);
         } catch (error) {
             console.error("Erro ao adicionar produto ao carrinho:", error);
@@ -156,6 +157,7 @@ export function ProductPage (){
 
     return (
         <>
+        <ToastContainer/>
             <Header/>
             {
                 product ?
@@ -180,7 +182,7 @@ export function ProductPage (){
                                     min="1" 
                                     placeholder="amt" 
                                     value={amount} 
-                                    onChange={(e)=>{setAmount(e.target.value)}}
+                                    onChange={(e)=>{setAmount(parseInt(e.target.value))}}
                                 />
                                 <ButtonToBuy label={"Buy"} onClick={AddToCart} />
                             </div>
