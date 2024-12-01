@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import style from './UserLogin.module.css'
 import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../assets/PagesRoutes'
-import { getAuth, onAuthStateChanged } from 'firebase/auth'
+import { getAuth, onAuthStateChanged, signOut } from 'firebase/auth'
 
 export function UserLogin (){
 
@@ -31,6 +31,14 @@ export function UserLogin (){
         }
     }
 
+    const signOutGoogleAccount = () => {
+        signOut(auth).then(()=>{
+            navigate(PagesRoutes.HomePage)
+        }).catch((error) => {
+            console.log("Erro" + error)
+        })
+    }
+
     return (
         <>
             <div className={style.profileContent} onClick={()=>{loginOrProfile()}} >
@@ -43,7 +51,7 @@ export function UserLogin (){
             {subMenu && <div className={style.floatMenu}>
                 <span className={style.floatMenuButton}><i class="fa-solid fa-heart"></i> Favoritos</span>
                 <span className={style.floatMenuButton}><i class="fa-solid fa-cart-shopping"></i> Minhas Compras</span>
-                <span className={style.floatMenuButton}><i class="fa-solid fa-right-from-bracket"></i> Sair</span>
+                <span className={style.floatMenuButton} onClick={()=>{signOutGoogleAccount()}} ><i class="fa-solid fa-right-from-bracket"></i> Sair</span>
             </div> }
         </>
     )

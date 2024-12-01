@@ -44,6 +44,7 @@
         width: 80%;
         margin: auto;
         border-bottom: 1px solid transparent;
+        transition: .5s;
     }
     .floatMenuButton i {
         margin-left: 5%;
@@ -51,5 +52,6 @@
     .floatMenuButton:hover {
         cursor: pointer;
         border-bottom: 1px solid var(--text-color);
+        transition: .5s;
     }
 }
