@@ -26,6 +26,7 @@
 
 @media screen and (min-width: 900px) {
     .floatMenu {
+        animation: subMenuAnimation .3s ease-in;
         position: absolute;
         display: flex;
         flex-direction: column;
@@ -53,5 +54,19 @@
         cursor: pointer;
         border-bottom: 1px solid var(--text-color);
         transition: .5s;
+    }
+
+    @keyframes subMenuAnimation {
+        0% {
+            opacity: 0;
+            top: 20%;
+        }
+        50% {
+            opacity: 0.4;
+        }
+        100% {
+            opacity: 1;
+            top: 10%;
+        }
     }
 }

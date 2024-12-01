@@ -48,7 +48,7 @@ export function UserLogin (){
                 }
                 <p className={style.userName}>{user && user.displayName}</p>
             </div>
-            {subMenu && <div className={style.floatMenu}>
+            {subMenu && <div className={subMenu ? style.floatMenu : floatMenuOff}>
                 <span className={style.floatMenuButton}><i class="fa-solid fa-heart"></i> Favoritos</span>
                 <span className={style.floatMenuButton}><i class="fa-solid fa-cart-shopping"></i> Minhas Compras</span>
                 <span className={style.floatMenuButton} onClick={()=>{signOutGoogleAccount()}} ><i class="fa-solid fa-right-from-bracket"></i> Sair</span>
