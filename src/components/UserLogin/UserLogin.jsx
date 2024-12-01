@@ -9,6 +9,7 @@ export function UserLogin (){
     const navigate = useNavigate()
 
     const [profileImg, setProfileImg] = useState(null)
+    const [subMenu, setSubMenu] = useState(false)
 
     // Google Login
     const [user, setUser] = useState(null)
@@ -24,22 +25,26 @@ export function UserLogin (){
 
     const loginOrProfile = () => {
         if (user){
-            navigate() // go to profile page
+            setSubMenu(!subMenu)
         }else {
             navigate(PagesRoutes.LoginPage)
         }
     }
 
     return (
-        <div
-            className={style.profileContent}
-            onClick={()=>{loginOrProfile()}}
-        >
-            {profileImg
-                ? <img className={style.profileImg} src={profileImg} alt='user profile image'/>
-                : <span className={style.icon}> <i class="fa-solid fa-circle-user"></i> </span>
-            }
-            <p>{user && user.displayName}</p>
-        </div>
+        <>
+            <div className={style.profileContent} onClick={()=>{loginOrProfile()}} >
+                {profileImg
+                    ? <img className={style.profileImg} src={profileImg} alt='user profile image'/>
+                    : <span className={style.icon}> <i class="fa-solid fa-circle-user"></i> </span>
+                }
+                <p className={style.userName}>{user && user.displayName}</p>
+            </div>
+            {subMenu && <div className={style.floatMenu}>
+                <span className={style.floatMenuButton}><i class="fa-solid fa-heart"></i> Favoritos</span>
+                <span className={style.floatMenuButton}><i class="fa-solid fa-cart-shopping"></i> Minhas Compras</span>
+                <span className={style.floatMenuButton}><i class="fa-solid fa-right-from-bracket"></i> Sair</span>
+            </div> }
+        </>
     )
 }

@@ -6,9 +6,9 @@
 .profileContent:hover {
     cursor: pointer;
 }
-.profileContent p {
+.userName {
     text-align: center;
-    font-size: .9em;
+    font-size: .8em;
     margin: auto;
 }
 .icon i {
@@ -18,4 +18,38 @@
 .profileImg {
     width: 35%;
     border-radius: 50%;
+}
+
+.floatMenu {
+    display: none;
+}
+
+@media screen and (min-width: 900px) {
+    .floatMenu {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 15%;
+        height: 17%;
+        top: 10%;
+        right: 0;
+        background-color: var(--header-color);
+        border-bottom-left-radius: 10px;
+    }
+    .floatMenuButton {
+        display: flex;
+        flex-direction: row-reverse;
+        text-align: right;
+        width: 80%;
+        margin: auto;
+        border-bottom: 1px solid transparent;
+    }
+    .floatMenuButton i {
+        margin-left: 5%;
+    }
+    .floatMenuButton:hover {
+        cursor: pointer;
+        border-bottom: 1px solid var(--text-color);
+    }
 }
