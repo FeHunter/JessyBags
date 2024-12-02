@@ -5,7 +5,7 @@
 import style from './LoginForm.module.css'
 import { useState } from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
-import { ButtonFormValidation } from '../../Buttons/Buttons'
+import { ButtonFormValidation, ButtonToConfirm } from '../../Buttons/Buttons'
 import { useNavigate } from 'react-router-dom';
 import * as yup from 'yup'
 
@@ -33,6 +33,8 @@ export function LoginForm (){
         }).catch((error) => {
           console.log(`Error code: ${error.code} | Error Messaage: ${error.message}`)
           toast("Erro ao realizar login, tente novamente.")
+        }).finally (()=>{
+            setloading(false)
         })
     }
 
@@ -45,6 +47,8 @@ export function LoginForm (){
         }).catch((error) => {
             console.log(`Error code: ${error.code} | Error Messaage: ${error.message}`)
             showLoginErorMessage(error.message)
+        }).finally (()=>{
+            setloading(false)
         })
     }
 
@@ -91,7 +95,7 @@ export function LoginForm (){
                     </div>
                     <div className={style.itemForm}>
                         <label htmlFor="password">Senha *</label>
-                        <Field id="password" type="text" name="password" placeholder="..." className={style.fieldInput} />
+                        <Field id="password" type="password" name="password" placeholder="..." className={style.fieldInput} />
                         <ErrorMessage name="password" component="p" className={style.errorMessage}/>
                     </div>
                     <div className={style.LoginOptions}>
@@ -102,7 +106,7 @@ export function LoginForm (){
                         }}>
                             <i class="fa-brands fa-google"></i>
                         </span>
-                        <ButtonFormValidation loading={loading} label="Login" />
+                        <ButtonToConfirm type="submit" icon="Login" />
                     </div>
                 </div>
             </Form>

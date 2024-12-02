@@ -34,6 +34,7 @@ export function UserLogin (){
     const signOutGoogleAccount = () => {
         signOut(auth).then(()=>{
             navigate(PagesRoutes.HomePage)
+            location.reload()
         }).catch((error) => {
             console.log("Erro" + error)
         })
