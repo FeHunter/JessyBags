@@ -31,7 +31,6 @@ export function ProductPage (){
     const [proudctCover, setProductCover] = useState(null)
     const [productImages, setProductImages] = useState([])
 
-
     useEffect(()=>{
         getProducts()
     },[]);
@@ -155,6 +154,15 @@ export function ProductPage (){
         setCurrentImg(img)
     }
 
+    const addAmount = () => {
+        setAmount(amount => amount += 1)
+    }
+    const removeAmount = () => {
+        if (amount > 1){
+            setAmount(amount => amount -= 1)
+        }
+    }
+
     return (
         <>
         <ToastContainer/>
@@ -177,13 +185,11 @@ export function ProductPage (){
                                 <p className={style.productDescription}>{product.description}</p>
                             </>
                             <div className={style.productActionsContent}>
-                                <FieldNumber
-                                    type="number" 
-                                    min="1" 
-                                    placeholder="amt" 
-                                    value={amount} 
-                                    onChange={(e)=>{setAmount(parseInt(e.target.value))}}
-                                />
+                                <div className={style.amountController}>
+                                    <i class="fa-solid fa-circle-minus" onClick={removeAmount}></i>
+                                    <p className={style.amountText}>{amount}</p>
+                                    <i class="fa-solid fa-circle-plus" onClick={addAmount}></i>
+                                </div>
                                 <ButtonToBuy label={"Buy"} onClick={AddToCart} />
                             </div>
                         </div>
