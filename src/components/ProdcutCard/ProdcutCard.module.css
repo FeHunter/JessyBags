@@ -30,8 +30,8 @@
 }
 .prodcutCard:hover > img {
     border-radius: 5px !important;
-    transform: scale(1.03);
     transition: var(--transition-time);
+    animation: cardIdle 1s forwards infinite;
 }
 
 .productImage {
@@ -100,6 +100,20 @@
 .actions i:hover {
     cursor: pointer;
     color: var(--header-color);
+}
+
+/* Animaitons */
+@keyframes cardIdle {
+    0% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.03;
+        rotate: 5deg;
+    }
+    100% {
+        scale: 1;
+    }
 }
 
 @media screen and (min-width: 900px) {
