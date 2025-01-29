@@ -1,12 +1,20 @@
+import { useEffect, useState } from "react";
 import style from "./ImagesContent.module.css";
 
 export function ImagesContent({customStyle, src, alt, size, onClick }) {
-    const defaultImage = "./src/Images/no-image.png"
+    
+    const style = customStyle || style.imageContent
+    
+    const [img, setImg] = useState(src ?? "./src/Images/no-image.png")
+    useEffect(()=>{
+        setImg(src)
+    }, [src])
+    
     return (
         <img
-            className={customStyle ? customStyle : style.imageContent}
+            className={style}
             style={{ width: size}} 
-            src={src ? src : defaultImage}
+            src={img}
             alt={alt}
             onClick={onClick}
         />

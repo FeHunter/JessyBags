@@ -13,6 +13,7 @@ import { ImagesContent } from "../../../components/ImagesContent/ImagesContent";
 import { getDatabase, ref, get, set, update } from "firebase/database";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { toast, ToastContainer } from "react-toastify";
+import { LoadIndicator } from "../../../components/LoadIndicator/LoadIndicator";
 
 export function ProductPage (){
 
@@ -168,7 +169,7 @@ export function ProductPage (){
         <ToastContainer/>
             <Header/>
             {
-                product ?
+                loading ?
                     <section className={style.productPage}>
                     {/* Product Information */}
                     <div className={style.headerInformations}>
@@ -222,13 +223,13 @@ export function ProductPage (){
                                         }
                                     })
                                 :
-                                <Loading/>
+                                <LoadIndicator />
                             }
                         </div>
                     </div>
                 </section>
             :
-            <Loading/>
+                <LoadIndicator />
             }
             <Footer/>
         </>
