@@ -124,6 +124,7 @@
     .prodcutCard {
         grid-template-columns: 100%;
         grid-template-rows: 60% 40%;
+        margin: 2% auto;
     }
     .productName {
         font-size: 1.2em;

@@ -35,7 +35,7 @@
 .highlightsProducts {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-around;
+    justify-content: flex-start;
     width: 100%;
     margin: 5% 0;
 }
@@ -167,5 +167,8 @@
     .myWorkText {
         width: 100%;
         height: 100%;
+    }
+    .highlightsProducts {
+        justify-content: space-around;
     }
 }
