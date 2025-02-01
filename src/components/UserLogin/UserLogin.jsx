@@ -44,21 +44,45 @@ export function UserLogin (){
         })
     }
 
+    const userPhoto = profileImg && <img className={style.profileImg} src={`${profileImg}`} alt={`profile_photo_${user.displayName}`} referrerpolicy="no-referrer" /> || <span className={style.icon}> <i class="fa-solid fa-circle-user"></i> </span>
+
+    const button = (label, icon, onClick) => {
+        return (
+            <span className={style.subMenuButton} onClick={onClick}>
+                {icon} <p>{label}</p>
+            </span>
+        )
+    }
+
     return (
         <>
             <div className={style.profileContent} onClick={()=>{loginOrProfile()}} >
-                {
-                    profileImg && <img className={style.profileImg} src={`${profileImg}`} alt={`profile_photo_${user.displayName}`} referrerpolicy="no-referrer" />
-                    ||
-                    <span className={style.icon}> <i class="fa-solid fa-circle-user"></i> </span>
-                }
                 <p className={style.userName}>{user && user.displayName}</p>
+                {userPhoto}
             </div>
-            {subMenu && <div className={subMenu ? style.floatMenu : floatMenuOff}>
-                <span className={style.floatMenuButton}><i class="fa-solid fa-heart"></i> Favoritos</span>
-                <span className={style.floatMenuButton}><i class="fa-solid fa-cart-shopping"></i> Minhas Compras</span>
-                <span className={style.floatMenuButton} onClick={()=>{signOutGoogleAccount()}} ><i class="fa-solid fa-right-from-bracket"></i> Sair</span>
-            </div> }
+            {subMenu  &&
+                <div className={style.floatContainer}>
+                    <div className={style.floatContainerBackground} onClick={()=>{setSubMenu(false)}}></div>
+                    <div className={`${style.subMenuContainer}`}>
+                        <div className={style.subMenuHeader} onClick={()=>{loginOrProfile()}} >
+                            <p className={style.userName}>{user && user.displayName}</p>
+                            {userPhoto}
+                        </div>
+                        <div className={style.subMenuBody}>
+                            <div className={style.subMenuBodyButtons}>
+                                { button("Favoritos", <i class="fa-solid fa-heart"></i>, ()=>{}) }
+                                { button("Meus Pedidos", <i class="fa-solid fa-bag-shopping"></i>, ()=>{}) }
+                                { button("Avaliações", <i class="fa-solid fa-thumbs-up"></i>, ()=>{}) }
+                                { button("Meus Dados", <i class="fa-solid fa-circle-user"></i>, ()=>{}) }
+                            </div>
+                            <div className={style.subMenuBodyButtons}>
+                                { button("Contato", <i class="fa-solid fa-comment-dots"></i>, ()=>{}) }
+                                { button("Sair", <i class="fa-solid fa-right-from-bracket"></i>, ()=>{signOutGoogleAccount()}) }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
         </>
     )
 }

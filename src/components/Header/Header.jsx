@@ -27,15 +27,26 @@ export function Header () {
         }
     }, [mobileMenu])
 
+    const pagesNavigations = (
+    <>
+        <LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage>
+        <LinkToPage to={PagesRoutes.ProductsList}>Produtos</LinkToPage>
+        <LinkToPage to={PagesRoutes.AboutMe}>Sobre Nós</LinkToPage>
+        <LinkToPage to={PagesRoutes.Contacts}>Contatos</LinkToPage>
+        {storedToken ? <LinkToPage to={PagesRoutes.AdmPage}>Adm Page</LinkToPage> : <></>}
+    </>
+    )
+
     return (
         <header className={style.header}>
             <Logo onClick={()=>{ navigate(PagesRoutes.HomePage) }} />
             {/* MOBILE */}
             <div className={style.mobileContent}>
                 <CartIcon/>
-                <span className={style.toggle} onClick={() => { setMobileMenu(true) }}>
+                <UserLogin />
+                {/* <span className={style.toggle} onClick={() => { setMobileMenu(true) }}>
                     <i class="fa-solid fa-bars"></i>
-                </span>
+                </span> */}
                 <div className={`${style.mobileMenu} ${menuMobileStyle}`}>
                     <div className={style.mobileMenuHeader}>
                         <UserLogin/>
@@ -43,15 +54,12 @@ export function Header () {
                             <i class="fa-solid fa-bars"></i>
                         </span>
                     </div>
+                    {pagesNavigations}
                 </div>
             </div>
             {/* DESKTOP */}
             <div className={style.buttonsDesktop}>
-                <LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage>
-                <LinkToPage to={PagesRoutes.ProductsList}>Produtos</LinkToPage>
-                <LinkToPage to={PagesRoutes.AboutMe}>Sobre Nós</LinkToPage>
-                <LinkToPage to={PagesRoutes.Contacts}>Contatos</LinkToPage>
-                {storedToken ? <LinkToPage to={PagesRoutes.AdmPage}>Adm Page</LinkToPage> : <></>}
+                {pagesNavigations}
             </div>
             {/* cart */}
             <div className={style.cartDesktop}>
