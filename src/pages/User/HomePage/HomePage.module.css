@@ -1,18 +1,4 @@
-.homePageContainer{
-    display: grid;
-    grid-template-columns: 100%;
-    grid-template-rows: auto auto 10%;
-    grid-template-areas: 'header' 'content' 'footer';
-}
-.homeHeader {
-    grid-area: header;
-}
-.homeFooter {
-    grid-area: footer;
-}
-
 .homePage {
-    grid-area: content;
     background-color: var(--background-color);
     margin: 0;
 }
@@ -118,9 +104,6 @@
 }
 
 @media screen and (min-width: 900px) {
-    .homePageContainer{
-        grid-template-rows: 3.5% auto 10%;
-    }
     .homePage {
         width: 95%;
         margin: auto;

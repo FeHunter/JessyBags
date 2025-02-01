@@ -11,6 +11,7 @@ import PagesRoutes from "../../../assets/PagesRoutes";
 import { useNavigate } from "react-router-dom";
 import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 import { Loading } from "../../../assets/Loading";
+import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
 
 export function HomePage() {
     
@@ -71,69 +72,71 @@ export function HomePage() {
     }
 
     return (
-        <section className={style.homePageContainer}>
-            <span className={style.homeHeader}><Header /></span>
-            <section className={style.homePage}>
-                <PageTitle/>
-                {/* Cover content - ABOUT */}
-                <section>
-                    <div className={style.aboutUsContent}>
-                        <div className={style.aboutUsImages}>
-                            {storageImages &&
-                                <>
-                                    <div className={style.imagesMobile}>
-                                        <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
-                                    </div>
-                                    <div className={style.imagesDesktop}>
-                                        <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
-                                        <div className={style.imagesDesktopSideImages}>
-                                            <div></div>
-                                            <ImagesContent src={storageImages.presentationImage3} alt={"Jessy'Bag FronPage image 3"} />
-                                            <ImagesContent src={storageImages.presentationImage2} alt={"Jessy'Bag FronPage image 2"} />
+        <DefaultPageLayout
+            header={<Header />}
+            container={
+                <section className={style.homePage}>
+                    <PageTitle/>
+                    {/* Cover content - ABOUT */}
+                    <section>
+                        <div className={style.aboutUsContent}>
+                            <div className={style.aboutUsImages}>
+                                {storageImages &&
+                                    <>
+                                        <div className={style.imagesMobile}>
+                                            <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
                                         </div>
-                                    </div>
-                                </>
-                            }
+                                        <div className={style.imagesDesktop}>
+                                            <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
+                                            <div className={style.imagesDesktopSideImages}>
+                                                <div></div>
+                                                <ImagesContent src={storageImages.presentationImage3} alt={"Jessy'Bag FronPage image 3"} />
+                                                <ImagesContent src={storageImages.presentationImage2} alt={"Jessy'Bag FronPage image 2"} />
+                                            </div>
+                                        </div>
+                                    </>
+                                }
+                            </div>
+                            <div className={style.aboutUsContentText}>
+                                <p>{homePage ? homePage.briefPresentation : <></>}</p>
+                            </div>
                         </div>
-                        <div className={style.aboutUsContentText}>
-                            <p>{homePage ? homePage.briefPresentation : <></>}</p>
-                        </div>
-                    </div>
-                </section>
+                    </section>
 
-                {/* Highlights Products */}
-                <section className={style.highlightsProducts}>
-                    {highlightsProducts.length > 0 ? (
-                        highlightsProducts.map((item, index) => (
-                            <ProdcutCard item={item} key={`Product_HighLight_${index}`} />
-                        ))
-                    ) : (
-                        <Loading/>
-                    )}
-                </section>
+                    {/* Highlights Products */}
+                    <section className={style.highlightsProducts}>
+                        {highlightsProducts.length > 0 ? (
+                            highlightsProducts.map((item, index) => (
+                                <ProdcutCard item={item} key={`Product_HighLight_${index}`} />
+                            ))
+                        ) : (
+                            <Loading/>
+                        )}
+                    </section>
 
-                {/* My Works */}
-                <section className={style.highlightsProducts}>
-                    <div className={style.myWorkContent}>
-                        <div className={style.myWorkPhoto}>
-                            <ImagesContent src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" />
-                            {/* <img src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" /> */}
+                    {/* My Works */}
+                    <section className={style.highlightsProducts}>
+                        <div className={style.myWorkContent}>
+                            <div className={style.myWorkPhoto}>
+                                <ImagesContent src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" />
+                                {/* <img src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" /> */}
+                            </div>
+                            <div className={style.myWorkText}>
+                                <h2>Nossas Bolsas</h2>
+                                <p>{homePage ? homePage.briefAboutMe : '...'}</p>
+                                <button onClick={() => navigate(PagesRoutes.AboutMe)}>Ver mais...</button>
+                            </div>
+                            <div className={style.myWorkGallery}>
+                                <SliderShow
+                                    contentToShow={gallery}
+                                    gallery={true}
+                                />
+                            </div>
                         </div>
-                        <div className={style.myWorkText}>
-                            <h2>Nossas Bolsas</h2>
-                            <p>{homePage ? homePage.briefAboutMe : '...'}</p>
-                            <button onClick={() => navigate(PagesRoutes.AboutMe)}>Ver mais...</button>
-                        </div>
-                        <div className={style.myWorkGallery}>
-                            <SliderShow
-                                contentToShow={gallery}
-                                gallery={true}
-                            />
-                        </div>
-                    </div>
+                    </section>
                 </section>
-            </section>
-            <span className={style.homeFooter}><Footer /></span>
-        </section>
+            }
+            footer={<Footer/>}
+        />
     );
 }
