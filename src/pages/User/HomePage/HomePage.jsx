@@ -71,8 +71,8 @@ export function HomePage() {
     }
 
     return (
-        <>
-            <Header />
+        <section className={style.homePageContainer}>
+            <span className={style.homeHeader}><Header /></span>
             <section className={style.homePage}>
                 <PageTitle/>
                 {/* Cover content - ABOUT */}
@@ -133,7 +133,7 @@ export function HomePage() {
                     </div>
                 </section>
             </section>
-            <Footer />
-        </>
+            <span className={style.homeFooter}><Footer /></span>
+        </section>
     );
 }

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import style from "./ImagesContent.module.css";
+import styleFile from "./ImagesContent.module.css";
 
 export function ImagesContent({customStyle, src, alt, size, onClick }) {
     
-    const style = customStyle || style.imageContent
+    const style = customStyle || styleFile.imageContent
     
     const [img, setImg] = useState(src ?? "./src/Images/no-image.png")
     useEffect(()=>{

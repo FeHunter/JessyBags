@@ -11,7 +11,7 @@ Cores
 
 :root {
   --background-color: #FFFFFF; /* Fundo principal branco, clean e elegante */
-  --header-color: #F9E4C6; /* Um bege claro e suave para o cabeçalho */
+  --header-color: #F9E4C6; /* ( #F9E4C6 - cor sem transparencia) Um bege claro e suave para o cabeçalho */
   --button-border: #E6B89C; /* Um tom de pêssego suave para bordas de botões */
   --button-color: #F4D1B5; /* Um creme mais claro e iluminado para os botões */
   --text-color: #5B4B3A; /* Um marrom suave e elegante para o texto */

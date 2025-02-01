@@ -18,10 +18,14 @@ export function UserLogin (){
         onAuthStateChanged(auth, (getUser) => {
             if (getUser && !user){
                 setUser(getUser)
-                setProfileImg(getUser.providerData[0].photoURL)
             }
         })
     }, [])
+
+    // get profile photo
+    useEffect(()=>{
+        if (user) setProfileImg(user.providerData[0].photoURL)
+    },[user])
 
     const loginOrProfile = () => {
         if (user){
@@ -43,9 +47,10 @@ export function UserLogin (){
     return (
         <>
             <div className={style.profileContent} onClick={()=>{loginOrProfile()}} >
-                {profileImg
-                    ? <img className={style.profileImg} src={profileImg} alt='user profile image'/>
-                    : <span className={style.icon}> <i class="fa-solid fa-circle-user"></i> </span>
+                {
+                    profileImg && <img className={style.profileImg} src={`${profileImg}`} alt={`profile_photo_${user.displayName}`} referrerpolicy="no-referrer" />
+                    ||
+                    <span className={style.icon}> <i class="fa-solid fa-circle-user"></i> </span>
                 }
                 <p className={style.userName}>{user && user.displayName}</p>
             </div>

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react"
 import { loadFromStorage, storageLoadRoutes } from "../../assets/FBStorage/FirebaseStorageLoad"
 import style from "./Logo.module.css"
 
-const localLogo = "assets/Jessy'sBag_Logo-eHyQ9BGQ.png"
+const localLogo = "https://firebasestorage.googleapis.com/v0/b/lalunejessybags.appspot.com/o/Default%2FJessy'sBag_Logo.png?alt=media&token=5c8baa1a-8816-477a-802f-508edbf814cb"
 
 export function Logo ({onClick}){
     return <img src={localLogo} alt="Jessy' Bags Logo" onClick={onClick} className={style.logo}/>
