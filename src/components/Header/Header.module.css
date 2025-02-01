@@ -1,11 +1,9 @@
 .header {
-    position: fixed;
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    opacity: 1;
-    z-index: 1;
+    height: 100%;
     background-color: var(--header-color);
 }
 
@@ -59,7 +57,7 @@
 @media screen and (min-width: 900px) {
     .header {
         justify-content: space-between;
-        padding: .5% 2%;
+        padding: 0 2%;
     }
     .mobileContent {
         display: none;
@@ -72,7 +70,7 @@
         justify-content: space-between;
         width: 40%;
     }
-    .cart {
+    .cartDesktop {
         display: flex;
         justify-content: space-between;
         align-items: last baseline;

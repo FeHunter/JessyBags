@@ -5,6 +5,7 @@ import style from "./AboutMe.module.css";
 import { firebaseRoutes, loadFromtFirebase } from "../../../assets/Firebase";
 import { SliderShow } from "../../../components/SliderShow/SliderShow";
 import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
+import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
 
 export function AboutMe() {
 
@@ -53,29 +54,31 @@ export function AboutMe() {
     }
 
     return (
-        <>
-            <Header />
-            <section className={style.aboutMe}>
-                <div className={style.presentationContent}>
-                    <img
-                        className={style.presentationImage}
-                        src={aboutMeImage ? aboutMeImage : defaultImage}
-                        alt="La Lune Jessy's Bag About Me Image"
-                    />
-                    <div className={style.presentationTextContent}>
-                        <h2>Sobre Nós</h2>
-                        {aboutMeText ? (
-                            <p style={{ whiteSpace: 'pre-wrap' }}>{aboutMeText.description}</p>
-                        ) : (
-                            <p><i className="fa-solid fa-gear"></i> carregando...</p>
-                        )}
+        <DefaultPageLayout
+            header={<Header />}
+            container={
+                <section className={style.aboutMe}>
+                    <div className={style.presentationContent}>
+                        <img
+                            className={style.presentationImage}
+                            src={aboutMeImage ? aboutMeImage : defaultImage}
+                            alt="La Lune Jessy's Bag About Me Image"
+                        />
+                        <div className={style.presentationTextContent}>
+                            <h2>Sobre Nós</h2>
+                            {aboutMeText ? (
+                                <p style={{ whiteSpace: 'pre-wrap' }}>{aboutMeText.description}</p>
+                            ) : (
+                                <p><i className="fa-solid fa-gear"></i> carregando...</p>
+                            )}
+                        </div>
                     </div>
-                </div>
-                <div className={style.sliderContent}>
-                    <SliderShow gallery={true} contentToShow={gallery} />
-                </div>
-            </section>
-            <Footer />
-        </>
+                    <div className={style.sliderContent}>
+                        <SliderShow gallery={true} contentToShow={gallery} />
+                    </div>
+                </section>
+            }
+            footer={ <Footer />}
+        />
     );
 }

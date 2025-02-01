@@ -14,6 +14,7 @@ import { getDatabase, ref, get, set, update } from "firebase/database";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { toast, ToastContainer } from "react-toastify";
 import { LoadIndicator } from "../../../components/LoadIndicator/LoadIndicator";
+import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 
 export function ProductPage (){
 
@@ -136,7 +137,7 @@ export function ProductPage (){
             setProductCover(urlImgage)
         } catch (error) {
             console.error("Error loading default image:", error)
-            return './src/Images/no-image.png'
+            return 'https://firebasestorage.googleapis.com/v0/b/lalunejessybags.appspot.com/o/Default%2Fno-image.png?alt=media&token=663cdaa5-ce87-41ff-b2da-1dddfd28711b'
         }
         finally {
             setLoading(false)
@@ -165,12 +166,11 @@ export function ProductPage (){
     }
 
     return (
-        <>
-        <ToastContainer/>
-            <Header/>
-            {
-                loading ?
-                    <section className={style.productPage}>
+        <DefaultPageLayout
+            header={<Header/>}
+            container={
+                <section className={style.productPage}>
+                    <ToastContainer/>
                     {/* Product Information */}
                     <div className={style.headerInformations}>
                         <ImagesContent
@@ -228,10 +228,9 @@ export function ProductPage (){
                         </div>
                     </div>
                 </section>
-            :
-                <LoadIndicator />
             }
-            <Footer/>
-        </>
-    );
+            footer={<Footer/>}
+        />
+    )
 }
+

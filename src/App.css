@@ -18,7 +18,6 @@ Cores
   --i-color: #D6B1A0; /* Um rosa claro e amarronzado para ícones e detalhes */
 }
 
-
 * {
   padding: 0;
   margin: 0;
@@ -32,8 +31,15 @@ Cores
 html, body, section {
   background-color: var(--background-color);
   color: var(--text-color);
+  scroll-behavior: smooth;
 }
 
 i {
   color: var(--i-color);
+}
+
+
+/* SCROLL BAR */
+::-webkit-scrollbar {
+  width: 0px;
 }

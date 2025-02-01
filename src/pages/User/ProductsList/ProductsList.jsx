@@ -6,6 +6,7 @@ import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
 import { ButtonListChange } from "../../../components/Buttons/Buttons";
 import { loadProducts } from "../../../assets/Firebase";
 import { Loading } from "../../../assets/Loading";
+import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
 
 export function ProductsList() {
     // Local list navigation
@@ -81,55 +82,57 @@ export function ProductsList() {
     };
 
     return (
-        <>
-            <Header />
-            <section className={style.productsList}>
-                {/* Header - Filter params */}
-                <div className={style.headerContent}>
-                    <h2>Albums</h2>
-                    <select className={style.selectionButton} value={filter} onChange={(e) => setFilter(e.target.value)}>
-                        <option value="default">Pardão</option>
-                        <option value="popularity">Popularidade</option>
-                        <option value="lastpost">Ultimas</option>
-                        <option value="lowprice">Menor Preço</option>
-                        <option value="highprice">Maior Preço</option>
-                    </select>
-                </div>
-                {/* Product List */}
-                <div className={style.listContent}>
-                    {
-                        products.length > 0 ?
-                            products.map((item, index) => (
-                                <ProdcutCard
-                                    key={`Product_Card_${index}`}
-                                    item={item}
-                                    addToCartFunc={() => addItemToCart(item)}
-                                />
-                            ))
-                            :
-                            <Loading/>
-                    }
-                </div>
-                {/* List Control */}
-                <div className={style.listNavegation}>
-                    <p>Page {(listPosition / MAXTOSHOW) + 1} of {page}</p>
-                    <div className={style.listNavegationButtons}>
+        <DefaultPageLayout
+            header={<Header />}
+            container={
+                <section className={style.productsList}>
+                    {/* Header - Filter params */}
+                    <div className={style.headerContent}>
+                        <h2>Albums</h2>
+                        <select className={style.selectionButton} value={filter} onChange={(e) => setFilter(e.target.value)}>
+                            <option value="default">Pardão</option>
+                            <option value="popularity">Popularidade</option>
+                            <option value="lastpost">Ultimas</option>
+                            <option value="lowprice">Menor Preço</option>
+                            <option value="highprice">Maior Preço</option>
+                        </select>
+                    </div>
+                    {/* Product List */}
+                    <div className={style.listContent}>
                         {
-                            pageBtn.length > 0 ?
-                                pageBtn.map((btn, index) => (
-                                    <ButtonListChange
-                                        key={`ButtonPageN_${index}`}
-                                        label={btn}
-                                        onClick={() => { changePageList(btn) }}
+                            products.length > 0 ?
+                                products.map((item, index) => (
+                                    <ProdcutCard
+                                        key={`Product_Card_${index}`}
+                                        item={item}
+                                        addToCartFunc={() => addItemToCart(item)}
                                     />
                                 ))
                                 :
-                                <></>
+                                <Loading/>
                         }
                     </div>
-                </div>
-            </section>
-            <Footer />
-        </>
+                    {/* List Control */}
+                    <div className={style.listNavegation}>
+                        <p>Page {(listPosition / MAXTOSHOW) + 1} of {page}</p>
+                        <div className={style.listNavegationButtons}>
+                            {
+                                pageBtn.length > 0 ?
+                                    pageBtn.map((btn, index) => (
+                                        <ButtonListChange
+                                            key={`ButtonPageN_${index}`}
+                                            label={btn}
+                                            onClick={() => { changePageList(btn) }}
+                                        />
+                                    ))
+                                    :
+                                    <></>
+                            }
+                        </div>
+                    </div>
+                </section>
+            }
+            footer={<Footer />}
+        />
     );
 }

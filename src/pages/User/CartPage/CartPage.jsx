@@ -11,6 +11,7 @@ import { loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/Fi
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { toast, ToastContainer } from "react-toastify";
 import { localStorageRoutes } from "../../../assets/localStorageRoutes";
+import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
 
 export function CartPage() {
   const navigate = useNavigate(); // Navegação do site
@@ -152,116 +153,118 @@ export function CartPage() {
   };
 
   return (
-    <>
-      <ToastContainer/>
-      <Header />
-      <section className={style.CartPage}>
-        <section className={style.sectionContentCart}>
-          <p className={style.contentTitle}>
-            <i className="fa-solid fa-cart-shopping"></i> Carrinho:{" "}
-            {user && user.displayName}
-          </p>
-          <table className={style.tableCart}>
-            <thead>
-              <tr>
-                <th>Remover</th>
-                <th></th>
-                <th style={{ textAlign: "left", paddingLeft: "1%" }}>Produto</th>
-                <th>Preço</th>
-                <th title="Quantidade">QTD</th>
-                <th>Valor Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items && items.length > 0 ? (
-                items.map((item, index) => {
-                  const imgSrc =
-                    imageLinks[item.id] ||
-                    item.imgCoverLink ||
-                    "./src/Images/no-image.png";
-                  return (
-                    <tr key={`tr_item_${index}`} className={style.tableRow}>
-                      <td>
-                        <ButtonToDelete onClick={() => removeFromCart(item)} />
-                      </td>
-                      <td>
-                        <img
-                          src={imgSrc}
-                          alt={`${index}_${item.name}_image`}
-                          title={`${item.name}`}
-                          style={{ width: "50px", height: "50px" }}
-                        />
-                      </td>
-                      <td style={{ paddingLeft: "1%" }}>{item.name}</td>
-                      <td>${item.price}</td>
-                      <td>
-                        <input
-                          style={{ width: "50%", textAlign: "center" }}
-                          type="number"
-                          min="1"
-                          value={item.amount}
-                          onChange={(e) => changeAmount(item, e.target.value)}
-                        />
-                      </td>
-                      <td>${parseFloat(item.price) * parseFloat(item.amount)}</td>
-                    </tr>
-                  );
-                })
-              ) : (
-                <tr>
-                  <td colSpan="6">Carrinho Vazio</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </section>
-
-        <section className={style.sectionContentPaymentForm}>
-          <PaymentForm />
-        </section>
-
-        <section className={style.sectionContentAdressForm}>
-          <AdressForm />
-        </section>
-
-        <section className={style.sectionContentOrderResume}>
-          <table className={style.OrderResumeTable}>
-            <thead style={{ textAlign: "left" }}>
-              <tr>
-                <th>Produto</th>
-                <th>Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items && items.length > 0 ? (
-                items.map((item, index) => (
-                  <tr key={`table_row_${index}`}>
-                    <td style={{ borderBottom: "1px dashed gray" }}>
-                      {item.name} x {item.amount}
-                    </td>
-                    <td
-                      style={{
-                        textAlign: "center",
-                        borderBottom: "1px dashed gray",
-                      }}
-                    >
-                      ${item.price * item.amount}
-                    </td>
+    <DefaultPageLayout
+        header={<Header />}
+        container={
+          <section className={style.CartPage}>
+            <ToastContainer/>
+            <section className={style.sectionContentCart}>
+              <p className={style.contentTitle}>
+                <i className="fa-solid fa-cart-shopping"></i> Carrinho:{" "}
+                {user && user.displayName}
+              </p>
+              <table className={style.tableCart}>
+                <thead>
+                  <tr>
+                    <th>Remover</th>
+                    <th></th>
+                    <th style={{ textAlign: "left", paddingLeft: "1%" }}>Produto</th>
+                    <th>Preço</th>
+                    <th title="Quantidade">QTD</th>
+                    <th>Valor Total</th>
                   </tr>
-                ))
-              ) : (
-                <></>
-              )}
-              <tr>
-                <td>Total</td>
-                <td style={{ textAlign: "center" }}>${totalValue}</td>
-              </tr>
-            </tbody>
-          </table>
-          <ButtonToConfirm icon={"Confirmar pedido"} onClick={saveData} />
-        </section>
-      </section>
-      <Footer />
-    </>
+                </thead>
+                <tbody>
+                  {items && items.length > 0 ? (
+                    items.map((item, index) => {
+                      const imgSrc =
+                        imageLinks[item.id] ||
+                        item.imgCoverLink ||
+                        "./src/Images/no-image.png";
+                      return (
+                        <tr key={`tr_item_${index}`} className={style.tableRow}>
+                          <td>
+                            <ButtonToDelete onClick={() => removeFromCart(item)} />
+                          </td>
+                          <td>
+                            <img
+                              src={imgSrc}
+                              alt={`${index}_${item.name}_image`}
+                              title={`${item.name}`}
+                              style={{ width: "50px", height: "50px" }}
+                            />
+                          </td>
+                          <td style={{ paddingLeft: "1%" }}>{item.name}</td>
+                          <td>${item.price}</td>
+                          <td>
+                            <input
+                              style={{ width: "50%", textAlign: "center" }}
+                              type="number"
+                              min="1"
+                              value={item.amount}
+                              onChange={(e) => changeAmount(item, e.target.value)}
+                            />
+                          </td>
+                          <td>${parseFloat(item.price) * parseFloat(item.amount)}</td>
+                        </tr>
+                      );
+                    })
+                  ) : (
+                    <tr>
+                      <td colSpan="6">Carrinho Vazio</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </section>
+
+            <section className={style.sectionContentPaymentForm}>
+              <PaymentForm />
+            </section>
+
+            <section className={style.sectionContentAdressForm}>
+              <AdressForm />
+            </section>
+
+            <section className={style.sectionContentOrderResume}>
+              <table className={style.OrderResumeTable}>
+                <thead style={{ textAlign: "left" }}>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items && items.length > 0 ? (
+                    items.map((item, index) => (
+                      <tr key={`table_row_${index}`}>
+                        <td style={{ borderBottom: "1px dashed gray" }}>
+                          {item.name} x {item.amount}
+                        </td>
+                        <td
+                          style={{
+                            textAlign: "center",
+                            borderBottom: "1px dashed gray",
+                          }}
+                        >
+                          ${item.price * item.amount}
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <></>
+                  )}
+                  <tr>
+                    <td>Total</td>
+                    <td style={{ textAlign: "center" }}>${totalValue}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <ButtonToConfirm icon={"Confirmar pedido"} onClick={saveData} />
+            </section>
+          </section>
+        }
+        footer={<Footer />}
+      />
   );
 }

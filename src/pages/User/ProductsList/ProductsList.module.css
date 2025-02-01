@@ -1,3 +1,6 @@
+.productsList {
+    padding: 8% 0 0 0;
+}
 .headerContent {
     display: flex;
     justify-content: space-between;
@@ -35,6 +38,9 @@
 }
 
 @media screen and (min-width: 900px) {
+    .productsList {
+        padding-top: 2%;
+    }
     .listContent {
         justify-content: space-evenly;
     }

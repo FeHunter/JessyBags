@@ -1,3 +1,6 @@
+.container {
+    margin: 4% 0 0 0;
+}
 .formContent {
     display: flex;
     flex-direction: column;

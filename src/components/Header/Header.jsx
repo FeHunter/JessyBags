@@ -15,7 +15,7 @@ export function Header () {
     const navigate = useNavigate();
 
     const [mobileMenu, setMobileMenu] = useState(false);
-    const [menuMobileStyle, setMenuMobileStyle] = useState(style.mobileMenu)
+    const [menuMobileStyle, setMenuMobileStyle] = useState({ display: 'none' })
     const menuOnAnimaiton = style.mobileMenuOn
     const menuOffAnimaiton = style.mobileMenuOff
 
