@@ -1,8 +1,14 @@
+import { getDatabase, set } from "firebase/database"
 import { localStorageRoutes } from "../../assets/localStorageRoutes"
 import { Footer } from "../../components/Footer/Footer"
 import { AddItemForm } from "../../components/Forms/AddItemForm/AddItemForm"
 import { Header } from "../../components/Header/Header"
 import style from "./RegisterProductPage.module.css"
+import { ref } from "firebase/storage"
+import { firebaseDBPath } from "../../assets/Firebase"
+
+// Firebase
+
 
 export function RegisterProductPage (){
 
@@ -16,7 +22,9 @@ export function RegisterProductPage (){
 
         // add new product to the list
         products.push(product)
-        localStorage.setItem(localStorageRoutes.localProducts, JSON.stringify(products))
+        const db = getDatabase()
+        const useRef = ref(db, firebaseDBPath("", "").ProductsList)
+        set(useRef, products)
     }
 
     return (

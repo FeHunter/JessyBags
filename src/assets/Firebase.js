@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 const firebaseConfig = {
   apiKey: "AIzaSyAMB6tOUDDyqulGoJoOLIYS-a9i_m5RoNw",
   authDomain: "lalunejessybags.firebaseapp.com",
+  databaseURL: "https://lalunejessybags-default-rtdb.firebaseio.com",
   projectId: "lalunejessybags",
   storageBucket: "lalunejessybags.appspot.com",
   messagingSenderId: "748327107861",
@@ -16,8 +17,6 @@ export const app = initializeApp(firebaseConfig);
 
 // Define Firebase routes
 const root = "https://lalunejessybags-default-rtdb.firebaseio.com/"
-// LaLune: https://lalunejessybags-default-rtdb.firebaseio.com/
-// test: https://testes-2998d-default-rtdb.firebaseio.com/
 
 export const firebaseRoutes = {
     homePage: `${root}HomePageInformations.json`,
@@ -26,6 +25,17 @@ export const firebaseRoutes = {
     socialNetworks: `${root}SocialNetworks.json`,
     contacts: `${root}Contacts.json`,
     userCart: `${root}UserCart.json`,
+};
+
+export function firebaseDBPath (uid, customEndPath) {
+  const custom = customEndPath ? `${customEndPath}/` : ""
+  const api = {
+    // usersInformations: `users/${uid}/infos/`,
+    // userEventsDrafts: `users/${uid}/eventsDrafts/`,
+    // adminAddEvent: `events/${custom}`,
+    ProductsList: `ProductsList/${custom}`
+  }
+  return api
 };
 
 

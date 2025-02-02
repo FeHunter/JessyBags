@@ -6,8 +6,8 @@ import { AddItemForm } from "../../components/Forms/AddItemForm/AddItemForm";
 import { SocialMediaForm } from "../../components/Forms/SocialMediaForm/SocialMediaForm";
 import { AboutMeForm } from "../../components/Forms/AboutMeForm/AboutMeForm";
 import { ButtonAdmHeader } from "../../components/Buttons/Buttons";
-import { firebaseRoutes, loadFromtFirebase, uploadToFirebase } from "../../assets/Firebase";
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { firebaseDBPath, firebaseRoutes, loadFromtFirebase, uploadToFirebase } from "../../assets/Firebase";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "firebase/auth";
 import { ContactsForm } from "../../components/Forms/ContactsForm/ContactsForm";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -16,6 +16,8 @@ import PagesRoutes from "../../assets/PagesRoutes";
 import { HomePageForm } from "../../components/Forms/HomePageForm/HomePageForm";
 import { AdmLoginForm } from "../../components/Forms/AdmLoginForm/AdmLoginForm";
 import { EditProductPage } from "./EditProductPage";
+import { getDatabase, set, ref } from "firebase/database";
+import { NormalizePathToDataBase } from "../../utils/utils";
 
 export function AdmPage() {
 
@@ -23,63 +25,15 @@ export function AdmPage() {
     const [visible, setVisible] = useState(1);
 
     // Login
-    const [logged, setLogged] = useState(false)
+    const [logged, setLogged] = useState(true) //fix it late
     const [user, setUser] = useState(false)
-
     useEffect(()=>{
-        loginAdm()
-    },[])
-
-    function loginAdm(values) {
-        const auth = getAuth();
-        const storedUser = JSON.parse(localStorage.getItem("user"));
-        const storedToken = localStorage.getItem("token");
-    
-        if (storedToken && storedUser && auth.currentUser) { // Verifica se auth.currentUser não é null
-            auth.currentUser.getIdToken(/* forceRefresh */ true)
-                .then((token) => {
-                    setUser(storedUser);
-                    localStorage.setItem("token", token);
-                    setLogged(true);
-                })
-                .catch(() => {
-                    if (values) {
-                        doLoginWithEmail(values, auth);
-                    } else {
-                        toast("Session expired, please log in again.");
-                    }
-                    setLogged(false);
-                });
-        } else if (values) {
-            doLoginWithEmail(values, auth);
-        } else {
-            toast("Please provide login details.");
-        }
-    }
-    
-    
-    // Function to log in with email and password
-    function doLoginWithEmail(values, auth) {
-        signInWithEmailAndPassword(auth, values.email, values.password)
-        .then((userCredential) => {
-            const user = userCredential.user;
-            // Get the token from the authenticated user
-            user.getIdToken().then((token) => {
-                // Store user and token in local storage
-                setUser(user);
-                localStorage.setItem("user", JSON.stringify(user));
-                localStorage.setItem("token", token);
-                toast("Login successfully!");
-                setLogged(true)
-            });
+        const auth = getAuth()
+        onAuthStateChanged(auth, (getUser) => {
+            setUser(getUser)
         })
-        .catch((error) => {
-            setLogged(false)
-            toast("Error when logging in");
-            console.error("Error: " + error);
-        });
-    }
-
+    },[])
+    
     useEffect(()=>{
         loadHomePage()
         loadAboutMeText()
@@ -90,28 +44,9 @@ export function AdmPage() {
     // SAVE ON FIREBASE NEW ITEM
     async function addNewProduct (product) {
         try {
-            await fetch(firebaseRoutes.products, {
-                method: 'POST',
-                headers: {
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json',
-                    'Access-Control-Allow-Origin': '*'
-                },
-                body: JSON.stringify(product)
-            })
-            .then ((data)=> {
-                if (!data.ok){
-                    toast("Something went wrong, try again!")
-                    throw new Error(data.status)
-                }
-                data.json()
-                toast("Success!")
-            })
-            .finally (() => {
-                setTimeout(() => {
-                    navigate(PagesRoutes.ProductsList)
-                }, 1000);
-            })
+            const db = getDatabase()
+            const useRef = ref(db, firebaseDBPath(user.uid, NormalizePathToDataBase(product.name)).ProductsList)
+            set(useRef, product)
         }catch (erro){
             console.log(erro)
         }
@@ -163,7 +98,6 @@ export function AdmPage() {
             <Header />
             <section className={style.admPage}>
                 {
-                    logged ?
                     <>
                         <div className={style.buttonArea}>
                             <ButtonAdmHeader onClick={() => setVisible(0)} label={<><i class="fa-solid fa-house"></i>Home Page</>} />
@@ -224,11 +158,8 @@ export function AdmPage() {
                             )}
                         </div>
                     </>
-                    :
-                    <AdmLoginForm getValues={loginAdm} />
                 }
             </section>
-            <Footer/> 
         </>
     );
 }
