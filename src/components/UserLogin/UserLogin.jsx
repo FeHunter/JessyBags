@@ -3,6 +3,7 @@ import style from './UserLogin.module.css'
 import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../assets/PagesRoutes'
 import { getAuth, onAuthStateChanged, signOut } from 'firebase/auth'
+import { getNameAndSurname } from '../../utils/utils'
 
 export function UserLogin (){
 
@@ -10,6 +11,7 @@ export function UserLogin (){
 
     const [profileImg, setProfileImg] = useState(null)
     const [subMenu, setSubMenu] = useState(false)
+    const [userName, setUserName] = useState('')
 
     // Google Login
     const [user, setUser] = useState(null)
@@ -18,6 +20,7 @@ export function UserLogin (){
         onAuthStateChanged(auth, (getUser) => {
             if (getUser && !user){
                 setUser(getUser)
+                setUserName(getNameAndSurname(getUser.displayName))
             }
         })
     }, [])
@@ -57,7 +60,7 @@ export function UserLogin (){
     return (
         <>
             <div className={style.profileContent} onClick={()=>{loginOrProfile()}} >
-                <p className={style.userName}>{user && user.displayName}</p>
+                <p className={style.userName}>{user && userName}</p>
                 {userPhoto}
             </div>
             {subMenu  &&
@@ -65,7 +68,7 @@ export function UserLogin (){
                     <div className={style.floatContainerBackground} onClick={()=>{setSubMenu(false)}}></div>
                     <div className={`${style.subMenuContainer}`}>
                         <div className={style.subMenuHeader} onClick={()=>{loginOrProfile()}} >
-                            <p className={style.userName}>{user && user.displayName}</p>
+                            <p className={style.userName}>{userName}</p>
                             {userPhoto}
                         </div>
                         <div className={style.subMenuBody}>
