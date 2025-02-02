@@ -14,11 +14,6 @@
 }
 .amtButton {
     display: block;
-    width: 70%;
-    height: 70%;
     text-align: center;
     font-size: 1.2em;
-    font-weight: bold;
-    background-color: var(--button-color);
-    border-radius: 50%;
 }
