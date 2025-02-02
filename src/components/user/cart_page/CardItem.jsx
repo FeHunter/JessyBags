@@ -15,7 +15,9 @@ export function CardItem ({item}){
                 <p className={style.productPrice}>R$124,39</p>
             </div>
             <div className={style.cardRemoveArea}>
-                <i class="fa-solid fa-trash"></i>
+                <span className={style.removeButton} onClick={()=>{}}>
+                    <i class="fa-solid fa-trash"></i>
+                </span>
             </div>
             <div className={style.cardAmountArea}>
                 <QtdControl />

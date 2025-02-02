@@ -9,6 +9,7 @@
     width: 100%;
     margin: 2% 0 10% 0;
     border-bottom: 1px solid var(--button-border);
+    box-shadow: 1px 1px 2px whitesmoke;
 }
 .cardImageArea {
     grid-area: image;
@@ -53,10 +54,44 @@
     font-size: 1.1em;
 }
 
+.removeButton {
+    margin: auto;
+    width: 100%;
+    height: 50%;
+    text-align: center;
+    font-size: 1.2em;
+}
+.removeButton:hover {
+    cursor: pointer;
+}
 
 @media screen and (min-width: 900px) {
     .card {
-        grid-template-columns: 10% 60% 20% 10%;
-        grid-template-rows: 100%;
+        height: 200px;
+        margin: 3% 0;
+    }
+    .cardTotalArea {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+    }
+    .cardTotalArea p {
+        width: auto;
+        margin: 1% 5% 1% 0;
+    }
+    .cardRemoveArea {
+        justify-content: flex-start;
+        align-items: flex-end;
+    }
+    .removeButton {
+        display: flex;
+        margin: 0;
+        width: 30%;
+        height: 30%;
+        font-size: 1.2em;
+    }
+    .removeButton i {
+        display: block;
+        margin: auto;
     }
 }
