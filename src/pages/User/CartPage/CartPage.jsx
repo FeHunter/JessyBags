@@ -174,6 +174,9 @@ export function CartPage() {
                       getItem={(item) => {
                         changeAmount(item, item.amount)
                       }}
+                      itemRemove={(item)=>{
+                        removeFromCart(item)
+                      }}
                     />
                   })
                 }
