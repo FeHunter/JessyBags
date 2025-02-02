@@ -1,9 +1,8 @@
 .imageContent {
     display: block;
     width: 100%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    object-fit: cover;
+    object-position: top;
     border-radius: 3px;
     aspect-ratio: 16 / 9; /* Mantém a proporção da imagem */
     overflow: hidden; /* Garante que a imagem não exceda o container */

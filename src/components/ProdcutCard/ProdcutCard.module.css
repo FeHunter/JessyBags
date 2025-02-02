@@ -38,6 +38,8 @@
     grid-area: img;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: center;
     transition: .2s;transition: var(--transition-time);
 }
 .productImage:hover {
@@ -109,7 +111,7 @@
     }
     50% {
         scale: 1.03;
-        rotate: 5deg;
+        /* rotate: 5deg; */
     }
     100% {
         scale: 1;
