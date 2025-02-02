@@ -86,6 +86,9 @@
     background-color: var(--button-color);
     border-radius: 10px;
 }
+.subMenuButton p {
+    transition: .5s;
+}
 .subMenuButton i {
     margin: 0 5% 0 3%;
     font-size: 1em;
@@ -107,9 +110,12 @@
     }
     .subMenuButton {
         font-size: 1.2em;
+        transition: .5s;
     }
     .subMenuButton:hover {
         cursor: pointer;
+        background-color: var(--header-color);
+        transition: .5s;
     }
 }
 

@@ -1,0 +1,62 @@
+.card {
+    display: grid;
+    grid-template-columns: 20% 50% 15% 15%;
+    grid-template-rows: 50% 50%;
+    grid-template-areas:
+        'image info info remove'
+        'total total amount amount'
+    ;
+    width: 100%;
+    margin: 2% 0 10% 0;
+    border-bottom: 1px solid var(--button-border);
+}
+.cardImageArea {
+    grid-area: image;
+}
+.cardInfoArea {
+    grid-area: info;
+}
+.cardAmountArea {
+    grid-area: amount;
+}
+.cardRemoveArea {
+    grid-area: remove;
+}
+.cardTotalArea {
+    grid-area: total;
+}
+
+.cardImageArea, .cardInfoArea, .cardAmountArea, .cardTotalArea, .cardRemoveArea {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.cardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin: auto;
+}
+.productName {
+    color: gray;
+    font-weight: bold;
+}
+.productPrice {
+    font-style: italic;
+}
+.totalPrice {
+    color: var(--i-color);
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+
+@media screen and (min-width: 900px) {
+    .card {
+        grid-template-columns: 10% 60% 20% 10%;
+        grid-template-rows: 100%;
+    }
+}

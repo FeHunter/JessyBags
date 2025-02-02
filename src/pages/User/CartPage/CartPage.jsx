@@ -12,6 +12,7 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { toast, ToastContainer } from "react-toastify";
 import { localStorageRoutes } from "../../../assets/localStorageRoutes";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
+import { CardItem } from "../../../components/user/cart_page/CardItem";
 
 export function CartPage() {
   const navigate = useNavigate(); // Navegação do site
@@ -163,6 +164,15 @@ export function CartPage() {
                 <i className="fa-solid fa-cart-shopping"></i> Carrinho:{" "}
                 {user && user.displayName}
               </p>
+              <div
+                style={{
+                  display: 'flex', flexDirection: 'column',
+                  width: '80%'
+                }}
+              >
+                <CardItem />
+                <CardItem />
+              </div>
               <table className={style.tableCart}>
                 <thead>
                   <tr>
