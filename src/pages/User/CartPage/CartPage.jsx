@@ -164,68 +164,20 @@ export function CartPage() {
                 <i className="fa-solid fa-cart-shopping"></i> Carrinho:{" "}
                 {user && user.displayName}
               </p>
-              <div
-                style={{
-                  display: 'flex', flexDirection: 'column',
-                  width: '80%'
-                }}
-              >
-                <CardItem />
-                <CardItem />
+              <div className={style.productList}>
+                {
+                  items.map((item, index) => {
+                    const imgSrc = imageLinks[item.id] || item.imgCoverLink || "./src/Images/no-image.png";
+                    return <CardItem
+                      key={`item_card_i:${index}`}
+                      item={{...item, img: imgSrc}}
+                      getItem={(item) => {
+                        changeAmount(item, item.amount)
+                      }}
+                    />
+                  })
+                }
               </div>
-              <table className={style.tableCart}>
-                <thead>
-                  <tr>
-                    <th>Remover</th>
-                    <th></th>
-                    <th style={{ textAlign: "left", paddingLeft: "1%" }}>Produto</th>
-                    <th>Preço</th>
-                    <th title="Quantidade">QTD</th>
-                    <th>Valor Total</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {items && items.length > 0 ? (
-                    items.map((item, index) => {
-                      const imgSrc =
-                        imageLinks[item.id] ||
-                        item.imgCoverLink ||
-                        "./src/Images/no-image.png";
-                      return (
-                        <tr key={`tr_item_${index}`} className={style.tableRow}>
-                          <td>
-                            <ButtonToDelete onClick={() => removeFromCart(item)} />
-                          </td>
-                          <td>
-                            <img
-                              src={imgSrc}
-                              alt={`${index}_${item.name}_image`}
-                              title={`${item.name}`}
-                              style={{ width: "50px", height: "50px" }}
-                            />
-                          </td>
-                          <td style={{ paddingLeft: "1%" }}>{item.name}</td>
-                          <td>${item.price}</td>
-                          <td>
-                            <input
-                              style={{ width: "50%", textAlign: "center" }}
-                              type="number"
-                              min="1"
-                              value={item.amount}
-                              onChange={(e) => changeAmount(item, e.target.value)}
-                            />
-                          </td>
-                          <td>${parseFloat(item.price) * parseFloat(item.amount)}</td>
-                        </tr>
-                      );
-                    })
-                  ) : (
-                    <tr>
-                      <td colSpan="6">Carrinho Vazio</td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
             </section>
 
             <section className={style.sectionContentPaymentForm}>
@@ -272,6 +224,7 @@ export function CartPage() {
               </table>
               <ButtonToConfirm icon={"Confirmar pedido"} onClick={saveData} />
             </section>
+            
           </section>
         }
         footer={<Footer />}

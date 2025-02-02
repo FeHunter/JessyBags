@@ -18,37 +18,15 @@
     background-color: var(--background-color);
 }
 
+.productList {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
 .OrderResumeTable {
     width: 80%;
     margin: 4% 0;
-}
-
-.tableCart {
-    width: 100%;
-    height: auto;
-}
-.tableCart td {
-    text-align: center;
-    border-top: 1px solid gray;
-    padding: 1% 0;
-    margin: 0;
-}
-.tableCart td:nth-child(3) { /* Item Collumm */
-    width: 30% !important;
-    text-align: left;
-}
-.tableRow {
-    min-height: 100px;
-    height: 100px;
-    max-width: 100px;
-}
-.tableRow:hover {
-    background-color: rgba(0, 0, 0, .04);
-}
-
-.tableCart img {
-    width: 50%;
-    border-radius: 20px;
 }
 
 .pickUpContent {
@@ -92,29 +70,12 @@
         grid-area: formResume;
     }
 
-    .CartItens {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-        padding: 1%;
-        overflow-y: auto;
+    .productList {
+        width: 70%;
     }
     .orderResume {
         display: flex;
         flex-direction: column;
         overflow-y: auto;
-    }
-
-    .tableCart {
-        width: 80%;
-    }
-
-    .tableCart td {
-        width: 10%;
-        height: 20px;
-    }
-    .tableCart img {
-        width: 50%;
     }
 }
