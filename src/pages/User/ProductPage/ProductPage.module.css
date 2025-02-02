@@ -3,6 +3,7 @@
     flex-direction: column;
     justify-content: center;
     padding: 2%;
+    margin-top: 1%;
 }
 
 /* Header Informations */
@@ -18,11 +19,11 @@
 
 .productImage {
     grid-area: pImage;
-    width: 100%;
-    overflow: hidden;
+    width: 100% !important;
+    height: 400px;
     border-radius: 5px;
-    object-fit: cover;
-    object-position: center;
+    object-fit: contain !important;
+    object-position: left !important;
 }
 
 .productInformation {
@@ -131,7 +132,6 @@
             'images images';
     }
     .productImage {
-        width: auto;
         height: 450px;
         margin: 0;
     }
