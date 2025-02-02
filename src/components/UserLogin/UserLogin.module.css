@@ -3,6 +3,7 @@
     align-items: center;
     justify-content: flex-end;
     margin: auto 0;
+    width: auto;
 }
 
 .profileContent:hover {
@@ -15,7 +16,7 @@
     font-size: 1em;
 }
 .icon i {
-    padding: 0 40%;
+    margin: 0 10%;
     font-size: 2.5em;
 }
 .profileImg {

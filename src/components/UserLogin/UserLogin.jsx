@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react'
 import style from './UserLogin.module.css'
-import { useNavigate } from 'react-router-dom'
-import PagesRoutes from '../../assets/PagesRoutes'
-import { getAuth, onAuthStateChanged, signOut } from 'firebase/auth'
 import { getNameAndSurname } from '../../utils/utils'
+
+// react-route-dom
+import { useNavigate } from 'react-router-dom'
+import { LinkToPage } from '../Link/LinkToPage'
+import PagesRoutes from '../../assets/PagesRoutes'
+
+// firebase
+import { getAuth, onAuthStateChanged, signOut } from 'firebase/auth'
 
 export function UserLogin (){
 
@@ -52,10 +57,10 @@ export function UserLogin (){
 
     const userPhoto = profileImg && <img className={style.profileImg} src={`${profileImg}`} alt={`profile_photo_${user.displayName}`} referrerpolicy="no-referrer" /> || <span className={style.icon}> <i class="fa-solid fa-circle-user"></i> </span>
 
-    const button = (label, icon, onClick) => {
+    const button = (label, route, icon, onClick) => {
         return (
             <span className={style.subMenuButton} onClick={onClick}>
-                {icon} <p>{label}</p>
+                {icon} { route ? <LinkToPage to={route}>{label}</LinkToPage> : <p>{label}</p> }
             </span>
         )
     }
@@ -76,14 +81,14 @@ export function UserLogin (){
                         </div>
                         <div className={style.subMenuBody}>
                             <div className={style.subMenuBodyButtons}>
-                                { button("Favoritos", <i class="fa-solid fa-heart"></i>, ()=>{}) }
-                                { button("Meus Pedidos", <i class="fa-solid fa-bag-shopping"></i>, ()=>{}) }
-                                { button("Avaliações", <i class="fa-solid fa-thumbs-up"></i>, ()=>{}) }
-                                { button("Meus Dados", <i class="fa-solid fa-circle-user"></i>, ()=>{}) }
+                                { button("Favoritos", null, <i class="fa-solid fa-heart"></i>, ()=>{}) }
+                                { button("Meus Pedidos", null, <i class="fa-solid fa-bag-shopping"></i>, ()=>{}) }
+                                { button("Avaliações", null, <i class="fa-solid fa-thumbs-up"></i>, ()=>{}) }
+                                { button("Meus Dados", null, <i class="fa-solid fa-circle-user"></i>, ()=>{}) }
                             </div>
                             <div className={style.subMenuBodyButtons}>
-                                { button("Contato", <i class="fa-solid fa-comment-dots"></i>, ()=>{}) }
-                                { button("Sair", <i class="fa-solid fa-right-from-bracket"></i>, ()=>{signOutGoogleAccount()}) }
+                                { button("Contato", null, <i class="fa-solid fa-comment-dots"></i>, ()=>{}) }
+                                { button("Sair", null, <i class="fa-solid fa-right-from-bracket"></i>, ()=>{signOutGoogleAccount()}) }
                             </div>
                         </div>
                     </div>
