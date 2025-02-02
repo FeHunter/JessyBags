@@ -44,9 +44,6 @@ export function Header () {
             <div className={style.mobileContent}>
                 <CartIcon/>
                 <UserLogin />
-                {/* <span className={style.toggle} onClick={() => { setMobileMenu(true) }}>
-                    <i class="fa-solid fa-bars"></i>
-                </span> */}
                 <div className={`${style.mobileMenu} ${menuMobileStyle}`}>
                     <div className={style.mobileMenuHeader}>
                         <UserLogin/>

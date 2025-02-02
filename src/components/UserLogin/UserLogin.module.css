@@ -10,9 +10,9 @@
 }
 .userName {
     display: none;
-    text-align: center;
-    font-size: .8em;
-    width: 100%;
+    text-align: right;
+    margin-right: 10%;
+    font-size: 1em;
 }
 .icon i {
     padding: 0 40%;
@@ -69,6 +69,7 @@
     flex-direction: column;
     width: 100%;
     height: 100%;
+    overflow-y: auto;
 }
 .subMenuBodyButtons {
     margin: 3% 0;

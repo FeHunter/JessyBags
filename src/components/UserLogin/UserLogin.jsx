@@ -20,7 +20,10 @@ export function UserLogin (){
         onAuthStateChanged(auth, (getUser) => {
             if (getUser && !user){
                 setUser(getUser)
-                setUserName(getNameAndSurname(getUser.displayName))
+                const name = getNameAndSurname(getUser.displayName).split(' ')
+                const f_name = name[0]
+                const s_name = name[1][0]
+                setUserName(`${f_name} ${s_name.toUpperCase()}.`)
             }
         })
     }, [])
