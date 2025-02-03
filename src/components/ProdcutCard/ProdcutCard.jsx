@@ -5,6 +5,8 @@ import { loadFromStorage, storageLoadRoutes } from "../../assets/FBStorage/Fireb
 import { useEffect, useState } from "react";
 import { getDatabase, ref, get, set, update } from "firebase/database";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { ToastContainer, toast } from "react-toastify";
+import PagesRoutes from "../../assets/PagesRoutes";
 
 export function ProdcutCard({ item }) {
   const navigate = useNavigate();
@@ -20,9 +22,12 @@ export function ProdcutCard({ item }) {
   }, []);
 
   // Add to Firebase Cart
-  const AddToCart = async () => {
+  const AddToCart = async (rediectPage) => {
     if (!user) {
-      alert("Você precisa estar autenticado para adicionar itens ao carrinho.");
+      toast("Faça login para adicionar itens ao carrinho")
+      setTimeout(() => {
+        navigate(PagesRoutes.LoginPage)
+      }, 1000);
       return;
     }
 
@@ -55,11 +60,14 @@ export function ProdcutCard({ item }) {
       // Atualiza o carrinho no Firebase
       await set(userCartRef, updatedCart);
 
-    //   alert("Produto adicionado ao carrinho com sucesso!");
-      navigate("/cart");
+      if (rediectPage){
+        navigate("/cart")
+      }else {
+        toast("Produto adicionado ao carrinho com sucesso!")
+      }
     } catch (error) {
       console.error("Erro ao adicionar produto ao carrinho:", error);
-    //   alert("Ocorreu um erro ao adicionar o produto ao carrinho.");
+      toast("Ocorreu um erro ao adicionar o produto ao carrinho.");
     }
   }
 
@@ -91,6 +99,7 @@ export function ProdcutCard({ item }) {
 
   return (
     <div className={style.prodcutCard}>
+      <ToastContainer/>
       <img
         className={style.productImage}
         src={productCover ? productCover : item.imgCoverLink ? item.imgCoverLink : ""}
@@ -106,11 +115,11 @@ export function ProdcutCard({ item }) {
           </p>
         </div>
         <div className={style.actions}>
-          <ButtonToBuy label={"Buy"} onClick={AddToCart} />
+          <ButtonToBuy label={"Buy"} onClick={()=>{AddToCart(true)}} />
           <span>
             <i className="fa-regular fa-heart"></i>
           </span>
-          <span>
+          <span onClick={()=>{AddToCart(false)}} >
             <i className="fa-solid fa-cart-plus"></i>
           </span>
         </div>
