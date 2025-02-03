@@ -1,29 +1,35 @@
 .productPage {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 2%;
-    margin-top: 1%;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: 50% 50%;
+    grid-template-areas: 'header' 'body';
+    margin-top: 2%;
+}
+
+.bodyInformations {
+    grid-area: body;
 }
 
 /* Header Informations */
 .headerInformations {
+    grid-area: header;
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: 400px 10% auto;
     grid-template-areas: 
         'pImage' 
         'imagesSelection' 
-        'pInfos';
+        'pInfos'
+    ;
 }
 
 .productImage {
     grid-area: pImage;
-    width: 100% !important;
-    height: 400px;
+    width: 100%;
+    height: 100%;
     border-radius: 5px;
-    object-fit: contain !important;
-    object-position: left !important;
+    object-fit: cover !important;
+    object-position: center !important;
 }
 
 .productInformation {
@@ -32,24 +38,26 @@
     flex-direction: column;
     justify-content: space-between;
     width: 100%;
-    padding: 1%;
-}
-.productInformation p {
-    margin: 3% 2%;
+    border-bottom: 1px solid var(--button-color);
 }
 
 /* Text Informaitons */
 .productType {
-    color: gray;
+    width: 50%;
     font-style: italic;
+    text-align: center;
+    background-color: var(--header-color);
+    border-radius: 20px;
 }
 .productName {
+    text-align: left;
     font-size: 2em;
     font-weight: bold;
-    margin: 0;
 }
 .productPrice {
+    font-weight: bold;
     font-style: italic;
+    font-size: 1.1em;
 }
 
 .productActionsContent {
@@ -57,13 +65,7 @@
     justify-content: space-around;
     width: 100%;
     margin: 2% 0;
-}
-.productActionsContent input {
-    width: 30%;
-    padding: 1%;
-    margin-right: 10%;
-    text-align: center;
-    border: 1px solid gray;
+    padding: 0 2%;
 }
 .amountController {
     display: flex;
@@ -86,24 +88,21 @@
 
 
 /* ALL IMAGES */
-.imagesContent {
+.allImagesContent {
     grid-area: imagesSelection;
     display: flex;
-    width: 100%;
-    margin-bottom: 5%;
-}
-.allImagesContent {
-    display: flex;
-    justify-content: space-evenly;
+    justify-content: flex-start;
     flex-wrap: wrap;
     width: 100%;
+    gap: 2%;
 }
 .allImagesContent img {
-    margin: 1%;
-    width: 30%;
-    border-radius: 5px;
+    width: 15%;
+    height: 100%;
+    border-radius: 50%;
     object-fit: cover;
     object-position: center;
+    border: 1px solid var(--button-color);
 }
 
 /* Similar Products */
@@ -120,47 +119,37 @@
 
 
 @media screen and (min-width: 900px) {
-    .productPage {
-        padding: 2% 10%;
-    }
     .headerInformations {
+        grid-area: header;
         display: grid;
-        grid-template-columns: 60% 40%;
-        grid-template-rows: 60% 40%;
-        grid-template-areas:
-            'pImage pInfos'
-            'images images';
-    }
-    .productImage {
-        height: 450px;
-        margin: 0;
-    }
-    .imagesContent {
-        width: 100%;
-        margin: 0;
+        grid-template-columns: 5% 50% 35%;
+        grid-template-rows: 100%;
+        grid-template-areas: 
+            'imagesSelection pImage pInfos' 
+        ;
+        height: 500px;
     }
     .allImagesContent {
-        justify-content: flex-start;
+        flex-direction: column;
     }
     .allImagesContent img {
-        width: 10%;
-        transition: .5s;
+        width: 70%;
+        height: 10%;
+        margin: 0 auto;
     }
     .allImagesContent img:hover {
         cursor: pointer;
-        width: 10%;
-        transform: scale(1.1);
-        transition: .5s;
+        margin-left: 5%;
+        transition: 1s;
+    }
+    .productImage {
+        height: 100%;
+        margin: auto;
     }
     .productInformation {
-        grid-area: pInfos;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-around;
-        width: 100%;
-        padding: 1%;
+        border: none;
     }
-    .productsContent {
-        justify-content: center;
+    .bodyInformations {
+        margin-bottom: 5%;
     }
 }

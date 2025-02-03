@@ -15,6 +15,7 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { toast, ToastContainer } from "react-toastify";
 import { LoadIndicator } from "../../../components/LoadIndicator/LoadIndicator";
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
+import { ConverterParaReal } from "../../../utils/utils";
 
 export function ProductPage (){
 
@@ -172,19 +173,22 @@ export function ProductPage (){
                 <section className={style.productPage}>
                     <ToastContainer/>
                     {/* Product Information */}
-                    <div className={style.headerInformations}>
-                        <ImagesContent
-                            customStyle={style.productImage}
+                    <section className={style.headerInformations}>
+                        <img
+                            className={style.productImage}
                             src={currentImg}
                             alt={`${product.name}_image`}
                         />
                         <div className={style.productInformation}>
-                            <>
-                                <p className={style.productType}>{product.type}</p>
+                            <div>
+                                {/* <p className={style.productType}>{product.type}</p> */}
                                 <p className={style.productName}>{product.name}</p>
-                                <p className={style.productPrice}>${product.price}</p>
+                                <div>
+                                    <p className={style.productPrice}>{ConverterParaReal(product.price)}</p>
+                                    <p>Até 12 parcelas <span style={{color: 'blue'}}>Meios de Pagamento</span></p>
+                                </div>
                                 <p className={style.productDescription}>{product.description}</p>
-                            </>
+                            </div>
                             <div className={style.productActionsContent}>
                                 <div className={style.amountController}>
                                     <i class="fa-solid fa-circle-minus" onClick={removeAmount}></i>
@@ -194,39 +198,30 @@ export function ProductPage (){
                                 <ButtonToBuy label={"Buy"} onClick={AddToCart} />
                             </div>
                         </div>
-                    </div>
-                    {/* Product Images */}
-                    <div className={style.imagesContent}>
+                        {/* Product Images */}
                         <div className={style.allImagesContent}>
-                            {
-                                productImages && productImages.length > 0 ?
-                                    productImages.map((img, index) => {
-                                        return <img src={img.url} alt={`product_image`} width={'20%'} key={`img_product_${index}`} onClick={()=>{changeCurrentImg(img.url)}} />
-                                    })
-                                :
-                                    <></>
+                            {(productImages && productImages.length > 0) && 
+                                productImages.map((img, index) => {
+                                    return <img src={img.url} alt={`product_image`} key={`img_product_${index}`} onClick={()=>{changeCurrentImg(img.url)}} />
+                                })
                             }
                         </div>
-                    </div>
-                    {/* Similar Products */}
-                    <div className={style.similarProductsContent}>
-                        <h2>Mais Bolsas</h2>
-                        <div className={style.productsContent}>
-                            {
-                                allItems ?
-                                    allItems.map((item, index) => {
-                                        if (item){
-                                            return <ProdcutCard
-                                                key={`Product_Card_${index}`}
-                                                item={item}
-                                            />
-                                        }
-                                    })
-                                :
-                                <LoadIndicator />
-                            }
+                    </section>
+                    <section className={style.bodyInformations}>
+                        {/* Similar Products */}
+                        <div className={style.similarProductsContent}>
+                            <h2>Similares</h2>
+                            <div className={style.productsContent}>
+                                {allItems && allItems.map((item, index) => {
+                                    if (item){
+                                        return <ProdcutCard key={`Product_Card_${index}`} item={item} />
+                                    }})
+                                    ||
+                                    <LoadIndicator />
+                                }
+                            </div>
                         </div>
-                    </div>
+                    </section>
                 </section>
             }
             footer={<Footer/>}

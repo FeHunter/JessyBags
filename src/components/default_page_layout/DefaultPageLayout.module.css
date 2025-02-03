@@ -3,20 +3,27 @@
     grid-template-columns: 100%;
     grid-template-rows: 2% auto auto;
     grid-template-areas: 'header' 'container' 'footer';
-    width: 100vw;
+    width: 100%;
     height: 100%;
     justify-content: space-between;
 }
 .pageHeader {
     grid-area: header;
-    width: 100%;
     position: fixed;
+    width: 100%;
     z-index: 1;
 }
 .pageContainer {
     grid-area: container;
-    padding: 0;
+    margin: 1% 0;
 }
 .pageFooter {
     grid-area: footer;
+}
+
+@media screen and (min-width: 1440px) {
+    .pageContainer {
+        width: 80%;
+        margin: 2% auto;
+    }
 }
