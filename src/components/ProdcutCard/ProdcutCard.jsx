@@ -63,6 +63,7 @@ export function ProdcutCard({ item }) {
       if (rediectPage){
         navigate("/cart")
       }else {
+        window.myGlobalVariable = { updateCart: true }
         toast("Produto adicionado ao carrinho com sucesso!")
       }
     } catch (error) {
