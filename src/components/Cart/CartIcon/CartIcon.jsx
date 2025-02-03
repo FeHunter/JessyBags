@@ -11,7 +11,12 @@ export function CartIcon (){
 
     useEffect(()=>{
         loadCartItems();
-    }, []);
+    },[])
+    useEffect(()=>{
+        setTimeout(() => {
+            loadCartItems();
+        }, 1000);
+    }, [cartItems]);
 
     // Load Itens from firebase - debugging load from local
     const loadCartItems = () => {
