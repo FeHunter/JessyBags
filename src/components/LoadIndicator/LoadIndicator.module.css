@@ -5,12 +5,50 @@
     top: 0;
     left: 0;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    background-color: white;
+    background-color: transparent;
 }
 
 .loadingIcon {
+    display: none;
+    position: absolute;
+    top: 50%;
+    right: 48%;
     font-size: 3em;
-    opacity: .5;
+}
+
+.backgroundLeft, .backgroundRight {
+    height: 100%;
+    background-color: white;
+    box-shadow: 2px 5px 10px var(--button-border);
+    /* background-color: var(--header-color); */
+    background-color: rgba(255, 255, 255, .3);
+    backdrop-filter: blur(10px);
+}
+
+.backgroundLeft {
+    width: 50%;
+    animation: moveLeft 2s forwards;
+}
+.backgroundRight {
+    width: 50%;
+    animation: moveRight 2s forwards;
+}
+
+@keyframes moveLeft {
+    0%{
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+@keyframes moveRight {
+    0%{
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(100%);
+    }
 }
