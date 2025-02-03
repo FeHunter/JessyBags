@@ -123,8 +123,7 @@
 
 /* ANIMATIONS */
 .showOff {
-    animation: showOn 1s reverse;
-    animation: backgroundOpacity .5s reverse;
+    animation: showOff .5s forwards;
 }
 @keyframes showOn {
     0% {
@@ -132,6 +131,15 @@
     }
     100% {
         transform: translateX(0);
+    }
+}
+@keyframes showOff {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
     }
 }
 @keyframes backgroundOpacity {

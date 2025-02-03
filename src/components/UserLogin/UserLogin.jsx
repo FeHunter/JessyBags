@@ -17,6 +17,16 @@ export function UserLogin (){
     const [subMenu, setSubMenu] = useState(false)
     const [userName, setUserName] = useState('')
 
+    // Animation
+    const [menuAnimation, setMenuAnimation] = useState('')
+    const closeAnimaiton = () => {
+        setMenuAnimation(style.showOff)
+        setTimeout(() => {
+            setSubMenu(false)
+            setMenuAnimation('')
+        }, 250);
+    }
+
     // Google Login
     const [user, setUser] = useState(null)
     const auth = getAuth()
@@ -72,8 +82,10 @@ export function UserLogin (){
             </div>
             {subMenu  &&
                 <div className={style.floatContainer}>
-                    <div className={style.floatContainerBackground} onClick={()=>{setSubMenu(false)}}></div>
-                    <div className={`${style.subMenuContainer}`}>
+                    <div className={style.floatContainerBackground} onClick={()=>{
+                        closeAnimaiton()
+                    }}></div>
+                    <div className={`${style.subMenuContainer} ${menuAnimation}`}>
                         <div className={style.subMenuHeader} onClick={()=>{loginOrProfile()}} >
                             <p className={style.userName}>{userName}</p>
                             {userPhoto}
