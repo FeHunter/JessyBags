@@ -6,18 +6,12 @@ import { localStorageRoutes } from "../../../assets/localStorageRoutes";
 
 export function CartIcon (){
 
-    window.myGlobalVariable = { updateCart: false }
-
     const navigate = useNavigate();
     const [cartItems, setCartItems] = useState(0);
 
     useEffect(()=>{
         loadCartItems();
     },[])
-    useEffect(()=>{
-        loadCartItems();
-        window.myGlobalVariable = { updateCart: false }
-    }, [window.myGlobalVariable.updateCart]);
 
     // Load Itens from firebase - debugging load from local
     const loadCartItems = () => {
