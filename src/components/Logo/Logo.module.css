@@ -7,8 +7,8 @@
 }
 
 .logoFooter{
-    width: 25%;
-    margin: auto;
+    width: 100%;
+    margin: 0;
 }
 
 @media screen and (min-width: 900px) {

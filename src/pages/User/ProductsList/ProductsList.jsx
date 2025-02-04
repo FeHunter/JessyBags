@@ -88,7 +88,7 @@ export function ProductsList() {
                 <section className={style.productsList}>
                     {/* Header - Filter params */}
                     <div className={style.headerContent}>
-                        <h2>Albums</h2>
+                        <h2>Produtos</h2>
                         <select className={style.selectionButton} value={filter} onChange={(e) => setFilter(e.target.value)}>
                             <option value="default">Pardão</option>
                             <option value="popularity">Popularidade</option>

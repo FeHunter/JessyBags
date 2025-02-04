@@ -15,7 +15,7 @@
     grid-area: header;
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 400px 10% auto;
+    grid-template-rows: 300px 10% 100%;
     grid-template-areas: 
         'pImage' 
         'imagesSelection' 
@@ -41,7 +41,7 @@
     grid-template-rows: 35% 50% 15%;
     grid-template-areas: "informationHeader" "informationBody" "informationFooter";
     width: 100%;
-    padding: 1%;
+    height: 100%;
     border-bottom: 1px solid var(--button-color);
 }
 .productInformationHeader {
@@ -55,16 +55,9 @@
 }
 
 /* Text Informaitons */
-.productType {
-    width: 50%;
-    font-style: italic;
-    text-align: center;
-    background-color: var(--header-color);
-    border-radius: 20px;
-}
 .productName {
     text-align: left;
-    font-size: 2em;
+    font-size: 1.8em;
     font-weight: bold;
 }
 .productPrice {
@@ -137,13 +130,13 @@
     justify-content: flex-start;
     flex-wrap: wrap;
     width: 100%;
-    gap: 2%;
+    gap: 5%;
 }
 .allImagesContent img {
     width: 15%;
     height: 100%;
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     border: 1px solid var(--button-color);
 }
@@ -192,11 +185,15 @@
         transition: 1s;
     }
     .productInformation {
+        grid-template-columns: 100%;
+        grid-template-rows: 35% 50% 15%;
+        grid-template-areas: "informationHeader" "informationBody" "informationFooter";
         width: 90%;
         margin: 0 auto;
         border: none;
         box-shadow: 1px 2px 5px gray;
         border-radius: 10px;
+        padding: 2%;
     }
     .bodyInformations {
         margin-bottom: 5%;
