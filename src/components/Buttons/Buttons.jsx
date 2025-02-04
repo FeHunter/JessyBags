@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import style from "./Buttons.module.css";
 import { Field } from "formik";
 
-export function ButtonToBuy ({label, onClick}){
-    return <button className={style.buttonToBuy} onClick={onClick}>{label}</button>
+export function ButtonToBuy ({label, onClick, customStyle}){
+    return <button className={customStyle && customStyle || style.buttonToBuy} onClick={onClick}>{label}</button>
 }
 
 export function ButtonToDelete ({onClick}){

@@ -5,17 +5,25 @@ Cores
 3 Creme                   #FFFDD0
 4 Terracota               #D96A5E
 5 Verde Musgo Suave       #556B2F
+
+#FFFFFF 
+#F9E4C6
+#E6B89C
+#F4D1B5
+#5B4B3A
+#D6B1A0
+
 */
 
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
 
 :root {
-  --background-color: #FFFFFF; /* Fundo principal branco, clean e elegante */
-  --header-color: #F9E4C6; /* ( #F9E4C6 - cor sem transparencia) Um bege claro e suave para o cabeçalho */
-  --button-border: #E6B89C; /* Um tom de pêssego suave para bordas de botões */
-  --button-color: #F4D1B5; /* Um creme mais claro e iluminado para os botões */
-  --text-color: #5B4B3A; /* Um marrom suave e elegante para o texto */
-  --i-color: #D6B1A0; /* Um rosa claro e amarronzado para ícones e detalhes */
+  --background-color: #fffbff; /* Fundo principal branco, clean e elegante */
+  --header-color: #f7f4ec; /* ( #F9E4C6 - cor sem transparencia) Um bege claro e suave para o cabeçalho */
+  --button-border: #a5a1a5; /* Um tom de pêssego suave para bordas de botões */
+  --button-color: #bcb7bc; /* Um creme mais claro e iluminado para os botões */
+  --text-color: black; /* Um marrom suave e elegante para o texto */
+  --i-color: #a5a1a5; /* Um rosa claro e amarronzado para ícones e detalhes */
 }
 
 * {

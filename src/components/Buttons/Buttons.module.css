@@ -26,6 +26,8 @@
 /* BUTTON BUY */
 .buttonToBuy {
     width: 90%;
+    /* height: 50%; */
+    /* margin: auto; */
     padding: 2%;
     border-radius: 5px;
     transition: .2s;

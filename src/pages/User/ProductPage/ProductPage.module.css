@@ -21,6 +21,8 @@
         'imagesSelection' 
         'pInfos'
     ;
+    width: 100%;
+    justify-content: space-between;
 }
 
 .productImage {
@@ -34,11 +36,22 @@
 
 .productInformation {
     grid-area: pInfos;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: 35% 50% 15%;
+    grid-template-areas: "informationHeader" "informationBody" "informationFooter";
     width: 100%;
+    padding: 1%;
     border-bottom: 1px solid var(--button-color);
+}
+.productInformationHeader {
+    grid-area: informationHeader;
+}
+.informationBody {
+    grid-area: informationBody;
+}
+.productInformationFooter {
+    grid-area: informationFooter;
 }
 
 /* Text Informaitons */
@@ -60,11 +73,11 @@
     font-size: 1.1em;
 }
 
-.productActionsContent {
+.productInformationFooter {
     display: flex;
     justify-content: space-around;
     width: 100%;
-    margin: 2% 0;
+    height: 100%;
     padding: 0 2%;
 }
 .amountController {
@@ -84,7 +97,37 @@
 .amountController i:hover {
     cursor: pointer;
 }
-
+.buyButton {
+    width: 90%;
+    height: 50%;
+    margin: auto;
+    padding: 2%;
+    border-radius: 5px;
+    transition: .2s;
+    background-color: var(--button-color);
+    border: 1px solid var(--button-border);
+    transition: .2s;
+}
+.buyButton:hover {
+    background-color: var(--button-border);
+    cursor: pointer;
+    transition: .2s;
+    color: white;
+}
+.addToCartButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15%;
+    margin-left: 5%;
+    font-size: 2em;
+}
+.addToCartButton:hover {
+    cursor: pointer;
+}
+.addToCartButton:hover > i {
+    color: var(--button-border) !important;
+}
 
 
 /* ALL IMAGES */
@@ -122,12 +165,12 @@
     .headerInformations {
         grid-area: header;
         display: grid;
-        grid-template-columns: 5% 50% 35%;
+        grid-template-columns: 5% 65% 30%;
         grid-template-rows: 100%;
         grid-template-areas: 
             'imagesSelection pImage pInfos' 
         ;
-        height: 500px;
+        height: 550px;
     }
     .allImagesContent {
         flex-direction: column;
@@ -145,9 +188,15 @@
     .productImage {
         height: 100%;
         margin: auto;
+        object-fit: contain !important;
+        transition: 1s;
     }
     .productInformation {
+        width: 90%;
+        margin: 0 auto;
         border: none;
+        box-shadow: 1px 2px 5px gray;
+        border-radius: 10px;
     }
     .bodyInformations {
         margin-bottom: 5%;

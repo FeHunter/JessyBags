@@ -7,7 +7,7 @@
 }
 
 .logoFooter{
-    width: 25% !important;
+    width: 25%;
     margin: auto;
 }
 
@@ -16,7 +16,7 @@
         width: 3%;
     }
     .logoFooter{
-        width: 30%;
+        width: 50%;
         margin: auto;
     }
 }

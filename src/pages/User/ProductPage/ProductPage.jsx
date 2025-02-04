@@ -16,6 +16,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { LoadIndicator } from "../../../components/LoadIndicator/LoadIndicator";
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 import { ConverterParaReal } from "../../../utils/utils";
+import { QtdControl } from "../../../components/default/qtd_control/QtdControl";
 
 export function ProductPage (){
 
@@ -85,7 +86,7 @@ export function ProductPage (){
     const AddToCart = async () => {
         const user = getAuth();  // Obter a instância do usuário autenticado
         if (!user.currentUser) {
-            alert("Você precisa estar autenticado para adicionar itens ao carrinho.");
+            toast("Você precisa estar autenticado para adicionar itens ao carrinho.");
             return;
         }
     
@@ -157,15 +158,6 @@ export function ProductPage (){
         setCurrentImg(img)
     }
 
-    const addAmount = () => {
-        setAmount(amount => amount += 1)
-    }
-    const removeAmount = () => {
-        if (amount > 1){
-            setAmount(amount => amount -= 1)
-        }
-    }
-
     return (
         <DefaultPageLayout
             header={<Header/>}
@@ -179,25 +171,41 @@ export function ProductPage (){
                             src={currentImg}
                             alt={`${product.name}_image`}
                         />
-                        <div className={style.productInformation}>
-                            <div>
-                                {/* <p className={style.productType}>{product.type}</p> */}
-                                <p className={style.productName}>{product.name}</p>
+                        <section className={style.productInformation}>
+                            <div className={style.productInformationHeader}>
+                                <div style={{ display: 'flex', alignItems: 'center', padding: '0 2%' }}>
+                                    <p className={style.productName}>{product.name}</p>
+                                    <span>
+                                        <i className="fa-regular fa-heart"></i>
+                                    </span>
+                                </div>
                                 <div>
                                     <p className={style.productPrice}>{ConverterParaReal(product.price)}</p>
                                     <p>Até 12 parcelas <span style={{color: 'blue'}}>Meios de Pagamento</span></p>
                                 </div>
                                 <p className={style.productDescription}>{product.description}</p>
                             </div>
-                            <div className={style.productActionsContent}>
-                                <div className={style.amountController}>
-                                    <i class="fa-solid fa-circle-minus" onClick={removeAmount}></i>
-                                    <p className={style.amountText}>{amount}</p>
-                                    <i class="fa-solid fa-circle-plus" onClick={addAmount}></i>
-                                </div>
-                                <ButtonToBuy label={"Buy"} onClick={AddToCart} />
+                            <div className={style.informationBody}>
+                                <span style={{ display: 'flex', width: '20%', justifyContent: 'flex-start' }}>
+                                    <p>Cor:</p>
+                                    <input type="color" name="" id="" />
+                                </span>
+                                <span style={{ display: 'flex', width: '100%', justifyContent: 'flex-start' }}>
+                                    <p>Tamanho:</p> &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <p>P</p> <p>M</p> <p>G</p>
+                                </span>
                             </div>
-                        </div>
+                            <div className={style.productInformationFooter}>
+                                <QtdControl
+                                    startValue={amount}
+                                    getAmt={(amt)=>{setAmount(amt)}}
+                                />
+                                <ButtonToBuy customStyle={style.buyButton} label={"Buy"} onClick={AddToCart} />
+                                <span className={style.addToCartButton}>
+                                    <i className="fa-solid fa-cart-plus"></i>
+                                </span>
+                            </div>
+                        </section>
                         {/* Product Images */}
                         <div className={style.allImagesContent}>
                             {(productImages && productImages.length > 0) && 
