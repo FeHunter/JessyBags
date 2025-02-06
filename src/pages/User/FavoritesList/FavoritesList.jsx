@@ -1,3 +1,4 @@
+import { FavoriteCard } from '../../../components/Favorite/FavoriteCard'
 import { Footer } from '../../../components/Footer/Footer'
 import { Header } from '../../../components/Header/Header'
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
@@ -10,6 +11,14 @@ export function FavoritesList (){
             container={
                 <section className={style.container}>
                     <h2>Lista de favoritos</h2>
+                    <div className={style.productsList}>
+                        <FavoriteCard />
+                        <FavoriteCard />
+                        <FavoriteCard />
+                        <FavoriteCard />
+                        <FavoriteCard />
+                        <FavoriteCard />
+                    </div>
                 </section>
             }
             footer={<Footer/>}

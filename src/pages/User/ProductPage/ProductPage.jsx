@@ -175,7 +175,7 @@ export function ProductPage (){
                             <div className={style.productInformationHeader}>
                                 <div style={{ display: 'flex', alignItems: 'center', padding: '0 2%' }}>
                                     <p className={style.productName}>{product.name}</p>
-                                    <span>
+                                    <span className={style.addToFavorites}>
                                         <i className="fa-regular fa-heart"></i>
                                     </span>
                                 </div>

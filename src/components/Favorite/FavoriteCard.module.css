@@ -1,0 +1,81 @@
+.cardContainer {
+    display: grid;
+    grid-template-columns: 20% 70% 10%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'image text buttons';
+    width: 100%;
+    height: 150px;
+    border-radius: 20px;
+    /* background-color: var(--header-color); */
+    box-shadow: 1px 1px 5px var(--i-color);
+    margin: 2% 0;
+}
+
+.imageContent, .textContent, .buttonsContent {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.imageContent {
+    grid-area: image;
+}
+.imageContent img {
+    width: 100%;
+    height: 100%;
+    margin: auto;
+    object-fit: cover;
+    object-position: center;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.textContent {
+    grid-area: text;
+    flex-direction: column;
+    box-sizing: content-box;
+}
+.textContentHeader {
+    display: flex;
+    justify-content: space-between;
+}
+.textContent p, .textContentHeader p{
+    text-align: left;
+    width: 100%;
+    padding: 0;
+    margin: 1%;
+}
+.textContentHeader p:first-child {
+    font-weight: bold;
+}
+.textContentHeader p:last-child {
+    text-align: right;
+}
+.seeMoreBtn {
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    color: var(--i-color);
+    padding: .5%;
+    margin: auto;
+}
+.seeMoreBtn:hover {
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.buttonsContent {
+    grid-area: buttons;
+    justify-content: center;
+    align-items: center;
+}
+.removeBtn {
+    display: block;
+    font-size: 1.5em;
+    transition: .5s;
+}
+.removeBtn:hover {
+    cursor: pointer;
+    font-size: 1.7em;
+    transition: .5s;
+}

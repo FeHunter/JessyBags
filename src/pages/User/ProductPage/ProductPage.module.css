@@ -54,6 +54,11 @@
     grid-area: informationFooter;
 }
 
+/* CRIAR COMPONENTE PARA BOTAO DE ADICIONAR FAVORITOS */
+.addToFavorites:hover {
+    cursor: pointer;
+}
+
 /* Text Informaitons */
 .productName {
     text-align: left;
