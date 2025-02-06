@@ -92,7 +92,7 @@ export function UserLogin (){
                         </div>
                         <div className={style.subMenuBody}>
                             <div className={style.subMenuBodyButtons}>
-                                { button("Favoritos", <i class="fa-solid fa-heart"></i>, ()=>{}) }
+                                { button("Favoritos", <i class="fa-solid fa-heart"></i>, ()=>{navigate(PagesRoutes.Favorites)}) }
                                 { button("Meus Pedidos", <i class="fa-solid fa-bag-shopping"></i>, ()=>{}) }
                                 { button("Avaliações", <i class="fa-solid fa-thumbs-up"></i>, ()=>{}) }
                                 { button("Meus Dados", <i class="fa-solid fa-circle-user"></i>, ()=>{}) }

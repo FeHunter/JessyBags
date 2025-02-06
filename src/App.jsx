@@ -12,6 +12,7 @@ import { ProductsList } from './pages/User/ProductsList/ProductsList'
 import { AboutMe } from './pages/User/AboutMe/AboutMe'
 import { ContactsPage } from './pages/User/ContactsPage/ContactsPage'
 import { LoginPage } from './pages/User/LoginPage/LoginPage'
+import { FavoritesList } from './pages/User/FavoritesList/FavoritesList'
 
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Route path={PagesRoutes.HomePage} element={<HomePage />} />
         <Route path={"/ProductPage/:id"} element={<ProductPage/>} />
         <Route path={PagesRoutes.Cart} element={<CartPage/>} />
+        <Route path={PagesRoutes.Favorites} element={<FavoritesList/>} />
         <Route path={PagesRoutes.ProductsList} element={<ProductsList/>} />
         <Route path={PagesRoutes.AboutMe} element={<AboutMe/>} />
         <Route path={PagesRoutes.Contacts} element={<ContactsPage/>} />

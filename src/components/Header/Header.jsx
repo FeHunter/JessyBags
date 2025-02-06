@@ -51,6 +51,9 @@ export function Header () {
             </div>
             {/* cart */}
             <div className={style.cartDesktop}>
+                <span className={style.favoriteBtn} onClick={()=>{navigate(PagesRoutes.Favorites)}}>
+                    <i class="fa-solid fa-heart"></i>
+                </span>
                 <CartIcon/>
                 <UserLogin/>
             </div>

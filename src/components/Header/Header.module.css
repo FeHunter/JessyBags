@@ -1,12 +1,17 @@
 .header {
+    position: fixed;
+    z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    /* height: 100%; */
-    height: 60px;
+    top: 0; left: 0;
+    height: 50px; /* esta altura deve ser a mesma definida do padrão das páginas */
     padding: 0 2%;
-    background-color: var(--header-color);
+    /* background-color: var(--header-color); */
+    background-color: rgba(247, 245, 237, .8);
+    backdrop-filter: blur(5px);
+    box-shadow: 1px 1px 10px var(--header-color);
 }
 
 .mobileContent {
@@ -49,8 +54,15 @@
     }
     .cartDesktop {
         display: flex;
+        width: 10%;
         justify-content: space-between;
-        align-items: last baseline;
+        align-items: flex-end;
+    }
+    .favoriteBtn {
+        font-size: 1.3em;
+    }
+    .favoriteBtn:hover {
+        cursor: pointer;
     }
     .floatWindow {
         display: none !important;

@@ -2,13 +2,14 @@ const PagesRoutes =  {
     // Client Pages
     HomePage: '/',
     LoginPage: '/Login',
-    AboutMe: '/AboutMe',
-    ProductPage: '/ProductPage',
-    Cart: '/Cart',
-    ProductsList: '/ProductsList',
-    Contacts: '/Contacts',
+    AboutMe: '/Sobre',
+    ProductPage: '/Produto',
+    Cart: '/Carrinho',
+    Favorites: '/Favoritos',
+    ProductsList: '/Lista De Produtos',
+    Contacts: '/Contatos',
     // Adm Pages
-    AdmPage: '/AdmPage',
-    RegisterProduct: '/RegisterProduct' 
+    AdmPage: '/Admin',
+    RegisterProduct: '/AdicionarNovoProduto' 
 }
 export default PagesRoutes;
