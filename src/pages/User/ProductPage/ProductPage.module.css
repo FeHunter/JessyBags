@@ -4,6 +4,7 @@
     grid-template-rows: 50% 50%;
     grid-template-areas: 'header' 'body';
     margin-top: 2%;
+    width: 100%;
 }
 
 .bodyInformations {

@@ -12,10 +12,10 @@
 
 @media screen and (min-width: 900px) {
     .logo {
-        width: 5%;
+        width: 50px;
     }
     .logoFooter{
-        width: 50%;
+        width: 150px;
         margin: auto;
     }
 }

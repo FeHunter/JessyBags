@@ -1,5 +1,6 @@
 .productsList {
     padding: 8% 0 0 0;
+    width: 100%;
 }
 .headerContent {
     display: flex;

@@ -28,7 +28,7 @@
     height: 100%;
 }
 .aboutUsContentText p {
-    width: 100%;
+    /* width: 100%; */
     text-align: center;
 }
 
@@ -47,7 +47,6 @@
     align-items: center;
     width: 100%;
     margin: 2% 0;
-    border: 1xp solid red;
 }
 
 .sliderShowItem {
@@ -104,10 +103,6 @@
 }
 
 @media screen and (min-width: 900px) {
-    .homePage {
-        width: 95%;
-        margin: auto;
-    }
     .GetInTouchArea {
         justify-content: flex-start;
     }
