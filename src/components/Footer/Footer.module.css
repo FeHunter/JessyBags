@@ -1,15 +1,22 @@
 .footerContent {
     display: flex;
-    flex-direction: column;
     align-items: center;
+    justify-content: space-between;
     width: 100%;
     height: 100%;
     background-color: var(--header-color);
     padding: 1% 2%;
 }
 
-.sectionContent, .logoContent{
-    width: 80%;
+.logoContent, .sectionContent {
+    height: 100%;
+}
+
+.sectionContent{
+    width: 40%;
+}
+.logoContent {
+    display: none;
 }
 
 .footerTitle {
@@ -17,8 +24,7 @@
 }
 
 .logoContent {
-    display: flex;
-    margin-right: 5%;
+    display: none;
 }
 
 .socialNetworkLinks {
@@ -38,6 +44,10 @@
         flex-direction: row;
         justify-content: space-around;
         
+    }
+    .logoContent {
+        display: block;
+        height: 100%;
     }
     .sectionContent, .logoContent{
         padding: 0.1% 1%;
