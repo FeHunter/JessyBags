@@ -1,6 +1,5 @@
 .logo {
     width: 13%;
-    height: 100%;
 }
 .logo:hover {
     cursor: pointer;
@@ -13,7 +12,7 @@
 
 @media screen and (min-width: 900px) {
     .logo {
-        width: 3%;
+        width: 5%;
     }
     .logoFooter{
         width: 50%;

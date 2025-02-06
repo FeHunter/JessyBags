@@ -200,7 +200,7 @@ export function ProductPage (){
                                     startValue={amount}
                                     getAmt={(amt)=>{setAmount(amt)}}
                                 />
-                                <ButtonToBuy customStyle={style.buyButton} label={"Buy"} onClick={AddToCart} />
+                                <ButtonToBuy customStyle={style.buyButton} label={"Compra Agora"} onClick={AddToCart} />
                                 <span className={style.addToCartButton}>
                                     <i className="fa-solid fa-cart-plus"></i>
                                 </span>

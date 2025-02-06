@@ -158,19 +158,20 @@
     .headerInformations {
         grid-area: header;
         display: grid;
-        grid-template-columns: 5% 65% 30%;
+        grid-template-columns: 5% 60% 35%;
         grid-template-rows: 100%;
         grid-template-areas: 
             'imagesSelection pImage pInfos' 
         ;
-        height: 550px;
+        height: 500px;
+        padding: 0 1%;
     }
     .allImagesContent {
         flex-direction: column;
     }
     .allImagesContent img {
-        width: 70%;
-        height: 10%;
+        width: 50px;
+        height: 50px;
         margin: 0 auto;
     }
     .allImagesContent img:hover {
@@ -189,7 +190,7 @@
         grid-template-rows: 35% 50% 15%;
         grid-template-areas: "informationHeader" "informationBody" "informationFooter";
         width: 90%;
-        margin: 0 auto;
+        margin: 0 0 0 auto; /* Alinhar a direita */
         border: none;
         box-shadow: 1px 2px 5px gray;
         border-radius: 10px;
