@@ -1,0 +1,17 @@
+.searchContainer {
+    display: flex;
+    align-items: center;
+    padding: 1%;
+}
+
+.searchIcon {
+    margin-right: 2%;
+}
+
+.inputField {
+    width: 100%;
+    padding: .5%;
+    color: gray;
+    border-radius: 20px;
+    border: 1px solid var(--button-border);
+}

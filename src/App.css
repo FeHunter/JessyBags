@@ -44,6 +44,7 @@ html, body, section {
 
 i {
   color: var(--i-color);
+  /* font-size: 1.2em !important; */
 }
 
 
