@@ -11,6 +11,7 @@ export function SearchBar ({getValue}){
             <input
                 className={style.inputField}
                 type="text" name="searchBar" id="searchBar"
+                placeholder='pesquisar...'
                 value={value}
                 onChange={(e) => {
                     setValue(e.target.value)

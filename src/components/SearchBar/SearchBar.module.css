@@ -18,9 +18,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 3%;
+    width: 4%;
     background-color: black;
     border-radius: 10px;
+}
+.searchIcon:hover {
+    cursor: pointer;
 }
 .searchIcon i {
     color: white;
