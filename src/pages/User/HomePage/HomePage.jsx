@@ -76,25 +76,27 @@ export function HomePage() {
             header={<Header />}
             container={
                 <section className={style.homePage}>
-                    <PageTitle/>
+                    {/* <PageTitle/> */}
                     {/* Cover content - ABOUT */}
                     <section>
                         <div className={style.aboutUsContent}>
                             <div className={style.aboutUsImages}>
                                 {storageImages &&
-                                    <>
-                                        <div className={style.imagesMobile}>
-                                            <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
-                                        </div>
-                                        <div className={style.imagesDesktop}>
-                                            <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
-                                            <div className={style.imagesDesktopSideImages}>
-                                                <div></div>
-                                                <ImagesContent src={storageImages.presentationImage3} alt={"Jessy'Bag FronPage image 3"} />
-                                                <ImagesContent src={storageImages.presentationImage2} alt={"Jessy'Bag FronPage image 2"} />
-                                            </div>
-                                        </div>
-                                    </>
+                                    <img className={style.homePageBanner} src={"https://images.pexels.com/photos/343720/pexels-photo-343720.jpeg"} alt={"imagem cover homepage"} />
+                                    // <img className={style.homePageBanner} src={storageImages.presentationImage1} alt={"imagem cover homepage"} />
+                                    // <>
+                                    //     <div className={style.imagesMobile}>
+                                    //         <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
+                                    //     </div>
+                                    //     <div className={style.imagesDesktop}>
+                                    //         <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
+                                    //         <div className={style.imagesDesktopSideImages}>
+                                    //             <div></div>
+                                    //             <ImagesContent src={storageImages.presentationImage3} alt={"Jessy'Bag FronPage image 3"} />
+                                    //             <ImagesContent src={storageImages.presentationImage2} alt={"Jessy'Bag FronPage image 2"} />
+                                    //         </div>
+                                    //     </div>
+                                    // </>
                                 }
                             </div>
                             <div className={style.aboutUsContentText}>

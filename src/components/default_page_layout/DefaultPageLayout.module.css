@@ -29,7 +29,7 @@
 
 @media screen and (min-width: 1440px) {
     .pageContainer {
-        width: 80%;
+        width: 100%;
         margin: auto;
     }
 }

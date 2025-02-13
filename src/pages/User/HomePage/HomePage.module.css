@@ -9,7 +9,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    margin: 2% 0;
+    /* margin: 2% 0; */
 }
 .aboutUsImages {
     grid-area: img;
@@ -17,6 +17,11 @@
     display: flex;
     justify-content: space-around;
     align-items: center;
+}
+
+.homePageBanner {
+    width: 100%;
+    object-fit: contain;
 }
 
 .aboutUsContentText {
@@ -113,7 +118,7 @@
         display: flex;
     }
     .imagesDesktopSideImages {
-        width: 30%;
+        width: 100%;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
@@ -134,9 +139,10 @@
         align-items: center;
     }
 
-    .aboutUsImages img:nth-child(1) {
-        width: 70% !important;
-        display: block;
+    .homePageBanner {
+        width: 100%;
+        height: 700px;
+        object-fit: cover;
     }
 
     .myWorkContent {
