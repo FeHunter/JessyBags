@@ -1,17 +1,38 @@
 .searchContainer {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    padding: 1%;
+    padding: 0.1%;
+    width: 100%;
+    height: 70%;
+    background-color: lightgray;
+    border-radius: 10px;
+}
+
+.searchIcon, .inputField {
+    height: 100%;
+    background-color: lightgray;
 }
 
 .searchIcon {
-    margin-right: 2%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3%;
+    background-color: black;
+    border-radius: 10px;
+}
+.searchIcon i {
+    color: white;
 }
 
 .inputField {
     width: 100%;
-    padding: .5%;
-    color: gray;
-    border-radius: 20px;
-    border: 1px solid var(--button-border);
+    border-radius: 10px;
+    padding: 0.3% .5%;
+    border: none;
+}
+.inputField:focus {
+    outline: none;
+    border: none;
 }

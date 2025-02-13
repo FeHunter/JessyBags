@@ -1,7 +1,8 @@
 .cartContent {
     display: flex;
     flex-direction: column;
-    width: 10%;
+    align-items: center;
+    justify-content: center;
     height: 100%;
 }
 .cartContent:hover {
@@ -9,12 +10,17 @@
 }
 
 .qtdContent {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 25px;
-    height: 25px;
-    padding: 2%;
-    background-color: var(--background-color);
+    top: 5px;
+    right: -5px;
+    width: 80%;
+    font-size: .8em;
+    background-color: lightgray;
     border-radius: 50%;
+}
+.iconCart {
+    font-size: 1.3em;
 }

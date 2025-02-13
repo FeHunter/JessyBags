@@ -8,7 +8,6 @@ export function SearchBar ({getValue}){
 
     return (
         <div className={style.searchContainer}>
-            <label htmlFor='searchBar' className={style.searchIcon}> <i class="fa-solid fa-magnifying-glass"></i> </label>
             <input
                 className={style.inputField}
                 type="text" name="searchBar" id="searchBar"
@@ -18,6 +17,7 @@ export function SearchBar ({getValue}){
                     getValue(e.target.value)
                 }}
             />
+            <span className={style.searchIcon}> <i class="fa-solid fa-magnifying-glass"></i> </span>
         </div>
     )
 }

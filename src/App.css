@@ -18,12 +18,12 @@ Cores
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
 
 :root {
-  --background-color: #fffbff; /* Fundo principal branco, clean e elegante */
-  --header-color: #f7f4ec; /* ( #F9E4C6 - cor sem transparencia) Um bege claro e suave para o cabeçalho */
+  --background-color: #ffffff; /* Fundo principal branco, clean e elegante */
+  --header-color: #ffffff; /* ( #F9E4C6 - cor sem transparencia) Um bege claro e suave para o cabeçalho */
   --button-border: #a5a1a5; /* Um tom de pêssego suave para bordas de botões */
-  --button-color: #bcb7bc; /* Um creme mais claro e iluminado para os botões */
+  --button-color: black; /* Um creme mais claro e iluminado para os botões */
   --text-color: black; /* Um marrom suave e elegante para o texto */
-  --i-color: #a5a1a5; /* Um rosa claro e amarronzado para ícones e detalhes */
+  --i-color: black; /* Um rosa claro e amarronzado para ícones e detalhes */
 }
 
 * {

@@ -1,70 +1,10 @@
 .header {
-    position: fixed;
-    z-index: 10;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-evenly;
+    gap: 1%;
+    padding: 0 1%;
     width: 100%;
-    top: 0; left: 0;
-    height: 50px; /* esta altura deve ser a mesma definida do padrão das páginas */
-    padding: 0 2%;
-    /* background-color: var(--header-color); */
-    background-color: rgba(247, 245, 237, .8);
-    backdrop-filter: blur(5px);
-    box-shadow: 1px 1px 10px var(--header-color);
-}
-
-.mobileContent {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 100%;
-}
-
-.toggle {
-    display: block;
-    text-align: right;
-    font-size: 1.5em;
-    margin-right: 20%;
-}
-
-.buttonsDesktop {
-    display: none;
-}
-
-.cartDesktop {
-    display: none;
-}
-
-@media screen and (min-width: 900px) {
-    .header {
-        justify-content: space-between;
-        padding: 0 2%;
-    }
-    .mobileContent {
-        display: none;
-    }
-    .buttons, .buttonsToggleMenu {
-        display: none;
-    }
-    .buttonsDesktop {
-        display: flex;
-        justify-content: space-between;
-        width: 40%;
-    }
-    .cartDesktop {
-        display: flex;
-        width: 10%;
-        justify-content: space-between;
-        align-items: flex-end;
-    }
-    .favoriteBtn {
-        font-size: 1.3em;
-    }
-    .favoriteBtn:hover {
-        cursor: pointer;
-    }
-    .floatWindow {
-        display: none !important;
-    }
+    height: 50px;
+    z-index: 1;
 }
