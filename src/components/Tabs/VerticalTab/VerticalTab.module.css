@@ -5,13 +5,14 @@
     z-index: 1;
     top: 0;
     left: 0;
-    background-color: rgba(0, 0, 0, .5);
+    background-color: rgba(0, 0, 0, .3);
+    backdrop-filter: blur(2px);
 }
 .tabContainerOn {
-    animation: backgroundOn 1s forwards;
+    animation: backgroundOn .5s forwards;
 }
 .tabContainerOff {
-    animation: backgroundOff 1s forwards;
+    animation: backgroundOff .5s forwards;
 }
 
 .content {
@@ -20,21 +21,22 @@
     background-color: white;
 }
 .contentOn {
-    animation: showOn 1s forwards;
+    animation: showOn .5s forwards;
 }
 .contentOff {
-    animation: showOff 1s forwards;
+    animation: showOff .5s forwards;
 }
 
 .closeButton {
     display: block;
     position: absolute;
     top: 1%;
-    right: 10%;
+    right: -15%;
 }
 .closeButton i {
-    font-size: 2em;
+    font-size: 2.3em;
     color: white;
+    font-weight: bold;
 }
 
 .container {
