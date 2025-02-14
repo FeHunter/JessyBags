@@ -116,7 +116,6 @@ export function ProdcutCard({ item }) {
           </p>
         </div>
         <div className={style.actions}>
-          <ButtonToBuy label={"Buy"} onClick={()=>{AddToCart(true)}} />
           <span>
             <i className="fa-regular fa-heart"></i>
           </span>
