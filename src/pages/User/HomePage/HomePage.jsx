@@ -12,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 import { Loading } from "../../../assets/Loading";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
+import { BannerDesktop } from "../../../components/Banners/Banner_Desktop/BannerDesktop";
 
 export function HomePage() {
     
@@ -82,21 +83,10 @@ export function HomePage() {
                         <div className={style.aboutUsContent}>
                             <div className={style.aboutUsImages}>
                                 {storageImages &&
-                                    <img className={style.homePageBanner} src={"https://images.pexels.com/photos/343720/pexels-photo-343720.jpeg"} alt={"imagem cover homepage"} />
-                                    // <img className={style.homePageBanner} src={storageImages.presentationImage1} alt={"imagem cover homepage"} />
-                                    // <>
-                                    //     <div className={style.imagesMobile}>
-                                    //         <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
-                                    //     </div>
-                                    //     <div className={style.imagesDesktop}>
-                                    //         <ImagesContent src={storageImages.presentationImage1} alt={"Jessy'Bag FronPage image 1"} />
-                                    //         <div className={style.imagesDesktopSideImages}>
-                                    //             <div></div>
-                                    //             <ImagesContent src={storageImages.presentationImage3} alt={"Jessy'Bag FronPage image 3"} />
-                                    //             <ImagesContent src={storageImages.presentationImage2} alt={"Jessy'Bag FronPage image 2"} />
-                                    //         </div>
-                                    //     </div>
-                                    // </>
+                                    <BannerDesktop
+                                        promoText={"Óculos de verão com 70% off"}
+                                        img={"https://images.pexels.com/photos/343720/pexels-photo-343720.jpeg"}
+                                    />
                                 }
                             </div>
                             <div className={style.aboutUsContentText}>

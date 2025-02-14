@@ -1,13 +1,33 @@
 .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2%;
-    padding: 0 2%;
+    z-index: 1;
     width: 100%;
     height: 50px;
-    z-index: 1;
 }
+
+.mobile {
+    display: grid;
+    grid-template-columns: 10% 70% 20%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'menu logo buttons';
+}
+
+.mobileLogo, .mobileMenuBtn, .mobileButtons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mobileLogo {
+    grid-area: logo;
+}
+.mobileMenuBtn {
+    grid-area: menu;
+}
+.mobileButtons {
+    justify-content: space-around;
+    grid-area: buttons;
+}
+
 
 @media screen and (min-width: 900px) {
     .header {
