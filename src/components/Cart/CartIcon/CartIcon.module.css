@@ -24,3 +24,43 @@
 .iconCart {
     font-size: 1.3em;
 }
+
+.cartItensContainer {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: 85% 15%;
+    grid-template-areas: 'itens' 'button';
+    height: 100%;
+}
+.cartItensList {
+    grid-area: itens;
+    overflow-y: auto;
+}
+.cartItensButton {
+    grid-area: button;
+    display: flex;
+    flex-direction: column;
+}
+.cartTotalValue {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 4%;
+    font-size: 1.1em;
+}
+.totalValue {
+    width: auto;
+    font-size: 1.2em;
+    color: green;
+    font-weight: bold;
+}
+
+.button {
+    width: 90%;
+    padding: 2%;
+    margin: 0 auto;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    background-color: black;
+}
