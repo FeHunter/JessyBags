@@ -19,7 +19,6 @@ export function Header () {
             <div>
                 <LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage>
                 <LinkToPage to={PagesRoutes.Favorites}>Favoritos</LinkToPage>
-                <LinkToPage to={PagesRoutes.Cart}>Carrinho</LinkToPage>
                 <LinkToPage to={PagesRoutes.ProductsList}>Explorar Óculos</LinkToPage>
                 <LinkToPage to={PagesRoutes.ProductsList}>Acompanhar Pedido</LinkToPage>
             </div>
