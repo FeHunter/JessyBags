@@ -3,9 +3,7 @@ import PagesRoutes from "../../assets/PagesRoutes";
 import { Logo } from "../Logo/Logo";
 import { LinkToPage } from "../Link/LinkToPage";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { CartIcon } from "../Cart/CartIcon/CartIcon";
-import { UserLogin } from "../UserLogin/UserLogin";
 import { SearchBar } from "../SearchBar/SearchBar";
 import { VerticalTab } from "../Tabs/VerticalTab/VerticalTab";
 
@@ -16,8 +14,17 @@ export function Header () {
 
     const [menuTab, setMenuTab] = useState(false)
 
-    const navigate = useNavigate();
-
+    const navegationsButton = () => {
+        return (
+            <div>
+                <LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage>
+                <LinkToPage to={PagesRoutes.Favorites}>Favoritos</LinkToPage>
+                <LinkToPage to={PagesRoutes.Cart}>Carrinho</LinkToPage>
+                <LinkToPage to={PagesRoutes.ProductsList}>Óculos</LinkToPage>
+            </div>
+        )
+    }
+ 
     return (
         <header className={style.header}>
             <div className={style.mobile}>
@@ -28,8 +35,10 @@ export function Header () {
                         <CartIcon />
                 </span>
                 <VerticalTab
+                    title={"Menu"}
                     controllerTab={menuTab}
                     onClick={()=>{setMenuTab(!menuTab)}}
+                    body={ navegationsButton() }
                 />
             </div>
         </header>

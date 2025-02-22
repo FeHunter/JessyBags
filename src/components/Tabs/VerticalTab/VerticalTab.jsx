@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import style from './VerticalTab.module.css'
 
-export function VerticalTab ({body, controllerTab, onClick}){
+export function VerticalTab ({title, body, controllerTab, onClick}){
 
     const [animation, setAnimation] = useState("")
     const [animationTab, setAnimationTab] = useState("")
@@ -17,9 +17,9 @@ export function VerticalTab ({body, controllerTab, onClick}){
             <div className={`${style.content} ${animation}`}>
                 <div className={style.closeButton} onClick={onClick}> <i class="fa-solid fa-xmark"></i> </div>
                 <div className={style.container}>
-                    <div className={style.containerMenu}> <p>Menu</p> </div>
-                    <div>
-                        <p>{body}</p>
+                    <div className={style.containerMenu}> <p>{title}</p> </div>
+                    <div className={style.bodyContainer}>
+                        {body}
                     </div>
                 </div>
             </div>
