@@ -36,10 +36,24 @@
     justify-content: flex-start;
     align-items: flex-start;
 }
+.searchBox {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2% 4%;
+    margin: 1% auto;
+    width: 95%;
+    border: 1px solid gray;
+    border-radius: 20px;
+    background-color: whitesmoke;
+}
 .inputField {
     width: 100%;
     border: none;
-    padding: 1% 2%;
-    background-color: whitesmoke;
+    background-color: transparent;
     border-radius: 10px;
+}
+.inputField:focus {
+    border: none;
+    outline: none;
 }

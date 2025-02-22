@@ -1,11 +1,12 @@
 .link {
     display: flex;
     justify-content: flex-start;
+    align-items: center;
     width: 100%;
     text-decoration: none;
     color: var(--text-color);
-    padding: 1%;
-    margin: 10px 0;
+    padding: 10px 1%;
+    border-bottom: 1px solid gray;
 }
 .link:hover {
     text-decoration: underline;
