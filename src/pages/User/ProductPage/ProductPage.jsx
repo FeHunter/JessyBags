@@ -179,28 +179,38 @@ export function ProductPage (){
             container={
                 <section className={style.productPage}>
                     <ToastContainer/>
-                    {/* IMAGENS */}
+                    {/* HEADER */}
                     <section className={style.header}>
-                        <div className={style.imageContainer}>
-                            <img className={`${style.image} ${changeImgAnimation}`} src={productImages[currentImg]?.url} />
-                            <span className={style.imageChangeButtonLeft} onClick={()=>{changeCurrentImg("+")}}>
-                                <i class="fa-solid fa-chevron-right"></i>
-                            </span>
-                            <span className={style.imageChangeButtonRight} onClick={()=>{changeCurrentImg("-")}} >
-                                <i class="fa-solid fa-chevron-left"></i>
-                            </span>
+                        {/* Imagens */}
+                        <div>
+                            <div className={style.imageContainer}>
+                                <img className={`${style.image} ${changeImgAnimation}`} src={productImages[currentImg]?.url} />
+                                <span className={style.imageChangeButtonLeft} onClick={()=>{changeCurrentImg("+")}}>
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </span>
+                                <span className={style.imageChangeButtonRight} onClick={()=>{changeCurrentImg("-")}} >
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </span>
+                            </div>
+                            <div className={style.imageSlider}>
+                                {
+                                    productImages.map((img, index) => {
+                                        return <img
+                                            onClick={()=>{ changeCurrentImgByIndex(index) }}
+                                            className={`${style.smallImage} ${index !== currentImg && style.smallImageOff}`}
+                                            src={img.url} key={`product_img_${index}`}
+                                            id={`product_img_${index}`}
+                                        />
+                                    })
+                                }
+                            </div>
                         </div>
-                        <div className={style.imageSlider}>
-                            {
-                                productImages.map((img, index) => {
-                                    return <img
-                                        onClick={()=>{ changeCurrentImgByIndex(index) }}
-                                        className={style.smallImage}
-                                        src={img.url} key={`product_img_${index}`}
-                                        id={`product_img_${index}`}
-                                    />
-                                })
-                            }
+                        {/* Informações */}
+                        <div>
+                            <div className={style.productInformations}>
+                                <h2 className={style.productName}>{product.name}</h2>
+                                <p className={style.productPrice}>{ConverterParaReal(product.price)}</p>
+                            </div>
                         </div>
                     </section>
 

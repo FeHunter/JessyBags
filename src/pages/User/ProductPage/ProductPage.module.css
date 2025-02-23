@@ -47,11 +47,37 @@
     height: 80px;
     overflow-x: auto;
 }
-.smallImage {
+.smallImage, .smallImageOff {
     width: 50%;
     height: 100%;
     object-fit: contain;
     object-position: center;
+    transition: .5s;
+}
+.smallImageOff {
+    opacity: .3;
+    transition: .5s;
+    transform: scale(0.9);
+}
+
+/* INFORMAÇÕES DO PRODUTO */
+.productInformations {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2%;
+}
+.productInformations p, .productInformations h2 {
+    margin: 0;
+    padding: 0;
+    width: auto;
+}
+.productName {
+    font-size: 2.5em;
+    font-weight: bold;
+}
+.productPrice {
+    font-size: 1.5em;
+    font-weight: bold;
 }
 
 
