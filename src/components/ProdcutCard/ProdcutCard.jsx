@@ -8,6 +8,7 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { ToastContainer, toast } from "react-toastify";
 import PagesRoutes from "../../assets/PagesRoutes";
 import { ConverterParaReal } from "../../utils/utils";
+import { PaymentOptions } from "../default/qtd_control/payment_options/PaymentOptions";
 
 export function ProdcutCard({ item }) {
   const navigate = useNavigate();
@@ -114,26 +115,8 @@ export function ProdcutCard({ item }) {
         <p className={style.productName} onClick={goToDetails}> {item.name} </p>
         <p className={style.colors}>2 cores</p>
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
-        <p className={style.paymentOptions}>
-          <span><i class="fa-solid fa-credit-card"></i> </span> 3x de {ConverterParaReal(parseFloat(item.price) / 3)}
-        </p>
+        <PaymentOptions price={item.price} />
       </div>
     </div>
   );
 }
-
-{/* <div className={style.textContent}>
-  <p className={style.productType}>{item.type}</p>
-  <p className={style.productPrice}>${item.price}</p>
-  <p className={style.productName} onClick={goToDetails}>
-    {item.name}
-  </p>
-</div>
-<div className={style.actions}>
-  <span>
-    <i className="fa-regular fa-heart"></i>
-  </span>
-  <span onClick={()=>{AddToCart(false)}} >
-    <i className="fa-solid fa-cart-plus"></i>
-  </span>
-</div> */}

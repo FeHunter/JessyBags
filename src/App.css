@@ -35,7 +35,7 @@ Cores
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-size: 1.01em;
+  font-size: 1em;
   scroll-behavior:  smooth;
   font-family: FontePadrao, sans-serif;
 }

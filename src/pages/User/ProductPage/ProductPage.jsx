@@ -17,6 +17,7 @@ import { LoadIndicator } from "../../../components/LoadIndicator/LoadIndicator";
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 import { ConverterParaReal } from "../../../utils/utils";
 import { QtdControl } from "../../../components/default/qtd_control/QtdControl";
+import { PaymentOptions } from "../../../components/default/qtd_control/payment_options/PaymentOptions";
 
 export function ProductPage (){
 
@@ -210,6 +211,7 @@ export function ProductPage (){
                             <div className={style.productInformations}>
                                 <h2 className={style.productName}>{product.name}</h2>
                                 <p className={style.productPrice}>{ConverterParaReal(product.price)}</p>
+                                <p><PaymentOptions customStyle={style.paymentOptions} price={product.price} /></p>
                             </div>
                         </div>
                     </section>
