@@ -15,7 +15,12 @@ Cores
 
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@font-face {
+  font-family: 'FontePadrao';
+  src: url('./assets/Font/FontsFree-Net-Dream-Avenue.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
 
 :root {
   --background-color: #ffffff; /* Fundo principal branco, clean e elegante */
@@ -31,9 +36,8 @@ Cores
   margin: 0;
   box-sizing: border-box;
   font-size: 1em;
-  font-family: sans-serif;
   scroll-behavior:  smooth;
-  font-family: "Open Sans", serif;
+  font-family: FontePadrao, sans-serif;
 }
 
 html, body, section {
