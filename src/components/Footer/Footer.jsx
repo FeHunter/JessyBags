@@ -28,26 +28,7 @@ export function Footer (){
 
     return (
         <footer className={style.footerContent}>
-            <div className={style.logoContent}>
-                <LogoFooter/>
-            </div>
-            <div className={style.sectionContent}>
-                <p className={style.footerTitle}>Informações</p>
-                <LinkToPage children={<p>Sobre Nós</p>} to={PagesRoutes.AboutMe} />
-                <LinkToPage children={<p>Contatos</p>} to={PagesRoutes.Contacts} />
-                <LinkToPage children={<p>Entrega e Pagamento</p>} to={PagesRoutes.AboutMe} />
-            </div>
-            <div className={style.sectionContent}>
-                <p className={style.footerTitle}>Contatos</p>
-                <ButtonToFooter label={contacts ? contacts.email : ''} />
-                <ButtonToFooter label={contacts ? contacts.phone1 : ''} />
-                <ButtonToFooter label={contacts ? contacts.phone2 : ''} />
-                <div className={style.socialNetworkLinks}>
-                    <a href={socialLinks ? socialLinks.instagram : ''} target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                    <a href={socialLinks ? socialLinks.facebook : ''} target="_blank"><i class="fa-brands fa-facebook"></i></a>
-                    <a href={socialLinks ? socialLinks.tiktok : ''} target="_blank"><i class="fa-brands fa-tiktok"></i></a>
-                </div>
-            </div>
+            <p>By &copy;F. Hunter</p>
         </footer>
     )
 }
