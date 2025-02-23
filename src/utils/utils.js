@@ -11,5 +11,5 @@ export function ConverterParaReal (value){
 export function NormalizePathToDataBase(path) {
     const withoutAccents = path.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     const sanitizedPath = withoutAccents.replace(/[.#$[\]\s]/g, '-')
-    return sanitizedPath
+    return sanitizedPath.toLowerCase()
 }

@@ -11,7 +11,6 @@
 
 .searchIcon, .inputField {
     height: 100%;
-    background-color: lightgray;
 }
 
 .searchIcon {
@@ -45,7 +44,6 @@
     width: 95%;
     border: 1px solid gray;
     border-radius: 20px;
-    background-color: whitesmoke;
 }
 .inputField {
     width: 100%;
@@ -56,4 +54,16 @@
 .inputField:focus {
     border: none;
     outline: none;
+}
+
+.resultContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.ResultCard {
+    display: flex;
+    width: 100%;
+    border: 1px solid gray;
 }
