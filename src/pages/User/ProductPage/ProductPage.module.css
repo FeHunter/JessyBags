@@ -1,151 +1,58 @@
 .productPage {
-    display: grid;
-    grid-template-columns: 100%;
-    grid-template-rows: 50% 50%;
-    grid-template-areas: 'header' 'body';
-    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
     width: 100%;
 }
 
-.bodyInformations {
-    grid-area: body;
+.imageContainer {
+    position: relative;
+    height: 400px;
 }
-
-/* Header Informations */
-.headerInformations {
-    grid-area: header;
-    display: grid;
-    grid-template-columns: 100%;
-    grid-template-rows: 300px 10% 100%;
-    grid-template-areas: 
-        'pImage' 
-        'imagesSelection' 
-        'pInfos'
-    ;
-    width: 100%;
-    justify-content: space-between;
-}
-
-.productImage {
-    grid-area: pImage;
+.image {
     width: 100%;
     height: 100%;
-    border-radius: 5px;
-    object-fit: cover !important;
-    object-position: center !important;
-}
-
-.productInformation {
-    grid-area: pInfos;
-    display: grid;
-    grid-template-columns: 100%;
-    grid-template-rows: 35% 50% 15%;
-    grid-template-areas: "informationHeader" "informationBody" "informationFooter";
-    width: 100%;
-    height: 100%;
-    border-bottom: 1px solid var(--button-color);
-}
-.productInformationHeader {
-    grid-area: informationHeader;
-}
-.informationBody {
-    grid-area: informationBody;
-}
-.productInformationFooter {
-    grid-area: informationFooter;
-}
-
-/* CRIAR COMPONENTE PARA BOTAO DE ADICIONAR FAVORITOS */
-.addToFavorites:hover {
-    cursor: pointer;
-}
-
-/* Text Informaitons */
-.productName {
-    text-align: left;
-    font-size: 1.4em;
-    font-weight: bold;
-}
-.productPrice {
-    font-weight: bold;
-    font-style: italic;
-    font-size: 1.1em;
-}
-
-.productInformationFooter {
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    height: 100%;
-    padding: 0 2%;
-}
-.amountController {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    width: 40%;
-    padding: 0 5%;
-}
-.amountText {
-    text-align: center;
-    font-size: 1.5em;
-}
-.amountController i {
-    font-size: 2em;
-}
-.amountController i:hover {
-    cursor: pointer;
-}
-.buyButton {
-    width: 90%;
-    height: 50%;
-    margin: auto;
-    padding: 2%;
-    border-radius: 5px;
-    transition: .2s;
-    background-color: var(--button-color);
-    border: 1px solid var(--button-border);
-    transition: .2s;
-}
-.buyButton:hover {
-    background-color: var(--button-border);
-    cursor: pointer;
-    transition: .2s;
-    color: white;
-}
-.addToCartButton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 15%;
-    margin-left: 5%;
-    font-size: 2em;
-}
-.addToCartButton:hover {
-    cursor: pointer;
-}
-.addToCartButton:hover > i {
-    color: var(--button-border) !important;
-}
-
-
-/* ALL IMAGES */
-.allImagesContent {
-    grid-area: imagesSelection;
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    width: 100%;
-    gap: 5%;
-}
-.allImagesContent img {
-    width: 15%;
-    height: 100%;
-    border-radius: 50%;
     object-fit: contain;
     object-position: center;
-    border: 1px solid var(--button-color);
 }
+.imageAnimation {
+    animation: imageChange 1s normal;
+}
+.imageChangeButtonLeft, .imageChangeButtonRight {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5% 2.5%;
+    background-color: white;
+    border: 1px solid gray;
+    border-radius: 50%;
+    font-size: 1.1em;
+}
+.imageChangeButtonLeft i, .imageChangeButtonRight i {
+    color: gray !important;
+}
+.imageChangeButtonLeft {
+    position: absolute;
+    top: 2%;
+    right: 5%;
+}
+.imageChangeButtonRight {
+    position: absolute;
+    left: 2%;
+    bottom: 5%;
+}
+.imageSlider {
+    display: flex;
+    gap: 2%;
+    height: 100px;
+    border: 1px solid red;
+}
+.smallImage {
+    width: 50%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
 
 /* Similar Products */
 .similarProductsContent {
@@ -204,5 +111,16 @@
     }
     .bodyInformations {
         margin-bottom: 5%;
+    }
+}
+
+
+/* ANIMAÇÕES */
+@keyframes imageChange {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
     }
 }

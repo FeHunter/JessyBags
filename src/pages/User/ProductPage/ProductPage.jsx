@@ -31,20 +31,13 @@ export function ProductPage (){
     const [amount, setAmount] = useState(1)
 
     // Images
-    const [currentImg, setCurrentImg] = useState(null)
-    const [proudctCover, setProductCover] = useState(null)
+    const [currentImg, setCurrentImg] = useState(0)
     const [productImages, setProductImages] = useState([])
+    const [changeImgAnimation, SetChangeAnimation] = useState('')
 
     useEffect(()=>{
         getProducts()
     },[]);
-
-    // Load product cover
-    useEffect(()=>{
-        if (!product.imgCoverLink || product.imgCoverLink === ''){
-            loadProductImage()
-        }
-    },[loading])
 
     // Load Requested product
     const getProducts = async () => {
@@ -129,22 +122,6 @@ export function ProductPage (){
         }
     }
 
-    // Images Funcs
-    async function loadProductImage() {
-        const coverUrl = `${storageLoadRoutes.productsImages}${product.name+product.id}.png`
-        try {
-            setLoading(true)
-            const urlImgage = await loadFromStorage(coverUrl)
-            setCurrentImg(urlImgage)
-            setProductCover(urlImgage)
-        } catch (error) {
-            console.error("Error loading default image:", error)
-            return 'https://firebasestorage.googleapis.com/v0/b/lalunejessybags.appspot.com/o/Default%2Fno-image.png?alt=media&token=663cdaa5-ce87-41ff-b2da-1dddfd28711b'
-        }
-        finally {
-            setLoading(false)
-        }
-    }
     useEffect(()=>{
         loadProductImages()
     },[product])
@@ -154,8 +131,21 @@ export function ProductPage (){
             setProductImages(images)
         }
     }
-    const changeCurrentImg = (img) => {
-        setCurrentImg(img)
+
+    const changeCurrentImg = (operatorString) => {
+        if (operatorString === "+"){
+            if (currentImg < productImages.length-1) setCurrentImg(c => c += 1)
+            else setCurrentImg(0)
+        }
+        if (operatorString === "-"){
+            if (currentImg > 0) setCurrentImg(c => c -= 1)
+            else setCurrentImg(productImages.length-1)
+        }
+        // aplicar animação
+        SetChangeAnimation(style.imageAnimation)
+        setTimeout(() => {
+            SetChangeAnimation('')
+        }, 300);
     }
 
     return (
@@ -164,58 +154,27 @@ export function ProductPage (){
             container={
                 <section className={style.productPage}>
                     <ToastContainer/>
-                    {/* Product Information */}
-                    <section className={style.headerInformations}>
-                        <img
-                            className={style.productImage}
-                            src={currentImg}
-                            alt={`${product.name}_image`}
-                        />
-                        <section className={style.productInformation}>
-                            <div className={style.productInformationHeader}>
-                                <div style={{ display: 'flex', alignItems: 'center', padding: '0 2%' }}>
-                                    <p className={style.productName}>{product.name}</p>
-                                    <span className={style.addToFavorites}>
-                                        <i className="fa-regular fa-heart"></i>
-                                    </span>
-                                </div>
-                                <div>
-                                    <p className={style.productPrice}>{ConverterParaReal(product.price)}</p>
-                                    <p>Até 12 parcelas <span style={{color: 'blue'}}>Meios de Pagamento</span></p>
-                                </div>
-                                <p className={style.productDescription}>{product.description}</p>
-                            </div>
-                            <div className={style.informationBody}>
-                                <span style={{ display: 'flex', width: '20%', justifyContent: 'flex-start' }}>
-                                    <p>Cor:</p>
-                                    <input type="color" name="" id="" />
-                                </span>
-                                <span style={{ display: 'flex', width: '100%', justifyContent: 'flex-start' }}>
-                                    <p>Tamanho:</p> &nbsp;&nbsp;&nbsp;&nbsp;
-                                    <p>P</p> <p>M</p> <p>G</p>
-                                </span>
-                            </div>
-                            <div className={style.productInformationFooter}>
-                                <QtdControl
-                                    startValue={amount}
-                                    getAmt={(amt)=>{setAmount(amt)}}
-                                />
-                                <ButtonToBuy customStyle={style.buyButton} label={"Compra Agora"} onClick={AddToCart} />
-                                <span className={style.addToCartButton}>
-                                    <i className="fa-solid fa-cart-plus"></i>
-                                </span>
-                            </div>
-                        </section>
-                        {/* Product Images */}
-                        <div className={style.allImagesContent}>
-                            {(productImages && productImages.length > 0) && 
+                    {/* IMAGENS */}
+                    <section className={style.header}>
+                        <div className={style.imageContainer}>
+                            <img className={`${style.image} ${changeImgAnimation}`} src={productImages[currentImg]?.url} />
+                            <span className={style.imageChangeButtonLeft} onClick={()=>{changeCurrentImg("+")}}>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </span>
+                            <span className={style.imageChangeButtonRight} onClick={()=>{changeCurrentImg("-")}} >
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </span>
+                        </div>
+                        <div className={style.imageSlider}>
+                            {
                                 productImages.map((img, index) => {
-                                    return <img src={img.url} alt={`product_image`} key={`img_product_${index}`} onClick={()=>{changeCurrentImg(img.url)}} />
+                                    return <img className={style.smallImage} src={img.url} key={`product_img_${index}`} />
                                 })
                             }
                         </div>
                     </section>
-                    <section className={style.bodyInformations}>
+
+                    <section className={style.body}>
                         {/* Similar Products */}
                         <div className={style.similarProductsContent}>
                             <h2>Similares</h2>

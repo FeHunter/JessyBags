@@ -105,27 +105,6 @@ export function HomePage() {
                             <Loading/>
                         )}
                     </section>
-
-                    {/* My Works */}
-                    <section className={style.highlightsProducts}>
-                        <div className={style.myWorkContent}>
-                            <div className={style.myWorkPhoto}>
-                                <ImagesContent src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" />
-                                {/* <img src={storageImages ? storageImages.myWorkCoverImage : defaultImage} alt="My Work image" /> */}
-                            </div>
-                            <div className={style.myWorkText}>
-                                <h2>Nossas Bolsas</h2>
-                                <p>{homePage ? homePage.briefAboutMe : '...'}</p>
-                                <button onClick={() => navigate(PagesRoutes.AboutMe)}>Ver mais...</button>
-                            </div>
-                            <div className={style.myWorkGallery}>
-                                <SliderShow
-                                    contentToShow={gallery}
-                                    gallery={true}
-                                />
-                            </div>
-                        </div>
-                    </section>
                 </section>
             }
             footer={<Footer/>}
