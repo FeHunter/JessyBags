@@ -8,7 +8,7 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { ToastContainer, toast } from "react-toastify";
 import PagesRoutes from "../../assets/PagesRoutes";
 import { ConverterParaReal } from "../../utils/utils";
-import { PaymentOptions } from "../default/qtd_control/payment_options/PaymentOptions";
+import { PaymentOptions } from "../default/payment_options/PaymentOptions";
 
 export function ProdcutCard({ item }) {
   const navigate = useNavigate();

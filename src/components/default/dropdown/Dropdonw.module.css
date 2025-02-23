@@ -1,0 +1,60 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2%;
+    background-color: whitesmoke;
+    border-radius: 5px;
+}
+.title {
+    display: flex;
+}
+.label {
+}
+.title span {
+    margin-right: 10%;
+}
+.iconOpenStatus {
+    display: block;
+}
+
+.childrenContainer {
+    display: flex;
+    flex-direction: column;
+}
+.animationOn {
+    animation: showOn .5s forwards;
+}
+.animationOff {
+    animation: showOff .5s normal;
+}
+
+@keyframes showOn {
+    0% {
+        height: 0px;
+        opacity: 0;
+    }
+    99% {
+        height: 200px;
+    }
+    100% {
+        min-height: 200px;
+        opacity: 1;
+    }
+}
+@keyframes showOff {
+    0% {
+        height: 200px;
+        opacity: 0;
+    }
+    100% {
+        height: 0px;
+        opacity: 0;
+    }
+}

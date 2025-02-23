@@ -1,23 +1,19 @@
 import style from "./ProductPage.module.css";
 import { Header } from "../../../components/Header/Header";
 import { Footer } from "../../../components/Footer/Footer";
-import { ButtonToBuy, FieldNumber } from "../../../components/Buttons/Buttons";
 import { useEffect, useState } from "react";
-import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
 import { useNavigate, useParams } from "react-router-dom";
 import PagesRoutes from "../../../assets/PagesRoutes";
 import { loadProducts } from "../../../assets/Firebase";
 import { Loading } from "../../../assets/Loading";
-import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
-import { ImagesContent } from "../../../components/ImagesContent/ImagesContent";
+import { loadAllImagesFromFolder, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 import { getDatabase, ref, get, set, update } from "firebase/database";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { toast, ToastContainer } from "react-toastify";
-import { LoadIndicator } from "../../../components/LoadIndicator/LoadIndicator";
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 import { ConverterParaReal } from "../../../utils/utils";
-import { QtdControl } from "../../../components/default/qtd_control/QtdControl";
-import { PaymentOptions } from "../../../components/default/qtd_control/payment_options/PaymentOptions";
+import { PaymentOptions } from "../../../components/default/payment_options/PaymentOptions";
+import { Dropdonw } from "../../../components/default/dropdown/Dropdonw";
 
 export function ProductPage (){
 
@@ -26,7 +22,6 @@ export function ProductPage (){
 
     const [loading, setLoading] = useState(true)
 
-    const [allItems, setAllItems] = useState([])
     const [allProducts, setAllProducts] = useState({})
     const [product, setProduct] = useState({})
     const [amount, setAmount] = useState(1)
@@ -59,22 +54,6 @@ export function ProductPage (){
             setLoading(false)
         }
     }
-
-    // Load Similar products - only 4 Items from local JSON
-    useEffect(()=>{
-        if (allItems.length < 3){
-            try {
-                const randomStart = Math.floor(Math.random() * (allProducts.length - 4)); 
-                let onlyFour = [];
-                for (let i= randomStart; i < randomStart + 4; i++){
-                    onlyFour.push(allProducts[i]);
-                }
-                setAllItems(onlyFour);
-            }catch (error){
-                console.log(error)
-            }
-        }
-    }, [allProducts])
 
     // Local cart handling
     const AddToCart = async () => {
@@ -207,28 +186,26 @@ export function ProductPage (){
                             </div>
                         </div>
                         {/* Informações */}
-                        <div>
-                            <div className={style.productInformations}>
-                                <h2 className={style.productName}>{product.name}</h2>
-                                <p className={style.productPrice}>{ConverterParaReal(product.price)}</p>
-                                <p><PaymentOptions customStyle={style.paymentOptions} price={product.price} /></p>
-                            </div>
+                        <div className={style.productInformations}>
+                            <h2 className={style.productName}>{product.name}</h2>
+                            <p className={style.productPrice}>{ConverterParaReal(product.price)}</p>
+                            <p><PaymentOptions customStyle={style.paymentOptions} price={product.price} /></p>
                         </div>
                     </section>
 
+                    {/* BODY */}
                     <section className={style.body}>
-                        {/* Similar Products */}
-                        <div className={style.similarProductsContent}>
-                            <h2>Similares</h2>
-                            <div className={style.productsContent}>
-                                {allItems && allItems.map((item, index) => {
-                                    if (item){
-                                        return <ProdcutCard key={`Product_Card_${index}`} item={item} />
-                                    }})
-                                    ||
-                                    <LoadIndicator />
-                                }
-                            </div>
+                        {/* Pagamentos */}
+                        <div className={style.productPayment}>
+                            <button className={style.addToCartButton} onClick={()=>{ AddToCart() }} >Adicionar ao Carrinho</button>
+                        </div>
+                        {/* Descrição */}
+                        <div className={style.productAbout}>
+                            <Dropdonw icon={<i class="fa-solid fa-file-lines"></i>} label={"Descrição"} >
+                                <div>
+                                    <p>Descrição do produto</p>
+                                </div>
+                            </Dropdonw>
                         </div>
                     </section>
                 </section>

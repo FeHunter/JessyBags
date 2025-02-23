@@ -1,4 +1,4 @@
-import { ConverterParaReal } from '../../../../utils/utils'
+import { ConverterParaReal } from '../../../utils/utils'
 import style from './PaymentOptions.module.css'
 
 export function PaymentOptions ({price, customStyle}){
