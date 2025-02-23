@@ -42,9 +42,10 @@
 }
 .imageSlider {
     display: flex;
+    justify-content: space-evenly;
     gap: 2%;
-    height: 100px;
-    border: 1px solid red;
+    height: 80px;
+    overflow-x: auto;
 }
 .smallImage {
     width: 50%;

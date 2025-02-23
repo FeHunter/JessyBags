@@ -133,14 +133,39 @@ export function ProductPage (){
     }
 
     const changeCurrentImg = (operatorString) => {
+        let scrollTo = null // para rolar até a imagem
         if (operatorString === "+"){
-            if (currentImg < productImages.length-1) setCurrentImg(c => c += 1)
-            else setCurrentImg(0)
+            if (currentImg < productImages.length-1){
+                setCurrentImg(c => c += 1)
+                scrollTo = document.getElementById(`product_img_${currentImg+1}`)
+            } else {
+                setCurrentImg(0)
+                scrollTo = document.getElementById(`product_img_${0}`)
+            }
         }
         if (operatorString === "-"){
-            if (currentImg > 0) setCurrentImg(c => c -= 1)
-            else setCurrentImg(productImages.length-1)
+            if (currentImg > 0){
+                setCurrentImg(c => c -= 1)
+                scrollTo = document.getElementById(`product_img_${currentImg-1}`)
+            }  else {
+                setCurrentImg(productImages.length-1)
+                scrollTo = document.getElementById(`product_img_${productImages.length-1}`)
+            }
         }
+        // Scroll até a imagem
+        if (scrollTo){
+            const currentY = window.scrollY
+            scrollTo.scrollIntoView({ behavior: 'smooth', inline: 'center' })
+            window.scrollTo({ top: currentY, left: window.scrollX })
+        }
+        // aplicar animação
+        SetChangeAnimation(style.imageAnimation)
+        setTimeout(() => {
+            SetChangeAnimation('')
+        }, 300);
+    }
+    const changeCurrentImgByIndex = (index) => {
+        setCurrentImg(index)
         // aplicar animação
         SetChangeAnimation(style.imageAnimation)
         setTimeout(() => {
@@ -168,7 +193,12 @@ export function ProductPage (){
                         <div className={style.imageSlider}>
                             {
                                 productImages.map((img, index) => {
-                                    return <img className={style.smallImage} src={img.url} key={`product_img_${index}`} />
+                                    return <img
+                                        onClick={()=>{ changeCurrentImgByIndex(index) }}
+                                        className={style.smallImage}
+                                        src={img.url} key={`product_img_${index}`}
+                                        id={`product_img_${index}`}
+                                    />
                                 })
                             }
                         </div>
