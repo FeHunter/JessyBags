@@ -3,7 +3,7 @@ import style from './SearchBar.module.css'
 import { VerticalTab } from '../Tabs/VerticalTab/VerticalTab'
 
 // firebase
-import { getDatabase, ref, query, orderByKey, startAt, endAt, get, onValue } from "firebase/database";
+import { getDatabase, ref, query, orderByKey, startAt, endAt, onValue } from "firebase/database";
 import { firebaseDBPath } from '../../assets/Firebase';
 import { CardItem } from '../user/cart_page/CardItem';
 import { ProductsList } from '../../pages/User/ProductsList/ProductsList';
@@ -24,18 +24,12 @@ export function SearchBar (){
             const db = getDatabase();
             const productsRef = ref(db, firebaseDBPath().ProductsList)
 
-            // Consulta para pegar produtos que começam com o termo pesquisado
-            const productsQuery = query(
-                productsRef,
-                orderByKey(),
-                startAt(searchTerm.toLowerCase()),
-                endAt(searchTerm.toLowerCase() + "\uf8ff") // "\uf8ff" força o Firebase a pegar todas as chaves com o prefixo digitado
-            )
-
-            onValue(productsQuery, (snapshot) => {
+            onValue(productsRef, (snapshot) => {
                 if (snapshot.exists()){
-                    const r = Object.values(snapshot.val())
-                    setResultList(r)
+                    const allProducts = Object.values(snapshot.val())
+                    const filter = allProducts.filter(product => (product.name.toLowerCase().includes(searchTerm.toLowerCase())))
+                    setResultList(filter)
+                    console.log(filter)
                 }
             })
         }else {
@@ -78,12 +72,13 @@ export function SearchBar (){
                         <div className={style.resultContainer}>
                             { value && <p>Resultados:</p> }
                             {
-                                resultList?
-                                    resultList.map((item, _) => {
-                                        return ResultCard(item)
-                                    })
-                                :
-                                <p >Sem resultados</p>
+                                resultList &&
+                                    value ?
+                                        resultList.map((item, _) => {
+                                            return ResultCard(item)
+                                        })
+                                    :
+                                    <p>Sem resultados...</p>
                             }
                         </div>
                     </section>
