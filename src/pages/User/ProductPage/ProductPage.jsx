@@ -14,6 +14,7 @@ import { DefaultPageLayout } from '../../../components/default_page_layout/Defau
 import { ConverterParaReal } from "../../../utils/utils";
 import { PaymentOptions } from "../../../components/default/payment_options/PaymentOptions";
 import { Dropdonw } from "../../../components/default/dropdown/Dropdonw";
+import { SliderShow } from "../../../components/default/slider_show/SliderShow";
 
 export function ProductPage (){
 
@@ -206,6 +207,17 @@ export function ProductPage (){
                                     <p>Descrição do produto</p>
                                 </div>
                             </Dropdonw>
+                        </div>
+                        {/* Comentários */}
+                        <div className={style.commentsContent}>
+                            <SliderShow
+                                label={"Comentários"}
+                                itens={[
+                                    <div>Item 1</div>,
+                                    <div>Item 2</div>,
+                                    <div>Item 3</div>,
+                                ]}
+                            />
                         </div>
                     </section>
                 </section>

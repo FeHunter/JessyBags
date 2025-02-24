@@ -3,9 +3,9 @@ import style from './Dropdonw.module.css'
 
 export function Dropdonw ({icon, label, children}){
 
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useState(true)
 
-    const iconOpen = open && <i class="fa-solid fa-plus"></i> || <i class="fa-solid fa-minus"></i>
+    const iconOpen = open && <i class="fa-solid fa-minus"></i> || <i class="fa-solid fa-plus"></i>
 
     return (
         <div className={style.container}>

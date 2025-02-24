@@ -1,0 +1,70 @@
+.container {
+    /* border: 1px solid red; */
+    overflow: hidden;
+}
+
+.label {
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.sliderContainer {
+    display: grid;
+    grid-template-columns: 10% 80% 10%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'left itens right';
+    min-height: 300px;
+}
+
+.buttonLeft, .buttonRight, .itensContainer  {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+.itensContainer {
+    grid-area: itens;
+}
+.itensContainerAnimationLeft {
+    animation: slideLeft .5s normal;
+}
+.itensContainerAnimationRight {
+    animation: slideRight .5s normal;
+}
+
+.buttonLeft, .buttonRight {
+    font-size: 1.5em;
+}
+.buttonLeft {
+    grid-area: left;
+}
+.buttonRight {
+    grid-area: right;
+}
+
+
+@keyframes slideLeft {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+@keyframes slideRight {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
