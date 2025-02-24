@@ -3,7 +3,7 @@ import style from './CommentCard.module.css'
 export function CommentCard ({comment}){
     return (
         <section className={style.container}>
-            <div className={style.image}>
+            <div className={style.imageContent}>
                 <img src={comment.img} />
             </div>
             <div>
