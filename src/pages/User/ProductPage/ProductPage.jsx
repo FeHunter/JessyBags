@@ -203,7 +203,7 @@ export function ProductPage (){
                         </div>
                         {/* Descrição */}
                         <div className={style.productAbout}>
-                            <Dropdonw icon={<i class="fa-solid fa-file-lines"></i>} label={"Descrição"} >
+                            <Dropdonw icon={<i class="fa-solid fa-file-lines"></i>} label={"Descrição"} startOpen={true} >
                                 <div>
                                     <p>Descrição do produto</p>
                                 </div>

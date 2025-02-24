@@ -1,10 +1,22 @@
 .footerContent {
+    position: relative;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     width: 100%;
     height: 100%;
     background-color: black;
-    color: white !important;
     padding: 1% 2%;
+}
+
+.infoContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contactContent, .contactContent i {
+    color: white;
+}
+.contactContent i {
+    margin-right: 3%;
 }

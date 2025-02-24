@@ -1,7 +1,7 @@
 .page {
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 50px auto 220px;
+    grid-template-rows: 50px auto auto;
     grid-template-areas: 'header' 'container' 'footer';
     justify-content: space-between;
     background-color: var(--background-color);
