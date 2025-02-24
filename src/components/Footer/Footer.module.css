@@ -14,9 +14,17 @@
     align-items: center;
 }
 
-.contactContent, .contactContent i {
+.contactContent, .contactContent i, .informationsContent {
     color: white;
 }
 .contactContent i {
     margin-right: 3%;
+}
+
+.informationsContent {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    width: 100%;
 }

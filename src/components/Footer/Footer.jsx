@@ -14,6 +14,7 @@ export function Footer (){
     return (
         <footer className={style.footerContent}>
             <div className={style.infoContent}>
+                {/* Contatos */}
                 <Dropdonw label={"Contato"} >
                     <div className={style.contactContent}>
                         <p> <i class="fa-solid fa-envelope"></i>
@@ -27,6 +28,7 @@ export function Footer (){
                         </p>
                     </div>
                 </Dropdonw>
+                {/* Politicas */}
                 <Dropdonw label={"Políticas"} >
                     <div className={style.contactContent}>
                         <p>Política de Reembolso</p>
@@ -37,7 +39,12 @@ export function Footer (){
                     </div>
                 </Dropdonw>
             </div>
-            <p>By &copy;F. Hunter</p>
+            {/* Informações */}
+            <div className={style.informationsContent}>
+                <p>By &copy;F. Hunter</p>
+                <p>xxxxxxxxxxxxxxxxxxxx</p> {/* CPNJ */}
+                <img src="https://images.tcdn.com.br/img/editor/up/365915/bandeiras_cartoes.png" width={"70%"} style={{margin: '0 auto'}} />
+            </div>
         </footer>
     )
 }
