@@ -15,6 +15,7 @@ import { ConverterParaReal } from "../../../utils/utils";
 import { PaymentOptions } from "../../../components/default/payment_options/PaymentOptions";
 import { Dropdonw } from "../../../components/default/dropdown/Dropdonw";
 import { SliderShow } from "../../../components/default/slider_show/SliderShow";
+import { CommentCard } from "../../../components/comment_card/CommentCard";
 
 export function ProductPage (){
 
@@ -213,9 +214,27 @@ export function ProductPage (){
                             <SliderShow
                                 label={"Comentários"}
                                 itens={[
-                                    <div>Item 1</div>,
-                                    <div>Item 2</div>,
-                                    <div>Item 3</div>,
+                                    <CommentCard
+                                        comment={{
+                                            nome: "Bruna M.",
+                                            img: "https://images.pexels.com/photos/19979648/pexels-photo-19979648/free-photo-of-oculos-escuros-oculos-de-sol-mulher-de-pe.jpeg",
+                                            text: "Rocomendo demais! Os óculos são incríveis."
+                                        }}
+                                    />,
+                                    <CommentCard
+                                        comment={{
+                                            nome: "Emilly P.",
+                                            img: "https://images.pexels.com/photos/29721676/pexels-photo-29721676/free-photo-of-mulher-estilosa-ao-ar-livre-com-oculos-e-batom-vermelho.jpeg",
+                                            text: "Rocomendo demais! Os óculos são incríveis."
+                                        }}
+                                    />,
+                                    <CommentCard
+                                        comment={{
+                                            nome: "Carlos M.",
+                                            img: "https://images.pexels.com/photos/25078868/pexels-photo-25078868/free-photo-of-menino-brasileiro-em-sao-paulo.jpeg",
+                                            text: "Rocomendo demais! Os óculos são incríveis."
+                                        }}
+                                    />,
                                 ]}
                             />
                         </div>
