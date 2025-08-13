@@ -164,7 +164,7 @@ export function ProductPage (){
                     {/* HEADER */}
                     <section className={style.header}>
                         {/* Imagens */}
-                        <div>
+                        <div className={style.productImages}>
                             <div className={style.imageContainer}>
                                 <img className={`${style.image} ${changeImgAnimation}`} src={productImages[currentImg]?.url} />
                                 <span className={style.imageChangeButtonLeft} onClick={()=>{changeCurrentImg("+")}}>

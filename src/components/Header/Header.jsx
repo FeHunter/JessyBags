@@ -24,9 +24,27 @@ export function Header () {
             </div>
         )
     }
+
+    // fix header on scroll
+    const [isFixed, setIsFixed] = useState(false)
+    useEffect(() => {
+        const handleScroll = () => {
+        if (window.scrollY > 50) {
+            setIsFixed(true)
+        } else {
+            setIsFixed(false)
+        }
+        }
+
+        window.addEventListener('scroll', handleScroll)
+        
+        return () => {
+        window.removeEventListener('scroll', handleScroll)
+        }
+    }, [])
  
     return (
-        <header className={style.header}>
+        <header className={style.header} style={isFixed ? { position: 'fixed' } : {}}>
             <div className={style.mobile}>
                 <span className={style.mobileMenuBtn} onClick={()=>{setMenuTab(!menuTab)}}> <i class="fa-solid fa-bars"></i> </span>
                 <span className={style.mobileLogo}> <Logo /> </span>

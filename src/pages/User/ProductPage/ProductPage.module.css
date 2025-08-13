@@ -22,13 +22,13 @@
     justify-content: center;
     align-items: center;
     padding: 1.5% 2.5%;
-    background-color: white;
-    border: 1px solid gray;
+    background-color: rgba(255, 255, 255, .2);
+    border: 1px solid var(--header-color);
     border-radius: 50%;
     font-size: 1.1em;
 }
 .imageChangeButtonLeft i, .imageChangeButtonRight i {
-    color: gray !important;
+    color: var(--i-color) !important;
 }
 .imageChangeButtonLeft {
     position: absolute;
@@ -115,6 +115,31 @@
     margin-top: 5%;
 }
 
+@media screen and (min-width: 900px) {
+    .header {
+        display: grid;
+        grid-template-columns: 40% 60%;
+        grid-template-rows: 100%;
+        grid-template-areas: 'prodcutDetails produtImage';
+    }
+    .productImages {
+        grid-area: produtImage;
+    }
+    .productInformations {
+        grid-area: prodcutDetails;
+    }
+    .imageContainer {
+        height: 70dvh;
+    }
+    .imageChangeButtonLeft, .imageChangeButtonRight {
+        padding: 1.5% 2%;
+        font-size: 1.3em;
+        backdrop-filter: blur(10px);
+    }
+     .imageChangeButtonLeft:hover , .imageChangeButtonRight:hover {
+        cursor: pointer;
+    }
+}
 
 /* ANIMAÇÕES */
 @keyframes imageChange {
