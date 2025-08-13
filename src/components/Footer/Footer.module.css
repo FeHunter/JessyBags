@@ -28,3 +28,17 @@
     justify-content: center;
     width: 100%;
 }
+
+@media screen and (min-width: 900px) {
+    .footerContent {
+        padding: 1% 10%;
+    }
+    .infoContent {
+        align-items: first baseline;
+        flex-direction: row;
+        gap: 10%;
+    }
+    .informationsContent {
+        width: 30%;
+    }
+}

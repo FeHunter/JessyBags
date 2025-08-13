@@ -189,18 +189,20 @@ export function ProductPage (){
                         </div>
                         {/* Informações */}
                         <div className={style.productInformations}>
-                            <h2 className={style.productName}>{product.name}</h2>
-                            <p className={style.productPrice}>{ConverterParaReal(product.price)}</p>
-                            <p><PaymentOptions customStyle={style.paymentOptions} price={product.price} /></p>
+                            <div>
+                                <h2 className={style.productName}>{product.name}</h2>
+                                <p className={style.productPrice}>{ConverterParaReal(product.price)}</p>
+                                <p><PaymentOptions customStyle={style.paymentOptions} price={product.price} /></p>
+                            </div>
+                            {/* Pagamentos */}
+                            <div className={style.productPayment}>
+                                <button className={style.addToCartButton} onClick={()=>{ AddToCart() }} >Adicionar ao Carrinho</button>
+                            </div>
                         </div>
                     </section>
 
                     {/* BODY */}
                     <section className={style.body}>
-                        {/* Pagamentos */}
-                        <div className={style.productPayment}>
-                            <button className={style.addToCartButton} onClick={()=>{ AddToCart() }} >Adicionar ao Carrinho</button>
-                        </div>
                         {/* Descrição */}
                         <div className={style.productAbout}>
                             <Dropdonw icon={<i class="fa-solid fa-file-lines"></i>} label={"Descrição"} startOpen={true} >

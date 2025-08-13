@@ -127,6 +127,7 @@
     }
     .productInformations {
         grid-area: prodcutDetails;
+        justify-content: space-around;
     }
     .imageContainer {
         height: 70dvh;
@@ -137,6 +138,10 @@
         backdrop-filter: blur(10px);
     }
      .imageChangeButtonLeft:hover , .imageChangeButtonRight:hover {
+        cursor: pointer;
+    }
+
+    .addToCartButton:hover {
         cursor: pointer;
     }
 }
