@@ -19,7 +19,7 @@ function App() {
 
   return (
     <HistoryRouter history={history}>
-      <Routes>
+      <Routes> 
         <Route path={PagesRoutes.HomePage} element={<HomePage />} />
         <Route path={"/ProductPage/:id"} element={<ProductPage/>} />
         <Route path={PagesRoutes.Cart} element={<CartPage/>} />
