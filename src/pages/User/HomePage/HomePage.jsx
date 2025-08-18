@@ -28,7 +28,9 @@ export function HomePage() {
                     </div>
                     {/* Services */}
                     <div className={style.servicesContent}>
-                        Services
+                        <p>Frete gratis acima de R$200</p>
+                        <p>Parcele em até 6x</p>
+                        <p>Troca fácil</p>
                     </div>
                     {/* Highlights */}
                     <div className={style.highlightsContent}>

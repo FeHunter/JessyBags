@@ -52,9 +52,18 @@
     font-size: 1.1em;
 }
 
+/* Services */
 .servicesContent {
     grid-area: service;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
 }
+.servicesContent p {
+    text-align: center;
+}
+
+
 .highlightsContent {
     grid-area: highlights;
 }
