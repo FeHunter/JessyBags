@@ -1,0 +1,40 @@
+.homePage {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: 20% 5% 35% 15% 25%;
+    grid-template-areas:
+        'banner'
+        'service'
+        'highlights'
+        'off'
+        'releases'
+    ;
+    width: 100dvw;
+    height: 100dvh;
+}
+
+.BannerContent {
+    grid-area: banner;
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.servicesContent {
+    grid-area: service;
+}
+.highlightsContent {
+    grid-area: highlights;
+}
+.salesContent {
+    grid-area: off;
+}
+.releasesContent{
+    grid-area: releases;
+}
+
+.BannerContent, .servicesContent, .highlightsContent, .salesContent, .releasesContent{
+    width: 100%;
+    height: 100%;
+    border: 1px solid red;
+}

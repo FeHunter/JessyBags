@@ -11,15 +11,40 @@ export function HomePage() {
     
     const navigate = useNavigate();
 
+    const bannerImg = "https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+
     return (
         <DefaultPageLayout
             header={<Header />}
             container={
                 <section className={style.homePage}>
-                    <p>Home page</p>
+                    {/* Main - Banner */}
+                    <div className={style.BannerContent} style={{ backgroundImage: `URL("${bannerImg}")` }}>
+                        <p>Title</p>
+                        <button>Button</button>
+                    </div>
+                    {/* Services */}
+                    <div className={style.servicesContent}>
+                        Services
+                    </div>
+                    {/* Highlights */}
+                    <div className={style.highlightsContent}>
+                        Highlights
+                    </div>
+                    {/* Off - sales */}
+                    <div className={style.salesContent}>
+                        Off - sales
+                    </div>
+                    {/* Releases */}
+                    <div className={style.releasesContent}>
+                        Releases
+                    </div>
                 </section>
             }
-            footer={<Footer/>}
+            footer={
+                // <Footer/>
+                <>Footer</>
+            }
         />
     );
 }

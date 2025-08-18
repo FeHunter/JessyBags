@@ -5,6 +5,8 @@
     grid-template-areas: 'header' 'container' 'footer';
     justify-content: space-between;
     background-color: var(--background-color);
+    width: 100dvw;
+    height: 100dvh;
 }
 .pageHeader, .pageContainer, .pageFooter {
     width: 100%;
@@ -19,12 +21,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 1% 0;
 
 }
 .pageFooter {
     grid-area: footer;
     clear: both;
+    min-height: 200px;
 }
 
 @media screen and (min-width: 1440px) {

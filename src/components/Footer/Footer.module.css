@@ -5,7 +5,7 @@
     width: 100%;
     height: 100%;
     background-color: black;
-    padding: 1% 2%;
+    /* padding: 1% 2%; */
 }
 
 .infoContent {
@@ -18,7 +18,7 @@
     color: white;
 }
 .contactContent i {
-    margin-right: 3%;
+    /* margin-right: 3%; */
 }
 
 .informationsContent {
@@ -31,7 +31,7 @@
 
 @media screen and (min-width: 900px) {
     .footerContent {
-        padding: 1% 10%;
+        /* padding: 1% 10%; */
     }
     .infoContent {
         align-items: first baseline;
