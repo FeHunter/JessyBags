@@ -34,7 +34,23 @@ export function HomePage() {
                     </div>
                     {/* Highlights */}
                     <div className={style.highlightsContent}>
-                        Highlights
+                        <h2>Destaques</h2>
+                        <div className={style.highlightsList}>
+                            <div
+                                style={{
+                                    width: '40%',
+                                    height: '100%',
+                                    backgroundColor: 'lightgray'
+                                }}
+                            ></div>
+                            <div
+                                style={{
+                                    width: '40%',
+                                    height: '100%',
+                                    backgroundColor: 'lightgray'
+                                }}
+                            ></div>
+                        </div>
                     </div>
                     {/* Off - sales */}
                     <div className={style.salesContent}>
