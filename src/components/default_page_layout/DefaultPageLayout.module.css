@@ -29,9 +29,9 @@
     min-height: 200px;
 }
 
-@media screen and (min-width: 1440px) {
+@media screen and (min-width: 900px) {
     .pageContainer {
         width: 100%;
-        margin: auto;
+        margin: 0;
     }
 }

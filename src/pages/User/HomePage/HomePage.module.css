@@ -10,16 +10,48 @@
         'releases'
     ;
     width: 100dvw;
-    height: 100dvh;
+    height: 1000px;
 }
 
+/* Banner */
 .BannerContent {
+    position: relative;
     grid-area: banner;
     width: 100%;
     background-position: center;
-    background-size: cover;
+    background-size: auto;
     background-repeat: no-repeat;
 }
+.bannerBlackBK {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .5);
+}
+.bannerInformations {
+    position: absolute;
+    left: 5%;
+    width: 60%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.bannerTitle {
+    color: white;
+    font-weight: bold;
+    font-size: 2em;
+    width: 100%;
+}
+.bannerButton {
+    width: 80%;
+    border: none;
+    background-color: black;
+    color: white;
+    padding: 1.5%;
+    font-size: 1.1em;
+}
+
 .servicesContent {
     grid-area: service;
 }
@@ -36,5 +68,35 @@
 .BannerContent, .servicesContent, .highlightsContent, .salesContent, .releasesContent{
     width: 100%;
     height: 100%;
-    border: 1px solid red;
+    border: 1px dashed red;
+}
+
+
+@media screen and (min-width: 900px) {
+    .homePage {
+        height: 2500px;
+    }
+    .bannerInformations {
+        position: absolute;
+        left: 3%;
+        width: 45%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+    }
+    .bannerTitle {
+        font-size: 3em;
+    }
+    .bannerButton {
+        width: 50%;
+        padding: 2% 1%;
+        font-size: 1.2em;
+        transition: .5s;
+    }
+    .bannerButton:hover {
+        cursor: pointer;
+        border-radius: 10px;
+        background-color: rgba(0, 0, 0, .5);
+    }
 }

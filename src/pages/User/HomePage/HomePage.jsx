@@ -20,8 +20,11 @@ export function HomePage() {
                 <section className={style.homePage}>
                     {/* Main - Banner */}
                     <div className={style.BannerContent} style={{ backgroundImage: `URL("${bannerImg}")` }}>
-                        <p>Title</p>
-                        <button>Button</button>
+                        <div className={style.bannerBlackBK}></div>
+                        <div className={style.bannerInformations}>
+                            <p className={style.bannerTitle}>Banner Title goes here</p>
+                            <button className={style.bannerButton}>Button</button>
+                        </div>
                     </div>
                     {/* Services */}
                     <div className={style.servicesContent}>
