@@ -13,7 +13,7 @@ export function HomePage() {
     
     const navigate = useNavigate();
 
-    const bannerImg = "https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     return (
         <DefaultPageLayout

@@ -1,3 +1,4 @@
+import { ProdcutCard } from '../../ProdcutCard/ProdcutCard'
 import style from './ReleasesSlider.module.css'
 
 export function ReleasesSlider (){
@@ -11,7 +12,9 @@ export function ReleasesSlider (){
                 </div>
             </div>
             <div className={style.body}>
-                conteúdo
+                <ProdcutCard item={{ name: 'Product name goes here', price: 10, }} />
+                <ProdcutCard item={{ name: 'Product', price: 10, }} />
+                <ProdcutCard item={{ name: 'Product name goes here', price: 10, }} />
             </div>
         </section>
     )

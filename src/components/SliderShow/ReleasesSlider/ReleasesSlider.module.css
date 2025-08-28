@@ -16,9 +16,12 @@
 .body {
     grid-area: body;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: space-around;
     align-items: center;
+    gap: 50px;
+    padding: 1% 2%;
+    overflow-x: auto;
 }
 .title {
     font-size: 1.2em;
