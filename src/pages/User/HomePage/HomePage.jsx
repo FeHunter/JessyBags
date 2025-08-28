@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { Loading } from "../../../assets/Loading";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
 import { Banner10Off } from "../../../components/Banners/Sales/Banner10Off/Banner10Off";
+import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/ReleasesSlider";
 
 export function HomePage() {
     
@@ -60,7 +61,7 @@ export function HomePage() {
                     </div>
                     {/* Releases */}
                     <div className={style.releasesContent}>
-                        Releases
+                        <ReleasesSlider />
                     </div>
                 </section>
             }
