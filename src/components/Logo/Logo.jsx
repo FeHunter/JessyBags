@@ -9,7 +9,8 @@ const localLogo = "https://firebasestorage.googleapis.com/v0/b/lalunejessybags.a
 export function Logo ({onClick}){
     return (
         <>
-            <i class="fa-solid fa-glasses"></i>
+            <i class="fa-solid fa-store"></i>
+            <p>Store</p>
             {/* <img src={localLogo} alt="Jessy' Bags Logo" onClick={onClick} className={style.logo}/> */}
         </>
     )

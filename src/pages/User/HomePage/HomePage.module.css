@@ -1,7 +1,7 @@
 .homePage {
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 25% 5% 30% 15% 25%;
+    grid-template-rows: 25% 5% 30% 10% 30%;
     grid-template-areas:
         'banner'
         'service'
@@ -72,16 +72,20 @@
     width: 100%;
     height: 100%;
 }
+.highlightsContent h2 {
+    font-size: 1.1em;
+}
 .highlightsList {
     display: flex;
     justify-content: space-around;
     width: 100%;
-    height: 100%;
+    height: 90%;
 }
 
 
 .salesContent {
     grid-area: off;
+    display: flex;
 }
 .releasesContent{
     grid-area: releases;
@@ -120,5 +124,8 @@
         cursor: pointer;
         border-radius: 10px;
         background-color: rgba(0, 0, 0, .5);
+    }
+    .highlightsContent h2 {
+        font-size: 1.5em;
     }
 }

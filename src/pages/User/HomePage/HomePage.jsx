@@ -6,6 +6,7 @@ import PagesRoutes from "../../../assets/PagesRoutes";
 import { useNavigate } from "react-router-dom";
 import { Loading } from "../../../assets/Loading";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
+import { Banner10Off } from "../../../components/Banners/Sales/Banner10Off/Banner10Off";
 
 export function HomePage() {
     
@@ -34,7 +35,7 @@ export function HomePage() {
                     </div>
                     {/* Highlights */}
                     <div className={style.highlightsContent}>
-                        <h2>Destaques</h2>
+                        <h2>Em Destaque</h2>
                         <div className={style.highlightsList}>
                             <div
                                 style={{
@@ -54,7 +55,8 @@ export function HomePage() {
                     </div>
                     {/* Off - sales */}
                     <div className={style.salesContent}>
-                        Off - sales
+                        {/* Se o usuário não for cadastrado exibir desconto 1° compra, se não mostrar promoções  */}
+                        <Banner10Off />
                     </div>
                     {/* Releases */}
                     <div className={style.releasesContent}>
