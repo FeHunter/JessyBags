@@ -13,37 +13,13 @@ export function Footer (){
 
     return (
         <footer className={style.footerContent}>
-            <div className={style.infoContent}>
-                {/* Contatos */}
-                <Dropdonw label={"Contato"} >
-                    <div className={style.contactContent}>
-                        <p> <i class="fa-solid fa-envelope"></i>
-                            contato@email.com.br
-                        </p>
-                        <p> <i class="fa-solid fa-location-dot"></i>
-                            Rua X, Bairro YYY, N° Tal - CEP: 12345-456
-                        </p>
-                        <p> <i class="fa-solid fa-clipboard"></i>
-                            CNPJ: xxxxxxxxxxxxxxxxxxxx
-                        </p>
-                    </div>
-                </Dropdonw>
-                {/* Politicas */}
-                <Dropdonw label={"Políticas"} >
-                    <div className={style.contactContent}>
-                        <p>Política de Reembolso</p>
-                        <p>Política de Privacidade</p>
-                        <p>Política de Compra</p>
-                        <p>Política de Frete</p>
-                        <p>Fale Conosco</p>
-                    </div>
-                </Dropdonw>
+            <div className={style.socialBtns}>
+                <span className={style.socialBtn} onClick={()=>{}}> <i class="fa-brands fa-instagram"></i> <p>Instagram</p> </span>
+                <span className={style.socialBtn} onClick={()=>{}}> <i class="fa-brands fa-whatsapp"></i> <p>WhatsApp</p> </span>
+                <span className={style.socialBtn} onClick={()=>{}}> <i class="fa-solid fa-envelope"></i> <p>Email</p> </span>
             </div>
-            {/* Informações */}
-            <div className={style.informationsContent}>
-                <p>By &copy;F. Hunter</p>
-                <p>xxxxxxxxxxxxxxxxxxxx</p> {/* CPNJ */}
-                <img src="https://images.tcdn.com.br/img/editor/up/365915/bandeiras_cartoes.png" width={"70%"} style={{margin: '0 auto'}} />
+            <div className={style.bottomLine}>
+                <p>&copy;F. Hunter</p>
             </div>
         </footer>
     )

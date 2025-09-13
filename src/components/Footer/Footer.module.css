@@ -2,43 +2,53 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    align-items: center;
     width: 100%;
     height: 100%;
-    background-color: black;
-    /* padding: 1% 2%; */
+    padding: 1%;
+    background-color: whitesmoke;
 }
 
-.infoContent {
+.socialBtns {
     display: flex;
-    flex-direction: column;
+    justify-content: space-around;
     align-items: center;
+    gap: 5%;
+    width: 50%;
 }
-
-.contactContent, .contactContent i, .informationsContent {
-    color: white;
-}
-.contactContent i {
-    /* margin-right: 3%; */
-}
-
-.informationsContent {
+.socialBtn {
     display: flex;
     flex-direction: column;
-    align-content: center;
+    justify-content: space-between;
+    align-items: center;
+    padding: .3% .5%;
+}
+.socialBtn i {
+    font-size: 1.3em;
+}
+.socialBtn p {
+    font-size: .8em;
+}
+.socialBtn:hover {
+    cursor: pointer;
+}
+
+.bottomLine {
+    display: flex;
     justify-content: center;
+    align-items: center;
+    text-align: center;
     width: 100%;
+    height: 20px;
+}
+.bottomLine p {
+    font-size: .8em;
+    color: gray;
+    text-align: center;
 }
 
 @media screen and (min-width: 900px) {
     .footerContent {
         /* padding: 1% 10%; */
-    }
-    .infoContent {
-        align-items: first baseline;
-        flex-direction: row;
-        gap: 10%;
-    }
-    .informationsContent {
-        width: 30%;
     }
 }

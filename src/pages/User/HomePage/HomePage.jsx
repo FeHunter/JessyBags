@@ -66,8 +66,7 @@ export function HomePage() {
                 </section>
             }
             footer={
-                // <Footer/>
-                <>Footer</>
+                <Footer/>
             }
         />
     );
