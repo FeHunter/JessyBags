@@ -1,0 +1,39 @@
+.details {
+    /* border: 1px solid; */
+}
+
+.title {
+    font-size: 1.6em;
+}
+
+.priceDetails {
+    border: 1px dashed gray;
+}
+.price {
+    font-size: 1.2em;
+}
+.installments {
+    color: gray;
+}
+
+.colorsContainer {
+    display: flex;
+    gap: 2%;
+    padding: 1%;
+}
+.colorBox {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border: 1px solid gray;
+}
+.colorBox:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+@media screen and (min-width: 900px) {
+    .title {
+        font-size: 2.5em;
+    }
+}

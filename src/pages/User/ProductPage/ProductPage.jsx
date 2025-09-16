@@ -8,6 +8,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 import { SliderShow } from "../../../components/SliderShow/SliderShow";
 import { ProductPageImages } from "./Images/ProductPageImages";
+import { ProductPageDetails } from "./Details/ProductPageDetails";
 
 export function ProductPage (){
 
@@ -27,12 +28,8 @@ export function ProductPage (){
                         <div className={style.imageContent}>
                             <ProductPageImages images={[img, img, img]} />
                         </div>
-                        <div className={style.details}>
-                            <h2>Nome do produto</h2>
-                            <div>
-                                <p>R$ Valor</p>
-                                <p>5x de R$ Valor</p>
-                            </div>
+                        <div className={style.detailsContent}>
+                            <ProductPageDetails />
                         </div>
                     </article>
                 </section>

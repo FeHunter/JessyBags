@@ -23,7 +23,7 @@
     position: relative;
 }
 
-.details {
+.detailsContent {
     grid-area: details;
     border: 1px solid blue;
 }
