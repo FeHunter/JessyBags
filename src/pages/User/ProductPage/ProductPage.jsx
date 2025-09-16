@@ -6,6 +6,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import PagesRoutes from "../../../assets/PagesRoutes";
 import { toast, ToastContainer } from "react-toastify";
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
+import { SliderShow } from "../../../components/SliderShow/SliderShow";
+import { ProductPageImages } from "./Images/ProductPageImages";
 
 export function ProductPage (){
 
@@ -22,12 +24,8 @@ export function ProductPage (){
             container={
                 <section className={style.productPage}>
                     <article className={style.productDetails}>
-                        <div className={style.images}>
-                            <img src={img} alt="" className={style.mainImage} />
-                            <div className={style.imagesSliderBtn}>
-                                <img src={img} alt="" className={style.sliderImage} />
-                                <img src={img} alt="" className={style.sliderImage} />
-                            </div>
+                        <div className={style.imageContent}>
+                            <ProductPageImages images={[img, img, img]} />
                         </div>
                         <div className={style.details}>
                             <h2>Nome do produto</h2>

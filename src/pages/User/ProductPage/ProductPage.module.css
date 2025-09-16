@@ -13,44 +13,14 @@
 .productDetails {
     grid-area: product_details;
     display: grid;
-    grid-template-columns: 50% 50%;
+    grid-template-columns: 60% 40%;
     grid-auto-rows: 100%;
     grid-template-areas: 'images details';
 }
 
-.images {
+.imageContent {
     grid-area: images;
     position: relative;
-    border: 1px solid green;
-}
-.mainImage {
-    object-fit: contain;
-    object-position: center;
-    width: 100%;
-    height: 100%;
-}
-.imagesSliderBtn {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 2%;
-    top: 5%;
-    left: 10%;
-    width: 10%;
-    height: 80%;
-    border: 1px solid green;
-}
-.sliderImage {
-    object-fit: contain;
-    object-position: center;
-    transition: .1s;
-    border: 1px solid gray;
-}
-.sliderImage:hover {
-    cursor: pointer;
-    transform: scale(1.1);
-    transition: .1s;
 }
 
 .details {
