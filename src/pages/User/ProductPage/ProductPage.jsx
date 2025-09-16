@@ -14,12 +14,29 @@ export function ProductPage (){
 
     const [loading, setLoading] = useState(true)
 
+    const img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
+
     return (
         <DefaultPageLayout
             header={<Header/>}
             container={
                 <section className={style.productPage}>
-                    <p>Página do produto</p>
+                    <article className={style.productDetails}>
+                        <div className={style.images}>
+                            <img src={img} alt="" className={style.mainImage} />
+                            <div className={style.imagesSliderBtn}>
+                                <img src={img} alt="" className={style.sliderImage} />
+                                <img src={img} alt="" className={style.sliderImage} />
+                            </div>
+                        </div>
+                        <div className={style.details}>
+                            <h2>Nome do produto</h2>
+                            <div>
+                                <p>R$ Valor</p>
+                                <p>5x de R$ Valor</p>
+                            </div>
+                        </div>
+                    </article>
                 </section>
             }
             footer={<Footer/>}
