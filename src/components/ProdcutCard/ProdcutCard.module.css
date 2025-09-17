@@ -22,6 +22,9 @@
     border: 1px solid lightgray;
     border-radius: 5px;
 }
+.prodcutCard {
+    cursor: pointer;
+}
 
 /* IMAGEM & LABEL */
 .productImage {

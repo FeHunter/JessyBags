@@ -9,6 +9,8 @@ import { DefaultPageLayout } from '../../../components/default_page_layout/Defau
 import { SliderShow } from "../../../components/SliderShow/SliderShow";
 import { ProductPageImages } from "./Images/ProductPageImages";
 import { ProductPageDetails } from "./Details/ProductPageDetails";
+import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
+import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
 
 export function ProductPage (){
 
@@ -31,6 +33,26 @@ export function ProductPage (){
                         <div className={style.detailsContent}>
                             <ProductPageDetails />
                         </div>
+                    </article>
+
+                    <article className={style.about}>
+                        <h2 className={style.subTitle}>Descrição</h2>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime sed iure sint neque eveniet maiores impedit, deserunt itaque doloremque qui necessitatibus fugit a officiis illo consequatur perspiciatis repudiandae non ut!</p>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime sed iure sint neque eveniet maiores impedit, deserunt itaque doloremque qui necessitatibus fugit a officiis illo consequatur perspiciatis repudiandae non ut!</p>
+                    </article>
+
+                    <article className={style.similarProducts}>
+                        <h2 className={style.subTitle}>Você pode gostar</h2>
+                        <div className={style.similarProductsList}>
+                            <ProdcutCard item={{ name: 'Product name goes here', price: 10, }}  />
+                            <ProdcutCard item={{ name: 'Product name goes here', price: 10, }}  />
+                            <ProdcutCard item={{ name: 'Product name goes here', price: 10, }}  />
+                        </div>
+                    </article>
+
+                    <article>
+                        <h2 className={style.subTitle}>Avaliações e Comentários</h2>
+                        <EvaluationComments />
                     </article>
                 </section>
             }
