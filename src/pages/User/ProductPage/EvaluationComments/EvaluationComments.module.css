@@ -1,0 +1,36 @@
+.container {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'evaluations comments';
+}
+
+.evaluation, .comments {
+    display: flex;
+    flex-direction: column;
+    /* border: 1px solid gray; */
+}
+
+.evaluation {
+    grid-area: evaluations;
+    padding: 1%;
+}
+.starsContent {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5%;
+    padding: 1%;
+}
+.starsContent i {
+    color: gold;
+}
+.evaluationText {
+    color: gray;
+    width: 100%;
+    text-align: left;
+}
+
+.comments {
+    grid-area: comments;
+}

@@ -47,6 +47,11 @@
     font-size: 1.3em;
 }
 
+/* COMMENTS */
+.evaluationComments {
+    grid-area: product_comment;
+}
+
 @media screen and (min-width: 900px) {
     .productPage {
         grid-template-rows: 30% auto 30% auto;

@@ -50,7 +50,7 @@ export function ProductPage (){
                         </div>
                     </article>
 
-                    <article>
+                    <article className={style.evaluationComments}>
                         <h2 className={style.subTitle}>Avaliações e Comentários</h2>
                         <EvaluationComments />
                     </article>
