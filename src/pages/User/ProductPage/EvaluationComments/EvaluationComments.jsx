@@ -1,4 +1,5 @@
 import style from './EvaluationComments.module.css'
+import { ProductCommentCard } from './ProductCommentCard'
 
 export function EvaluationComments (){
     return (
@@ -14,7 +15,8 @@ export function EvaluationComments (){
                 <p className={style.evaluationText}>5 mil Avaliações</p>
             </div>
             <div className={style.comments}>
-                Comentários
+                <ProductCommentCard />
+                <ProductCommentCard />
             </div>
         </div>
     )

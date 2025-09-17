@@ -1,0 +1,45 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1%;
+    box-shadow: 1px 1px 2px whitesmoke;
+}
+
+.informations{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+.auxUserImg {
+    display: block;
+    font-size: 1.5em;
+}
+.date {
+    color: gray;
+    text-align: right;
+}
+.userContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 80%;
+}
+.starsContent {
+    display: flex;
+}
+.starsContent i {
+    color: gold;
+}
+.userName {
+    width: 100% !important;
+}
+
+
+.images {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}

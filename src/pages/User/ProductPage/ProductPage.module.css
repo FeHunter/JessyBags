@@ -54,7 +54,7 @@
 
 @media screen and (min-width: 900px) {
     .productPage {
-        grid-template-rows: 30% auto 30% auto;
+        grid-template-rows: 30% auto auto auto;
         gap: 0;
     }
     .similarProducts {
