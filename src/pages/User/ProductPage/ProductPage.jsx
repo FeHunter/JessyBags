@@ -19,6 +19,9 @@ export function ProductPage (){
 
     const [loading, setLoading] = useState(true)
 
+    // check if the product was evaluation
+    const [isEvaluation, setIsEvaluation] = useState(true)
+
     const img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     return (
@@ -50,10 +53,12 @@ export function ProductPage (){
                         </div>
                     </article>
 
-                    <article className={style.evaluationComments}>
-                        <h2 className={style.subTitle}>Avaliações e Comentários</h2>
-                        <EvaluationComments />
-                    </article>
+                    {isEvaluation &&
+                        <article className={style.evaluationComments}>
+                            <h2 className={style.subTitle}>Avaliações e Comentários</h2>
+                            <EvaluationComments />
+                        </article>
+                    }
                 </section>
             }
             footer={<Footer/>}
