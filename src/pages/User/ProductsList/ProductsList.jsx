@@ -7,6 +7,7 @@ import { ButtonListChange } from "../../../components/Buttons/Buttons";
 import { loadProducts } from "../../../assets/Firebase";
 import { Loading } from "../../../assets/Loading";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
+import { ProductList } from "../../../components/ProductList/ProductList";
 
 export function ProductsList() {
     // Local list navigation
@@ -99,18 +100,7 @@ export function ProductsList() {
                     </div>
                     {/* Product List */}
                     <div className={style.listContent}>
-                        {
-                            products.length > 0 ?
-                                products.map((item, index) => (
-                                    <ProdcutCard
-                                        key={`Product_Card_${index}`}
-                                        item={item}
-                                        addToCartFunc={() => addItemToCart(item)}
-                                    />
-                                ))
-                                :
-                                <Loading/>
-                        }
+                        <ProductList list={products} />
                     </div>
                     {/* List Control */}
                     <div className={style.listNavegation}>

@@ -1,0 +1,116 @@
+:root {
+    --transition-time: .3s;
+}
+
+.prodcutCard {
+    position: relative;
+    display: grid;
+    grid-template-columns: 30% 70%;
+    grid-template-rows: 60% 40%;
+    grid-template-areas: 'img info' 'img info';
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 150px;
+    padding: .5%;
+    box-shadow: 0px 0px 5px var(--header-color);
+    transition-delay: 1s;
+    transition: var(--transition-time);
+    border: 1px solid lightgray;
+    border-radius: 5px;
+}
+.prodcutCard {
+    cursor: pointer;
+}
+
+/* IMAGEM & LABEL */
+.productImage {
+    grid-area: img;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+.productImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+    padding: 2% 4%;
+    font-size: 0.9em;
+    color: white;
+    border-radius: 10px;
+    background-color: black;
+}
+
+
+/* INFORMAÇÕES DO PRODUTO */
+.prodcutInfos {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+.productName {
+    text-align: left;
+    font-size: 1.1em;
+    color: black;
+}
+.productPrice {
+    text-align: left;
+    font-weight: 450;
+}
+.colors {
+    position: absolute;
+    top: -5%;
+    right: .1%;
+    width: 20%;
+    padding: 1%;
+    color: var(--text-color);
+    text-align: center;
+    border-radius: 15px;
+    background-color: rgba(0, 0, 0, .1);
+}
+
+/* Animaitons */
+@keyframes cardIdle {
+    0% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.03;
+        /* rotate: 5deg; */
+    }
+    100% {
+        scale: 1;
+    }
+}
+
+@media screen and (min-width: 900px) {
+    .prodcutCard {
+        width: 90%;
+        height: 250px;
+    }
+    .productName {
+        font-size: 1.2em;
+    }
+    .actions i {
+        font-size: 2em;
+    }
+    .colors {
+        top: -13%;
+        right: .1%;
+        width: 10%;
+        padding: .5%;
+    }
+}

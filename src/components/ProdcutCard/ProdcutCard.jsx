@@ -1,8 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import style from "./ProdcutCard.module.css";
-import { useEffect, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
-import PagesRoutes from "../../assets/PagesRoutes";
 import { ConverterParaReal } from "../../utils/utils";
 import { PaymentOptions } from "../default/payment_options/PaymentOptions";
 

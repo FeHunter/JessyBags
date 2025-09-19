@@ -1,5 +1,5 @@
 .productsList {
-    padding: 8% 0 0 0;
+    padding: 0;
     width: 100%;
 }
 .headerContent {
@@ -22,7 +22,6 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    flex-wrap: wrap;
 }
 
 .listNavegation {
@@ -41,6 +40,9 @@
 @media screen and (min-width: 900px) {
     .productsList {
         padding-top: 2%;
+    }
+    .headerContent {
+        padding: 0;
     }
     .listContent {
         justify-content: space-evenly;
