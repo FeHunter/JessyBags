@@ -73,7 +73,7 @@
 .colors {
     position: absolute;
     top: -5%;
-    right: .1%;
+    left: .1%;
     width: 20%;
     padding: 1%;
     color: var(--text-color);
@@ -109,7 +109,7 @@
     }
     .colors {
         top: -13%;
-        right: .1%;
+        left: .1%;
         width: 10%;
         padding: .5%;
     }

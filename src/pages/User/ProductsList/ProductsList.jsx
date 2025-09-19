@@ -86,17 +86,27 @@ export function ProductsList() {
         <DefaultPageLayout
             header={<Header />}
             container={
-                <section className={style.productsList}>
+                <section className={style.container}>
                     {/* Header - Filter params */}
                     <div className={style.headerContent}>
-                        <h2>Produtos</h2>
+                        <h2 className={style.pageTitle}>Explorar Produtos</h2>
                         <select className={style.selectionButton} value={filter} onChange={(e) => setFilter(e.target.value)}>
-                            <option value="default">Pardão</option>
+                            <option value="default">Padrão</option>
                             <option value="popularity">Popularidade</option>
                             <option value="lastpost">Ultimas</option>
                             <option value="lowprice">Menor Preço</option>
                             <option value="highprice">Maior Preço</option>
                         </select>
+                    </div>
+                    <div className={style.sideFilters}>
+                        <div className={style.sideFilterCheckField}>
+                            <label htmlFor="sales">Promoções</label>
+                            <input type="checkbox" name="sales" id="sales" />
+                        </div>
+                        <div className={style.sideFilterCheckField}>
+                            <label htmlFor="freeshipping">Frete Grátis</label>
+                            <input type="checkbox" name="freeshipping" id="freeshipping" />
+                        </div>
                     </div>
                     {/* Product List */}
                     <div className={style.listContent}>

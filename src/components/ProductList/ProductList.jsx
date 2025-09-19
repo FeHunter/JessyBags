@@ -27,7 +27,7 @@ export function ProductList ({list}){
                         />
                         :
                         <ProdcutCardList
-                            key={`Product_Card_${i}`}
+                            key={`Product_Card_list_${i}`}
                             item={item}
                             addToCartFunc={() => addItemToCart(item)}
                         />
