@@ -89,14 +89,14 @@
     position: absolute;
     display: flex;
     justify-content: space-around;
-    gap: 10%;
-    width: 20%;
-    right: 2%;
-    bottom: 2%;
+    gap: 5%;
+    width: 40%;
+    left: 2%;
+    top: 2%;
     /* border: 1px solid rebeccapurple; */
 }
 .button i {
-    font-size: 1.3em;
+    font-size: 1em;
     color: gray;
 }
 
@@ -132,5 +132,19 @@
     }
     .actions i {
         font-size: 2em;
+    }
+    .buttons {
+        position: absolute;
+        display: flex;
+        justify-content: space-around;
+        gap: 10%;
+        width: 20%;
+        right: 2%;
+        bottom: 2%;
+        left: auto;
+        top: auto
+    }
+    .button i {
+        font-size: 1.3em;
     }
 }
