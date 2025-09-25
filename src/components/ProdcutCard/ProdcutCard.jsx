@@ -15,6 +15,14 @@ export function ProdcutCard({ item }) {
     }
   }
 
+  const FavoriteItem = () => {
+
+  }
+
+  const AddToCart = () => {
+
+  }
+
   return (
     <div className={style.prodcutCard}>
       <ToastContainer/>
@@ -30,6 +38,10 @@ export function ProdcutCard({ item }) {
         <p className={style.colors}>2 cores</p>
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
         <PaymentOptions price={item.price} />
+        <div className={style.buttons}>
+          <span className={style.button} onClick={FavoriteItem}> <i class="fa-regular fa-heart"></i> </span>
+          <span className={style.button} onClick={AddToCart}> <i class="fa-solid fa-cart-plus"></i> </span>
+        </div>
       </div>
     </div>
   );

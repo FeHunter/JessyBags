@@ -85,6 +85,21 @@
     background-color: rgba(0, 0, 0, .1);
 }
 
+.buttons {
+    position: absolute;
+    display: flex;
+    justify-content: space-around;
+    gap: 10%;
+    width: 20%;
+    right: 2%;
+    bottom: 2%;
+    /* border: 1px solid rebeccapurple; */
+}
+.button i {
+    font-size: 1.3em;
+    color: gray;
+}
+
 /* Animaitons */
 @keyframes cardIdle {
     0% {

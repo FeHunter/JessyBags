@@ -82,6 +82,22 @@
     background-color: rgba(0, 0, 0, .1);
 }
 
+.buttons {
+    position: absolute;
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: flex-end;
+    gap: 10%;
+    width: 20%;
+    right: 1%;
+    bottom: 5%;
+    /* border: 1px solid red; */
+}
+.button i {
+    font-size: 1.5em;
+    color: gray;
+}
+
 /* Animaitons */
 @keyframes cardIdle {
     0% {
