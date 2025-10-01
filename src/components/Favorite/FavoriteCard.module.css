@@ -1,21 +1,20 @@
 .cardContainer {
     display: grid;
-    grid-template-columns: 40% 40% 20%;
-    grid-template-rows: 30% 60% 10%;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
     grid-template-areas:
-        'image image image'
-        'text text text'
-        'buttons buttons buttons'
+        'image'
+        'text'
+        'cartButton'
     ;
-    width: 100%;
-    /* height: 300px; */
-    border-radius: 20px;
-    /* background-color: var(--header-color); */
-    box-shadow: 1px 1px 5px var(--i-color);
-    margin: 2% 0;
+    gap: 10px;
+    width: 48%;
+    padding: 1%;
+    border-radius: 10px;
+    border: 1px solid var(--button-border);
 }
 
-.imageContent, .textContent, .buttonsContent {
+.imageContent, .textContent {
     display: flex;
     width: 100%;
     height: 100%;
@@ -23,17 +22,12 @@
 
 .imageContent {
     grid-area: image;
-}
-.imageContent img {
     width: 100%;
-    height: 100%;
+    height: 200px;
     margin: auto;
     object-fit: cover;
     object-position: center;
-    border-top-left-radius: 20px;
-    border-bottom-left-radius: 20px;
-    border-top-right-radius: 20px;
-    border-top-left-radius: 20px;
+    border-radius: 10px;
 }
 
 .textContent {
@@ -70,32 +64,27 @@
     color: var(--text-color);
 }
 
-.buttonsContent {
-    grid-area: buttons;
-    justify-content: center;
-    align-items: center;
+.addCartBtn {
+    grid-area: cartButton;
+    padding: 1.5%;
+    font-weight: bold;
+    background-color: var(--button-border);
+    color: var(--button-text-color);
+    border: none;
+    border-radius: 10px;
 }
-.removeBtn {
-    display: block;
-    font-size: 1.5em;
-    transition: .5s;
-}
-.removeBtn:hover {
+.addCartBtn:hover {
     cursor: pointer;
-    font-size: 1.7em;
-    transition: .5s;
 }
-
 
 @media screen and (min-width: 900px) {
     .cardContainer {
-        grid-template-columns: 20% 70% 10%;
-        grid-template-rows: 100%;
-        grid-template-areas: 'image text buttons';
-        height: 150px;
+        width: 400px;
+        height: 400px;
+        padding: .3%;
     }
-    .imageContent img {
-        border-top-left-radius: 20px;
-        border-bottom-left-radius: 20px;
+    .imageContent {
+        height: 300px;
     }
+   
 }

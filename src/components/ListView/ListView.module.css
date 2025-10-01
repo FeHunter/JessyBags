@@ -1,0 +1,66 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.headerContainer {
+    display: flex;
+    justify-content: space-between;
+    padding: .5%;
+    border-bottom: 1px solid gray;
+}
+
+.searchArea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.inputField {
+    padding: 1% 2%;
+    width: 100%;
+    background-color: lightgray;
+    border-radius: 10px;
+    border: none;
+}
+.searchIconOnBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4em;
+}
+
+.selectType {
+    width: 50%;
+    padding: .5%;
+    border-radius: 5px;
+}
+.selectOption {
+    padding: 1%;
+}
+.selectType:hover, .selectOption:hover {
+    cursor: pointer;
+}
+
+.list, .grade {
+    grid-area: list;
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 1%;
+}
+.grade {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.list {
+    flex-direction: column;
+    align-items: center;
+}
+
+@media screen and (min-width: 900px) {
+    .grade {
+        /* justify-content: space-around; */
+    }
+}

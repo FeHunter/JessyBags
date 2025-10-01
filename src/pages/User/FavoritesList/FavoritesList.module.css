@@ -1,9 +1,13 @@
 .container {
     display: flex;
     flex-direction: column;
+    width: 100%;
 }
 
 .productsList {
-    width: 80%;
-    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
 }
