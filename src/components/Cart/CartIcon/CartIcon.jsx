@@ -125,7 +125,7 @@ export function CartIcon (){
     return (
         <div className={style.cartContent}>
             <div className={style.qtdContent}>{cartitens}</div>
-            <div className={style.iconCart} onClick={()=>{setOpenTab(true)}}>{ <i class="fa-solid fa-cart-shopping"></i> }</div>
+            <div className={style.iconCart} onClick={()=>{setOpenTab(true)}}>{ <i class="fa-solid fa-bag-shopping"></i> }</div>
             <VerticalTab
                 title={"Carrinho"}
                 controllerTab={openTab}

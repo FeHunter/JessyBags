@@ -13,11 +13,11 @@ export function Header() {
 
     const [menuTab, setMenuTab] = useState(false)
     const [searchBoxS, setSearchBoxS] = useState(false)
+    const [searchBoxSMobile, setSearchBoxSMobile] = useState(false)
 
     const navegationsButton = () => {
         return (
             <div>
-                <LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage>
                 <LinkToPage to={PagesRoutes.Favorites}>Favoritos</LinkToPage>
                 <LinkToPage to={PagesRoutes.ProductsList}>Explorar Óculos</LinkToPage>
                 <LinkToPage to={PagesRoutes.ProductsList}>Acompanhar Pedido</LinkToPage>
@@ -41,13 +41,18 @@ export function Header() {
             onMouseLeave={() => setSearchBoxS(false)} // turn of floating suggestion container
         >
             <div className={style.searchContainer}>
-                <input
+                {searchBoxSMobile && <input // Mobile
+                    className={style.inputFieldMobile}
+                    type="text" name="searchBar" id="searchBar"
+                    placeholder="O que você está buscando hoje?"
+                />}
+                <input // Desktop
                     className={style.inputField}
                     type="text" name="searchBar" id="searchBar"
                     placeholder="O que você está buscando hoje?"
                     onMouseEnter={() => setSearchBoxS(true)}
                 />
-                <i className="fa-solid fa-magnifying-glass"></i>
+                <span onClick={()=>{ setSearchBoxSMobile(!searchBoxSMobile) }}> <i className="fa-solid fa-magnifying-glass"></i> </span>
 
                 {searchBoxS && (
                     <div className={style.searchFloatBox} onMouseLeave={() => setSearchBoxS(false)} >
@@ -62,11 +67,19 @@ export function Header() {
             </div>
 
             <div className={style.titleContainer}>
-                <PageTitle />
+                <span className={style.title} onClick={()=>{ <LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage> }}>
+                    <PageTitle />
+                </span>
             </div>
 
-            <div className={style.buttonsContainer}>
+            <div className={style.buttonsContainerDesktop}>
                 <span className={style.btn} > <i class="fa-solid fa-user"></i> Minha conta</span>
+                <span className={style.btn} > <i class="fa-regular fa-heart"></i> </span>
+                {/* <CartIcon /> */}
+                <span className={style.btn} > <i class="fa-solid fa-bag-shopping"></i> </span>
+            </div>
+            <div className={style.buttonsContainerMobile}>
+                <span className={style.btn} > <i class="fa-solid fa-user"></i></span>
                 <span className={style.btn} > <i class="fa-regular fa-heart"></i> </span>
                 <span className={style.btn} > <i class="fa-solid fa-bag-shopping"></i> </span>
             </div>
