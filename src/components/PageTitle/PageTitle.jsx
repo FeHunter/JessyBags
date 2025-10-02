@@ -1,5 +1,5 @@
 import style from './PageTitle.module.css';
 
 export function PageTitle (){
-    return <h1 className={style.titlePage}>Loja Virtual</h1>
+    return <h1 className={style.titlePage}>Encante'is</h1>
 }

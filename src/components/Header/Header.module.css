@@ -1,36 +1,75 @@
 .header {
-    z-index: 1;
+    display: grid;
+    grid-template-columns: 30% 30% 30%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'search title buttons';
     width: 100dvw;
     height: 50px;
-    background-color: rgba(255, 255, 255, .8);
+    background-color: var(--header-color);
     box-shadow: 2px 2px 5px rgba(0, 0, 0, .2);
     backdrop-filter: blur(2px);
 }
 
-.mobile {
-    display: grid;
-    grid-template-columns: 10% 70% 20%;
-    grid-template-rows: 100%;
-    grid-template-areas: 'menu logo buttons';
-}
-
-.mobileLogo, .mobileMenuBtn, .mobileButtons {
+.buttonsContainer, .titleContainer, .searchContainer {
+    position: relative;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
 }
 
-.mobileLogo {
-    grid-area: logo;
+.searchContainer {
+    grid-area: search;
 }
-.mobileMenuBtn {
-    grid-area: menu;
+.inputField {
+    width: 300px;
+    height: 50%;
+    padding: .5%;
+    border: none;
+    outline: none;
+    transition: .5s;
 }
-.mobileButtons {
-    justify-content: space-around;
+.inputField:hover {
+    width: 400px;
+}
+.searchFloatBox {
+    position: absolute;
+    top: 80%;
+    width: 400px;
+    height: 500px;
+    background-color: var(--background-color);
+    box-shadow: 1px 1px 2px var(--box-shadow-color);
+    border-radius: 5px;
+}
+.suggestionList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 2%;
+    transition: .5s;
+}
+.suggestionList li {
+    margin-left: 5%;
+}
+
+.titleContainer {
+    grid-area: title;
+}
+
+.buttonsContainer {
     grid-area: buttons;
+    gap: 10px;
 }
-
+.btn {
+    padding: 1%;
+    border-bottom: 1px solid transparent;
+    transition: .3s;
+}
+.btn:hover {
+    cursor: pointer;
+    border-bottom: 1px solid var(--button-color);
+}
 
 @media screen and (min-width: 900px) {
     .header {
@@ -39,11 +78,27 @@
         justify-content: space-between;
         padding: 0px;
         width: 100dvw;
-        height: 50px;
-        z-index: 1;
+        height: 80px;
     }
-    .mobile {
-        width: 100%;
-        height: 100%;
+    
+    .inputField {
+        width: 300px;
+        height: 50%;
+        padding: .5%;
+        border: none;
+        outline: none;
+        transition: .5s;
+    }
+    .inputField:hover {
+        width: 400px;
+    }
+    .searchFloatBox {
+        position: absolute;
+        top: 80%;
+        width: 400px;
+        height: 500px;
+        background-color: var(--background-color);
+        box-shadow: 1px 1px 2px var(--box-shadow-color);
+        border-radius: 5px;
     }
 }
