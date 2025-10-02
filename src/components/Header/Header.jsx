@@ -7,8 +7,12 @@ import { CartIcon } from "../Cart/CartIcon/CartIcon"
 import { SearchBar } from "../SearchBar/SearchBar"
 import { VerticalTab } from "../Tabs/VerticalTab/VerticalTab"
 import { PageTitle } from "../PageTitle/PageTitle"
+import { useNavigate } from "react-router-dom"
 
 export function Header() {
+
+    const navigate = useNavigate()
+
     const storedToken = localStorage.getItem("token")
 
     const [menuTab, setMenuTab] = useState(false)
@@ -67,16 +71,16 @@ export function Header() {
             </div>
 
             <div className={style.titleContainer}>
-                <span className={style.title} onClick={()=>{ <LinkToPage to={PagesRoutes.HomePage}>Início</LinkToPage> }}>
+                <span className={style.title} onClick={()=>{ navigate(PagesRoutes.HomePage) }}>
                     <PageTitle />
                 </span>
             </div>
 
             <div className={style.buttonsContainerDesktop}>
-                <span className={style.btn} > <i class="fa-solid fa-user"></i> Minha conta</span>
-                <span className={style.btn} > <i class="fa-regular fa-heart"></i> </span>
+                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.LoginPage) }} > <i class="fa-solid fa-user"></i> Minha conta</span>
+                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Favorites) }} > <i class="fa-regular fa-heart"></i> </span>
                 {/* <CartIcon /> */}
-                <span className={style.btn} > <i class="fa-solid fa-bag-shopping"></i> </span>
+                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
             </div>
             <div className={style.buttonsContainerMobile}>
                 <span className={style.btn} > <i class="fa-solid fa-user"></i></span>
