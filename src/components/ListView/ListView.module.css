@@ -15,25 +15,41 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 70%;
 }
 .inputField {
-    padding: 1% 2%;
-    width: 100%;
-    background-color: lightgray;
-    border-radius: 10px;
+    padding: 1%;
+    margin: 0 1%;
+    width: 90%;
+    background-color: var(--background-color);
+    border-radius: 5px;
     border: none;
+    outline: none;
+    border: 1px solid transparent;
+}
+.inputField:focus {
+    border: 1px solid var(--border-color);
 }
 .searchIconOnBox {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.4em;
+    font-size: 1em;
 }
 
+.selectContainer {
+    width: 30%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 .selectType {
-    width: 50%;
+    width: 90%;
     padding: .5%;
-    border-radius: 5px;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    outline: none;
+    color: var(--text-color);
 }
 .selectOption {
     padding: 1%;
@@ -60,7 +76,27 @@
 }
 
 @media screen and (min-width: 900px) {
-    .grade {
-        /* justify-content: space-around; */
+    .searchArea {
+        width: 40%;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+    .selectContainer {
+        width: 60%;
+        justify-content: space-evenly;
+    }
+
+    .inputField {
+        padding: 10px;
+        width: 200px;
+        transition: .5s;
+    }
+    .inputField:focus {
+        border: none;
+    }
+    .inputField:hover {
+        width: 500px;
+        margin-left: 3%;
+        transition: .5s;
     }
 }
