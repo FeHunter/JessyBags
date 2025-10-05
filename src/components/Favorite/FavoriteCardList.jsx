@@ -14,7 +14,11 @@ export function FavoriteCardList ({item}){
                 </div>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p> {/* limit caracters */}
             </div>
-            <button className={style.addCartBtn}> <i class="fa-solid fa-bag-shopping"></i> </button>
+            <div className={style.buttons}>
+                <button className={style.addCartBtn}> <i class="fa-solid fa-bag-shopping"></i> </button>
+                <button className={style.removeBtn}> <i class="fa-solid fa-trash-can"></i> </button>
+            </div>
+            
         </div>
     )
 }
