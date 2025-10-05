@@ -10,10 +10,13 @@ export function FavoriteCard ({item}){
             <div className={style.textContent}>
                 <div className={style.textContentHeader}>
                     <p>Nome do produto</p>
-                    <p>R$10,39</p>
+                    <p>R$ 10,39</p>
                 </div>
             </div>
-            <button className={style.addCartBtn}>Adicionar ao Carrinho</button>
+            <div className={style.buttons}>
+                <button className={style.addCartBtn}> <i class="fa-solid fa-bag-shopping"></i> Adicionar </button>
+                <button className={style.removeBtn}> <i class="fa-solid fa-trash-can"></i> </button>
+            </div>
         </div>
     )
 }

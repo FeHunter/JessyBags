@@ -5,13 +5,14 @@
     grid-template-areas:
         'image'
         'text'
-        'cartButton'
+        'buttons'
     ;
     gap: 10px;
     width: 48%;
     padding: 1%;
-    border-radius: 10px;
-    border: 1px solid var(--button-border);
+    background-color: var(--background-color);
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
 }
 
 .imageContent, .textContent {
@@ -51,30 +52,48 @@
 .textContentHeader p:last-child {
     text-align: right;
 }
-.seeMoreBtn {
-    background-color: transparent;
-    border: none;
-    text-align: left;
-    color: var(--i-color);
-    padding: .5%;
-    margin: auto;
-}
-.seeMoreBtn:hover {
-    cursor: pointer;
-    color: var(--text-color);
-}
 
-.addCartBtn {
-    grid-area: cartButton;
-    padding: 1.5%;
-    font-weight: bold;
-    background-color: var(--button-border);
-    color: var(--button-text-color);
+.buttons {
+    grid-area: buttons;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 10%;
+}
+.addCartBtn, .removeBtn {
     border: none;
-    border-radius: 10px;
+    outline: none;
+}
+.addCartBtn {
+    display: flex;
+    justify-content: flex-start;
+    gap: 5px;
+    width: 70%;
+    padding: 2%;
+    /* background-color: var(--button-color); */
+    background-color: var(--background-color);
+    color: var(--button-text-color);
+    border-bottom: 1px solid transparent;
+    transition: .3s;
 }
 .addCartBtn:hover {
     cursor: pointer;
+    background-color: var(--background-color);
+    color: var(--button-text-color);
+    border-bottom: 1px solid var(--button-color);
+    transition: .1s;
+}
+.removeBtn {
+    width: 30%;
+    height: 100%;
+    background-color: transparent;
+    border-bottom: 0px solid transparent;
+    transition: .3s;
+}
+.removeBtn:hover {
+    cursor: pointer;
+    border-bottom: 1px solid var(--button-color);
+    transition: .1s;
 }
 
 @media screen and (min-width: 900px) {
@@ -85,6 +104,13 @@
     }
     .imageContent {
         height: 300px;
+    }
+    .addCartBtn {
+        width: 80%;
+        gap: 20px;
+    }
+    .removeBtn {
+        width: 20%;
     }
    
 }

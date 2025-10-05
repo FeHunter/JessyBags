@@ -83,9 +83,9 @@ export function Header() {
                 <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
             </div>
             <div className={style.buttonsContainerMobile}>
-                <span className={style.btn} > <i class="fa-solid fa-user"></i></span>
-                <span className={style.btn} > <i class="fa-regular fa-heart"></i> </span>
-                <span className={style.btn} > <i class="fa-solid fa-bag-shopping"></i> </span>
+                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.LoginPage) }} > <i class="fa-solid fa-user"></i></span>
+                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Favorites) }} > <i class="fa-regular fa-heart"></i> </span>
+                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
             </div>
         </header>
     )
