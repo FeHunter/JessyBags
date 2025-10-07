@@ -72,14 +72,15 @@
     padding: 2%;
     /* background-color: var(--button-color); */
     background-color: var(--background-color);
-    color: var(--button-text-color);
+    color: var(--text-color);
+    /* color: var(--button-text-color); */
     border-bottom: 1px solid transparent;
     transition: .3s;
 }
 .addCartBtn:hover {
     cursor: pointer;
     background-color: var(--background-color);
-    color: var(--button-text-color);
+    /* color: var(--button-text-color); */
     border-bottom: 1px solid var(--button-color);
     transition: .1s;
 }

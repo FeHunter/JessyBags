@@ -58,7 +58,7 @@ export function Header() {
                 />
                 <span onClick={()=>{ setSearchBoxSMobile(!searchBoxSMobile) }}> <i className="fa-solid fa-magnifying-glass"></i> </span>
 
-                {searchBoxS && (
+                {/* {searchBoxS && (
                     <div className={style.searchFloatBox} onMouseLeave={() => setSearchBoxS(false)} >
                         <p>Sugestões</p>
                         <nav className={style.suggestionList}>
@@ -67,7 +67,7 @@ export function Header() {
                             <li> <a href="">Colares</a> </li>
                         </nav>
                     </div>
-                )}
+                )} */}
             </div>
 
             <div className={style.titleContainer}>
