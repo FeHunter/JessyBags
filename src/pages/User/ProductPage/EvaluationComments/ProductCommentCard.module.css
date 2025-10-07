@@ -3,7 +3,7 @@
     flex-direction: column;
     justify-content: center;
     padding: 1%;
-    box-shadow: 1px 1px 2px whitesmoke;
+    box-shadow: .5px .5px .1px var(--box-shadow-color);
 }
 
 .informations{
@@ -18,23 +18,22 @@
     font-size: 1.5em;
 }
 .date {
-    color: gray;
     text-align: right;
 }
 .userContainer {
     display: flex;
     align-items: center;
     gap: 10px;
-    width: 80%;
+    width: 100%;
 }
 .starsContent {
     display: flex;
 }
 .starsContent i {
-    color: gold;
+    color: var(--text-color);
 }
 .userName {
-    width: 100% !important;
+    /* font-style: italic; */
 }
 
 
@@ -43,9 +42,21 @@
     justify-content: space-around;
     align-items: center;
 }
+.image {
+    object-fit: contain;
+    object-position: center;
+    width: 48%;
+    height: 60%;
+}
 
 @media screen and (min-width: 900px) {
     .userContainer {
         width: 40%;
+    }
+    .image {
+        object-fit: contain;
+        object-position: center;
+        width: 300px;
+        height: 200px;
     }
 }

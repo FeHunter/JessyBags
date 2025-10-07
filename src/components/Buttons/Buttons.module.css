@@ -101,7 +101,7 @@
 }
 .buttonListChange:hover {
     cursor: pointer;
-    background-color: var(--button-border);
+    background-color: var(--button-color);
     transition: .2s;
     color: white;
 }
