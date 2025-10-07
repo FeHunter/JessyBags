@@ -13,10 +13,11 @@
 /* BUTTON LIKE A TEXT */
 .buttonText {
     background-color: transparent;
-    border: none;
-    padding: 1%;
+    padding: 1% 2%;
     margin: 1%;
     color: var(--text-color);
+    border: 1px solid var(--button-border);
+    border-radius: 5px;
 }
 .buttonText:hover {
     cursor: pointer;
@@ -66,13 +67,15 @@
     margin: auto;
     border: none;
     border-radius: 10px;
-    color: black;
+    color: white;
     font-weight: bold;
-    background-color: yellowgreen;
+    background-color: var(--button-color);
 }
 .buttonToConfirm:hover {
-    color: white;
     cursor: pointer;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    border: 1px solid var(--button-border);
 }
 .buttonToConfirm:active {
     background-color: white;

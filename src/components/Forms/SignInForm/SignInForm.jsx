@@ -61,7 +61,7 @@ export function SignInForm (){
         >
             <Form className={style.formContent}>
                 <ToastContainer/>
-                <div style={{width: '100%'}} onClick={()=>{setloading(false)}}>
+                <div style={{width: '100%', marginBottom: '20px'}} onClick={()=>{setloading(false)}}>
                     <div className={style.itemForm}>
                         <label htmlFor="email">E-mail*</label>
                         <Field id="email" type="text" name="email" placeholder="..." className={style.fieldInput} />
