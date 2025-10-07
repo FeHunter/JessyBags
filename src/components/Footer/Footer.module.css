@@ -1,27 +1,51 @@
 .footerContent {
     position: relative;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: 90% 10%;
+    grid-template-areas: 'cards' 'info';
+    padding: 1%;
+    background-color: var(--background-color);
+}
+
+.cardsContainer {
+    grid-area: cards;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 50px;
+}
+.card {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    /* border: 1px solid red; */
     width: 100%;
-    height: 100%;
+}
+.cardList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    width: 80%;
+}
+.cardListItem {
     padding: 1%;
-    background-color: whitesmoke;
+    width: 100%;
+    /* border: 1px solid blue; */
 }
 
-.socialBtns {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    gap: 5%;
-    width: 50%;
-}
 .socialBtn {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: .3% .5%;
+    border: 1px solid red;
 }
 .socialBtn i {
     font-size: 1.3em;
@@ -34,6 +58,7 @@
 }
 
 .bottomLine {
+    grid-row: info;
     display: flex;
     justify-content: center;
     align-items: center;

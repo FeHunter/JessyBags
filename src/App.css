@@ -55,14 +55,8 @@ html, body, section {
 
 i {
   color: var(--i-color);
-  /* font-size: 1.2em !important; */
 }
 
-/*
-p {
-  width: auto !important;  somewhere is 100%, find to fix
-}
-*/
 
 /* SCROLL BAR */
 ::-webkit-scrollbar {

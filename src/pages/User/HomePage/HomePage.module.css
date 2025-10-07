@@ -117,12 +117,12 @@
         width: 50%;
         padding: 2% 1%;
         font-size: 1.2em;
+        border: 1px solid transparent;
         transition: .5s;
     }
     .bannerButton:hover {
         cursor: pointer;
-        border-radius: 10px;
-        background-color: rgba(0, 0, 0, .5);
+        border: 1px solid var(--button-border);
     }
     .highlightsContent h2 {
         font-size: 1.5em;
