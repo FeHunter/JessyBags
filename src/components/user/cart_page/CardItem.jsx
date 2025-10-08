@@ -9,7 +9,7 @@ export function CardItem ({item, getItem, itemRemove}){
 
     const getAmt = (amt) => {
         setTotal(amt * parseFloat(item?.price))
-        getItem({...item, amount: amt})
+        // getItem({...item, amount: amt})
     }
 
     const removeItem = () =>{

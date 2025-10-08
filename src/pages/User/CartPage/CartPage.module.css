@@ -1,14 +1,14 @@
-.sectionContentCart, .sectionContentPaymentForm, .sectionContentAdressForm, .sectionContentOrderResume {
+.sectionContentCart, .paymentOption, .orderResume {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 10% 0;
+    margin: 2% 0;
     width: 100%;
 }
 
 .contentTitle {
     font-weight: bold;
-    width: 90%;
+    width: 100%;
 }
 
 .CartPage {
@@ -22,15 +22,30 @@
     width: 100%;
     display: flex;
     flex-direction: column;
+    gap: 10px;
 }
 
-.OrderResumeTable {
-    width: 80%;
-    margin: 4% 0;
+.orderResumeTable {
+    width: 100%;
+    margin: 5% 0;
 }
 
-.pickUpContent {
-    width: 80%;
+.paymentOption {
+    gap: 20px;
+}
+
+.InputPaymentOption {
+    width: 70%;
+    padding: 1%;
+    color: var(--text-color);
+    font-weight: bold;
+    background-color: var(--background-color);
+    border: 1px solid var(--button-border);
+    border-radius: 5px;
+    outline: none;
+}
+.InputPaymentOption:hover {
+    cursor: pointer;
 }
 
 @media screen and (min-width: 900px) {
@@ -40,38 +55,35 @@
         height: 100%;
         grid-template-columns: 50% 50%;
         grid-template-rows: auto auto auto;
-        grid-template-areas: 'cart cart' 'formPayment formAdress' 'formPayment formResume';
+        grid-template-areas: 'cart cart' 'formResume paymentOption' 'formResume paymentOption';
     }
 
-    .sectionContentCart, .sectionContentPaymentForm, .sectionContentAdressForm, .sectionContentOrderResume {
+    .sectionContentCart, .paymentOption, .orderResume {
         display: flex;
         flex-direction: column;
         align-items: center;
         margin: 2% auto;
-        padding: 2% 0;
+        padding: 1%;
     }
-    .sectionContentPaymentForm, .sectionContentAdressForm, .sectionContentOrderResume {
-        width: 80%;
+    .paymentOption, .orderResume {
+        width: 50%;
     }
 
     .sectionContentCart {
         justify-content: center;
         grid-area: cart;
     }
-    .sectionContentPaymentForm {
-        grid-area: formPayment;
+    .paymentOption {
+        grid-area: paymentOption;
         
     }
-    .sectionContentAdressForm {
-        grid-area: formAdress;
-
-    }
-    .sectionContentOrderResume {
+    .orderResume {
         grid-area: formResume;
     }
 
     .productList {
-        width: 70%;
+        width: 50%;
+        gap: 30px;
     }
     .orderResume {
         display: flex;

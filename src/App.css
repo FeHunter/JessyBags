@@ -31,7 +31,7 @@ Cores
   --button-text-color: #ffffff;      /* Dourado rosado para o texto do botão */
   --text-color: #5B4B3A;             /* Marrom suave e sofisticado para o texto */
   --i-color: #6E4B3A;
-  --box-shadow-color: #a5a1a5;
+  --box-shadow-color: #a5a1a56e;
   --border-color: #a5a1a5;
   --min-width: 900px;
 }
