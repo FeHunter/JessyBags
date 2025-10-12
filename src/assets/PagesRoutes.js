@@ -2,6 +2,7 @@ const PagesRoutes =  {
     // Client Pages
     HomePage: '/',
     LoginPage: '/Login',
+    UserPage: '/MinhaConta',
     AboutMe: '/Sobre',
     ProductPage: '/Produto',
     Cart: '/Carrinho',

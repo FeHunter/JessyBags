@@ -13,6 +13,7 @@ import { AboutMe } from './pages/User/AboutMe/AboutMe'
 import { ContactsPage } from './pages/User/ContactsPage/ContactsPage'
 import { LoginPage } from './pages/User/LoginPage/LoginPage'
 import { FavoritesList } from './pages/User/FavoritesList/FavoritesList'
+import { UserPage } from './pages/User/UserPage/UserPage'
 
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
     <HistoryRouter history={history}>
       <Routes> 
         <Route path={PagesRoutes.HomePage} element={<HomePage />} />
+        <Route path={PagesRoutes.UserPage} element={<UserPage/>} />
         <Route path={"/ProductPage/:id"} element={<ProductPage/>} />
         <Route path={PagesRoutes.Cart} element={<CartPage/>} />
         <Route path={PagesRoutes.Favorites} element={<FavoritesList/>} />

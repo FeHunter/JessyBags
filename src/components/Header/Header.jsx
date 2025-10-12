@@ -1,11 +1,6 @@
 import style from "./Header.module.css"
 import PagesRoutes from "../../assets/PagesRoutes"
-import { Logo } from "../Logo/Logo"
-import { LinkToPage } from "../Link/LinkToPage"
 import { useEffect, useState } from "react"
-import { CartIcon } from "../Cart/CartIcon/CartIcon"
-import { SearchBar } from "../SearchBar/SearchBar"
-import { VerticalTab } from "../Tabs/VerticalTab/VerticalTab"
 import { PageTitle } from "../PageTitle/PageTitle"
 import { useNavigate } from "react-router-dom"
 import { supabase } from "../../services/supabase/supabaseClient"
@@ -24,7 +19,7 @@ export function Header() {
         supabase.auth.onAuthStateChange(async (event, session)=>{
             if (session){
                 const { user } = session
-                if (user) setUser(user); console.log(user)
+                if (user) setUser(user)
             }
         })
     },[])
@@ -77,7 +72,10 @@ export function Header() {
             </div>
 
             <div className={style.buttonsContainerDesktop}>
-                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.LoginPage) }} > <i class="fa-solid fa-user"></i>
+                <span className={style.btn} onClick={()=>{
+                    if (!user) navigate(PagesRoutes.LoginPage)
+                    else navigate(PagesRoutes.UserPage)
+                }} > <i class="fa-solid fa-user"></i>
                     &nbsp;{user && user.user_metadata.displayName || 'Minha conta'}
                 </span>
                 <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Favorites) }} > <i class="fa-regular fa-heart"></i> </span>
