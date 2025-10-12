@@ -8,33 +8,33 @@ import { SearchBar } from "../SearchBar/SearchBar"
 import { VerticalTab } from "../Tabs/VerticalTab/VerticalTab"
 import { PageTitle } from "../PageTitle/PageTitle"
 import { useNavigate } from "react-router-dom"
+import { supabase } from "../../services/supabase/supabaseClient"
 
 export function Header() {
 
     const navigate = useNavigate()
 
-    const storedToken = localStorage.getItem("token")
-
     const [menuTab, setMenuTab] = useState(false)
     const [searchBoxS, setSearchBoxS] = useState(false)
     const [searchBoxSMobile, setSearchBoxSMobile] = useState(false)
 
-    const navegationsButton = () => {
-        return (
-            <div>
-                <LinkToPage to={PagesRoutes.Favorites}>Favoritos</LinkToPage>
-                <LinkToPage to={PagesRoutes.ProductsList}>Explorar Óculos</LinkToPage>
-                <LinkToPage to={PagesRoutes.ProductsList}>Acompanhar Pedido</LinkToPage>
-            </div>
-        )
-    }
+    // user
+    const [user, setUser] = useState(null)
+    useEffect( ()=>{
+        supabase.auth.onAuthStateChange(async (event, session)=>{
+            if (session){
+                const { user } = session
+                if (user) setUser(user); console.log(user)
+            }
+        })
+    },[])
 
+    // menu fixed
     const [isFixed, setIsFixed] = useState(false)
     useEffect(() => {
         const handleScroll = () => {
             setIsFixed(window.scrollY > 100)
         }
-
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
@@ -77,7 +77,9 @@ export function Header() {
             </div>
 
             <div className={style.buttonsContainerDesktop}>
-                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.LoginPage) }} > <i class="fa-solid fa-user"></i> Minha conta</span>
+                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.LoginPage) }} > <i class="fa-solid fa-user"></i>
+                    &nbsp;{user && user.user_metadata.displayName || 'Minha conta'}
+                </span>
                 <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Favorites) }} > <i class="fa-regular fa-heart"></i> </span>
                 {/* <CartIcon /> */}
                 <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span>

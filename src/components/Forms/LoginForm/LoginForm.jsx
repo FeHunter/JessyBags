@@ -1,7 +1,3 @@
-/*
-    Documentação login com Google: https://firebase.google.com/docs/auth/web/google-signin
-*/
-
 import style from './LoginForm.module.css'
 import { useState } from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
@@ -10,46 +6,36 @@ import { useNavigate } from 'react-router-dom';
 import * as yup from 'yup'
 
 // Google Login
-import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword } from "firebase/auth";
 import PagesRoutes from '../../../assets/PagesRoutes';
 import { toast, ToastContainer } from 'react-toastify';
+import { supabase } from '../../../services/supabase/supabaseClient';
 
 export function LoginForm (){
 
     const navigate = useNavigate()
-
     const [loading, setloading] = useState(false)
 
-    // login with Google
-    const provider = new GoogleAuthProvider();
-    const auth = getAuth();
-    function LoginGoogle(){
-        setloading(true) // prevent user to click login again
-        signInWithPopup(auth, provider)
-        .then((result) => {
-          const credential = GoogleAuthProvider.credentialFromResult(result);
-          const user = result.user;
-          navigate(PagesRoutes.Cart)
-        }).catch((error) => {
-          console.log(`Error code: ${error.code} | Error Messaage: ${error.message}`)
-          toast("Erro ao realizar login, tente novamente.")
-        }).finally (()=>{
-            setloading(false)
+    const SignInWithGoogle = async () => {
+        const {data, error} = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            // options: { redirectTo: '/' }
         })
+        if (error) {
+            toast('Erro ao fazer login com o Google, tente novamente.')
+        }
     }
-
+    
     // login with email and password
-    function LoginEmailPassword (email, password) {
-        setloading(true) // prevent user to click login again
-        signInWithEmailAndPassword(auth, email, password)
-        .then((credential) =>{
-            navigate(PagesRoutes.Cart)
-        }).catch((error) => {
-            console.log(`Error code: ${error.code} | Error Messaage: ${error.message}`)
-            showLoginErorMessage(error.message)
-        }).finally (()=>{
+    const SignInEmailPassword = async (values) => {
+        console.log('dentro do login')
+        const { error } = supabase.auth.signInWithPassword({email: values.email, password: values.password})
+        if (error){
+            toast("Erro ao realizar cadastro, tente novamente.")
+            console.log(error)
+        }else {
+            navigate(PagesRoutes.Favorites)
             setloading(false)
-        })
+        }
     }
 
     function showLoginErorMessage (msg){
@@ -81,7 +67,7 @@ export function LoginForm (){
             validationSchema={validationSchema}
             onSubmit={(values)=>{
                 if (!loading){
-                    LoginEmailPassword(values.email, values.password)
+                    SignInEmailPassword(values)
                 }
             }}
         >
@@ -101,7 +87,7 @@ export function LoginForm (){
                     <div className={style.LoginOptions}>
                         <span className={style.autLoginContent} onClick={()=>{
                             if (!loading){
-                                LoginGoogle()
+                                SignInWithGoogle()
                             }
                         }}>
                             <i class="fa-brands fa-google"></i>
