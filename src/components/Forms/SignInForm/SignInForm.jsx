@@ -26,7 +26,7 @@ export function SignInForm (){
             toast("Erro ao realizar cadastro, tente novamente.")
             console.log(error)
         }else {
-            navigate(PagesRoutes.Favorites)
+            navigate(PagesRoutes.UserPage)
             setloading(false)
         }
     }

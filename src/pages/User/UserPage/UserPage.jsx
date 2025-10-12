@@ -4,8 +4,13 @@ import { Footer } from '../../../components/Footer/Footer'
 import { Header } from '../../../components/Header/Header'
 import { supabase } from '../../../services/supabase/supabaseClient'
 import style from './UserPage.module.css'
+import { UserPageOptionCard } from '../../../components/UserPage/UserPageOptionCard/UserPageOptionCard'
+import { useNavigate } from 'react-router-dom'
+import PagesRoutes from '../../../assets/PagesRoutes'
 
 export function UserPage (){
+
+    const navigate = useNavigate()
 
     // User
     const [user, setUser] = useState(null)
@@ -18,6 +23,13 @@ export function UserPage (){
         })
     },[])
 
+    //SignOut LogOut
+    const signOut = async () => {
+        const {error} = await supabase.auth.signOut()
+        if (error) console.log("erro ao sair")
+        else navigate(PagesRoutes.HomePage)
+    }
+
     const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
 
     return (
@@ -26,14 +38,33 @@ export function UserPage (){
             container={
                 <section className={style.container}>
                     <h2>Minha Conta</h2>
-                    <div className={style.userCard}>
+                    <article className={style.userCard}>
                         <div className={style.userProfileImg}>
                             <img src={default_img} />
                         </div>
                         <div className={style.userInfo}>
-                            <p>Bem-vindo, {user && user.user_metadata.displayName || ''}</p>
+                            <p className={style.userName}>Bem-vindo, {user && user.user_metadata.displayName}</p>
                         </div>
-                    </div>
+                        <button className={style.userSignOut} title='Sair da conta'
+                            onClick={()=>{ signOut() }}
+                        >
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </article>
+                    <article className={style.optionsList}>
+                        <UserPageOptionCard
+                            onClick={()=> { }}
+                            icon={ <i class="fa-solid fa-location-dot"></i> }
+                            title={'Endereço'}
+                            subTitle={'Rua xxx, N° 12, Cidade Y - CEP'}
+                        />
+                        <UserPageOptionCard
+                            onClick={()=> { }}
+                            icon={ <i class="fa-solid fa-bag-shopping"></i> }
+                            title={'Meus Pedidos'}
+                            subTitle={'Veja históricos e acompanhe suas compras'}
+                        />
+                    </article>
                 </section>
             }
             footer={<Footer/>}
