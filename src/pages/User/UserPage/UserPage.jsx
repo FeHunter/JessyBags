@@ -25,6 +25,7 @@ export function UserPage (){
 
     //SignOut LogOut
     const signOut = async () => {
+        localStorage.removeItem('local_user')
         const {error} = await supabase.auth.signOut()
         if (error) console.log("erro ao sair")
         else navigate(PagesRoutes.HomePage)

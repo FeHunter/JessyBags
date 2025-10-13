@@ -19,7 +19,12 @@ export function Header() {
         supabase.auth.onAuthStateChange(async (event, session)=>{
             if (session){
                 const { user } = session
-                if (user) setUser(user)
+                if (user) {
+                    setUser(user)
+                    localStorage.setItem('local_user', JSON.stringify(user))
+                }else {
+                    localStorage.removeItem('local_user')
+                }
             }
         })
     },[])

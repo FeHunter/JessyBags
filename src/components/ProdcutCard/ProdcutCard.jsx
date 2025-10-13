@@ -3,10 +3,13 @@ import style from "./ProdcutCard.module.css";
 import { ToastContainer, toast } from "react-toastify";
 import { ConverterParaReal } from "../../utils/utils";
 import { PaymentOptions } from "../default/payment_options/PaymentOptions";
+import { AddProductToFavorite } from "../../services/supabase/actions/favorite_item/FavoriteItem";
+import { useEffect, useState } from "react";
+import PagesRoutes from "../../assets/PagesRoutes";
 
 export function ProdcutCard({ item }) {
-  const navigate = useNavigate()
 
+  const navigate = useNavigate()
   const goToDetails = () => {
     navigate(`/ProductPage/${item.id}`)
     // Recarregar somente na página do produto
@@ -15,8 +18,19 @@ export function ProdcutCard({ item }) {
     }
   }
 
-  const FavoriteItem = () => {
+  const [userUID, setUserUID] = useState(null)
+  useEffect(()=>{ getUserUID() }, [])
+  const getUserUID = () => {
+    const user = JSON.parse(localStorage.getItem('local_user'))
+    if (user) setUserUID(user.id)
+  }
 
+  const FavoriteItem = () => {
+    if (userUID){
+        AddProductToFavorite('storeTest_favorites', {item_id: item.id, user_uid: userUID}, ['item_id', 'user_uid'])
+    }else {
+      navigate(PagesRoutes.LoginPage)
+    }
   }
 
   const AddToCart = () => {
