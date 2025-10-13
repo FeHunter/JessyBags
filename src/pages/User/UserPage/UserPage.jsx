@@ -64,6 +64,18 @@ export function UserPage (){
                             title={'Meus Pedidos'}
                             subTitle={'Veja históricos e acompanhe suas compras'}
                         />
+                        <UserPageOptionCard
+                            onClick={()=> { }}
+                            icon={ <i class="fa-regular fa-heart"></i> }
+                            title={'Favoritos'}
+                            subTitle={'Sua lista de produtos favoritados'}
+                        />
+                        <UserPageOptionCard
+                            onClick={()=> { }}
+                            icon={ <i class="fa-regular fa-thumbs-up"></i> }
+                            title={'Avaliações'}
+                            subTitle={'Avalie suas compras e veja suas avaliações'}
+                        />
                     </article>
                 </section>
             }
