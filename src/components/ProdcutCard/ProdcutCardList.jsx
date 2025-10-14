@@ -3,6 +3,8 @@ import style from "./ProdcutCardList.module.css";
 import { ToastContainer, toast } from "react-toastify";
 import { ConverterParaReal } from "../../utils/utils";
 import { PaymentOptions } from "../default/payment_options/PaymentOptions";
+import { useEffect, useState } from "react";
+import { InsertOnTable } from "../../services/supabase/supabaseActions";
 
 export function ProdcutCardList ({ item }) {
   const navigate = useNavigate()
@@ -15,8 +17,19 @@ export function ProdcutCardList ({ item }) {
     }
   }
 
-  const FavoriteItem = () => {
+  const [userUID, setUserUID] = useState(null)
+  useEffect(()=>{ getUserUID() }, [])
+  const getUserUID = () => {
+    const user = JSON.parse(localStorage.getItem('local_user'))
+    if (user) setUserUID(user.id)
+  }
 
+  const FavoriteItem = () => {
+    if (userUID){
+      InsertOnTable('storeTest_favorites', {item_id: item.id, user_uid: userUID}, ['item_id', 'user_uid'])
+    }else {
+      navigate(PagesRoutes.LoginPage)
+    }
   }
 
   const AddToCart = () => {

@@ -6,8 +6,6 @@ import { AddItemForm } from "../../components/Forms/AddItemForm/AddItemForm";
 import { SocialMediaForm } from "../../components/Forms/SocialMediaForm/SocialMediaForm";
 import { AboutMeForm } from "../../components/Forms/AboutMeForm/AboutMeForm";
 import { ButtonAdmHeader } from "../../components/Buttons/Buttons";
-import { firebaseDBPath, firebaseRoutes, loadFromtFirebase, uploadToFirebase } from "../../assets/Firebase";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "firebase/auth";
 import { ContactsForm } from "../../components/Forms/ContactsForm/ContactsForm";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -16,23 +14,36 @@ import PagesRoutes from "../../assets/PagesRoutes";
 import { HomePageForm } from "../../components/Forms/HomePageForm/HomePageForm";
 import { AdmLoginForm } from "../../components/Forms/AdmLoginForm/AdmLoginForm";
 import { EditProductPage } from "./EditProductPage";
-import { getDatabase, set, ref } from "firebase/database";
 import { NormalizePathToDataBase } from "../../utils/utils";
+import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
+import { supabase } from "../../services/supabase/supabaseClient";
+import { DefaultPageLayout } from "../../components/default_page_layout/DefaultPageLayout";
 
 export function AdmPage() {
 
     const navigate = useNavigate()
     const [visible, setVisible] = useState(1);
 
-    // Login
-    const [logged, setLogged] = useState(true) //fix it late
-    const [user, setUser] = useState(false)
-    useEffect(()=>{
-        const auth = getAuth()
-        onAuthStateChanged(auth, (getUser) => {
-            setUser(getUser)
+    // User
+    const [user, setUser] = useState(null)
+    useEffect( ()=>{
+        supabase.auth.onAuthStateChange(async (event, session)=>{
+            if (session){
+                const { user } = session
+                if (user) setUser(user)
+            }
         })
     },[])
+
+    // verify if user is admin
+    const [isAdmin, setIsAdmin] = useState(false)
+    useEffect(()=>{
+        if (user) verifyAdmin ()
+    }, [user])
+    const verifyAdmin = async () => {
+        const result = await SelectOnTableWhere('storeTest_admin', 'email', 'email', user.email)
+        if (result.email == user.email) setIsAdmin(true)
+    }
     
     useEffect(()=>{
         loadHomePage()
@@ -43,62 +54,45 @@ export function AdmPage() {
 
     // SAVE ON FIREBASE NEW ITEM
     async function addNewProduct (product) {
-        try {
-            const db = getDatabase()
-            const useRef = ref(db, firebaseDBPath(user.uid, NormalizePathToDataBase(product.name)).ProductsList)
-            set(useRef, product)
-        }catch (erro){
-            console.log(erro)
-        }
+    
     }
 
     // HOME PAGE
     const [homePage, setHomePage] = useState()
     async function loadHomePage (){
-        const data = await loadFromtFirebase(firebaseRoutes.homePage, false)
-        setHomePage(data)
+       
     }
     function uploadHomePage (values){
-        uploadToFirebase(firebaseRoutes.homePage, 'PUT', values)
     }
 
     // SOCIAL MEDIA LINKS
     const [socialNetworks, setSocialNetworks] = useState()
     async function socialNetworksLinks (){
-        const data = await loadFromtFirebase(firebaseRoutes.socialNetworks, false)
-        setSocialNetworks(data)
+    
     }
     function uploadSocialNetworks (values){
-        uploadToFirebase(firebaseRoutes.socialNetworks, 'PUT', values)
     }
 
     // ABOUT ME TEXT
     const [aboutMeText, setAboutMeText] = useState()
     async function loadAboutMeText (){
-        const data = await loadFromtFirebase(firebaseRoutes.aboutMeTxt, false)
-        setAboutMeText(data)
     }
     function uploadAboutMeText (values){
-        uploadToFirebase(firebaseRoutes.aboutMeTxt, 'PUT', values)
     }
 
     // CONTACTS
     const [contacts, setContacts] = useState()
     async function loadContacts () {
-        const data = await loadFromtFirebase(firebaseRoutes.contacts, false)
-        setContacts(data)
     }
     async function uploadContacts (values){
-        uploadToFirebase(firebaseRoutes.contacts, 'PUT', values)
     }
     
-    return (
-        <>
-            <ToastContainer/>
-            <Header />
-            <section className={style.admPage}>
-                {
-                    <>
+    return ( isAdmin &&
+            <DefaultPageLayout
+                header={<Header />}
+                container={ <>
+                    <section className={style.admPage}>
+                        <ToastContainer/>
                         <div className={style.buttonArea}>
                             <ButtonAdmHeader onClick={() => setVisible(0)} label={<><i class="fa-solid fa-house"></i>Home Page</>} />
                             <ButtonAdmHeader onClick={() => setVisible(1)} label={<><i class="fa-solid fa-bag-shopping"></i>Add new Product</>} />
@@ -157,9 +151,14 @@ export function AdmPage() {
                                 </>
                             )}
                         </div>
-                    </>
-                }
+                    </section>
+                </> }
+                footer={<Footer />}
+            />
+            ||
+            <section>
+                <p>Algo deu errado, contate o seu administrador responsável.</p>
+                <p><button onClick={()=>{ navigate(PagesRoutes.HomePage) }}>Voltar</button></p>
             </section>
-        </>
-    );
+    )
 }

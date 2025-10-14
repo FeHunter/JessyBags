@@ -7,6 +7,8 @@ import style from './UserPage.module.css'
 import { UserPageOptionCard } from '../../../components/UserPage/UserPageOptionCard/UserPageOptionCard'
 import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../../assets/PagesRoutes'
+import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
+import { ButtonToConfirm } from '../../../components/Buttons/Buttons'
 
 export function UserPage (){
 
@@ -22,6 +24,16 @@ export function UserPage (){
             }
         })
     },[])
+
+    // verify if user is admin
+    const [isAdmin, setIsAdmin] = useState(false)
+    useEffect(()=>{
+        if (user) verifyAdmin ()
+    }, [user])
+    const verifyAdmin = async () => {
+        const result = await SelectOnTableWhere('storeTest_admin', 'email', 'email', user.email)
+        if (result.email == user.email) setIsAdmin(true)
+    }
 
     //SignOut LogOut
     const signOut = async () => {
@@ -52,6 +64,8 @@ export function UserPage (){
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </article>
+                    {isAdmin && <ButtonToConfirm icon={'Admin - Gerenciar produtos'} onClick={()=>{ navigate(PagesRoutes.AdmPage) }} />
+                    }
                     <article className={style.optionsList}>
                         <UserPageOptionCard
                             onClick={()=> { }}

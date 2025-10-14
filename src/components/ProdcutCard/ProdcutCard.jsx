@@ -3,7 +3,7 @@ import style from "./ProdcutCard.module.css";
 import { ToastContainer, toast } from "react-toastify";
 import { ConverterParaReal } from "../../utils/utils";
 import { PaymentOptions } from "../default/payment_options/PaymentOptions";
-import { AddProductToFavorite } from "../../services/supabase/actions/favorite_item/FavoriteItem";
+import { InsertOnTable } from "../../services/supabase/supabaseActions";
 import { useEffect, useState } from "react";
 import PagesRoutes from "../../assets/PagesRoutes";
 
@@ -27,7 +27,7 @@ export function ProdcutCard({ item }) {
 
   const FavoriteItem = () => {
     if (userUID){
-        AddProductToFavorite('storeTest_favorites', {item_id: item.id, user_uid: userUID}, ['item_id', 'user_uid'])
+      InsertOnTable('storeTest_favorites', {item_id: item.id, user_uid: userUID}, ['item_id', 'user_uid'])
     }else {
       navigate(PagesRoutes.LoginPage)
     }
