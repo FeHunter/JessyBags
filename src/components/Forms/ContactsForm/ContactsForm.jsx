@@ -2,6 +2,9 @@ import { ErrorMessage, Field, Form, Formik } from "formik";
 import style from './ContactsForm.module.css'
 import * as yup from 'yup'
 import { ButtonToConfirm } from "../../Buttons/Buttons";
+import { FormSection } from "../FormSection";
+import { ItemForm } from "../ItemForm";
+import { FormInputField } from "../FormInputField";
 
 export function ContactsForm ({initialValues, readValues}){
 
@@ -20,24 +23,24 @@ export function ContactsForm ({initialValues, readValues}){
             }}
         >
             <Form className={style.formContent}>
-                <div className={style.itemForm}>
+                <FormSection label={'Informações de Contato'}>
+                <ItemForm>
                     <label htmlFor="email">E-mail</label>
-                    <Field className={style.fieldInput} id="email" name="email" placeholder="email" />
+                    <FormInputField id="email" name="email" placeholder="e-mail" />
                     <ErrorMessage name="email" component="p" className={style.errorMessage} />
-                </div>
-                <div className={style.itemForm}>
-                    <label htmlFor="phone1">Phone 1</label>
-                    <Field className={style.fieldInput} id="phone1" name="phone1" placeholder="phone number (1)" />
+                </ItemForm>
+                <ItemForm>
+                    <label htmlFor="phone1">Telefone 1</label>
+                    <FormInputField id="phone1" name="phone1" placeholder="número do telefone (1)" />
                     <ErrorMessage name="phone1" component="p" className={style.errorMessage} />
-                </div>
-                <div className={style.itemForm}>
-                    <label htmlFor="phone2">Phone 2</label>
-                    <Field className={style.fieldInput} id="phone2" name="phone2" placeholder="phone number (2)" />
+                </ItemForm>
+                <ItemForm>
+                    <label htmlFor="phone2">Telefone 2</label>
+                    <FormInputField id="phone2" name="phone2" placeholder="número do telefone (2)" />
                     <ErrorMessage name="phone2" component="p" className={style.errorMessage} />
-                </div>
-                <div className={style.itemForm}>
-                    <ButtonToConfirm type="submit" icon="Update" />
-                </div>
+                </ItemForm>
+                </FormSection>
+                <ButtonToConfirm type="submit" icon="Atualizar" />
             </Form>
         </Formik>
     )

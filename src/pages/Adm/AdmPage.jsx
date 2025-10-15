@@ -103,52 +103,34 @@ export function AdmPage() {
                         </div>
                         <div className={style.formsArea}>
                             {visible === 0 && (
-                                <>
-                                    <p className={style.formTitle}><i class="fa-solid fa-house"></i> Home Page</p>
-                                    <HomePageForm
-                                        initialValues={homePage ? { briefPresentation: homePage.briefPresentation, presentationImages: homePage.presentationImages, briefAboutMe: homePage.briefAboutMe, aboutMeCoverImage: homePage.aboutMeCoverImage, workImagesSlider: homePage.workImagesSlider } : { briefPresentation: '', presentationImages: [], briefAboutMe: '', aboutMeCoverImage: [], workImagesSlider: [] }}
-                                        getValues={uploadHomePage}
-                                    />
-                                </>
+                                <HomePageForm
+                                    initialValues={homePage ? { briefPresentation: homePage.briefPresentation, presentationImages: homePage.presentationImages, briefAboutMe: homePage.briefAboutMe, aboutMeCoverImage: homePage.aboutMeCoverImage, workImagesSlider: homePage.workImagesSlider } : { briefPresentation: '', presentationImages: [], briefAboutMe: '', aboutMeCoverImage: [], workImagesSlider: [] }}
+                                    getValues={uploadHomePage}
+                                />
                             )}
                             {visible === 1 && (
-                                <>
-                                    <p className={style.formTitle}><i class="fa-solid fa-bag-shopping"></i> Register new product</p>
-                                    <AddItemForm addNewProduct={addNewProduct} />
-                                </>
+                                <AddItemForm addNewProduct={addNewProduct} />
                             )}
                             {visible === 2 && (
-                                <>
-                                    <p className={style.formTitle}><><i class="fa-solid fa-note-sticky"></i>Albums</></p>
-                                    <EditProductPage />
-                                </>
+                                <EditProductPage />
                             )}
                             {visible === 3 && (
-                                <>
-                                    <p className={style.formTitle}><i class="fa-solid fa-share-nodes"></i> Social Links</p>
-                                    <SocialMediaForm
-                                        initialValues={socialNetworks ? {instagram: socialNetworks.instagram, facebook: socialNetworks.facebook, tiktok: socialNetworks.tiktok} : {instagram: '', facebook: '', tiktok: ''}}
-                                        getValues={uploadSocialNetworks}
-                                    />
-                                </>
+                                <SocialMediaForm
+                                    initialValues={socialNetworks ? {instagram: socialNetworks.instagram, facebook: socialNetworks.facebook, tiktok: socialNetworks.tiktok} : {instagram: '', facebook: '', tiktok: ''}}
+                                    getValues={uploadSocialNetworks}
+                                />
                             )}
                             {visible === 4 && (
-                                <>
-                                    <p className={style.formTitle}><i class="fa-regular fa-address-card"></i> About Me</p>
-                                    <AboutMeForm
-                                        initialValues={aboutMeText ? { description: aboutMeText.description, photosGallery: aboutMeText.photosGallery } : { description: '', photosGallery: [] }}
-                                        readValues={uploadAboutMeText}
-                                    />
-                                </>
+                                <AboutMeForm
+                                    initialValues={aboutMeText ? { description: aboutMeText.description, photosGallery: aboutMeText.photosGallery } : { description: '', photosGallery: [] }}
+                                    readValues={uploadAboutMeText}
+                                />
                             )}
                             {visible === 5 && (
-                                <>
-                                    <p className={style.formTitle}><i class="fa-regular fa-envelope"></i> Contacts</p>
-                                    <ContactsForm
-                                        initialValues={contacts ? { email: contacts.email, phone1: contacts.phone1, phone2: contacts.phone2 } : { email: '', phone1: '', phone2: '' }}
-                                        readValues={uploadContacts}
-                                    />
-                                </>
+                                <ContactsForm
+                                    initialValues={contacts ? { email: contacts.email, phone1: contacts.phone1, phone2: contacts.phone2 } : { email: '', phone1: '', phone2: '' }}
+                                    readValues={uploadContacts}
+                                />
                             )}
                         </div>
                     </section>
