@@ -103,10 +103,7 @@ export function AdmPage() {
                         </div>
                         <div className={style.formsArea}>
                             {visible === 0 && (
-                                <HomePageForm
-                                    initialValues={homePage ? { briefPresentation: homePage.briefPresentation, presentationImages: homePage.presentationImages, briefAboutMe: homePage.briefAboutMe, aboutMeCoverImage: homePage.aboutMeCoverImage, workImagesSlider: homePage.workImagesSlider } : { briefPresentation: '', presentationImages: [], briefAboutMe: '', aboutMeCoverImage: [], workImagesSlider: [] }}
-                                    getValues={uploadHomePage}
-                                />
+                                <HomePageForm />
                             )}
                             {visible === 1 && (
                                 <AddItemForm addNewProduct={addNewProduct} />
