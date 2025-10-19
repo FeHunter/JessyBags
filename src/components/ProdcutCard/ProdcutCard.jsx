@@ -37,13 +37,15 @@ export function ProdcutCard({ item }) {
 
   }
 
+  const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
+
   return (
     <div className={style.prodcutCard}>
       <ToastContainer/>
       <div className={style.productImage}>
         <img
-          src={"https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"}
-          // alt={`${item.name}_image`}
+          src={item.cover_img || default_img}
+          alt={`${item.name}_image`}
           onClick={goToDetails}
         />
       </div>
