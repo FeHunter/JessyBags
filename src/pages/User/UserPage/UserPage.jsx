@@ -22,7 +22,7 @@ export function UserPage (){
                 const { user } = session
                 if (user) {
                     setUser(user)
-                    localStorage.setItem('local_user', user)
+                    localStorage.setItem('local_user', JSON.stringify(user))
                 }
             }
         })

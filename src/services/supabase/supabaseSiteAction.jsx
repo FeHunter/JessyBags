@@ -1,12 +1,11 @@
-import { useEffect, useState } from "react"
 import { supabase } from "./supabaseClient"
 import { InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from "./supabaseActions"
 
 export function GetUser () {
 
     // try to get from localStorage
-    const user = JSON.parse(localStorage.getItem('local_user'))
-    if (user) return user
+    const local_user = JSON.parse(localStorage.getItem('local_user'))
+    if (local_user) return local_user
     else GetUserSupabase()
 
     // get user auth with supabase
@@ -15,7 +14,7 @@ export function GetUser () {
         if (session){
             const { user } = session
             if (user) {
-                localStorage.setItem(JSON.stringify(user))
+                localStorage.setItem('local_user', JSON.stringify(user))
                 return user
             }
         }})

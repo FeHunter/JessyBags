@@ -11,3 +11,9 @@
     gap: 50px;
     width: 100%;
 }
+
+@media screen and (min-width: 900px) {
+    .container {
+        width: 80%;
+    }
+}
