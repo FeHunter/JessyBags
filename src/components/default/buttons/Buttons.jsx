@@ -1,5 +1,5 @@
 import style from './Buttons.module.css'
 
-export function Button ({label, width}){
-    return <button className={style.defaultButton} style={{width: width}} >{label}</button>
+export function Button ({type, onClick, label, width}){
+    return <button className={style.defaultButton} onClick={onClick} type={type} style={{width: width}} >{label}</button>
 }

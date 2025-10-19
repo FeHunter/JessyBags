@@ -8,7 +8,8 @@ import { ItemForm } from "../ItemForm"
 import { FormSection } from "../FormSection"
 import { FormInputField } from "../FormInputField"
 import { FormInputImage } from "../FormInputImage"
-import { InsertImageOnStorage, InsertOnTable } from "../../../services/supabase/supabaseActions"
+import { InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { FormAddTag } from "../FormAddTag"
 
 export function AddItemForm ({toEdit}){
 
@@ -21,6 +22,9 @@ export function AddItemForm ({toEdit}){
         cover_img : '',
         images: null,
     })
+
+    // tags
+    const [tags, setTags] = useState(null)
 
     // Validation
     const statusVerify = ['disponivel', 'esgotado', 'sem estoque'] // Just like on the DB on supabase verify with constraint
@@ -53,6 +57,17 @@ export function AddItemForm ({toEdit}){
             values.cover_img = data_cover_img
             values.images = JSON.stringify(images_link)
             await InsertOnTable('storeTest_itens', values, ['name'])
+            // tags
+            if (tags) {
+                const tags_id = []
+                for (const tag of tags){
+                    const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
+                    tags_id.push(tag_data.id)
+                }
+                for (const id of tags_id){
+                    await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
+                }
+            }
         }
     }
 
@@ -84,7 +99,7 @@ export function AddItemForm ({toEdit}){
                         <ErrorMessage name="price" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm>
-                        <label htmlFor="type">Tags do Produto</label>
+                        <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} />
                     </ItemForm>
                     <ItemForm>
                         <label htmlFor="cover_img">Imagem capa do produto *</label>

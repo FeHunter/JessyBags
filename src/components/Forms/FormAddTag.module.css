@@ -1,0 +1,32 @@
+.myTagContainer {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.liItem {
+    display: flex;
+    justify-content: space-between;
+    padding: 1%;
+    border-bottom: 1px solid var(--border-color);
+    width: 45%;
+}
+
+.removeBtn {
+    background-color: transparent;
+    width: 10%;
+    height: 100%;
+    border: none;
+    outline: none;
+}
+.removeBtn:hover {
+    cursor: pointer;
+}
+
+@media screen and (min-width: 900px) {
+    .liItem {
+        width: 49%;
+    }
+}
