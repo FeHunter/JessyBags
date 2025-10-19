@@ -5,8 +5,9 @@ const error_message = 'Algo deu errado, informe ao seu administrador o seguinte 
 // Add Data on tables
 export async function InsertOnTable (tableName = '', dataToSend = {}, onConflictKeys = []) {
     try {
-        const { data, error } = await supabase.from(tableName).upsert([dataToSend], { onConflict: onConflictKeys, ignoreDuplicates: false})
-        if (error) console.log(`Erro ao salvar itens favoritos: ${error.message}`)
+        const { data, error } = await supabase.from(tableName).upsert([dataToSend], { onConflict: onConflictKeys, ignoreDuplicates: false}).select().single()
+        if (error) console.log(`Erro: ${error.message}`)
+        else return data
     }catch (error){
         console.log(`${error_message} ${error.message}`)
     }
@@ -24,9 +25,9 @@ export async function SelectOnTableWhere (tableName = '', select = '', eqColumn 
 }
 
 // Add Image to Storage, RETURN a string with the imagem url
-export function InsertImageOnStorage (bucketName = '', folder = '', fileName = '', ) {
+export async function InsertImageOnStorage (bucketName = '', folder = '', fileName = '', img = null) {
     try {
-        const { error } = supabase.storage().from(bucketName).upload(`${folder}/${fileName}`, img, { cacheControl: '3600', upsert: true })
+        const { error } = await supabase.storage.from(bucketName).upload(`${folder}/${fileName}`, img, { cacheControl: '3600', upsert: true })
         // Return url
         if (error) {
             return null
@@ -35,6 +36,7 @@ export function InsertImageOnStorage (bucketName = '', folder = '', fileName = '
             return publicUrlData.publicUrl
         }
     }catch (error){
-        console.log(`${error_message} ${error.message}`)
+        console.log(`Erro: ${error.message}`)
+        return null
     }
 }

@@ -8,6 +8,7 @@ import { ItemForm } from "../ItemForm"
 import { FormSection } from "../FormSection"
 import { FormInputField } from "../FormInputField"
 import { FormInputImage } from "../FormInputImage"
+import { InsertImageOnStorage, InsertOnTable } from "../../../services/supabase/supabaseActions"
 
 export function AddItemForm (){
 
@@ -37,7 +38,21 @@ export function AddItemForm (){
 
     // Add to DB
     const UploadProduct = async (values) => {
-        console.log(values)
+        const data = await InsertOnTable('storeTest_itens', values, ['name'])
+        if (data){
+            const image_folder = `produtos/${data.name}`
+            // cover image
+            const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, data.name, values.cover_img)
+            // images
+            const images_link = []
+            for (const img of values.images){
+                const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
+                if (link) images_link.push(link)
+            }
+            values.cover_img = data_cover_img
+            values.images = JSON.stringify(images_link)
+            await InsertOnTable('storeTest_itens', values, ['name'])
+        }
     }
 
     return (
@@ -45,9 +60,8 @@ export function AddItemForm (){
             initialValues={product}
             validationSchema={schemaValidation}
             onSubmit={(values) => {
-                values.insertion_date = Date.now()
+                values.insertion_date = new Date().toISOString()
                 UploadProduct(values)
-                console.log('dentro do submit')
             }}
         >
         {formik => (
