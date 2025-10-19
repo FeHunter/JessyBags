@@ -20,14 +20,14 @@ export function FormAddTag ({getTags, toEdit}) {
         LoadTagsDB()
     },[])
     const LoadTagsDB = async () => {
-        const data = toEdit && await SelectOnTableWhere('storeTest_itens_tags', '*, storeTest_tags(name)', 'item_id', toEdit.id, false) || await SelectOnTableWhere('storeTest_itens_tags', '*', '', '', false)
+        const data = toEdit && await SelectOnTableWhere('storeTest_itens_tags', '*, storeTest_tags(name)', 'item_id', toEdit.id, false) || await SelectOnTableWhere('storeTest_tags', '*', '', '', false)
         if (data){
             // set loaded tags
             let upt = []
             for (const tag of data){
-                upt.push(tag.storeTest_tags.name)
+                upt.push(toEdit && tag.storeTest_tags.name || tag.name)
             }
-            setTags(upt)
+            if (toEdit) setTags(upt)
             setLoadedTags(upt)
         }
     }
@@ -55,11 +55,17 @@ export function FormAddTag ({getTags, toEdit}) {
 
     const RemoveTag = (tag) => {
         const i = tags.findIndex((item) => item == tag.toLocaleLowerCase())
-        let upt = tags
-        upt.splice(i, 1)
-        setTags(upt)
-        setTypeTag('')
-        toast("Tag removida da lista")
+        if (i != -1){
+            let upt = tags
+            upt.splice(i, 1)
+            toast("Tag removida da lista")
+            setTags(upt)
+            setTypeTag(' ')
+            // fix to change state on screen
+            setTimeout(() => {
+                setTypeTag('')
+            }, 100);
+        }
     }
 
     // return selecteds tags
@@ -89,7 +95,7 @@ export function FormAddTag ({getTags, toEdit}) {
                     {tags.length > 0 && tags.map((t, i) => {
                         return <li className={style.liItem} key={`selected_tag_${i}`}>
                             <p>{t}</p>
-                            <button className={style.removeBtn} onClick={()=>{ }}><i class="fa-solid fa-trash"></i></button>
+                            <button type='button' className={style.removeBtn} onClick={()=>{ RemoveTag(t) }}><i class="fa-solid fa-trash"></i></button>
                         </li>
                     })}
                 </ul>
