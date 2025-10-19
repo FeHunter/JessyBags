@@ -1,47 +1,56 @@
-import style from "./AddItemForm.module.css";
-import { ErrorMessage, Field, Form, Formik } from "formik";
-import * as yup from "yup";
-import { ButtonToConfirm } from "../../Buttons/Buttons";
-import { useEffect, useState } from "react";
-import { toast } from "react-toastify";
-import { ItemForm } from "../ItemForm";
-import { FormSection } from "../FormSection";
-import { FormInputField } from "../FormInputField";
+import style from "./AddItemForm.module.css"
+import { ErrorMessage, Field, Form, Formik } from "formik"
+import * as yup from "yup"
+import { ButtonToConfirm } from "../../Buttons/Buttons"
+import { useEffect, useState } from "react"
+import { toast } from "react-toastify"
+import { ItemForm } from "../ItemForm"
+import { FormSection } from "../FormSection"
+import { FormInputField } from "../FormInputField"
+import { FormInputImage } from "../FormInputImage"
 
 export function AddItemForm (){
 
     const product = {
-        name : "",
-        about : "",
-        price : "",
-        status : "disponivel",
-        cover_img : "",
-        images: [],
-        insertion_date : null,
+        name : '',
+        about : '',
+        price : '',
+        status : 'disponivel',
+        cover_img : '',
+        images: null,
     }
 
-    // Images
-    const [coverImage, setCoverImage] = useState(null)
-    const [images, setImages] = useState(null)
-
     // Validation
-    let schemaValidation = yup.object().shape({
-        name: yup.string().required().min(4, "Invalid"),
-        description: yup.string().required().min(5, "Invalid"),
-        price: yup.number().required(),
-    })
-    // status type
     const statusVerify = ['disponivel', 'esgotado', 'sem estoque'] // Just like on the DB on supabase verify with constraint
+    let schemaValidation = yup.object().shape({
+        name: yup.string().required('Informe o nome do produto').min(4, "inválido"),
+        about: yup.string().required('Informe a descrição para o produto').min(5, "inválida"),
+        price: yup.number().required('Informe o preço do produto'),
+        cover_img: yup.mixed().test('fileRequired', 'Imagem de capa é obrigatória', value => {
+                return value instanceof File
+            }),
+        images: yup.mixed().test('filesRequired', 'Selecione imagens para o produto', value => {
+                return value && value.length > 0
+            }),
+        status: yup.string().oneOf(statusVerify, 'Valor inválido').required('Status é obrigatório')
+    })
+
+    // Add to DB
+    const UploadProduct = async (values) => {
+        console.log(values)
+    }
 
     return (
         <Formik
             initialValues={product}
             validationSchema={schemaValidation}
-            onSubmit={(values)=>{
+            onSubmit={(values) => {
                 values.insertion_date = Date.now()
-                console.log(values)
+                UploadProduct(values)
+                console.log('dentro do submit')
             }}
         >
+        {formik => (
             <Form className={style.formContent}>
                 <FormSection label={'Adicionar Produto'}>
                     <ItemForm>
@@ -56,38 +65,48 @@ export function AddItemForm (){
                     </ItemForm>
                     <ItemForm>
                         <label htmlFor="price">Preço *</label>
-                        <FormInputField id="price" type="number" min="1" name="price" placeholder="$" />
+                        <FormInputField id="price" type="number" min="1" name="price" step='.1' placeholder="$" />
                         <ErrorMessage name="price" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm>
                         <label htmlFor="type">Tags do Produto</label>
                     </ItemForm>
                     <ItemForm>
-                        <label htmlFor="imgCoverFile">Imagem capa do produto *</label>
-                        {/* <input
-                            name="imgCoverFile" type="file" className={style.fieldInput}
+                        <label htmlFor="cover_img">Imagem capa do produto *</label>
+                        <FormInputImage
+                            name="cover_img"
+                            type="file"
                             onChange={(event) => {
-                                // Acessar o arquivo selecionado
-                                const file = event.target.files[0];
-                                if (file) {
-                                    setProductCover(file);
-                                }
+                                formik.setFieldValue('cover_img', event.target.files[0])
                             }}
-                        /> */}
-                        <ErrorMessage name="imgCoverFile" component="p" className={style.errorMessage}/>
+                        />
+                        <ErrorMessage name="cover_img" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm >
                         <label htmlFor="images">Imagens do produto</label>
-                        {/* <input
-                            name="images" type="file" className={style.fieldInput} multiple="multiple"
+                        <FormInputImage
+                            name="images"
+                            type="file"
+                            multiple="multiple"
                             onChange={(event)=>{
-                                setProductImages(Array.from(event.target.files))
+                                formik.setFieldValue('images', Array.from(event.target.files))
                             }}
-                        /> */}
+                        />
+                        <ErrorMessage name="images" component="p" className={style.errorMessage}/>
+                    </ItemForm>
+                    <ItemForm >
+                        <label htmlFor="status">Status inicial do produto</label>
+                        <Field as="select" name="status" id="status">
+                            {statusVerify.map((option, i) => (
+                                <option key={`status_op_${i}`} value={option}>{option}</option>
+                            ))}
+                        </Field>
+                        <ErrorMessage name="status" component="p" className={style.errorMessage}/>
                     </ItemForm>
                 </FormSection>
                 <ButtonToConfirm type="submit" icon={"Adicionar"} />
             </Form>
+        )}
         </Formik>
-    );
+    )
 }

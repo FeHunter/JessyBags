@@ -1,0 +1,11 @@
+.input {
+    padding: 2% 1%;
+    margin: 1% 0;
+    border-radius: 5px;
+    border: 1px solid var(--button-border);
+    background-color: var(--background-color);
+    outline: none;
+}
+.input:focus {
+    border: 1px solid transparent;
+}
