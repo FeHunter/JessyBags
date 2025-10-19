@@ -20,15 +20,23 @@ export function FormAddTag ({getTags, toEdit}) {
         LoadTagsDB()
     },[])
     const LoadTagsDB = async () => {
-        const data = toEdit && await SelectOnTableWhere('storeTest_itens_tags', '*, storeTest_tags(name)', 'item_id', toEdit.id, false) || await SelectOnTableWhere('storeTest_tags', '*', '', '', false)
-        if (data){
-            // set loaded tags
-            let upt = []
-            for (const tag of data){
-                upt.push(toEdit && tag.storeTest_tags.name || tag.name)
+        // get already selected tags for the product
+        if (toEdit){
+            const data_selected = toEdit && await SelectOnTableWhere('storeTest_itens_tags', '*, storeTest_tags(name)', 'item_id', toEdit.id, false)
+            let upt_selected = []
+            for (const tag of data_selected){
+                upt_selected.push(tag.storeTest_tags.name)
             }
-            if (toEdit) setTags(upt)
-            setLoadedTags(upt)
+            setTags(upt_selected)
+        }
+        // get all saved tags 
+        const data_all_tags = await SelectOnTableWhere('storeTest_tags', '*', '', '', false)
+        if (data_all_tags){
+            let upt_all_tags = []
+            for (const tag of data_all_tags){
+                upt_all_tags.push(tag.name)
+            }
+            setLoadedTags(upt_all_tags)
         }
     }
 
