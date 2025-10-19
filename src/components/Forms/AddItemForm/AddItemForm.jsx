@@ -10,16 +10,17 @@ import { FormInputField } from "../FormInputField"
 import { FormInputImage } from "../FormInputImage"
 import { InsertImageOnStorage, InsertOnTable } from "../../../services/supabase/supabaseActions"
 
-export function AddItemForm (){
+export function AddItemForm ({toEdit}){
 
-    const product = {
+    const product = (toEdit && toEdit ||
+    {
         name : '',
         about : '',
         price : '',
         status : 'disponivel',
         cover_img : '',
         images: null,
-    }
+    })
 
     // Validation
     const statusVerify = ['disponivel', 'esgotado', 'sem estoque'] // Just like on the DB on supabase verify with constraint

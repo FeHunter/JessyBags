@@ -51,7 +51,7 @@ export function ProdcutCard({ item }) {
       </div>
       <div className={style.prodcutInfos}>
         <p className={style.productName} onClick={goToDetails}> {item.name} </p>
-        <p className={style.colors}>2 cores</p>
+        {/* <p className={style.colors}>2 cores</p> */}
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
         <PaymentOptions price={item.price} />
         <div className={style.buttons}>

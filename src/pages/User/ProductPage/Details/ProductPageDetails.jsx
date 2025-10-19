@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import style from './ProductPageDetails.module.css'
 
-export function ProductPageDetails (){
+export function ProductPageDetails ({item}){
 
     const [isColor, setIsColor] = useState(true)
     const colors = ["whitesmoke", "lightgray", "gray"]
@@ -11,9 +11,9 @@ export function ProductPageDetails (){
 
     return (
         <div className={style.details}>
-            <h2 className={style.title}>Nome do produto</h2>
+            <h2 className={style.title}>{item && item.name || 'Nome do produto'}</h2>
             <div className={style.priceDetails}>
-                <p className={style.price}>R$ Valor</p>
+                <p className={style.price}>R$ {item && item.price || 'Valor'}</p>
                 <p className={style.installments}>5x de R$ Valor</p>
             </div>
             {isColor &&

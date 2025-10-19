@@ -11,6 +11,7 @@ import { ProductPageImages } from "./Images/ProductPageImages";
 import { ProductPageDetails } from "./Details/ProductPageDetails";
 import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
 import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
+import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 
 export function ProductPage (){
 
@@ -18,6 +19,19 @@ export function ProductPage (){
     const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true)
+
+    // load product
+    const [item, setItem] = useState(null)
+    useEffect(()=>{
+        LoadProduct()
+    },[])
+    const LoadProduct = async () => {
+        const data = await SelectOnTableWhere('storeTest_itens', '*', 'id', id, true)
+        if (data) setItem(data)
+        // put all imagens together
+        data.images = [...JSON.parse(data.images)]
+        data.images.push (data.cover_img)
+    }
 
     // check if the product was evaluation
     const [isEvaluation, setIsEvaluation] = useState(true)
@@ -31,17 +45,18 @@ export function ProductPage (){
                 <section className={style.productPage}>
                     <article className={style.productDetails}>
                         <div className={style.imageContent}>
-                            <ProductPageImages images={[img, img, img]} />
+                            <ProductPageImages images={item && item.images || [img, img, img]} />
                         </div>
                         <div className={style.detailsContent}>
-                            <ProductPageDetails />
+                            <ProductPageDetails item={item} />
                         </div>
                     </article>
 
                     <article className={style.about}>
                         <h2 className={style.subTitle}>Descrição</h2>
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime sed iure sint neque eveniet maiores impedit, deserunt itaque doloremque qui necessitatibus fugit a officiis illo consequatur perspiciatis repudiandae non ut!</p>
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime sed iure sint neque eveniet maiores impedit, deserunt itaque doloremque qui necessitatibus fugit a officiis illo consequatur perspiciatis repudiandae non ut!</p>
+                        <p style={{ whiteSpace: 'pre-line' }}>
+                            {item && item.about}
+                        </p>
                     </article>
 
                     <article className={style.similarProducts}>
