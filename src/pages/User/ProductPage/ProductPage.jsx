@@ -45,7 +45,7 @@ export function ProductPage (){
                 <section className={style.productPage}>
                     <article className={style.productDetails}>
                         <div className={style.imageContent}>
-                            <ProductPageImages images={item && item.images || [img, img, img]} />
+                            <ProductPageImages images={item && item.images || [img, img, img]} name={item?.name} />
                         </div>
                         <div className={style.detailsContent}>
                             <ProductPageDetails item={item} />
