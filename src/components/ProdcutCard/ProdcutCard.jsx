@@ -3,9 +3,10 @@ import style from "./ProdcutCard.module.css";
 import { ToastContainer, toast } from "react-toastify";
 import { ConverterParaReal } from "../../utils/utils";
 import { PaymentOptions } from "../default/payment_options/PaymentOptions";
-import { InsertOnTable } from "../../services/supabase/supabaseActions";
 import { useEffect, useState } from "react";
 import PagesRoutes from "../../assets/PagesRoutes";
+import { SetFavoriteItem } from "../../services/supabase/supabaseSiteAction";
+import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
 
 export function ProdcutCard({ item }) {
 
@@ -18,18 +19,19 @@ export function ProdcutCard({ item }) {
     }
   }
 
-  const [userUID, setUserUID] = useState(null)
-  useEffect(()=>{ getUserUID() }, [])
-  const getUserUID = () => {
-    const user = JSON.parse(localStorage.getItem('local_user'))
-    if (user) setUserUID(user.id)
+  const [favorited, setFavorited] = useState(false)
+  useEffect(()=> {
+    CheckFavorited()
+  })
+  const CheckFavorited = async () => {
+  const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item.id)
+    if (data && data.item_id == item.id) setFavorited(true)
   }
 
-  const FavoriteItem = () => {
-    if (userUID){
-      InsertOnTable('storeTest_favorites', {item_id: item.id, user_uid: userUID}, ['item_id', 'user_uid'])
-    }else {
-      navigate(PagesRoutes.LoginPage)
+  const FavoriteItem = async () => {
+    if (item) {
+      const favorited = await SetFavoriteItem(item.id)
+      setFavorited(favorited)
     }
   }
 
@@ -55,7 +57,9 @@ export function ProdcutCard({ item }) {
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
         <PaymentOptions price={item.price} />
         <div className={style.buttons}>
-          <span className={style.button} onClick={FavoriteItem}> <i class="fa-regular fa-heart"></i> </span>
+          <span className={style.button} onClick={FavoriteItem}>
+            { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
+          </span>
           <span className={style.button} onClick={AddToCart}> <i class="fa-solid fa-cart-plus"></i> </span>
         </div>
       </div>

@@ -27,7 +27,6 @@ export function LoginForm (){
     
     // login with email and password
     const SignInEmailPassword = async (values) => {
-        console.log('dentro do login')
         const { error } = supabase.auth.signInWithPassword({email: values.email, password: values.password})
         if (error){
             toast("Erro ao realizar cadastro, tente novamente.")

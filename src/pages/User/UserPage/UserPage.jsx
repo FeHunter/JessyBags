@@ -20,7 +20,10 @@ export function UserPage (){
         supabase.auth.onAuthStateChange(async (event, session)=>{
             if (session){
                 const { user } = session
-                if (user) setUser(user)
+                if (user) {
+                    setUser(user)
+                    localStorage.setItem('local_user', user)
+                }
             }
         })
     },[])

@@ -42,3 +42,13 @@ export async function InsertImageOnStorage (bucketName = '', folder = '', fileNa
         return null
     }
 }
+
+//Remove if condition
+export async function  RemoveFromTableWhere (tableName = '', eqColumn = '', eqValue = '') {
+    try {
+        const {error} = await supabase.from(tableName).delete().eq(eqColumn, eqValue)
+    }catch (error){
+        console.log(`Erro: ${error.message}`)
+        return null
+    }
+}
