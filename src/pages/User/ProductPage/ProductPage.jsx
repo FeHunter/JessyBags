@@ -12,6 +12,7 @@ import { ProductPageDetails } from "./Details/ProductPageDetails";
 import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
 import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
+import { supabase } from "../../../services/supabase/supabaseClient";
 
 export function ProductPage (){
 
@@ -24,6 +25,7 @@ export function ProductPage (){
     const [item, setItem] = useState(null)
     useEffect(()=>{
         LoadProduct()
+        LoadSimilarProducts()
     },[])
     const LoadProduct = async () => {
         const data = await SelectOnTableWhere('storeTest_itens', '*', 'id', id, true)
@@ -35,6 +37,13 @@ export function ProductPage (){
 
     // check if the product was evaluation
     const [isEvaluation, setIsEvaluation] = useState(true)
+
+    // get similar products
+    const [similarProducts, setSimilarProducts] = useState(null)
+    const LoadSimilarProducts = async () => {
+        const { data } = await supabase.rpc('get_similar_products', { produto_id: id })
+        if (data) setSimilarProducts(data)
+    }
 
     const img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
@@ -62,9 +71,9 @@ export function ProductPage (){
                     <article className={style.similarProducts}>
                         <h2 className={style.subTitle}>Você pode gostar</h2>
                         <div className={style.similarProductsList}>
-                            <ProdcutCard item={{ name: 'Product name goes here', price: 10, }}  />
-                            <ProdcutCard item={{ name: 'Product name goes here', price: 10, }}  />
-                            <ProdcutCard item={{ name: 'Product name goes here', price: 10, }}  />
+                            {similarProducts && similarProducts.map((item, i) => {
+                                return <ProdcutCard key={`similar_product_${i}`} item={item}  />
+                            })}
                         </div>
                     </article>
 
