@@ -7,9 +7,8 @@
         'product_about'
         'product_similar'
         'product_comment';
-    gap: 50px;
+    /* gap: 50px; */
     width: 100%;
-    height: 100%;
 }
 
 /* DETAILS */

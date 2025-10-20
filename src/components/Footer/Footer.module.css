@@ -5,8 +5,8 @@
     grid-template-rows: 90% 10%;
     grid-template-areas: 'cards' 'info';
     padding: 2%;
-    padding-top: 10%;
     background-color: var(--background-color);
+    height: 100%;
 }
 
 .cardsContainer {

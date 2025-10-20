@@ -9,6 +9,8 @@ export function EvaluationComments (){
         <ProductCommentCard />,
         <ProductCommentCard />,
         <ProductCommentCard />,
+        <ProductCommentCard />,
+        <ProductCommentCard />,
     ]
 
     const EvaluationStatus = (star, qtd) => {

@@ -1,13 +1,25 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
+import { SetFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
 
 export function ProductPageDetails ({item}){
 
-    const [isColor, setIsColor] = useState(true)
+    const [isColor, setIsColor] = useState(false)
     const colors = ["whitesmoke", "lightgray", "gray"]
 
-    const [isSize, setIsSize] = useState(true)
+    const [isSize, setIsSize] = useState(false)
     const size = ["PP", "P", "M", "G"]
+
+
+    // Favorite
+    const [isFavorited, setIsFavorited] = useState(false)
+    useEffect(()=>{ FavoriteItem() }, [item])
+    const FavoriteItem = async () => {
+        if (item){
+            const is = await SetFavoriteItem(item.id)
+            setIsFavorited(is)
+        }
+    }
 
     return (
         <div className={style.details}>
@@ -37,7 +49,12 @@ export function ProductPageDetails ({item}){
                 </div>
             }
             <div className={style.buttonsContainer}>
-                <button className={style.favoriteBtn}> <i class="fa-regular fa-heart"></i> Favoritar</button>
+                <button className={style.favoriteBtn} onClick={()=>{ FavoriteItem() }}>
+                    { isFavorited
+                        && <> <i class="fa-solid fa-heart-circle-check"></i> Remove Favorito </>
+                        || <> <i class="fa-regular fa-heart"></i> Favoritar </>
+                    } 
+                </button>
                 <button className={style.buyBtn}>Comprar</button>
                 <button className={style.addCartBtn}>Adicionar Ao Carrinho</button>
                 <button className={style.shippingTaxBtn}> <i class="fa-solid fa-truck-fast"></i> Calcular Frete</button>

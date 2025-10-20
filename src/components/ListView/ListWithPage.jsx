@@ -22,20 +22,19 @@ export function ListWithPage({ items = [], itemsPerPage = 8, renderItem }) {
         if (top_element) {
             top_element.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-    }, [currentPage, items, itemsPerPage])
+    }, [currentPage, itemsPerPage])
 
     const handlePageChange = (pageNumber) => {
         setCurrentPage(pageNumber)
     }
 
     return (
-        <div className={style.paginationContainer}>
+        <div className={style.container}>
             <div className={style.itemsGrid} id="itemsGrid">
                 {paginatedItems.map((item, index) => renderItem(item, index))}
             </div>
-
             {/* Controle de páginas */}
-            <div className={style.listNavigation}>
+            <div className={style.navigation}>
                 <p>Página {currentPage} de {pageButtons.length}</p>
                 <div className={style.listNavigationButtons}>
                     {pageButtons.map((btn, index) => (

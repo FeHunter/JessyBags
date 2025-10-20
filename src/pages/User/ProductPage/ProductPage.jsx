@@ -3,10 +3,8 @@ import style from "./ProductPage.module.css";
 import { Header } from "../../../components/Header/Header";
 import { Footer } from "../../../components/Footer/Footer";
 import { useNavigate, useParams } from "react-router-dom";
-import PagesRoutes from "../../../assets/PagesRoutes";
 import { toast, ToastContainer } from "react-toastify";
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
-import { SliderShow } from "../../../components/SliderShow/SliderShow";
 import { ProductPageImages } from "./Images/ProductPageImages";
 import { ProductPageDetails } from "./Details/ProductPageDetails";
 import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";

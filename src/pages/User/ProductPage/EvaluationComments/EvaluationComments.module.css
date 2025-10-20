@@ -6,12 +6,12 @@
         'evaluations evaluations'
         'comments comments';
     padding: 1%;
+    border: 1px solid gray;
 }
 
 .evaluation, .comments {
     display: flex;
     flex-direction: column;
-    /* border: 1px solid gray; */
 }
 
 /* QTD OF EVALUATION AND STARS */
@@ -38,13 +38,16 @@
     grid-area: comments;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
 }
 
 @media screen and (min-width: 900px) {
     .container {
         grid-template-columns: 40% 60%;
-        grid-template-rows: 100%;
+        grid-template-rows: auto;
         grid-template-areas: 'evaluations comments';
+    }
+    .comments {
+        overflow-y: auto;
     }
 }
