@@ -4,6 +4,11 @@ import { SetFavoriteItem } from '../../../../services/supabase/supabaseSiteActio
 
 export function ProductPageDetails ({item}){
 
+    const [atributes, setAttributes] = useState(null)
+    useEffect(()=>{
+        if (item) setAttributes(item.storeTest_attributes)
+    }, [item])
+
     const [isColor, setIsColor] = useState(false)
     const colors = ["whitesmoke", "lightgray", "gray"]
 
@@ -32,9 +37,9 @@ export function ProductPageDetails ({item}){
                 <div className={style.optionContainer}>
                     <p>Cor</p>
                     <div className={style.colorsContainer}>
-                        {colors.map((color, i) => {
+                        {/* {colors.map((color, i) => {
                             return <span key={`_${i}_color`} style={{backgroundColor: `${color}`}} className={style.colorBox} ></span>
-                        })}
+                        })} */}
                     </div>
                 </div>
             }

@@ -26,7 +26,7 @@ export function ProductPage (){
         LoadSimilarProducts()
     },[])
     const LoadProduct = async () => {
-        const data = await SelectOnTableWhere('storeTest_itens', '*', 'id', id, true)
+        const data = await SelectOnTableWhere('storeTest_itens', '*, storeTest_attributes(*)', 'id', id, true)
         if (data) setItem(data)
         // put all imagens together
         data.images = [...JSON.parse(data.images)]
