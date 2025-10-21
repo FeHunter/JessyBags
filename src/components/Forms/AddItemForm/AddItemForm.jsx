@@ -10,8 +10,11 @@ import { FormInputField } from "../FormInputField"
 import { FormInputImage } from "../FormInputImage"
 import { InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { FormAddTag } from "../FormAddTag"
+import { AttributesForm } from "../AttributesForm/AttributesForm"
 
 export function AddItemForm ({toEdit}){
+
+    const [saving, setSaving] = useState(false)
 
     const product = (toEdit && toEdit ||
     {
@@ -26,15 +29,18 @@ export function AddItemForm ({toEdit}){
     // tags
     const [tags, setTags] = useState(null)
 
+    // Attributes
+    const [attributes, setAttributes] = useState(null)
+
     // Validation
     const statusVerify = ['disponivel', 'esgotado', 'sem estoque'] // Just like on the DB on supabase verify with constraint
     let schemaValidation = yup.object().shape({
         name: yup.string().required('Informe o nome do produto').min(4, "inválido"),
         about: yup.string().required('Informe a descrição para o produto').min(5, "inválida"),
         price: yup.number().required('Informe o preço do produto'),
-        cover_img: yup.mixed().test('fileRequired', 'Imagem de capa é obrigatória', value => {
-                return value instanceof File
-            }),
+        // cover_img: yup.mixed().test('fileRequired', 'Imagem de capa é obrigatória', value => {
+        //         return value instanceof File
+        //     }),
         images: yup.mixed().test('filesRequired', 'Selecione imagens para o produto', value => {
                 return value && value.length > 0
             }),
@@ -43,32 +49,50 @@ export function AddItemForm ({toEdit}){
 
     // Add to DB
     const UploadProduct = async (values) => {
-        const data = await InsertOnTable('storeTest_itens', values, ['name'])
-        if (data){
-            const image_folder = `produtos/${data.name}`
-            // cover image
-            const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, data.name, values.cover_img)
-            // images
-            const images_link = []
-            for (const img of values.images){
-                const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
-                if (link) images_link.push(link)
-            }
-            values.cover_img = data_cover_img
-            values.images = JSON.stringify(images_link)
-            await InsertOnTable('storeTest_itens', values, ['name'])
-            // tags
-            if (tags) {
-                const tags_id = []
-                for (const tag of tags){
-                    const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
-                    tags_id.push(tag_data.id)
+       try {
+            setSaving(true)
+            const data = await InsertOnTable('storeTest_itens', values, ['name'])
+            if (data){
+                const image_folder = `produtos/${data.name}`
+                // cover image
+                if (values.cover_img){
+                    const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, data.name, values.cover_img)
+                    values.cover_img = data_cover_img
                 }
-                for (const id of tags_id){
-                    await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
+                // images
+                if (values.images){
+                    const images_link = []
+                    for (const img of values.images){
+                        const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
+                        if (link) images_link.push(link)
+                    }
+                    values.images = JSON.stringify(images_link)
+                }
+                await InsertOnTable('storeTest_itens', values, ['name'])
+                // tags
+                if (tags) {
+                    const tags_id = []
+                    for (const tag of tags){
+                        const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
+                        tags_id.push(tag_data.id)
+                    }
+                    for (const id of tags_id){
+                        await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
+                    }
+                }
+                // atributes
+                if (attributes){
+                    const toSend = {...attributes, item_id: toEdit && toEdit.id || data.id}
+                    InsertOnTable('storeTest_attributes', toSend, ['item_id'])
                 }
             }
-        }
+       }catch (error){
+            setSaving(false)
+            toast('Algo deu errado, tente novamente.')
+       }finally {
+            setSaving(false)
+            toast('Item salvo com sucesso!')
+       }
     }
 
     return (
@@ -97,6 +121,9 @@ export function AddItemForm ({toEdit}){
                         <label htmlFor="price">Preço *</label>
                         <FormInputField id="price" type="number" min="1" name="price" step='.1' placeholder="$" />
                         <ErrorMessage name="price" component="p" className={style.errorMessage}/>
+                    </ItemForm>
+                    <ItemForm>
+                        <AttributesForm getAttributes={(values)=>{ setAttributes(values) }} />
                     </ItemForm>
                     <ItemForm>
                         <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} />
