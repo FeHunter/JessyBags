@@ -11,6 +11,7 @@ export function AttributesForm ({ getAttributes }) {
     const [attributes, setAttributes] = useState({
         colors: [],
         size: [],
+        item_id: '',
     })
 
     const [size, setSize] = useState('')
@@ -43,8 +44,10 @@ export function AttributesForm ({ getAttributes }) {
 
     // Return all chances
     useEffect(()=>{
-        console.log(JSON.stringify(attributes))
-        getAttributes(JSON.stringify(attributes))
+        const json_colors = JSON.stringify(attributes.colors)
+        const json_dize = JSON.stringify(attributes.size)
+        const get_data = {...attributes, colors: json_colors, size: json_dize}
+        getAttributes(get_data)
     },[attributes])
 
     return (
@@ -52,7 +55,7 @@ export function AttributesForm ({ getAttributes }) {
             <ItemForm>
                 <label htmlFor="size">Tamanho</label>
                 <FormInputField id="size" name="size" placeholder='32, 38... Pequeno, Médio' value={size} onChange={(e)=>{setSize(e.target.value)}} />
-                <ButtonToConfirm icon={'Adicionar'} onClick={()=>{ AddSize() }} />
+                <ButtonToConfirm type={'button'} icon={'Adicionar'} onClick={()=>{ AddSize() }} />
                 <div>
                     {attributes.size.length > 0 && attributes.size.map((s, i) => {
                         return <p key={`att_${i}_product_size`}>{s}</p>
@@ -71,7 +74,7 @@ export function AttributesForm ({ getAttributes }) {
                 <FormInputField id="color_name" name="color_name" value={colors.color_name} placeholder='Dourado, Prata...' onChange={(e)=>{
                     setColors({...colors, color_name: e.target.value})
                 }} />
-                <ButtonToConfirm icon={'Adicionar'} onClick={()=>{AddColors()}} />
+                <ButtonToConfirm type={'button'} icon={'Adicionar'} onClick={()=>{AddColors()}} />
                 <div>
                     {attributes.colors.length > 0 && attributes.colors.map((c, i) => {
                         return <p key={`att_${i}_product_size`} style={{color: c.color}}>{c.color_name}</p>

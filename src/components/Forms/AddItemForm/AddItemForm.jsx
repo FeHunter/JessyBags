@@ -55,41 +55,42 @@ export function AddItemForm ({toEdit}){
             if (data){
                 const image_folder = `produtos/${data.name}`
                 // cover image
-                if (values.cover_img){
-                    const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, data.name, values.cover_img)
-                    values.cover_img = data_cover_img
+                if (values.cover_img != ""){
+                    // const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, data.name, values.cover_img)
+                    // values.cover_img = data_cover_img
                 }
                 // images
                 if (values.images){
-                    const images_link = []
-                    for (const img of values.images){
-                        const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
-                        if (link) images_link.push(link)
-                    }
-                    values.images = JSON.stringify(images_link)
+                    // const images_link = []
+                    // for (const img of values.images){
+                    //     const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
+                    //     if (link) images_link.push(link)
+                    // }
+                    // values.images = JSON.stringify(images_link)
                 }
                 await InsertOnTable('storeTest_itens', values, ['name'])
                 // tags
                 if (tags) {
-                    const tags_id = []
-                    for (const tag of tags){
-                        const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
-                        tags_id.push(tag_data.id)
-                    }
-                    for (const id of tags_id){
-                        await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
-                    }
+                    // const tags_id = []
+                    // for (const tag of tags){
+                    //     const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
+                    //     tags_id.push(tag_data.id)
+                    // }
+                    // for (const id of tags_id){
+                    //     await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
+                    // }
                 }
                 // atributes
                 if (attributes){
-                    console.log(attributes)
-                    const toSend = {...attributes, item_id: toEdit && toEdit.id || data.id}
-                    InsertOnTable('storeTest_attributes', toSend, ['item_id'])
+                    const id = toEdit && toEdit.id || data.id
+                    attributes.item_id = id
+                    InsertOnTable('storeTest_attributes', attributes, ['item_id'])
                 }
             }
         }catch (error){
+                console.log(error.message)
                 setSaving(false)
-                toast('Algo deu errado, tente novamente.')
+                toast(`Algo deu errado, tente novamente.`)
         }finally {
                 setSaving(false)
                 toast('Item salvo com sucesso!')
