@@ -35,7 +35,7 @@
 }
 .colorBox {
     display: block;
-    border: 1px solid var(--button-border);
+    /* border: 1px solid var(--button-border); */
 }
 .colorBox:hover, .sizeBox:hover {
     transform: scale(1.1);
@@ -112,6 +112,7 @@
     }
     .colorsContainer {
         width: 50%;
+        gap: 20px;
     }
     .buttonsContainer{
         padding: 2%;

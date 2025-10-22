@@ -4,18 +4,6 @@ import { SetFavoriteItem } from '../../../../services/supabase/supabaseSiteActio
 
 export function ProductPageDetails ({item}){
 
-    const [atributes, setAttributes] = useState(null)
-    useEffect(()=>{
-        if (item) setAttributes(item.storeTest_attributes)
-    }, [item])
-
-    const [isColor, setIsColor] = useState(false)
-    const colors = ["whitesmoke", "lightgray", "gray"]
-
-    const [isSize, setIsSize] = useState(false)
-    const size = ["PP", "P", "M", "G"]
-
-
     // Favorite
     const [isFavorited, setIsFavorited] = useState(false)
     useEffect(()=>{ FavoriteItem() }, [item])
@@ -33,21 +21,21 @@ export function ProductPageDetails ({item}){
                 <p className={style.price}>R$ {item && item.price || 'Valor'}</p>
                 <p className={style.installments}>5x de R$ Valor</p>
             </div>
-            {isColor &&
+            {item && item.attributes.colors &&
                 <div className={style.optionContainer}>
                     <p>Cor</p>
                     <div className={style.colorsContainer}>
-                        {/* {colors.map((color, i) => {
-                            return <span key={`_${i}_color`} style={{backgroundColor: `${color}`}} className={style.colorBox} ></span>
-                        })} */}
+                        {item && item.attributes.colors.map((color, i) => {
+                            return <span key={`_${i}_color`} style={{backgroundColor: `${color.color}`}} className={style.colorBox} title={color.color_name}></span>
+                        })}
                     </div>
                 </div>
             }
-            {isSize &&
+            {item && item.attributes.size &&
                 <div className={style.optionContainer}>
                     <p>Tamanho</p>
                     <div className={style.colorsContainer}>
-                        {size.map((size, i) => {
+                        {item && item.attributes.size.map((size, i) => {
                             return <span key={`_${i}_size`} className={style.sizeBox}>{size}</span>
                         })}
                     </div>

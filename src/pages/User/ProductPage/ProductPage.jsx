@@ -27,10 +27,20 @@ export function ProductPage (){
     },[])
     const LoadProduct = async () => {
         const data = await SelectOnTableWhere('storeTest_itens', '*, storeTest_attributes(*)', 'id', id, true)
-        if (data) setItem(data)
+        if (data) {
+            data.images = JSON.parse(data.images) // json to array
+            const att = await GetAttributes(data) // get attributes
+            setItem({...data, attributes: att})
+        }
         // put all imagens together
         data.images = [...JSON.parse(data.images)]
         data.images.push (data.cover_img)
+    }
+    const GetAttributes = async (data) => {
+        const att = data.storeTest_attributes
+        att.colors = JSON.parse(att.colors)
+        att.size = JSON.parse(att.size)
+        return att
     }
 
     // check if the product was evaluation
