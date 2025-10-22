@@ -1,0 +1,29 @@
+.container {
+    display: grid;
+    grid-template-columns: 80% 20%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'container remove';
+    border: 1px solid var(--border-color);
+}
+
+.children, .removeBtn {
+    display: flex;
+}
+
+.children{
+    grid-area: container;
+    align-items: center;
+    padding: 1%;
+}
+.removeBtn {
+    grid-area: remove;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--button-color);
+}
+.removeBtn:hover {
+    cursor: pointer;
+}
+.removeBtn i {
+    color: var(--background-color);
+}

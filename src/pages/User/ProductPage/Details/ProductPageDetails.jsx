@@ -36,7 +36,7 @@ export function ProductPageDetails ({item}){
                     <p>Tamanho</p>
                     <div className={style.colorsContainer}>
                         {item && item.attributes.size.map((size, i) => {
-                            return <span key={`_${i}_size`} className={style.sizeBox}>{size}</span>
+                            return <span key={`_${i}_size`} className={style.sizeBox}><p>{size}</p></span>
                         })}
                     </div>
                 </div>

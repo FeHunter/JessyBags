@@ -116,11 +116,12 @@
     padding: 2% 0 2% 5%;
     margin: 1% 0;
     text-align: left;
-    color: black;
+    color: white;
     border-radius: 5px;
 }
 .buttonAdmHeader i {
     margin-right: 2%;
+    color: white;
 }
 .buttonAdmHeader:hover {
     cursor: pointer;

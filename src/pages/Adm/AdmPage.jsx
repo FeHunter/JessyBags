@@ -95,11 +95,11 @@ export function AdmPage() {
                         <ToastContainer/>
                         <div className={style.buttonArea}>
                             <ButtonAdmHeader onClick={() => setVisible(0)} label={<><i class="fa-solid fa-house"></i>Home Page</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(1)} label={<><i class="fa-solid fa-bag-shopping"></i>Add new Product</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(2)} label={<><i class="fa-solid fa-note-sticky"></i>Albums</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-share-nodes"></i>Social Links</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-regular fa-address-card"></i>About me</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-envelope"></i>Contacts</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(1)} label={<><i class="fa-solid fa-bag-shopping"></i>Adicionar Produto</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(2)} label={<><i class="fa-solid fa-note-sticky"></i>Produtos</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-share-nodes"></i>Redes Sociais</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-envelope"></i>Contatos</>} />
                         </div>
                         <div className={style.formsArea}>
                             {visible === 0 && (

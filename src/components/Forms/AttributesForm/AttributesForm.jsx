@@ -6,6 +6,7 @@ import style from './AttributesForm.module.css'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 import { toast } from 'react-toastify'
 import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
+import { AttributeBox } from './AttributeBox'
 
 export function AttributesForm ({ getAttributes, item_id }) {
     
@@ -65,15 +66,63 @@ export function AttributesForm ({ getAttributes, item_id }) {
         getAttributes(get_data)
     },[attributes])
 
+
+    // findex Index of item on array
+    const GetIndexOnArray = (item, array) => {
+        return array.findIndex((s) => s == item)
+    }
+
+    // Local componentes
+    const SizeBox = (size) => {
+
+        const remove = () => {
+            let upt = attributes.size
+            const i = GetIndexOnArray(size, upt)
+            if (i != -1){
+                upt.splice(i, 1)
+                setAttributes({...attributes, size: upt})
+            }
+        }
+
+        return (
+            <AttributeBox onClick={()=>{remove()}}>
+                <p>{size}</p>
+            </AttributeBox>
+        )
+    }
+    const ColorBox = (color) => {
+        const boxSize = 25
+        
+        const remove = () => {
+            let upt = attributes.colors
+            const i = GetIndexOnArray(color, upt)
+            if (i != -1){
+                upt.splice(i, 1)
+                setAttributes({...attributes, colors: upt})
+            }
+        }
+
+        return (
+            <AttributeBox onClick={()=>{remove()}}>
+                <div style={{
+                    width: `${boxSize}px`,
+                    height: `${boxSize}px`,
+                    backgroundColor: `${color.color}`,
+                }}> </div>
+                <p>{color.color_name}</p>
+            </AttributeBox>
+        )
+    }
+
     return (
         <FormSection>
             <ItemForm>
                 <label htmlFor="size">Tamanho</label>
-                <FormInputField id="size" name="size" placeholder='32, 38... Pequeno, Médio' value={size} onChange={(e)=>{setSize(e.target.value)}} />
+                <FormInputField id="size" name="size" placeholder='32, 38... P, M, G...' value={size} onChange={(e)=>{setSize(e.target.value)}} />
                 <ButtonToConfirm type={'button'} icon={'Adicionar'} onClick={()=>{ AddSize() }} />
-                <div>
+                <div className={style.viewValueContainer}>
                     {attributes.size.length > 0 && attributes.size.map((s, i) => {
-                        return <p key={`att_${i}_product_size`}>{s}</p>
+                        return <span key={`att_${i}_product_size`}> {SizeBox(s)} </span>
                     })}
                 </div>
             </ItemForm>
@@ -90,9 +139,9 @@ export function AttributesForm ({ getAttributes, item_id }) {
                     setColors({...colors, color_name: e.target.value})
                 }} />
                 <ButtonToConfirm type={'button'} icon={'Adicionar'} onClick={()=>{AddColors()}} />
-                <div>
+                <div className={style.viewValueContainer}>
                     {attributes.colors.length > 0 && attributes.colors.map((c, i) => {
-                        return <p key={`att_${i}_product_size`} style={{color: c.color}}>{c.color_name}</p>
+                        return <span key={`att_${i}_product_size`}>{ColorBox(c)}</span>
                     })}
                 </div>
             </ItemForm>

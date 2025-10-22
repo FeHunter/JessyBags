@@ -116,7 +116,7 @@ export function AddItemForm ({toEdit}){
                     </ItemForm>
                     <ItemForm>
                         <label htmlFor="about">Descrição *</label> 
-                        <FormInputField id="about" type="text" as="textarea" rows="5" name="about" placeholder="Descrição do produto" />
+                        <FormInputField id="about" type="text" as="textarea" rows="15" name="about" placeholder="Descrição do produto" />
                         <ErrorMessage name="about" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm>

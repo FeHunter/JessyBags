@@ -26,6 +26,7 @@
 }
 .colorsContainer {
     display: flex;
+    flex-wrap: wrap;
     gap: 2%;
     padding: 1% 2%;
 }
