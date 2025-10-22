@@ -5,8 +5,9 @@ import { ItemForm } from '../ItemForm'
 import style from './AttributesForm.module.css'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 import { toast } from 'react-toastify'
+import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 
-export function AttributesForm ({ getAttributes }) {
+export function AttributesForm ({ getAttributes, item_id }) {
     
     const [attributes, setAttributes] = useState({
         colors: [],
@@ -19,6 +20,20 @@ export function AttributesForm ({ getAttributes }) {
         color: '',
         color_name: ''
     })
+
+    // Load saved data
+    useEffect(()=>{
+        LoadAttributes ()
+    },[])
+    const LoadAttributes = async () => {
+        // only to edit
+        if (item_id) {
+            const data = await SelectOnTableWhere('storeTest_attributes', '*', 'item_id', item_id, true)
+            const colors = JSON.parse(data.colors)
+            const size = JSON.parse(data.size)
+            setAttributes({...attributes, colors: colors, size: size})
+        }
+    }
 
     const AddSize = () => {
         if (size.length > 0){

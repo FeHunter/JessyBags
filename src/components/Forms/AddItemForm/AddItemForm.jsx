@@ -71,14 +71,14 @@ export function AddItemForm ({toEdit}){
                 await InsertOnTable('storeTest_itens', values, ['name'])
                 // tags
                 if (tags) {
-                    // const tags_id = []
-                    // for (const tag of tags){
-                    //     const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
-                    //     tags_id.push(tag_data.id)
-                    // }
-                    // for (const id of tags_id){
-                    //     await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
-                    // }
+                    const tags_id = []
+                    for (const tag of tags){
+                        const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
+                        tags_id.push(tag_data.id)
+                    }
+                    for (const id of tags_id){
+                        await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
+                    }
                 }
                 // atributes
                 if (attributes){
@@ -125,7 +125,7 @@ export function AddItemForm ({toEdit}){
                         <ErrorMessage name="price" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm>
-                        <AttributesForm getAttributes={(values)=>{ setAttributes(values) }} />
+                        <AttributesForm getAttributes={(values)=>{ setAttributes(values) }} item_id={toEdit && toEdit.id || null} />
                     </ItemForm>
                     <ItemForm>
                         <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} />
