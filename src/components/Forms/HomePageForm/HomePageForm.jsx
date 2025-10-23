@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 import { FormInputField } from "../FormInputField";
 import { FormSection } from "../FormSection";
 import { ItemForm } from "../ItemForm";
+import { SiteOptionForm } from "../SiteOptionForm/SiteOptionForm";
 
 export function HomePageForm({ initialValues, getValues }) {
 

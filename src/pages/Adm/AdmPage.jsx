@@ -18,6 +18,7 @@ import { NormalizePathToDataBase } from "../../utils/utils";
 import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
 import { supabase } from "../../services/supabase/supabaseClient";
 import { DefaultPageLayout } from "../../components/default_page_layout/DefaultPageLayout";
+import { SiteOptionForm } from "../../components/Forms/SiteOptionForm/SiteOptionForm";
 
 export function AdmPage() {
 
@@ -94,36 +95,40 @@ export function AdmPage() {
                     <section className={style.admPage}>
                         <ToastContainer/>
                         <div className={style.buttonArea}>
-                            <ButtonAdmHeader onClick={() => setVisible(0)} label={<><i class="fa-solid fa-house"></i>Home Page</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(1)} label={<><i class="fa-solid fa-bag-shopping"></i>Adicionar Produto</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(2)} label={<><i class="fa-solid fa-note-sticky"></i>Produtos</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-share-nodes"></i>Redes Sociais</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-envelope"></i>Contatos</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(0)} label={<><i class="fa-solid fa-house"></i>Configurações do Site</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(1)} label={<><i class="fa-solid fa-house"></i>Home Page</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(2)} label={<><i class="fa-solid fa-bag-shopping"></i>Adicionar Produto</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-note-sticky"></i>Produtos</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-solid fa-share-nodes"></i>Redes Sociais</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-envelope"></i>Contatos</>} />
                         </div>
                         <div className={style.formsArea}>
                             {visible === 0 && (
-                                <HomePageForm />
+                                <SiteOptionForm />
                             )}
                             {visible === 1 && (
-                                <AddItemForm addNewProduct={addNewProduct} />
+                                <HomePageForm />
                             )}
                             {visible === 2 && (
-                                <EditProductPage />
+                                <AddItemForm addNewProduct={addNewProduct} />
                             )}
                             {visible === 3 && (
+                                <EditProductPage />
+                            )}
+                            {visible === 4 && (
                                 <SocialMediaForm
                                     initialValues={socialNetworks ? {instagram: socialNetworks.instagram, facebook: socialNetworks.facebook, tiktok: socialNetworks.tiktok} : {instagram: '', facebook: '', tiktok: ''}}
                                     getValues={uploadSocialNetworks}
                                 />
                             )}
-                            {visible === 4 && (
+                            {visible === 5 && (
                                 <AboutMeForm
                                     initialValues={aboutMeText ? { description: aboutMeText.description, photosGallery: aboutMeText.photosGallery } : { description: '', photosGallery: [] }}
                                     readValues={uploadAboutMeText}
                                 />
                             )}
-                            {visible === 5 && (
+                            {visible === 6 && (
                                 <ContactsForm
                                     initialValues={contacts ? { email: contacts.email, phone1: contacts.phone1, phone2: contacts.phone2 } : { email: '', phone1: '', phone2: '' }}
                                     readValues={uploadContacts}
