@@ -56,17 +56,17 @@ export function AddItemForm ({toEdit}){
                 const image_folder = `produtos/${data.name}`
                 // cover image
                 if (values.cover_img != ""){
-                    // const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, data.name, values.cover_img)
-                    // values.cover_img = data_cover_img
+                    const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, data.name, values.cover_img)
+                    values.cover_img = data_cover_img
                 }
                 // images
                 if (values.images){
-                    // const images_link = []
-                    // for (const img of values.images){
-                    //     const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
-                    //     if (link) images_link.push(link)
-                    // }
-                    // values.images = JSON.stringify(images_link)
+                    const images_link = []
+                    for (const img of values.images){
+                        const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
+                        if (link) images_link.push(link)
+                    }
+                    values.images = JSON.stringify(images_link)
                 }
                 await InsertOnTable('storeTest_itens', values, ['name'])
                 // tags
@@ -130,7 +130,7 @@ export function AddItemForm ({toEdit}){
                     <ItemForm>
                         <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} />
                     </ItemForm>
-                    {/* <ItemForm>
+                    <ItemForm>
                         <label htmlFor="cover_img">Imagem capa do produto *</label>
                         <FormInputImage
                             name="cover_img"
@@ -152,7 +152,7 @@ export function AddItemForm ({toEdit}){
                             }}
                         />
                         <ErrorMessage name="images" component="p" className={style.errorMessage}/>
-                    </ItemForm> */}
+                    </ItemForm>
                     <ItemForm >
                         <label htmlFor="status">Status inicial do produto</label>
                         <Field as="select" name="status" id="status">
