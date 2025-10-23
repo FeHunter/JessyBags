@@ -11,10 +11,12 @@ import { FormInputImage } from "../FormInputImage"
 import { InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { FormAddTag } from "../FormAddTag"
 import { AttributesForm } from "../AttributesForm/AttributesForm"
+import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
 
 export function AddItemForm ({toEdit}){
 
     const [saving, setSaving] = useState(false)
+    const [savingStatus, setSavingStatus] = useState('')
 
     const product = (toEdit && toEdit ||
     {
@@ -41,9 +43,9 @@ export function AddItemForm ({toEdit}){
         // cover_img: yup.mixed().test('fileRequired', 'Imagem de capa é obrigatória', value => {
         //         return value instanceof File
         //     }),
-        images: yup.mixed().test('filesRequired', 'Selecione imagens para o produto', value => {
-                return value && value.length > 0
-            }),
+        // images: yup.mixed().test('filesRequired', 'Selecione imagens para o produto', value => {
+        //         return value && value.length > 0
+        //     }),
         status: yup.string().oneOf(statusVerify, 'Valor inválido').required('Status é obrigatório')
     })
 
@@ -51,16 +53,20 @@ export function AddItemForm ({toEdit}){
     const UploadProduct = async (values) => {
         try {
             setSaving(true)
+            setSavingStatus('Salvando produto')
             const data = await InsertOnTable('storeTest_itens', values, ['name'])
             if (data){
                 const image_folder = `produtos/${data.name}`
                 // cover image
                 if (values.cover_img != ""){
+                    setSavingStatus('Salvando imagem de capa')
                     const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, data.name, values.cover_img)
                     values.cover_img = data_cover_img
                 }
                 // images
+                console.log(values.images)
                 if (values.images){
+                    setSavingStatus('Salvando imagens')
                     const images_link = []
                     for (const img of values.images){
                         const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
@@ -71,6 +77,7 @@ export function AddItemForm ({toEdit}){
                 await InsertOnTable('storeTest_itens', values, ['name'])
                 // tags
                 if (tags) {
+                    setSavingStatus('Salvando tags')
                     const tags_id = []
                     for (const tag of tags){
                         const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
@@ -82,6 +89,7 @@ export function AddItemForm ({toEdit}){
                 }
                 // atributes
                 if (attributes){
+                    setSavingStatus('Salvando atributos')
                     const id = toEdit && toEdit.id || data.id
                     attributes.item_id = id
                     InsertOnTable('storeTest_attributes', attributes, ['item_id'])
@@ -93,11 +101,12 @@ export function AddItemForm ({toEdit}){
                 toast(`Algo deu errado, tente novamente.`)
         }finally {
                 setSaving(false)
+                setSavingStatus('')
                 toast('Item salvo com sucesso!')
         }
     }
 
-    return (
+    return (<>{ !saving &&
         <Formik
             initialValues={product}
             validationSchema={schemaValidation}
@@ -148,9 +157,23 @@ export function AddItemForm ({toEdit}){
                             type="file"
                             multiple="multiple"
                             onChange={(event)=>{
-                                formik.setFieldValue('images', Array.from(event.target.files))
+                                // formik.setFieldValue('images', Array.from(event.target.files))
                             }}
                         />
+                        <div className={style.imagesPreview}>
+                            { formik.values.images && formik.values.images.map((img, i) => {
+                                // URL.createObjectURL
+                                return <img className={style.imgPreview} key={`img_${i}_preview`} src={img} alt={img} />
+                            }) }
+                        </div>
+                        <button onClick={()=> {
+                                console.log('fotos adicionados')
+                                formik.setFieldValue('images'), ['foto_1', 'foto_2', 'foto_3']
+                            }}
+                            type="button"
+                        >
+                            Adicionar Images
+                        </button>
                         <ErrorMessage name="images" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm >
@@ -167,5 +190,7 @@ export function AddItemForm ({toEdit}){
             </Form>
         )}
         </Formik>
-    )
+        ||
+        <LoadIndicator msg={savingStatus} />
+    }</>)
 }

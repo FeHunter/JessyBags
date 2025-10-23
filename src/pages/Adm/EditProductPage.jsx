@@ -33,7 +33,7 @@ export function EditProductPage (){
     const setProductToEdit = (id) => {
         setLoading(true)
         const item = itens.find((item) => item.id == id)
-        if (item) setToEdit(item)
+        if (item) setToEdit({...item, images: JSON.parse(item.images)})
     }
 
     return (
@@ -44,10 +44,10 @@ export function EditProductPage (){
                 <table className={style.myAlbunsContent}>
                     <thead>
                         <tr>
-                            <th>Name</th>
-                            <th>Price</th>
-                            <th>Edit</th>
-                            <th>Delete</th>
+                            <th>Nome</th>
+                            <th>Preço</th>
+                            <th>Editar</th>
+                            <th>Deletar</th>
                         </tr>
                     </thead>
                     <tbody>

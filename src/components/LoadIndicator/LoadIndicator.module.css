@@ -1,54 +1,18 @@
 .loadBackground {
-    position: fixed;
-    width: 100vw;
-    height: 100vh;
-    top: 0;
-    left: 0;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 10% 90%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'icon msg';
     align-items: center;
-    background-color: transparent;
+    width: 100%;
+    height: 100%;
+    padding: 1%;
 }
 
 .loadingIcon {
-    display: none;
-    position: absolute;
-    top: 50%;
-    right: 48%;
-    font-size: 3em;
+    grid-area: icon;
 }
 
-.backgroundLeft, .backgroundRight {
-    height: 100%;
-    background-color: white;
-    box-shadow: 2px 5px 10px var(--button-border);
-    /* background-color: var(--header-color); */
-    background-color: rgba(255, 255, 255, .3);
-    backdrop-filter: blur(10px);
-}
-
-.backgroundLeft {
-    width: 50%;
-    animation: moveLeft 2s forwards;
-}
-.backgroundRight {
-    width: 50%;
-    animation: moveRight 2s forwards;
-}
-
-@keyframes moveLeft {
-    0%{
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-100%);
-    }
-}
-@keyframes moveRight {
-    0%{
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(100%);
-    }
+.msg {
+    grid-area: msg;
 }

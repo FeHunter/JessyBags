@@ -6,6 +6,19 @@
     gap: 50px;
 }
 
+.imagesPreview {
+    display: flex;
+    gap: 10px;
+    padding: 1%;
+}
+.imgPreview {
+    object-fit: contain;
+    object-position: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
 
 .errorMessage {
     color: red;
