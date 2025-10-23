@@ -21,7 +21,8 @@
 }
 .imageContent {
     grid-area: images;
-    position: relative;
+    height: 100%;
+    width: 100%;
 }
 .detailsContent {
     grid-area: details;
