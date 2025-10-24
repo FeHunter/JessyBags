@@ -6,7 +6,6 @@
         'evaluations evaluations'
         'comments comments';
     padding: 1%;
-    border: 1px solid gray;
 }
 
 .evaluation, .comments {

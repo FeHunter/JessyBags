@@ -15,7 +15,7 @@
     background-color: transparent;
     padding: 1% 2%;
     margin: 1%;
-    color: var(--text-color);
+    color: var(--button-text-color);
     border: 1px solid var(--button-border);
     border-radius: 5px;
 }
@@ -32,11 +32,13 @@
     padding: 2%;
     border-radius: 5px;
     transition: .2s;
+    color: var(--button-text-color);
+
 }
 .buttonToBuy:hover {
     cursor: pointer;
     transition: .2s;
-    color: white;
+    /* color: white; */
 }
 
 /* BUTTON DELETE */
@@ -45,7 +47,7 @@
     height: 100%;
     border: none;
     font-size: 1.2em;
-    color: gray;
+    color: var(--button-text-color);
     background-color: transparent;
 }
 .buttonToDelete:hover{
@@ -53,10 +55,7 @@
 }
 .buttonToDelete:hover > i {
     cursor: pointer;
-    color: black !important;
-}
-.buttonToDelete:active {
-    color: white;
+    color: var(--background-color);
 }
 
 
@@ -67,25 +66,25 @@
     margin: auto;
     border: none;
     border-radius: 10px;
-    color: white;
+    color: var(--button-text-color);
     font-weight: bold;
     background-color: var(--button-color);
 }
 .buttonToConfirm:hover {
     cursor: pointer;
-    color: var(--text-color);
+    color: var(--button-text-color);
     background-color: var(--background-color);
     border: 1px solid var(--button-border);
 }
 .buttonToConfirm:active {
-    background-color: white;
-    color: black;
+    background-color: var(--background-color);
+    color: var(--button-text-color);
 }
 
 /* BUTTON FOOTER */
 .buttonToFooter {
     margin: .1%;
-    color: black;
+    color: var(--button-text-color);
     text-decoration: none;
 }
 .buttonToFooter:hover {
@@ -101,12 +100,13 @@
     background-color: var(--background-color);
     border-radius: 5px;
     transition: .5s;
+    color: var(--button-text-color);
 }
 .buttonListChange:hover {
     cursor: pointer;
     background-color: var(--button-color);
     transition: .2s;
-    color: white;
+    color: var(--button-text-color);
 }
 
 
@@ -116,16 +116,20 @@
     padding: 2% 0 2% 5%;
     margin: 1% 0;
     text-align: left;
-    color: white;
+    color: var(--button-text-color);
     border-radius: 5px;
 }
 .buttonAdmHeader i {
     margin-right: 2%;
-    color: white;
+    color: var(--background-color);
 }
 .buttonAdmHeader:hover {
     cursor: pointer;
-    color: white;
+    background-color: var(--background-color);
+    color: var(--button-text-color);
+}
+.buttonAdmHeader:hover > .buttonAdmHeader i{
+    color: var(--button-text-color);
 }
 
 /* BUTTON FORM VALIDATION */
@@ -136,6 +140,7 @@
     width: 100%;
     padding: 2%;
     border-radius: 10px;
+    color: var(--button-text-color);
 }
 .ButtonFormValidation:hover {
     cursor: pointer;
