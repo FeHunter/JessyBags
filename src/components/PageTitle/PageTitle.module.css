@@ -1,6 +1,6 @@
 .titlePage {
     font-size: 1.5em;
-    color: #6E4B3A;
+    color: var(--text-color);
     text-align: center;
 }
 
