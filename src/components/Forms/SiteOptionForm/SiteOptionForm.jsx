@@ -3,8 +3,8 @@ import { FormInputField } from '../FormInputField'
 import { FormSection } from '../FormSection'
 import { ItemForm } from '../ItemForm'
 import style from './SiteOptionForm.module.css'
-import { useState } from 'react'
-import { InsertOnTable } from '../../../services/supabase/supabaseActions'
+import { useEffect, useState } from 'react'
+import { InsertOnTable, SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { toast } from 'react-toastify'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 
@@ -33,14 +33,26 @@ export function SiteOptionForm () {
     // --box-shadow-color       | shadow_color
     // --border-color           | borders_color
 
-    const AddOption = async () => {
+    useEffect(()=>{ LoadOptions() }, [])
+    const LoadOptions = async () => {
+        const data = await SelectOnTableWhere('storeTest_site_options', '*', 'config_id', 1)
+        if (data) {
+            const loaded_options = {...data, colors: JSON.parse(data.color_pallet)}
+            setOptions(loaded_options)
+            localStorage.setItem('site_options', JSON.stringify(loaded_options))
+        }
+    }
+
+    const AddOptions = async () => {
         try {
             toast('salvando dados')
             const toSend = {
+                config_id: 1,
                 site_name: options.site_name,
                 color_pallet: JSON.stringify(options.colors)
             }
-            await InsertOnTable('storeTest_site_options', toSend, ['id'])
+            await InsertOnTable('storeTest_site_options', toSend, ['config_id'])
+            localStorage.setItem('site_options', JSON.stringify(toSend))
         }catch (error) {
             toast('Algo deu errado, tente novamente.')
             console.log(`error: ${error.message}`)
@@ -53,7 +65,7 @@ export function SiteOptionForm () {
         <Formik
             initialValues={options}
             onSubmit={() => {
-                AddOption()
+                AddOptions()
             }}
         >
             <Form className={style.formContent}>
@@ -69,7 +81,7 @@ export function SiteOptionForm () {
                         <label htmlFor="main_color">Cor principal</label>
                         <div className={style.colorField}>
                             <input type="color" name="main_color" id="main_color"
-                               value={options.colors.main_color} onChange={(e)=>{ setOptions({...options, main_color: e.target.value}) }} />
+                               value={options.colors.main_color} onChange={(e)=>{ setOptions({...options, colors: {...options.colors, main_color: e.target.value} }) }} />
                             <p className={style.txtColorView} style={{color: options.main_color}}>{options.main_color}</p>
                         </div>
                     </ItemForm>
@@ -77,7 +89,7 @@ export function SiteOptionForm () {
                         <label htmlFor="bk_color">Cor do fundo</label>
                         <div className={style.colorField}>
                             <input type="color" name="bk_color" id="bk_color" 
-                               value={options.colors.bk_color} onChange={(e)=>{ setOptions({...options, bk_color: e.target.value}) }} />
+                               value={options.colors.bk_color} onChange={(e)=>{ setOptions({...options, colors: {...options.colors, bk_color: e.target.value }}) }} />
                             <p className={style.txtColorView} style={{color: options.bk_color}}>{options.bk_color}</p>
                         </div>
                     </ItemForm>
@@ -85,7 +97,7 @@ export function SiteOptionForm () {
                         <label htmlFor="hd_color">Cor do cabeçalho - Header</label>
                         <div className={style.colorField}>
                             <input type="color" name="hd_color" id="hd_color" 
-                               value={options.colors.hd_color}  onChange={(e)=>{ setOptions({...options, hd_color: e.target.value}) }} />
+                               value={options.colors.hd_color}  onChange={(e)=>{ setOptions({...options, colors: {...options.colors, hd_color: e.target.value} }) }} />
                             <p className={style.txtColorView} style={{color: options.hd_color}}>{options.hd_color}</p>
                         </div>
                     </ItemForm>
@@ -93,7 +105,7 @@ export function SiteOptionForm () {
                         <label htmlFor="btn_txt_color">Cor do texto dos Botões <span style={{fontSize: '.9em', textDecoration: 'underline', fontStyle: 'italic'}}>O botão tera a cor principal</span></label>
                         <div className={style.colorField}>
                             <input type="color" name="btn_txt_color" id="btn_txt_color" 
-                               value={options.colors.btn_txt_color}  onChange={(e)=>{ setOptions({...options, btn_txt_color: e.target.value}) }} />
+                               value={options.colors.btn_txt_color}  onChange={(e)=>{ setOptions({...options, colors: {...options.colors, btn_txt_color: e.target.value} }) }} />
                             <p className={style.txtColorView} style={{color: options.btn_txt_color}}>{options.btn_txt_color}</p>
                         </div>
                     </ItemForm>
@@ -101,7 +113,7 @@ export function SiteOptionForm () {
                         <label htmlFor="shadow_color">Cor para sombras</label>
                         <div className={style.colorField}>
                             <input type="color" name="shadow_color" id="shadow_color" 
-                               value={options.colors.shadow_color}  onChange={(e)=>{ setOptions({...options, shadow_color: e.target.value}) }} />
+                               value={options.colors.shadow_color}  onChange={(e)=>{ setOptions({...options, colors: {...options.colors, shadow_color: e.target.value} }) }} />
                             <p className={style.txtColorView} style={{color: options.shadow_color}}>{options.shadow_color}</p>
                         </div>
                     </ItemForm>
@@ -109,7 +121,7 @@ export function SiteOptionForm () {
                         <label htmlFor="borders_color">Cor para bordas</label>
                         <div className={style.colorField}>
                             <input type="color" name="borders_color" id="borders_color" 
-                               value={options.colors.borders_color}  onChange={(e)=>{ setOptions({...options, borders_color: e.target.value}) }} />
+                               value={options.colors.borders_color}  onChange={(e)=>{ setOptions({...options, colors: { ...options.colors, borders_color: e.target.value }}) }} />
                             <p className={style.txtColorView} style={{color: options.borders_color}}>{options.borders_color}</p>
                         </div>
                     </ItemForm>
