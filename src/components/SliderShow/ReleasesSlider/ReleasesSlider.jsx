@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react'
 import { ProdcutCard } from '../../ProdcutCard/ProdcutCard'
 import style from './ReleasesSlider.module.css'
 import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
+import { supabase } from '../../../services/supabase/supabaseClient'
 
 export function ReleasesSlider (){
 
     const [products, setProducts] = useState([])
     useEffect(()=>{ loadProducts() },[])
     const loadProducts = async () => {
-        const products = await SelectOnTableWhere('storeTest_itens', '*', '', '', false)
-        if (products) setProducts(products)
+        const { data } = await supabase.rpc('get_latest_products', { limit_count: 3 })
+        if (data) setProducts(data)
     }
 
     return (

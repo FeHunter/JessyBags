@@ -20,7 +20,7 @@
     justify-content: space-around;
     align-items: center;
     gap: 50px;
-    padding: 1% 2%;
+    padding: 1%;
     overflow-x: auto;
 }
 .title {
@@ -52,5 +52,8 @@
     }
     .buttonsContent {
         width: 20%;
+    }
+    .body {
+        width: 100%;
     }
 }

@@ -7,6 +7,8 @@ import { Loading } from "../../../assets/Loading";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
 import { Banner10Off } from "../../../components/Banners/Sales/Banner10Off/Banner10Off";
 import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/ReleasesSlider";
+import { supabase } from "../../../services/supabase/supabaseClient";
+import { useEffect, useState } from "react";
 
 export function HomePage() {
     
