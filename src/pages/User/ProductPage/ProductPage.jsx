@@ -32,7 +32,7 @@ export function ProductPage (){
             const att = await GetAttributes(data) // get attributes
 
             // put all imagens together
-            const loaded_images = await GetProductImages('storeTest_Images', `produtos/${data.name}/`)
+            const loaded_images = await GetProductImages('storeTest_Images', `produtos/${data.id}/`)
             data.images = { cover: loaded_images.cover_img, images: [...loaded_images.images, loaded_images.cover_img] }
 
             setItem({...data, attributes: att})
