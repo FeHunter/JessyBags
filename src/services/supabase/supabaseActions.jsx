@@ -2,6 +2,10 @@ import { supabase } from "./supabaseClient";
 
 const error_message = 'Algo deu errado, informe ao seu administrador o seguinte problema: '
 
+const ConvertNameToDB = (string) => {
+    return string.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, '_').toLowerCase()  
+}
+
 // Add Data on tables
 export async function InsertOnTable (tableName = '', dataToSend = {}, onConflictKeys = []) {
     try {
@@ -29,12 +33,12 @@ export async function SelectOnTableWhere (tableName = '', select = '', eqColumn 
 // Add Image to Storage, RETURN a string with the imagem url
 export async function InsertImageOnStorage (bucketName = '', folder = '', fileName = '', img = null) {
     try {
-        const { error } = await supabase.storage.from(bucketName).upload(`${folder}/${fileName}`, img, { cacheControl: '3600', upsert: true })
+        const { error } = await supabase.storage.from(bucketName).upload(`${ConvertNameToDB(folder)}/${fileName}`, img, { cacheControl: '3600', upsert: true })
         // Return url
         if (error) {
             return null
         }else {
-            const { data: publicUrlData } = supabase.storage.from(bucketName).getPublicUrl(`${folder}/${fileName}`)
+            const { data: publicUrlData } = supabase.storage.from(bucketName).getPublicUrl(`${ConvertNameToDB(folder)}/${fileName}`)
             return publicUrlData.publicUrl
         }
     }catch (error){

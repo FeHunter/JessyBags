@@ -11,6 +11,10 @@
     width: 100%;
 }
 
+.productDetails, .about, .similarProducts, .evaluationComments {
+    /* border: 1px solid red; */
+}
+
 /* DETAILS */
 .productDetails {
     grid-area: product_details;
@@ -26,6 +30,9 @@
 }
 .detailsContent {
     grid-area: details;
+    display: flex;
+    width: 100%;
+    height: 100%;
 }
 
 /* ABOUT */
@@ -65,9 +72,6 @@
     }
     .detailsContent {
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
     }
 }
 

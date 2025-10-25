@@ -51,7 +51,7 @@ export function ProdcutCardList ({ item }) {
         <p className={style.productName} onClick={goToDetails}> {item.name} </p>
         <p className={style.colors}>2 cores</p>
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
-        <PaymentOptions price={item.price} />
+        {/* <PaymentOptions price={item.price} /> */}
         <div className={style.buttons}>
           <span className={style.button} onClick={FavoriteItem}>
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }

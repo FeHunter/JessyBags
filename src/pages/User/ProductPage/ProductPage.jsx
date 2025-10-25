@@ -30,11 +30,13 @@ export function ProductPage (){
         if (data) {
             data.images = JSON.parse(data.images) // json to array
             const att = await GetAttributes(data) // get attributes
+
+            // put all imagens together
+            if (data.images) data.images.push (data.cover_img)
+            else data.images = [data.cover_img]
+
             setItem({...data, attributes: att})
         }
-        // put all imagens together
-        data.images = [...JSON.parse(data.images)]
-        data.images.push (data.cover_img)
     }
     const GetAttributes = async (data) => {
         const att = data.storeTest_attributes

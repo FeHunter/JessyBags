@@ -28,6 +28,17 @@ export function AddItemForm ({toEdit}){
         images: null,
     })
 
+    // images
+    const [coverImg, setCoverImg] = useState(null)
+    const [images, setImages] = useState(null)
+    useEffect(()=>{
+        if (toEdit) GetImages()
+    },[toEdit])
+    const GetImages = () => {
+        setCoverImg(toEdit.cover_img)
+        setImages(toEdit.images)
+    }
+
     // tags
     const [tags, setTags] = useState(null)
 
@@ -58,17 +69,16 @@ export function AddItemForm ({toEdit}){
             if (data){
                 const image_folder = `produtos/${data.name}`
                 // cover image
-                if (values.cover_img != ""){
+                if (coverImg != null){
                     setSavingStatus('Salvando imagem de capa')
-                    const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, data.name, values.cover_img)
+                    const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, `cover_image`, coverImg)
                     values.cover_img = data_cover_img
                 }
                 // images
-                console.log(values.images)
-                if (values.images){
+                if (images != null){
                     setSavingStatus('Salvando imagens')
                     const images_link = []
-                    for (const img of values.images){
+                    for (const img of images){
                         const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
                         if (link) images_link.push(link)
                     }
@@ -145,7 +155,7 @@ export function AddItemForm ({toEdit}){
                             name="cover_img"
                             type="file"
                             onChange={(event) => {
-                                formik.setFieldValue('cover_img', event.target.files[0])
+                                setCoverImg(event.target.files[0])
                             }}
                         />
                         <ErrorMessage name="cover_img" component="p" className={style.errorMessage}/>
@@ -157,23 +167,17 @@ export function AddItemForm ({toEdit}){
                             type="file"
                             multiple="multiple"
                             onChange={(event)=>{
-                                // formik.setFieldValue('images', Array.from(event.target.files))
+                                setImages(Array.from(event.target.files))
                             }}
                         />
+                        <p>Images salvas</p>
                         <div className={style.imagesPreview}>
-                            { formik.values.images && formik.values.images.map((img, i) => {
-                                // URL.createObjectURL
+                            { images && images.map((img, i) => {
+                                let url = img
+                                if (typeof(img) === 'object') url = URL.createObjectURL(img)
                                 return <img className={style.imgPreview} key={`img_${i}_preview`} src={img} alt={img} />
                             }) }
                         </div>
-                        <button onClick={()=> {
-                                console.log('fotos adicionados')
-                                formik.setFieldValue('images'), ['foto_1', 'foto_2', 'foto_3']
-                            }}
-                            type="button"
-                        >
-                            Adicionar Images
-                        </button>
                         <ErrorMessage name="images" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm >
