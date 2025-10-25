@@ -8,7 +8,7 @@ import { ItemForm } from "../ItemForm"
 import { FormSection } from "../FormSection"
 import { FormInputField } from "../FormInputField"
 import { FormInputImage } from "../FormInputImage"
-import { GetImagesOnStorage, InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { DeleteImageOnStorage, GetImagesOnStorage, InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { FormAddTag } from "../FormAddTag"
 import { AttributesForm } from "../AttributesForm/AttributesForm"
 import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
@@ -29,13 +29,15 @@ export function AddItemForm ({toEdit}){
     })
 
     // images
+    const [inputCoverImg, setInputCoverImg] = useState(null)
+    const [inputImages, setInputImages] = useState(null)
     const [coverImg, setCoverImg] = useState(null)
     const [images, setImages] = useState(null)
     useEffect(()=>{
         if (toEdit) GetImages()
     },[toEdit])
     const GetImages = async () => {
-        const images = await GetProductImages('storeTest_Images', `produtos/${toEdit.name}/`)
+        const images = await GetProductImages('storeTest_Images', `produtos/${toEdit.id}/`)
         if (images.cover_img) setCoverImg(images.cover_img)
         if (images.images) setImages(images.images)
     }
@@ -68,18 +70,18 @@ export function AddItemForm ({toEdit}){
             setSavingStatus('Salvando produto')
             const data = await InsertOnTable('storeTest_itens', values, ['name'])
             if (data){
-                const image_folder = `produtos/${data.name}`
+                const image_folder = `produtos/${data.id}`
                 // cover image
-                if (coverImg != null){
+                if (inputCoverImg != null){
                     setSavingStatus('Salvando imagem de capa')
-                    const cover_link = await InsertImageOnStorage('storeTest_Images', image_folder, `cover_image`, coverImg)
+                    const cover_link = await InsertImageOnStorage('storeTest_Images', image_folder, `cover_image`, inputCoverImg)
                     if (cover_link) values.cover_img = cover_link
                 }
                 // images
-                if (images != null){
+                if (inputImages != null){
                     setSavingStatus('Salvando imagens')
                     let count = 0
-                    for (const img of images){
+                    for (const img of inputImages){
                         await InsertImageOnStorage('storeTest_Images', image_folder, `image_${count}`, img)
                         count += 1
                     }
@@ -113,6 +115,20 @@ export function AddItemForm ({toEdit}){
                 setSaving(false)
                 setSavingStatus('')
                 toast('Item salvo com sucesso!')
+        }
+    }
+
+    // Delete images from DB
+    const DeleteImage = async (index) => {
+        setSaving(true)
+        const img_name = `image_${index}`
+        try {
+            DeleteImageOnStorage('storeTest_Images', `produtos/${toEdit.id}/${img_name}`)
+        }catch {
+            setSaving(false)
+        }finally {
+            setSaving(false)
+            GetImages()
         }
     }
 
@@ -155,9 +171,25 @@ export function AddItemForm ({toEdit}){
                             name="cover_img"
                             type="file"
                             onChange={(event) => {
-                                setCoverImg(event.target.files[0])
+                                setInputCoverImg(event.target.files[0])
                             }}
                         />
+                        {inputCoverImg && <>
+                            <p>Nova imagem de capa</p>
+                            <div className={style.imagesPreview}>
+                                <div className={style.imagePreviewContent}>
+                                    <img className={style.imgPreview} src={URL.createObjectURL(inputCoverImg)} alt={`new_img_cover_${toEdit.name}_preview`} />
+                                </div>
+                            </div>
+                        </>}
+                        {coverImg && <>
+                            <p>Imagem de capa atual</p>
+                            <div className={style.imagesPreview}>
+                                <div className={style.imagePreviewContent}>
+                                    <img className={style.imgPreview} src={coverImg} alt={`img_cover_${toEdit.name}_preview`} />
+                                </div>
+                            </div>
+                        </>}
                         <ErrorMessage name="cover_img" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm >
@@ -167,17 +199,32 @@ export function AddItemForm ({toEdit}){
                             type="file"
                             multiple="multiple"
                             onChange={(event)=>{
-                                setImages(Array.from(event.target.files))
+                                setInputImages(Array.from(event.target.files))
                             }}
                         />
-                        <p>Images salvas</p>
-                        <div className={style.imagesPreview}>
-                            { images && images.map((img, i) => {
-                                let url = img
-                                if (typeof(img) === 'object') url = URL.createObjectURL(img)
-                                return <img className={style.imgPreview} key={`img_${i}_preview`} src={url} alt={img} />
-                            }) }
-                        </div>
+                        {inputImages && <>
+                            <p>Novas Imanges</p>
+                            <div className={style.imagesPreview}>
+                                {inputImages.map((img, i) => {
+                                    return (
+                                        <div className={style.imagePreviewContent}>
+                                            <img className={style.imgPreview} key={`img_${i}_preview`} src={URL.createObjectURL(img)} alt={`preview_selected_${img}`} />
+                                        </div>
+                                    )
+                                })}
+                            </div>
+                        </>}
+                        {images && <>
+                            <p>Images salvas</p>
+                            <div className={style.imagesPreview}>
+                                {images.map((img, i) => {
+                                    return (<div className={style.imagePreviewContent}>
+                                        <img className={style.imgPreview} key={`img_${i}_preview`} src={img} alt={`image_saved_${img}`} />
+                                        <button className={style.deleteImgBtn} type="button" onClick={()=>{ DeleteImage(i) }} >Apagar</button>
+                                    </div>)
+                                })}
+                            </div>
+                        </>}
                         <ErrorMessage name="images" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm >

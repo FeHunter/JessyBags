@@ -43,7 +43,7 @@
     width: 100dvw;
     height: 50px;
     padding: 1%;
-    background-color: transparent;
+    background-color: var(--header-color);
     border: none;
     outline: none;
 }
@@ -92,7 +92,7 @@
         border: none;
         outline: none;
         transition: .5s;
-        background-color: transparent;
+        background-color: var(--header-color);
     }
     .inputField:hover {
         width: 400px;

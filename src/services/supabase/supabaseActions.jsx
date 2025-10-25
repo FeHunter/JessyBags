@@ -56,7 +56,7 @@ export async function GetImagesOnStorage (bucketName = '', pathName = '', filter
             // gera as URLs públicas ou assinadas
             const imageUrls = images.map(file => {
                 const filePath = pathName
-                    ? `${ConvertNameToDB(pathName).replace(/^\/|\/$/g, '')}/${file.name}`
+                    ? `${ConvertNameToDB(pathName)}/${file.name}`
                     : file.name
                 return supabase.storage.from(bucketName).getPublicUrl(filePath).data.publicUrl
             })
@@ -67,6 +67,17 @@ export async function GetImagesOnStorage (bucketName = '', pathName = '', filter
         return null
     }
 }
+
+// Delete Image from Bucket
+export async function DeleteImageOnStorage(bucketName = '', pathName = '') {
+    try {
+        const filePath = ConvertNameToDB(pathName)
+        await supabase.storage.from(bucketName).remove([filePath])
+    } catch (error) {
+        console.log(`Erro: ${error.message}`)
+    }
+}
+
 
 //Remove if condition
 export async function  RemoveFromTableWhere (tableName = '', eqColumn = '', eqValue = '') {
