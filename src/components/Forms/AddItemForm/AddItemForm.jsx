@@ -8,10 +8,11 @@ import { ItemForm } from "../ItemForm"
 import { FormSection } from "../FormSection"
 import { FormInputField } from "../FormInputField"
 import { FormInputImage } from "../FormInputImage"
-import { InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { GetImagesOnStorage, InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { FormAddTag } from "../FormAddTag"
 import { AttributesForm } from "../AttributesForm/AttributesForm"
 import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
+import { GetProductImages } from "../../../services/supabase/supabaseSiteAction"
 
 export function AddItemForm ({toEdit}){
 
@@ -24,8 +25,7 @@ export function AddItemForm ({toEdit}){
         about : '',
         price : '',
         status : 'disponivel',
-        cover_img : '',
-        images: null,
+        cover_img: '',
     })
 
     // images
@@ -34,9 +34,10 @@ export function AddItemForm ({toEdit}){
     useEffect(()=>{
         if (toEdit) GetImages()
     },[toEdit])
-    const GetImages = () => {
-        setCoverImg(toEdit.cover_img)
-        setImages(toEdit.images)
+    const GetImages = async () => {
+        const images = await GetProductImages('storeTest_Images', `produtos/${toEdit.name}/`)
+        if (images.cover_img) setCoverImg(images.cover_img)
+        if (images.images) setImages(images.images)
     }
 
     // tags
@@ -71,18 +72,17 @@ export function AddItemForm ({toEdit}){
                 // cover image
                 if (coverImg != null){
                     setSavingStatus('Salvando imagem de capa')
-                    const data_cover_img = await InsertImageOnStorage('storeTest_Images', image_folder, `cover_image`, coverImg)
-                    values.cover_img = data_cover_img
+                    const cover_link = await InsertImageOnStorage('storeTest_Images', image_folder, `cover_image`, coverImg)
+                    if (cover_link) values.cover_img = cover_link
                 }
                 // images
                 if (images != null){
                     setSavingStatus('Salvando imagens')
-                    const images_link = []
+                    let count = 0
                     for (const img of images){
-                        const link = await InsertImageOnStorage('storeTest_Images', image_folder, img.name, img)
-                        if (link) images_link.push(link)
+                        await InsertImageOnStorage('storeTest_Images', image_folder, `image_${count}`, img)
+                        count += 1
                     }
-                    values.images = JSON.stringify(images_link)
                 }
                 await InsertOnTable('storeTest_itens', values, ['name'])
                 // tags
@@ -175,7 +175,7 @@ export function AddItemForm ({toEdit}){
                             { images && images.map((img, i) => {
                                 let url = img
                                 if (typeof(img) === 'object') url = URL.createObjectURL(img)
-                                return <img className={style.imgPreview} key={`img_${i}_preview`} src={img} alt={img} />
+                                return <img className={style.imgPreview} key={`img_${i}_preview`} src={url} alt={img} />
                             }) }
                         </div>
                         <ErrorMessage name="images" component="p" className={style.errorMessage}/>

@@ -33,7 +33,7 @@ export function EditProductPage (){
     const setProductToEdit = (id) => {
         setLoading(true)
         const item = itens.find((item) => item.id == id)
-        if (item) setToEdit({...item, images: JSON.parse(item.images)})
+        if (item) setToEdit({...item})
     }
 
     return (

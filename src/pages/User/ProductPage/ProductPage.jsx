@@ -11,6 +11,7 @@ import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
 import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 import { supabase } from "../../../services/supabase/supabaseClient";
+import { GetProductImages } from "../../../services/supabase/supabaseSiteAction";
 
 export function ProductPage (){
 
@@ -28,12 +29,11 @@ export function ProductPage (){
     const LoadProduct = async () => {
         const data = await SelectOnTableWhere('storeTest_itens', '*, storeTest_attributes(*)', 'id', id, true)
         if (data) {
-            data.images = JSON.parse(data.images) // json to array
             const att = await GetAttributes(data) // get attributes
 
             // put all imagens together
-            if (data.images) data.images.push (data.cover_img)
-            else data.images = [data.cover_img]
+            const loaded_images = await GetProductImages('storeTest_Images', `produtos/${data.name}/`)
+            data.images = { cover: loaded_images.cover_img, images: [...loaded_images.images, loaded_images.cover_img] }
 
             setItem({...data, attributes: att})
         }
@@ -55,8 +55,6 @@ export function ProductPage (){
         if (data) setSimilarProducts(data)
     }
 
-    const img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
-
     return (
         <DefaultPageLayout
             header={<Header/>}
@@ -64,7 +62,7 @@ export function ProductPage (){
                 <section className={style.productPage}>
                     <article className={style.productDetails}>
                         <div className={style.imageContent}>
-                            <ProductPageImages images={item && item.images || [img, img, img]} name={item?.name} />
+                            <ProductPageImages images={item && item.images || null } name={item?.name} />
                         </div>
                         <div className={style.detailsContent}>
                             <ProductPageDetails item={item} />

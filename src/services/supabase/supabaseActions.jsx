@@ -47,6 +47,27 @@ export async function InsertImageOnStorage (bucketName = '', folder = '', fileNa
     }
 }
 
+// Get images from bucket
+export async function GetImagesOnStorage (bucketName = '', pathName = '', filterArg = '') {
+    try {
+        const { data } = await supabase.storage.from(bucketName).list(ConvertNameToDB(pathName), { limit: 100, offset: 0 }) // você pode ajustar o limit
+        if (data) {
+            const images = data.filter(file => file.name.startsWith(filterArg))
+            // gera as URLs públicas ou assinadas
+            const imageUrls = images.map(file => {
+                const filePath = pathName
+                    ? `${ConvertNameToDB(pathName).replace(/^\/|\/$/g, '')}/${file.name}`
+                    : file.name
+                return supabase.storage.from(bucketName).getPublicUrl(filePath).data.publicUrl
+            })
+            return imageUrls
+        }
+    }catch (error){
+        console.log(`Erro: ${error.message}`)
+        return null
+    }
+}
+
 //Remove if condition
 export async function  RemoveFromTableWhere (tableName = '', eqColumn = '', eqValue = '') {
     try {

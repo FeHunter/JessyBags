@@ -1,5 +1,5 @@
 import { supabase } from "./supabaseClient"
-import { InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from "./supabaseActions"
+import { GetImagesOnStorage, InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from "./supabaseActions"
 
 export function GetUser () {
 
@@ -21,6 +21,20 @@ export function GetUser () {
     }
 
     return null
+}
+
+export async function GetProductImages (bucketName = '', pathName = '') {
+    let obj = {
+        cover_img: null,
+        images: null
+    }
+    // Cover Image
+    const get_cover = await GetImagesOnStorage(bucketName, pathName, 'cover')
+    if (get_cover) obj.cover_img = get_cover[0]
+    // Images
+    const get_images = await GetImagesOnStorage(bucketName, pathName, 'image_')
+    if (get_images) obj.images = get_images
+    return obj
 }
 
 export async function SetFavoriteItem (item_id) {
