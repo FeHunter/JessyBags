@@ -24,6 +24,7 @@
     align-items: center;
 }
 .pageFooter {
+    /* margin-top: 10%; */
     grid-area: footer;
     clear: both;
 }

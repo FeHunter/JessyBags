@@ -1,7 +1,7 @@
 .homePage {
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 25% 5% 30% 10% 30%;
+    grid-template-rows: 25% 5% 25% 10% 30%;
     grid-template-areas:
         'banner'
         'service'
@@ -10,7 +10,8 @@
         'releases'
     ;
     width: 100dvw;
-    height: 1000px;
+    height: 1010px;
+    gap: 10px;
 }
 
 /* Banner */
@@ -39,17 +40,10 @@
 }
 .bannerTitle {
     color: white;
+    text-align: left;
     font-weight: bold;
     font-size: 2em;
     width: 100%;
-}
-.bannerButton {
-    width: 80%;
-    border: none;
-    background-color: var(--button-color);
-    color: white;
-    padding: 1.5%;
-    font-size: 1.1em;
 }
 
 /* Services */
@@ -86,6 +80,9 @@
 .salesContent {
     grid-area: off;
     display: flex;
+    object-fit: contain;
+    object-position: center;
+    background-color: lightgray;
 }
 .releasesContent{
     grid-area: releases;
@@ -112,17 +109,6 @@
     }
     .bannerTitle {
         font-size: 3em;
-    }
-    .bannerButton {
-        width: 50%;
-        padding: 2% 1%;
-        font-size: 1.2em;
-        border: 1px solid transparent;
-        transition: .5s;
-    }
-    .bannerButton:hover {
-        cursor: pointer;
-        border: 1px solid var(--button-border);
     }
     .highlightsContent h2 {
         font-size: 1.5em;

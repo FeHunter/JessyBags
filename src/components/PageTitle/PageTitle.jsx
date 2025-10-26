@@ -12,7 +12,7 @@ export function PageTitle (){
             setName(name.site_name)
         }else {
             const data = await SelectOnTableWhere('storeTest_site_options', 'site_name', 'config_id', 1, true)
-            if (data) setName(data)
+            if (data) setName(data.site_name)
         }
     }
 

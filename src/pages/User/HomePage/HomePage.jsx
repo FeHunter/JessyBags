@@ -26,7 +26,6 @@ export function HomePage() {
                         <div className={style.bannerBlackBK}></div>
                         <div className={style.bannerInformations}>
                             <p className={style.bannerTitle}>Banner Title goes here</p>
-                            <button className={style.bannerButton}>Button</button>
                         </div>
                     </div>
                     {/* Services */}
@@ -57,8 +56,8 @@ export function HomePage() {
                     </div>
                     {/* Off - sales */}
                     <div className={style.salesContent}>
-                        {/* Se o usuário não for cadastrado exibir desconto 1° compra, se não mostrar promoções  */}
-                        <Banner10Off />
+                        <p>Banner aqui</p>
+                        {/* <Banner10Off /> */}
                     </div>
                     {/* Releases */}
                     <div className={style.releasesContent}>
