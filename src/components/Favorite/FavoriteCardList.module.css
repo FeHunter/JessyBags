@@ -25,6 +25,9 @@
     object-position: center;
     border-radius: 10px;
 }
+.imageContent:hover {
+    cursor: pointer;
+}
 
 .textContent {
     grid-area: text;
@@ -45,6 +48,10 @@
 }
 .textContentHeader p:first-child {
     font-weight: bold;
+}
+.textContentHeader p:first-child:hover {
+    cursor: pointer;
+    text-decoration: underline;
 }
 .textContentHeader p:last-child {
     text-align: right;

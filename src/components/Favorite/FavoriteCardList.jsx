@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import style from './FavoriteCardList.module.css'
 import { SelectOnTableWhere } from '../../services/supabase/supabaseActions'
 import { SetFavoriteItem } from '../../services/supabase/supabaseSiteAction'
+import { useNavigate } from 'react-router-dom'
 
 export function FavoriteCardList ({item}){
 
@@ -22,6 +23,15 @@ export function FavoriteCardList ({item}){
         }
     }
 
+    const navigate = useNavigate()
+    const goToDetails = () => {
+        navigate(`/ProductPage/${item.id}`)
+        // Recarregar somente na página do produto
+        if (window.location.pathname.includes("/ProductPage/")) {
+            location.reload()
+        }
+    }
+
     const Get26Char = () => {
         let text = []
         for (let index = 0; index < 25; index++) {
@@ -34,10 +44,10 @@ export function FavoriteCardList ({item}){
 
     return (
         <div className={style.cardContainer}>
-            <img className={style.imageContent} src={item && item.cover_img || mockImg} alt="" />
+            <img onClick={()=>{ goToDetails() }} className={style.imageContent} src={item && item.cover_img || mockImg} alt="" />
             <div className={style.textContent}>
                 <div className={style.textContentHeader}>
-                    <p> {item.name} </p>
+                    <p onClick={()=>{ goToDetails() }} > {item.name} </p>
                     <p>R$ {item.price} </p>
                 </div>
                 <p> { Get26Char() } </p>

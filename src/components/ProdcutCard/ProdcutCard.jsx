@@ -40,12 +40,12 @@ export function ProdcutCard({ item }) {
   }
 
   const GetChar = (size) => {
-        let text = []
-        for (let index = 0; index <= size; index++) {
-            text.push(item.about[index])
-        }
-        return [...text, '...']
-    }
+      let text = []
+      for (let index = 0; index <= size; index++) {
+          text.push(item.about[index])
+      }
+      return [...text, '...']
+  }
 
   const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
