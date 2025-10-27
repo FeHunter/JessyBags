@@ -1,0 +1,17 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 40%;
+    background-size: contain;
+    background-position: center;
+}
+
+.name {
+    width: 100%;
+    text-align: left;
+    font-style: italic;
+    font-size: .9em;
+    padding: 2%;
+    background-color: var(--background-color);
+}

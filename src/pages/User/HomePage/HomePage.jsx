@@ -10,6 +10,7 @@ import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/Re
 import { supabase } from "../../../services/supabase/supabaseClient";
 import { useEffect, useState } from "react";
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
+import { HighlightProducts } from "../../../components/HighlightProducts/HighlightProducts";
 
 export function HomePage() {
     
@@ -66,20 +67,8 @@ export function HomePage() {
                     <div className={style.highlightsContent}>
                         <h2>Em Destaque</h2>
                         <div className={style.highlightsList}>
-                            <div
-                                style={{
-                                    width: '40%',
-                                    height: '100%',
-                                    backgroundColor: 'lightgray'
-                                }}
-                            ></div>
-                            <div
-                                style={{
-                                    width: '40%',
-                                    height: '100%',
-                                    backgroundColor: 'lightgray'
-                                }}
-                            ></div>
+                            <HighlightProducts />
+                            <HighlightProducts />
                         </div>
                     </div>
                     {/* Off - sales */}
