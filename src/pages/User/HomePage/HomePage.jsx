@@ -31,6 +31,7 @@ export function HomePage() {
             product2: null,
         },
         small_banner: {
+            title: '',
             image: null
         }
     })
@@ -89,8 +90,10 @@ export function HomePage() {
                         </div>
                     </div>
                     {/* Off - sales */}
-                    <div className={style.salesContent} style={{ backgroundImage: `URL("${options.small_banner.image || bannerImg}")` }}>
-                        {options.small_banner.title && <p>{options.small_banner.title}</p>}
+                    <div className={style.smallBannerContent}>
+                        {options.small_banner.title && <p className={style.smallBannerTitle}>{options.small_banner.title}</p>}
+                        <img className={style.smallBannerImage} src={bannerImg} alt={`${options.small_banner.title}_image`} />
+                        {/* <img src={options.small_banner.image && options.small_banner.image || bannerImg} alt={`${options.small_banner.title}_image`} /> */}
                         {/* <Banner10Off /> */}
                     </div>
                     {/* Releases */}
