@@ -1,4 +1,5 @@
 .container {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -7,7 +8,19 @@
     background-position: center;
     background-repeat: no-repeat;
 }
+.container:hover {
+    cursor: pointer;
+}
+
 .name {
+    width: 100%;
+    text-align: center;
+    font-style: italic;
+    font-size: 1.1em;
+    color: var(--background-color);
+}
+
+/* .name {
     width: 100%;
     text-align: center;
     font-style: italic;
@@ -26,15 +39,18 @@
     backdrop-filter: blur(20px);
     background: linear-gradient(to top, rgba(255, 255, 255, .5), rgba(255, 255, 255, .5));
     transition: .3s;
-}
+} */
 
 @media screen and (min-width: 900px) {
+    .container {
+        width: 49.8%;
+    }
     .name {
         font-size: 1.5em;
     }
-    .container:hover > .name {
+    /* .container:hover > .name {
         font-size: 2em;
         font-weight: bold;
-    }
+    } */
     
 }

@@ -15,8 +15,10 @@ export function HighlightProducts ({item}) {
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     return (
-        <div className={style.container} style={{ backgroundImage: `URL("${item && item.cover_img || bannerImg}")` }} >
-            {item && <p className={style.name} onClick={()=>{goToDetails()}} >{item.name}</p>}
+        <div className={style.container} style={{ backgroundImage: `URL("${item && item.cover_img || bannerImg}")` }}
+            onClick={()=>{goToDetails()}}
+        >
+            {item && <p className={style.name} >{item.name}</p>}
         </div>
     )
 }

@@ -66,3 +66,10 @@ i {
 ::-webkit-scrollbar-thumb {
   background-color: var(--button-color);
 }
+
+@media screen and (min-width: 900px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 0px;
+  }
+}

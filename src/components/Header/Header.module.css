@@ -6,7 +6,7 @@
     width: 100dvw;
     height: 50px;
     background-color: var(--header-color);
-    box-shadow: 1px 1px 10px var(--box-shadow-color);
+    box-shadow: 1px 1px 3px var(--box-shadow-color);
     backdrop-filter: blur(2px);
 }
 
