@@ -19,9 +19,10 @@
 .productDetails {
     grid-area: product_details;
     display: grid;
-    grid-template-columns: 60% 40%;
-    grid-auto-rows: 100%;
-    grid-template-areas: 'images details';
+    grid-template-columns: 100%;
+    grid-auto-rows: 40% 60%;
+    grid-template-areas: 'images' 'details';
+    height: 100%;
 }
 .imageContent {
     grid-area: images;
@@ -60,6 +61,11 @@
 }
 
 @media screen and (min-width: 900px) {
+    .productDetails {
+        grid-template-columns: 60% 40%;
+        grid-auto-rows: 100%;
+        grid-template-areas: 'images details';
+    }
     .productPage {
         grid-template-rows: 25% auto auto auto;
         gap: 0;
