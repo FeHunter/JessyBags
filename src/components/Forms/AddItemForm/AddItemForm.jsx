@@ -38,7 +38,6 @@ export function AddItemForm ({toEdit}){
     },[toEdit])
     const GetImages = async () => {
         const images = await GetProductImages('storeTest_Images', `produtos/${toEdit.id}/`)
-        console.log(toEdit.id)
         if (images.cover_img) setCoverImg(images.cover_img)
         if (images.images) setImages(images.images)
     }
