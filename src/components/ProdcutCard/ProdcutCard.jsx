@@ -39,6 +39,14 @@ export function ProdcutCard({ item }) {
 
   }
 
+  const GetChar = (size) => {
+        let text = []
+        for (let index = 0; index <= size; index++) {
+            text.push(item.about[index])
+        }
+        return [...text, '...']
+    }
+
   const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
   return (
@@ -52,7 +60,9 @@ export function ProdcutCard({ item }) {
         />
       </div>
       <div className={style.prodcutInfos}>
-        <p className={style.productName} onClick={goToDetails}> {item.name} </p>
+        <p className={style.productName} onClick={goToDetails}>
+          {item && GetChar(20)}
+        </p>
         {/* <p className={style.colors}>2 cores</p> */}
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
         {/* <PaymentOptions price={item.price} /> */}

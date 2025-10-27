@@ -89,8 +89,8 @@ export function HomePage() {
                         </div>
                     </div>
                     {/* Off - sales */}
-                    <div className={style.salesContent}>
-                        <p>Banner aqui</p>
+                    <div className={style.salesContent} style={{ backgroundImage: `URL("${options.small_banner.image || bannerImg}")` }}>
+                        {options.small_banner.title && <p>{options.small_banner.title}</p>}
                         {/* <Banner10Off /> */}
                     </div>
                     {/* Releases */}

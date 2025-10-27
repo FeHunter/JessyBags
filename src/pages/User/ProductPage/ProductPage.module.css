@@ -61,14 +61,14 @@
 }
 
 @media screen and (min-width: 900px) {
+    .productPage {
+        grid-template-rows: 600px auto auto auto;
+        gap: 0;
+    }
     .productDetails {
         grid-template-columns: 60% 40%;
         grid-auto-rows: 100%;
         grid-template-areas: 'images details';
-    }
-    .productPage {
-        grid-template-rows: 25% auto auto auto;
-        gap: 0;
     }
     .similarProducts {
         justify-content: space-evenly;

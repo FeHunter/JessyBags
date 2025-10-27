@@ -16,8 +16,7 @@ export function HighlightProducts ({item}) {
 
     return (
         <div className={style.container} style={{ backgroundImage: `URL("${item && item.cover_img || bannerImg}")` }} >
-            {item && <p className={style.name}>{item.name}</p>}
-            <button className={style.btn} onClick={()=>{goToDetails()}} >Ver mais</button>
+            {item && <p className={style.name} onClick={()=>{goToDetails()}} >{item.name}</p>}
         </div>
     )
 }
