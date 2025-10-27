@@ -57,7 +57,6 @@ export function HomePageForm() {
                 if (loaded_options.main_banner.image) setCurrentMainBanner(loaded_options.main_banner.image)
                 if (loaded_options.small_banner.image) setCurrentSmallBanner(loaded_options.small_banner.image)
                 setLoading(false)
-                console.log(loaded_options)
             }
         }catch {
             setLoading(false)

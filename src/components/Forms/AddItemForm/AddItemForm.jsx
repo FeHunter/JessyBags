@@ -179,7 +179,7 @@ export function AddItemForm ({toEdit}){
                             <p>Nova imagem de capa</p>
                             <div className={style.imagesPreview}>
                                 <div className={style.imagePreviewContent}>
-                                    <img className={style.imgPreview} src={URL.createObjectURL(inputCoverImg)} alt={`new_img_cover_${toEdit.name}_preview`} />
+                                    <img className={style.imgPreview} src={URL.createObjectURL(inputCoverImg)} alt={`new_img_cover_preview`} />
                                 </div>
                             </div>
                         </>}
@@ -209,7 +209,7 @@ export function AddItemForm ({toEdit}){
                                 {inputImages.map((img, i) => {
                                     return (
                                         <div className={style.imagePreviewContent}>
-                                            <img className={style.imgPreview} key={`img_${i}_preview`} src={URL.createObjectURL(img)} alt={`preview_selected_${img}`} />
+                                            <img className={style.imgPreview} key={`img_${i}_preview`} src={URL.createObjectURL(img)} alt={`preview_selected`} />
                                         </div>
                                     )
                                 })}
