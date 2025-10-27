@@ -1,7 +1,7 @@
 .homePage {
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 25% 5% 25% 10% 30%;
+    grid-template-rows: 25% 5% 30% 10% 25%;
     grid-template-areas:
         'banner'
         'service'
@@ -95,6 +95,7 @@
 
 @media screen and (min-width: 900px) {
     .homePage {
+        grid-template-rows: 25% 5% 30% 10% 30%;
         height: 2500px;
     }
     .bannerInformations {

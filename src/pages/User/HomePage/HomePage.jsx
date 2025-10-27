@@ -40,7 +40,23 @@ export function HomePage() {
     }, [])
     const LoadDataFromDB = async () => {
         const data = await SelectOnTableWhere('storeTest_site_options', 'home_page', 'config_id', 1, true)
-        if (data) setOptions(JSON.parse(data.home_page)); console.log(SON.parse(data.home_page))
+        if (data) {
+            const loaded_options = JSON.parse(data.home_page)
+            setOptions(loaded_options)
+        }
+    }
+
+    // Get Highlights products
+    const [highlightsProducts, setHighlightsProducts] = useState(null)
+    useEffect(()=> {
+        if (options.Highlights.product1 && options.Highlights.product2){
+            LoadHighlightsProducts()
+        }
+    },[options])
+    const LoadHighlightsProducts = async () => {
+        const p1 = await SelectOnTableWhere('storeTest_itens', '*', 'id', options.Highlights.product1, true)
+        const p2 = await SelectOnTableWhere('storeTest_itens', '*', 'id', options.Highlights.product2, true)
+        setHighlightsProducts([p1, p2])
     }
 
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
@@ -67,8 +83,9 @@ export function HomePage() {
                     <div className={style.highlightsContent}>
                         <h2>Em Destaque</h2>
                         <div className={style.highlightsList}>
-                            <HighlightProducts />
-                            <HighlightProducts />
+                            {highlightsProducts && highlightsProducts.map((p, i) => {
+                                return <HighlightProducts item={p} key={`highlight_p_${i}`} />
+                            })}
                         </div>
                     </div>
                     {/* Off - sales */}

@@ -2,16 +2,55 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    width: 40%;
-    background-size: contain;
+    width: 50%;
+    background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 .name {
     width: 100%;
-    text-align: left;
+    text-align: center;
     font-style: italic;
     font-size: .9em;
-    padding: 2%;
-    background-color: var(--background-color);
+    padding: 5% 0;
+    margin: 0;
+    background: linear-gradient(to top, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0));
+    backdrop-filter: blur(1px);
+    transition: .5s;
+}
+
+.btn {
+    display: none;
+    border: none;
+    font-size: 1.1em;
+    padding: 2% 0;
+    color: var(--button-text-color);
+    background-color: var(--button-color);
+}
+.btn:hover {
+    cursor: pointer;
+}
+
+.container:hover > .name {
+    font-size: 1em;
+    font-weight: bold;
+    padding: 10% 0;
+    backdrop-filter: blur(20px);
+    background: linear-gradient(to top, rgba(255, 255, 255, .5), rgba(255, 255, 255, .5));
+    transition: .3s;
+}
+.container:hover > .btn {
+    display: block;
+}
+
+@media screen and (min-width: 900px) {
+    .name {
+        font-size: 1.5em;
+    }
+    .container:hover > .name {
+        font-size: 2em;
+        font-weight: bold;
+    }
+    
 }

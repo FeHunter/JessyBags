@@ -35,6 +35,8 @@ export function HomePageForm() {
         }
     })
 
+    // Products to select on highlights
+    const [productsToSelect, setProductsToSelect] = useState(null)
     // Main banner
     const [currentMainBanner, setCurrentMainBanner] = useState(null)
     const [inputMainBanner, setInputMainBanner] = useState(null)
@@ -44,6 +46,7 @@ export function HomePageForm() {
 
     useEffect(()=>{
         LoadDataFromDB()
+        LoadProductsList()
     }, [])
     const LoadDataFromDB = async () => {
         try {
@@ -54,12 +57,17 @@ export function HomePageForm() {
                 if (loaded_options.main_banner.image) setCurrentMainBanner(loaded_options.main_banner.image)
                 if (loaded_options.small_banner.image) setCurrentSmallBanner(loaded_options.small_banner.image)
                 setLoading(false)
+                console.log(loaded_options)
             }
         }catch {
             setLoading(false)
         }finally {
             setLoading(false)
         }
+    }
+    const LoadProductsList = async () => {
+        const products = await SelectOnTableWhere('storeTest_itens', 'name, id', '', '', false)
+        if (products) setProductsToSelect(products)
     }
 
     const UploadDataOnDB = async (values) => {
@@ -103,6 +111,8 @@ export function HomePageForm() {
             <Formik
                 initialValues={options}
                 onSubmit={async (values) => {
+                    values.Highlights.product1 = options.Highlights.product1
+                    values.Highlights.product2 = options.Highlights.product2
                     UploadDataOnDB(values)
                 }}
             >
@@ -165,8 +175,28 @@ export function HomePageForm() {
                     </FormSection>
                     {/* Highlights Products */}
                     <FormSection label={'Produtos em Destaque'}>
+                        <p>Selecione dois produtos para destaque na página inícial</p>
                         <ItemForm>
-                            Escolher dois produtos previamente cadastrados
+                            <label htmlFor="Highlights.product1">Selecionar produto 1</label>
+                            <select name="Highlights.product1" id="Highlights.product1"
+                                value={options.Highlights.product1}
+                                onChange={ (e) => { setOptions({ ...options, Highlights: {...options.Highlights, product1: e.target.value} }) } }
+                            >
+                                {productsToSelect && productsToSelect.map((p, i) => {
+                                    return <option key={`op_highligt_${i}_p1`} value={p.id} >{p.name}</option>
+                                })}
+                            </select>
+                        </ItemForm>
+                        <ItemForm>
+                            <label htmlFor="Highlights.product2">Selecionar produto 2</label>
+                            <select name="Highlights.product2" id="Highlights.product2"
+                                value={options.Highlights.product2}
+                                onChange={ (e) => { setOptions({ ...options, Highlights: {...options.Highlights, product2: e.target.value} }) } }
+                            >
+                                {productsToSelect && productsToSelect.map((p, i) => {
+                                    return <option key={`op_highligt_${i}_p2`} value={p.id} >{p.name}</option>
+                                })}
+                            </select>
                         </ItemForm>
                     </FormSection>
                     {/* Action with Button */}
