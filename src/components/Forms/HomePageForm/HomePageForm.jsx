@@ -1,108 +1,217 @@
-import { Formik, ErrorMessage, Form } from "formik";
-import style from "./HomePageForm.module.css";
-import * as yup from 'yup';
-import { ButtonToConfirm } from "../../Buttons/Buttons";
-import { useState } from "react";
-import { toast } from "react-toastify";
-import { FormInputField } from "../FormInputField";
-import { FormSection } from "../FormSection";
-import { ItemForm } from "../ItemForm";
-import { SiteOptionForm } from "../SiteOptionForm/SiteOptionForm";
+import { Formik, ErrorMessage, Form } from "formik"
+import style from "./HomePageForm.module.css"
+import * as yup from 'yup'
+import { ButtonToConfirm } from "../../Buttons/Buttons"
+import { useEffect, useState } from "react"
+import { toast } from "react-toastify"
+import { FormInputField } from "../FormInputField"
+import { FormSection } from "../FormSection"
+import { ItemForm } from "../ItemForm"
+import { SiteOptionForm } from "../SiteOptionForm/SiteOptionForm"
+import { DeleteImageOnStorage, InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { Loading } from "../../../assets/Loading"
 
-export function HomePageForm({ initialValues, getValues }) {
+export function HomePageForm() {
 
-    const validation = yup.object({
-        briefPresentation: yup.string().max(50).required(),
-        briefAboutMe: yup.string().max(1000).required(),
-    });
+    const [loading, setLoading] = useState(true)
+
+     const [options, setOptions] = useState({
+        main_banner: {
+            title: '',
+            image: null
+        },
+        services: {
+            service1: 'info... 1',
+            service2: 'info... 2',
+            service3: 'info... 3',
+        },
+        Highlights: {
+            product1: null,
+            product2: null,
+        },
+        small_banner: {
+            title: '',
+            image: null
+        }
+    })
+
+    // Main banner
+    const [currentMainBanner, setCurrentMainBanner] = useState(null)
+    const [inputMainBanner, setInputMainBanner] = useState(null)
+    // Small Banner
+    const [currentSmallBanner, setCurrentSmallBanner] = useState(null)
+    const [inputSmallBanner, setInputSmallBanner] = useState(null)
+
+    useEffect(()=>{
+        LoadDataFromDB()
+    }, [])
+    const LoadDataFromDB = async () => {
+        try {
+            const data = await SelectOnTableWhere('storeTest_site_options', 'home_page', 'config_id', 1, true)
+            if (data) {
+                const loaded_options = JSON.parse(data.home_page)
+                setOptions(loaded_options)
+                if (loaded_options.main_banner.image) setCurrentMainBanner(loaded_options.main_banner.image)
+                if (loaded_options.small_banner.image) setCurrentSmallBanner(loaded_options.small_banner.image)
+                setLoading(false)
+            }
+        }catch {
+            setLoading(false)
+        }finally {
+            setLoading(false)
+        }
+    }
+
+    const UploadDataOnDB = async (values) => {
+        try {
+            setLoading(true)
+            // Save images
+            let main_banner_link = null, small_banner_link = null
+            if (inputMainBanner){
+                main_banner_link = await InsertImageOnStorage('storeTest_Images', 'site/homepage/', 'main_banner', inputMainBanner)
+                values.main_banner.image = main_banner_link
+            }
+            if (inputSmallBanner){
+                small_banner_link = await InsertImageOnStorage('storeTest_Images', 'site/homepage/', 'small_banner', inputSmallBanner)
+                values.small_banner.image = small_banner_link
+            }
+            // save on db
+            await InsertOnTable('storeTest_site_options', {home_page: JSON.stringify(values)}, ['config_id'])
+        }catch (error) {
+            console.log(`Erro: ${error.message}`)
+            setLoading(false)
+        }finally {
+            setLoading(false)
+        }
+    }
+
+    const DeleteImageFromDB = async (img_name) => {
+        try {
+            setLoading(true)
+            DeleteImageOnStorage('storeTest_Images', `site/homepage/${img_name}`)
+            LoadDataFromDB()
+        }catch (error) {
+            console.log(`Erro: ${error.message}`)
+            setLoading(false)
+        }finally {
+            setLoading(false)
+        }
+    }
 
     return (
-        <Formik
-            initialValues={initialValues}
-            validationSchema={validation}
-            onSubmit={async (values) => {
-            }}
-        >
-            <Form className={style.formContent}>
-                {/* Main Banner */}
-                <FormSection label={'Banner Principal'}>
-                    <ItemForm>
-                        <label htmlFor="banner_title">Título para o banner *</label>
-                        <FormInputField id="banner_title" type="text" name="banner_title" placeholder="Título para o banner" />
-                        <ErrorMessage name="banner_title" component="p" className={style.errorMessage} />
-                    </ItemForm>
-                    <ItemForm>
-                        <label >Imagem do Banner * 'Resolução recomendada 1920 x 600' </label>
-                        <input
-                            name="presentationImage1" type="file" className={style.fieldInput}
-                            onChange={(event) => {
-                                // Acessar o arquivo selecionado
-                                const file = event.target.files[0];
-                                if (file) {
-                                    setPresentationImage1(file);
-                                }
-                            }}
-                        />
-                        <ErrorMessage name="presentationImages" component="p" className={style.errorMessage} />
-                    </ItemForm>
-                    <ItemForm>
-                        ***Colocar imagem para ilustrar como vai ficar
-                    </ItemForm>
-                </FormSection>
-                {/* Informations Warnings */}
-                <FormSection label={'Informações e Avisos'} >
-                    <ItemForm>
-                        <label htmlFor="info_1">1° Informação</label>
-                        <FormInputField id="info_1" type="text" name="info_1" placeholder="Frete gratis acima de R$200" />
-                        <ErrorMessage name="info_1" component="p" className={style.errorMessage} />
-                    </ItemForm>
-                    <ItemForm>
-                        <label htmlFor="info_2">2° Informação</label>
-                        <FormInputField id="info_2" type="text" name="info_2" placeholder="Parcele em até 6x" />
-                        <ErrorMessage name="info_2" component="p" className={style.errorMessage} />
-                    </ItemForm>
-                    <ItemForm>
-                        <label htmlFor="info_3">3° Informação</label>
-                        <FormInputField id="info_3" type="text" name="info_3" placeholder="Troca fácil" />
-                        <ErrorMessage name="info_3" component="p" className={style.errorMessage} />
-                    </ItemForm>
-                    <ItemForm>
-                        ***Colocar imagem para ilustrar como vai ficar
-                    </ItemForm>
-                </FormSection>
-                {/* Highlights Products */}
-                <FormSection label={'Produtos em Destaque'}>
-                    <ItemForm>
-                        Escolher dois produtos previamente cadastrados
-                    </ItemForm>
-                </FormSection>
-                {/* Action with Button */}
-                <FormSection label={'Ação chamativo com botão de ação'}>
-                    <ItemForm>
-                        <label htmlFor="action_title">Título</label>
-                        <FormInputField id="action_title" type="text" name="action_title" placeholder="10% Off na primeira compra" />
-                        <ErrorMessage name="action_title" component="p" className={style.errorMessage} />
-                    </ItemForm>
-                    <ItemForm>
-                        <label htmlFor="action_button_title">Título do Botão</label>
-                        <FormInputField id="action_button_title" type="text" name="action_button_title" placeholder="Cadastra-se" />
-                        <ErrorMessage name="action_button_title" component="p" className={style.errorMessage} />
-                    </ItemForm>
-                    <ItemForm>
-                        ***Colocar imagem para ilustrar como vai ficar
-                    </ItemForm>
-                </FormSection>
-                {/* Highlights Products */}
-                <FormSection label={'6 Produtos para destaque'}>
-                    <ItemForm>
-                        Seleção dos produtos
-                    </ItemForm>
-                    <ItemForm>
-                        ***Colocar imagem para ilustrar como vai ficar
-                    </ItemForm>
-                </FormSection>
-                <ButtonToConfirm type="submit" icon="Atualizar Dados" />
-            </Form>
-        </Formik>
-    );
+        <>{!loading &&
+            <Formik
+                initialValues={options}
+                onSubmit={async (values) => {
+                    UploadDataOnDB(values)
+                }}
+            >
+                <Form className={style.formContent}>
+                    {/* Main Banner */}
+                    <FormSection label={'Banner Principal'}>
+                        <ItemForm>
+                            <label htmlFor="main_banner.title">Título para o banner *</label>
+                            <FormInputField id="main_banner.title" type="text" name="main_banner.title" placeholder="Título para o banner" />
+                            <ErrorMessage name="main_banner.title" component="p" className={style.errorMessage} />
+                        </ItemForm>
+                        <ItemForm>
+                            <label >Imagem do Banner * 'Resolução 1920 x 600' </label>
+                            <input type="file" className={style.fieldInput}
+                                onChange={(event) => {
+                                    const file = event.target.files[0]
+                                    if (file) setInputMainBanner(file)
+                                }}
+                            />
+                            <ItemForm>
+                                {inputMainBanner && <>
+                                    <div className={style.imagesPreview}>
+                                        <p>Imagem selecionada para o Banner</p>
+                                        <div className={style.imagePreviewContent}>
+                                            <img className={style.imgPreview} src={URL.createObjectURL(inputMainBanner)} alt={`input_main_banner_preview`} />
+                                        </div>
+                                    </div>
+                                </>}
+                            </ItemForm>
+                            <ItemForm>
+                                {currentMainBanner && <>
+                                    <div className={style.imagesPreview}>
+                                        <p>Banner atual</p>
+                                        <div className={style.imagePreviewContent}>
+                                            <img className={style.imgPreview} src={currentMainBanner} alt={`main_banner_preview`} />
+                                            <button className={style.deleteImgBtn} type="button" onClick={()=>{ DeleteImageFromDB('main_banner') }} >Apagar</button>
+                                        </div>
+                                    </div>
+                                </>}
+                            </ItemForm>
+                        </ItemForm>
+                    </FormSection>
+                    {/* Informations Warnings */}
+                    <FormSection label={'Informações e Avisos'} >
+                        <ItemForm>
+                            <label htmlFor="services.service1">1° Informação</label>
+                            <FormInputField id="services.service1" type="text" name="services.service1" placeholder="Frete gratis acima de R$200" />
+                            <ErrorMessage name="services.service1" component="p" className={style.errorMessage} />
+                        </ItemForm>
+                        <ItemForm>
+                            <label htmlFor="services.service2">2° Informação</label>
+                            <FormInputField id="services.service2" type="text" name="services.service2" placeholder="Parcele em até 6x" />
+                            <ErrorMessage name="services.service2" component="p" className={style.errorMessage} />
+                        </ItemForm>
+                        <ItemForm>
+                            <label htmlFor="services.service3">3° Informação</label>
+                            <FormInputField id="services.service3" type="text" name="services.service3" placeholder="Troca fácil" />
+                            <ErrorMessage name="services.service3" component="p" className={style.errorMessage} />
+                        </ItemForm>
+                    </FormSection>
+                    {/* Highlights Products */}
+                    <FormSection label={'Produtos em Destaque'}>
+                        <ItemForm>
+                            Escolher dois produtos previamente cadastrados
+                        </ItemForm>
+                    </FormSection>
+                    {/* Action with Button */}
+                    <FormSection label={'Segundo Banner'}>
+                        <ItemForm>
+                            <label htmlFor="small_banner.title">Título</label>
+                            <FormInputField id="small_banner.title" type="text" name="small_banner.title" placeholder="Título para o banner" />
+                            <ErrorMessage name="small_banner.title" component="p" className={style.errorMessage} />
+                        </ItemForm>
+                        <ItemForm>
+                            <label >Imagem do Banner * 'Resolução 728x90' </label>
+                            <input type="file" className={style.fieldInput}
+                                onChange={(event) => {
+                                    const file = event.target.files[0]
+                                    if (file) setInputSmallBanner(file)
+                                }}
+                            />
+                            <ItemForm>
+                                {inputSmallBanner && <>
+                                    <div className={style.imagesPreview}>
+                                        <p>Imagem selecionada para o Banner</p>
+                                        <div className={style.imagePreviewContent}>
+                                            <img className={style.imgPreview} src={URL.createObjectURL(inputSmallBanner)} alt={`input_main_banner_preview`} />
+                                        </div>
+                                    </div>
+                                </>}
+                            </ItemForm>
+                            <ItemForm>
+                                {currentSmallBanner && <>
+                                    <div className={style.imagesPreview}>
+                                        <p>Banner atual</p>
+                                        <div className={style.imagePreviewContent}>
+                                            <img className={style.imgPreview} src={currentSmallBanner} alt={`main_banner_preview`} />
+                                            <button className={style.deleteImgBtn} type="button" onClick={()=>{ DeleteImageFromDB('small_banner') }} >Apagar</button>
+                                        </div>
+                                    </div>
+                                </>}
+                            </ItemForm>
+                        </ItemForm>
+                    </FormSection>
+                    <ButtonToConfirm type="submit" icon="Atualizar Dados" />
+                </Form>
+            </Formik>
+        ||
+            <Loading />
+        }</>
+    )
 }
