@@ -101,7 +101,7 @@ export function AdmPage() {
                             <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-note-sticky"></i>Produtos</>} />
                             <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-solid fa-share-nodes"></i>Redes Sociais</>} />
                             <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-envelope"></i>Contatos</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-solid fa-money-bill-1"></i>Vendas e Pagamentos</>} />
                         </div>
                         <div className={style.formsArea}>
                             {visible === 0 && (

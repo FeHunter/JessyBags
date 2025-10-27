@@ -46,7 +46,7 @@ export function ProductPage (){
     }
 
     // check if the product was evaluation
-    const [isEvaluation, setIsEvaluation] = useState(true)
+    const [isEvaluation, setIsEvaluation] = useState(false)
 
     // get similar products
     const [similarProducts, setSimilarProducts] = useState(null)

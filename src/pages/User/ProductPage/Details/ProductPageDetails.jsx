@@ -1,16 +1,32 @@
 import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
 import { SetFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
+import { SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
 
 export function ProductPageDetails ({item}){
 
     // Favorite
     const [isFavorited, setIsFavorited] = useState(false)
-    useEffect(()=>{ FavoriteItem() }, [item])
+    useEffect(()=>{ FavoriteItem() }, [])
     const FavoriteItem = async () => {
         if (item){
             const is = await SetFavoriteItem(item.id)
             setIsFavorited(is)
+        }
+    }
+
+    // Get DM Button option
+    const [dmButton, setDmButton] = useState(null)
+    useEffect(()=>{ LoadDataOnDB() }, [])
+    const LoadDataOnDB = async () => {
+        try {
+            const data = await SelectOnTableWhere('storeTest_site_options', 'sales_options', '', '', true)
+            if (data) {
+                const btn = JSON.parse(data.sales_options)
+                setDmButton(btn.dm_button)
+            }
+        }catch (error) {
+            console.log(`error: ${error.message}`)
         }
     }
 
@@ -21,26 +37,28 @@ export function ProductPageDetails ({item}){
                 <p className={style.price}>R$ {item && item.price || 'Valor'}</p>
                 <p className={style.installments}>5x de R$ Valor</p>
             </div>
-            {item && item.attributes.colors &&
-                <div className={style.optionContainer}>
-                    <p>Cor</p>
-                    <div className={style.colorsContainer}>
-                        {item && item.attributes.colors.map((color, i) => {
-                            return <span key={`_${i}_color`} style={{backgroundColor: `${color.color}`}} className={style.colorBox} title={color.color_name}></span>
-                        })}
+            {item && <>
+                {item.attributes.colors.length > 0 &&
+                    <div className={style.optionContainer}>
+                        <p>Cor</p>
+                        <div className={style.colorsContainer}>
+                            {item && item.attributes.colors.map((color, i) => {
+                                return <span key={`_${i}_color`} style={{backgroundColor: `${color.color}`}} className={style.colorBox} title={color.color_name}></span>
+                            })}
+                        </div>
                     </div>
-                </div>
-            }
-            {item && item.attributes.size &&
-                <div className={style.optionContainer}>
-                    <p>Tamanho</p>
-                    <div className={style.colorsContainer}>
-                        {item && item.attributes.size.map((size, i) => {
-                            return <span key={`_${i}_size`} className={style.sizeBox}><p>{size}</p></span>
-                        })}
+                }
+                {item.attributes.size.length > 0 &&
+                    <div className={style.optionContainer}>
+                        <p>Tamanho</p>
+                        <div className={style.colorsContainer}>
+                            {item && item.attributes.size.map((size, i) => {
+                                return <span key={`_${i}_size`} className={style.sizeBox}><p>{size}</p></span>
+                            })}
+                        </div>
                     </div>
-                </div>
-            }
+                }
+            </>}
             <div className={style.buttonsContainer}>
                 <button className={style.favoriteBtn} onClick={()=>{ FavoriteItem() }}>
                     { isFavorited
@@ -49,6 +67,7 @@ export function ProductPageDetails ({item}){
                     } 
                 </button>
                 <button className={style.buyBtn}>Comprar</button>
+                { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
                 <button className={style.addCartBtn}>Adicionar Ao Carrinho</button>
                 <button className={style.shippingTaxBtn}> <i class="fa-solid fa-truck-fast"></i> Calcular Frete</button>
             </div>

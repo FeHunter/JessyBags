@@ -1,9 +1,8 @@
 .details {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: space-around;
     width: 100%;
-    height: 100%;
 }
 
 .title {
@@ -59,6 +58,7 @@
 .favoriteBtn {
     display: flex;
     align-items: center;
+    gap: 5%;
     border: none;
     padding: 1%;
     background-color: transparent;
@@ -70,6 +70,8 @@
 }
 
 .buyBtn {
+    text-align: center;
+    text-decoration: none;
     padding: 4% 1%;
     color: var(--button-text-color);
     font-weight: bold;
@@ -82,6 +84,8 @@
     border: 1px solid var(--border-color);
 }
 .addCartBtn {
+    text-align: center;
+    text-decoration: none;
     padding: 4% 1%;
     border: 1px solid var(--border-color);
     color: var(--button-text-color);

@@ -5,43 +5,75 @@ import { ButtonToConfirm } from "../../Buttons/Buttons";
 import { FormSection } from "../FormSection";
 import { ItemForm } from "../ItemForm";
 import { FormInputField } from "../FormInputField";
+import { useEffect, useState } from "react";
+import { Loading } from "../../../assets/Loading";
+import { InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 
 export function ContactsForm ({initialValues, readValues}){
 
-    const validation = yup.object({
-        email: yup.string().required(),
-        phone1: yup.number(),
-        phone2: yup.number(),
+    const [loading, setLoading] = useState(true)
+
+    const [options, setOptions] = useState({
+        dm_button: {
+            name: '',
+            msg: '',
+            link: '',
+        }
     })
 
-    return (
+    useEffect(()=>{ LoadDataOnDB() }, [])
+    const LoadDataOnDB = async () => {
+        try {
+            setLoading(true)
+            const data = await SelectOnTableWhere('storeTest_site_options', 'sales_options', '', '', true)
+            if (data.sales_options) setOptions(JSON.parse(data.sales_options))
+        }catch (error) {
+            console.log(`error: ${error.message}`)
+            setLoading(false)
+        }finally {
+            setLoading(false)
+        }
+    }
+
+    const SaveDataOnDB = async (values) => {
+        try {
+            setLoading(true)
+            await InsertOnTable('storeTest_site_options', {sales_options: JSON.stringify(values)}, ['config_id'])
+        }catch (error) {
+            console.log(`error: ${error.message}`)
+            setLoading(false)
+        }finally {
+            setLoading(false)
+        }
+    }
+
+    return (<>{
+        !loading && 
         <Formik
-            initialValues={initialValues}
-            validationSchema={validation}
+            initialValues={options}
             onSubmit={(values)=>{
-                readValues(values)
+                SaveDataOnDB(values)
             }}
         >
             <Form className={style.formContent}>
-                <FormSection label={'Informações de Contato'}>
-                <ItemForm>
-                    <label htmlFor="email">E-mail</label>
-                    <FormInputField id="email" name="email" placeholder="e-mail" />
-                    <ErrorMessage name="email" component="p" className={style.errorMessage} />
-                </ItemForm>
-                <ItemForm>
-                    <label htmlFor="phone1">Telefone 1</label>
-                    <FormInputField id="phone1" name="phone1" placeholder="número do telefone (1)" />
-                    <ErrorMessage name="phone1" component="p" className={style.errorMessage} />
-                </ItemForm>
-                <ItemForm>
-                    <label htmlFor="phone2">Telefone 2</label>
-                    <FormInputField id="phone2" name="phone2" placeholder="número do telefone (2)" />
-                    <ErrorMessage name="phone2" component="p" className={style.errorMessage} />
-                </ItemForm>
+                <FormSection label={'Botão para vender pelo DM'}>
+                    <ItemForm>
+                        <label htmlFor="dm_button.name">Nome para o botão</label>
+                        <FormInputField id="dm_button.name" name="dm_button.name" placeholder="Chamar no DM" />
+                    </ItemForm>
+                    <ItemForm>
+                        <label htmlFor="dm_button.link">Link para redirecionamento</label>
+                        <FormInputField id="dm_button.link" name="dm_button.link" placeholder="https://www.instagram.com/direct/t/<username>/" />
+                    </ItemForm>
+                    <ItemForm>
+                        <label htmlFor="dm_button.msg">Messagem para padrão (*Somente WhatsApp)</label>
+                        <FormInputField id="dm_button.msg" name="dm_button.msg" placeholder="Olá estou interessada no produto X" />
+                    </ItemForm>
                 </FormSection>
                 <ButtonToConfirm type="submit" icon="Atualizar" />
             </Form>
         </Formik>
-    )
+        ||
+        <Loading />
+    }</>)
 }
