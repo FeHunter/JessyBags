@@ -90,12 +90,12 @@ export function HomePage() {
                         </div>
                     </div>
                     {/* Off - sales */}
-                    <div className={style.smallBannerContent}>
-                        {options.small_banner.title && <p className={style.smallBannerTitle}>{options.small_banner.title}</p>}
-                        <img className={style.smallBannerImage} src={bannerImg} alt={`${options.small_banner.title}_image`} />
-                        {/* <img src={options.small_banner.image && options.small_banner.image || bannerImg} alt={`${options.small_banner.title}_image`} /> */}
-                        {/* <Banner10Off /> */}
-                    </div>
+                    {options.small_banner.title != '' || options.small_banner.image != '' &&
+                        <div className={style.smallBannerContent}>
+                            {options.small_banner.title && <p className={style.smallBannerTitle}>{options.small_banner.title}</p>}
+                            <img className={style.smallBannerImage} src={options.small_banner.image && options.small_banner.image || bannerImg} alt={`${options.small_banner.title}_image`} />
+                        </div>
+                    }
                     {/* Releases */}
                     <div className={style.releasesContent}>
                         <ReleasesSlider />
