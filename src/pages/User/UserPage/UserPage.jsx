@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../../assets/PagesRoutes'
 import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { ButtonToConfirm } from '../../../components/Buttons/Buttons'
+import { PopUpWindow } from '../../../components/Windows/PopUp/PopUpWindow'
 
 export function UserPage (){
 
@@ -38,6 +39,9 @@ export function UserPage (){
         if (result.email == user.email) setIsAdmin(true)
     }
 
+    // Toggle for address form
+    const [addressForm, setAddressForm] = useState(false)
+
     //SignOut LogOut
     const signOut = async () => {
         localStorage.removeItem('local_user')
@@ -53,6 +57,11 @@ export function UserPage (){
             header={<Header/>}
             container={
                 <section className={style.container}>
+                    <PopUpWindow toggle={addressForm}>
+                        <div>
+                            Form para Endereço
+                        </div>
+                    </PopUpWindow>
                     <h2>Minha Conta</h2>
                     <article className={style.userCard}>
                         <div className={style.userProfileImg}>

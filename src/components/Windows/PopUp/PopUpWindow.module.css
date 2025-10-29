@@ -1,0 +1,30 @@
+.mainContainer {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    left: 0;
+    width: 100dvw;
+    height: 100dvh;
+    background-color: rgba(0, 0, 0, .3);
+    backdrop-filter: blur(2px);
+    z-index: 100;
+}
+.toClose {
+    position: absolute;
+    width: 100dvw;
+    height: 100dvh;
+    z-index: 101;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    padding: 1%;
+    margin: auto;
+    width: 90dvw;
+    height: 80dvh;
+    background-color: var(--background-color);
+    border-radius: 5px;
+    z-index: 102;
+}
