@@ -85,7 +85,7 @@ export function Header() {
                 </span>
                 <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Favorites) }} > <i class="fa-regular fa-heart"></i> </span>
                 {/* <CartIcon /> */}
-                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
+                {/* <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span> */}
             </div>
             <div className={style.buttonsContainerMobile}>
                 <span className={style.btn} onClick={()=>{ 
@@ -93,7 +93,7 @@ export function Header() {
                     else navigate(PagesRoutes.UserPage)
                  }} > <i class="fa-solid fa-user"></i></span>
                 <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Favorites) }} > <i class="fa-regular fa-heart"></i> </span>
-                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
+                {/* <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span> */}
             </div>
         </header>
     )

@@ -21,6 +21,9 @@
     /* border: 1px solid var(--border-color); */
     border-radius: 5px;
 }
+.prodcutCard:hover {
+    box-shadow: 5px 5px 10px var(--box-shadow-color);
+}
 
 /* IMAGEM & LABEL */
 .productImage {

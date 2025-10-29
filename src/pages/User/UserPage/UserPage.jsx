@@ -79,30 +79,30 @@ export function UserPage (){
                     {isAdmin && <ButtonToConfirm icon={'Admin - Gerenciar produtos'} onClick={()=>{ navigate(PagesRoutes.AdmPage) }} />
                     }
                     <article className={style.optionsList}>
-                        <UserPageOptionCard
+                        {/* <UserPageOptionCard
                             onClick={()=> { }}
                             icon={ <i class="fa-solid fa-location-dot"></i> }
                             title={'Endereço'}
                             subTitle={'Rua xxx, N° 12, Cidade Y - CEP'}
-                        />
-                        <UserPageOptionCard
+                        /> */}
+                        {/* <UserPageOptionCard
                             onClick={()=> { }}
                             icon={ <i class="fa-solid fa-bag-shopping"></i> }
                             title={'Meus Pedidos'}
                             subTitle={'Veja históricos e acompanhe suas compras'}
-                        />
+                        /> */}
                         <UserPageOptionCard
                             onClick={()=> { }}
                             icon={ <i class="fa-regular fa-heart"></i> }
                             title={'Favoritos'}
                             subTitle={'Sua lista de produtos favoritados'}
                         />
-                        <UserPageOptionCard
+                        {/* <UserPageOptionCard
                             onClick={()=> { }}
                             icon={ <i class="fa-regular fa-thumbs-up"></i> }
                             title={'Avaliações'}
                             subTitle={'Avalie suas compras e veja suas avaliações'}
-                        />
+                        /> */}
                     </article>
                 </section>
             }
