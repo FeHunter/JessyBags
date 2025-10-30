@@ -37,10 +37,10 @@ export function Footer (){
     return (
         <footer className={style.footerContent}>
             <div className={style.cardsContainer}>
-                {cards(
+                {/* {cards(
                     'Legal e Cookies',
                     ['Política de Privacidade', 'Termos gerais de uso', 'Trocas e devoluções', 'Regras de promoções']
-                )}
+                )} */}
                 {cards(
                     'Nossa Empresa',
                     ['Quem somos',
@@ -58,7 +58,7 @@ export function Footer (){
                     'Atendimento',
                     [
                         <a className={style.socialBtn} href={`mailto:${social && social.email.link}`} target="_blank">Envie um e-mail</a>,
-                        <a className={style.socialBtn} href={`whatsapp:${social && social.email.link}`} target="_blank">WhatsApp ${social && social.phone.link}</a>
+                        <a className={style.socialBtn} href={`whatsapp: ${social && social.email.link}`} target="_blank">WhatsApp {social && social.phone.link}</a>
                     ]
                 )}
             </div>
