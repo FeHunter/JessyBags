@@ -52,6 +52,7 @@ export function ProdcutCard({ item }) {
   return (
     <div className={style.prodcutCard}>
       <ToastContainer/>
+      {item.status != 'disponivel' && <div className={style.statusContainer}> <p className={style.statusContainerLabel}>{item.status}</p> </div>}
       <div className={style.productImage}>
         <img
           src={item.cover_img || default_img}
