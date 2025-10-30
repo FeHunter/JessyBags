@@ -7,12 +7,18 @@ export function ProductPageDetails ({item}){
 
     // Favorite
     const [isFavorited, setIsFavorited] = useState(false)
-    useEffect(()=>{ FavoriteItem() }, [])
+    useEffect(()=>{ FavoriteItem() }, [item])
     const FavoriteItem = async () => {
-        if (item){
-            const is = await SetFavoriteItem(item.id)
+        if (item.id){
+            const is = await SetFavoriteItem(item.id, 'get')
             setIsFavorited(is)
         }
+    }
+    const RemoveFromFavorite = async () => {
+        let is;
+        if (isFavorited) is = await SetFavoriteItem(item.id, 'remove')
+        else is = await SetFavoriteItem(item.id, 'add')
+        setIsFavorited(is)
     }
 
     // Get DM Button option
@@ -40,7 +46,7 @@ export function ProductPageDetails ({item}){
             {item && <>
                 {item.attributes.colors.length > 0 &&
                     <div className={style.optionContainer}>
-                        <p>Cor</p>
+                        <p className={style.optionContainerText}>Cores do Produto</p>
                         <div className={style.colorsContainer}>
                             {item && item.attributes.colors.map((color, i) => {
                                 return <span key={`_${i}_color`} style={{backgroundColor: `${color.color}`}} className={style.colorBox} title={color.color_name}></span>
@@ -50,26 +56,26 @@ export function ProductPageDetails ({item}){
                 }
                 {item.attributes.size.length > 0 &&
                     <div className={style.optionContainer}>
-                        <p>Tamanho</p>
+                        <p className={style.optionContainerText}>Tamanho</p>
                         <div className={style.colorsContainer}>
                             {item && item.attributes.size.map((size, i) => {
-                                return <span key={`_${i}_size`} className={style.sizeBox}><p>{size}</p></span>
+                                return <span key={`_${i}_size`} className={style.sizeBox}>{size}</span>
                             })}
                         </div>
                     </div>
                 }
             </>}
             <div className={style.buttonsContainer}>
-                <button className={style.favoriteBtn} onClick={()=>{ FavoriteItem() }}>
+                <button className={style.favoriteBtn} onClick={()=>{ RemoveFromFavorite() }}>
                     { isFavorited
                         && <> <i class="fa-solid fa-heart-circle-check"></i> Remove Favorito </>
                         || <> <i class="fa-regular fa-heart"></i> Favoritar </>
                     } 
                 </button>
-                <button className={style.buyBtn}>Comprar</button>
+                {/* <button className={style.buyBtn}>Comprar</button> */}
                 { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
-                <button className={style.addCartBtn}>Adicionar Ao Carrinho</button>
-                <button className={style.shippingTaxBtn}> <i class="fa-solid fa-truck-fast"></i> Calcular Frete</button>
+                {/* <button className={style.addCartBtn}>Adicionar Ao Carrinho</button> */}
+                {/* <button className={style.shippingTaxBtn}> <i class="fa-solid fa-truck-fast"></i> Calcular Frete</button> */}
             </div>
         </div>
     )

@@ -20,7 +20,7 @@
     grid-area: product_details;
     display: grid;
     grid-template-columns: 100%;
-    grid-auto-rows: 40% 60%;
+    grid-auto-rows: 50% 50%;
     grid-template-areas: 'images' 'details';
     height: 100%;
 }

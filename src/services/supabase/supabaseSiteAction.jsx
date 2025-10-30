@@ -37,16 +37,17 @@ export async function GetProductImages (bucketName = '', pathName = '') {
     return obj
 }
 
-export async function SetFavoriteItem (item_id) {
-    const user = GetUser()
-    const isFavorited = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item_id, true)
-    if (isFavorited && isFavorited.item_id == item_id){
+export async function SetFavoriteItem (item_id, action = 'get') {
+    // action | get, add or remove
+    if (action == 'get'){
+        const isFavorited = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item_id, true)
+        if (isFavorited && isFavorited.item_id == item_id) return true; else false
+    }else if (action == 'add'){
+        const user = GetUser()
+        await InsertOnTable('storeTest_favorites', {user_uid: user.id, item_id: item_id }, ['id'])
+        return true
+    }else {
         RemoveFromTableWhere('storeTest_favorites', 'item_id', item_id)
         return false
-    }else {
-        if (user) {
-            await InsertOnTable('storeTest_favorites', {user_uid: user.id, item_id: item_id }, ['id'])
-            return true
-        }
     }
 }

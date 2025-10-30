@@ -1,17 +1,22 @@
 .details {
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
+    justify-content: space-evenly;
     width: 100%;
 }
 
 .title {
     font-size: 1.6em;
+    text-align: center;
 }
 
 .priceDetails {
     margin: 1% 0;
 }
+.price, .installments {
+    width: 100%;
+}
+
 .price {
     font-size: 1.2em;
 }
@@ -23,6 +28,10 @@
     display: flex;
     flex-direction: column;
 }
+.optionContainerText {
+    width: 100%;
+    text-align: left;
+}
 .colorsContainer {
     display: flex;
     flex-wrap: wrap;
@@ -32,12 +41,13 @@
 .colorBox, .sizeBox {
     width: 25px;
     height: 25px;
+    border-radius: 15px;
 }
 .colorBox {
     display: block;
     /* border: 1px solid var(--button-border); */
 }
-.colorBox:hover, .sizeBox:hover {
+.sizeBox:hover {
     transform: scale(1.1);
     cursor: pointer;
 }
@@ -116,6 +126,7 @@
     }
     .title {
         font-size: 2.5em;
+        text-align: left;
     }
     .colorsContainer {
         width: 50%;

@@ -92,7 +92,7 @@ export function UserPage (){
                             subTitle={'Veja históricos e acompanhe suas compras'}
                         /> */}
                         <UserPageOptionCard
-                            onClick={()=> { }}
+                            onClick={()=> { navigate(PagesRoutes.Favorites) }}
                             icon={ <i class="fa-regular fa-heart"></i> }
                             title={'Favoritos'}
                             subTitle={'Sua lista de produtos favoritados'}
