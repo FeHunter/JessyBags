@@ -30,22 +30,24 @@
     grid-area: list;
     display: flex;
     justify-content: space-around;
-    gap: 10px;
-    padding: 1%;
+    padding: 1% 2%;
 }
 .grade {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: flex-start;
+    column-gap: 10%;
 }
 .list {
     flex-direction: column;
+    row-gap: 20px;
 }
 
-
 @media screen and (min-width: 900px) {
-    .list, .grade {
-        gap: 50px;
-        align-items: center;
+    .grade {
+        gap: 10px;
+    }
+    .list {
+        row-gap: 20px;
     }
 }

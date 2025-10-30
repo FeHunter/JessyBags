@@ -1,86 +1,87 @@
-import { useEffect, useState } from "react";
-import { Footer } from "../../../components/Footer/Footer";
-import { Header } from "../../../components/Header/Header";
-import style from "./ProductsList.module.css";
-import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
-import { ButtonListChange } from "../../../components/Buttons/Buttons";
-import { loadProducts } from "../../../assets/Firebase";
-import { Loading } from "../../../assets/Loading";
-import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
-import { ProductList } from "../../../components/ProductList/ProductList";
+import { useEffect, useState } from "react"
+import { Footer } from "../../../components/Footer/Footer"
+import { Header } from "../../../components/Header/Header"
+import style from "./ProductsList.module.css"
+import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard"
+import { ButtonListChange } from "../../../components/Buttons/Buttons"
+import { loadProducts } from "../../../assets/Firebase"
+import { Loading } from "../../../assets/Loading"
+import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
+import { ProductList } from "../../../components/ProductList/ProductList"
+import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 
 export function ProductsList() {
     // Local list navigation
-    const MAXTOSHOW = 8;
-    const [page, setPage] = useState(0);
-    const [pageBtn, setPageBtn] = useState([]);
-    const [listPosition, setListPosition] = useState(0);
+    const MAXTOSHOW = 8
+    const [page, setPage] = useState(0)
+    const [pageBtn, setPageBtn] = useState([])
+    const [listPosition, setListPosition] = useState(0)
 
     // Products
-    const [loadedList, setLoadedList] = useState([]);
-    const [filteredProducts, setFilteredProducts] = useState([]);
-    const [products, setProducts] = useState([]);
+    const [loadedList, setLoadedList] = useState([])
+    const [filteredProducts, setFilteredProducts] = useState([])
+    const [products, setProducts] = useState([])
 
-    const [filter, setFilter] = useState("default");
+    const [filter, setFilter] = useState("default")
 
     useEffect(() => {
         getProducts()
-    }, []);
+    }, [])
 
     // Load Products
     const getProducts = async () => {
-        try {
-            const products = await loadProducts()
-            setLoadedList(products)
-        }catch (error){
-            console.log(error)
-        }
+       try {
+        const data = await SelectOnTableWhere('storeTest_itens', '*', '', '', false)
+        if (data) setLoadedList(data)
+       }catch (error){
+
+       }
     }
 
     useEffect(() => {
         if (loadedList && loadedList.length > 0) {
-            applyFilter(filter);
+            applyFilter(filter)
         }
-    }, [loadedList, filter]);
+    }, [loadedList, filter])
 
     const applyFilter = (term) => {
-        let toFilter = [...loadedList]; // Clone the list of products
+        let toFilter = [...loadedList] // Clone the list of products
 
         if (term.toLowerCase() === "lastpost") {
-            toFilter = toFilter.sort((a, b) => new Date(b.postDate) - new Date(a.postDate));
+            toFilter = toFilter.sort((a, b) => new Date(b.postDate) - new Date(a.postDate))
         } else if (term.toLowerCase() === "highprice") {
-            toFilter = toFilter.sort((a, b) => b.price - a.price);
+            toFilter = toFilter.sort((a, b) => b.price - a.price)
         } else if (term.toLowerCase() === "lowprice") {
-            toFilter = toFilter.sort((a, b) => a.price - b.price);
+            toFilter = toFilter.sort((a, b) => a.price - b.price)
         }
 
-        setFilteredProducts(toFilter);
-        updatePagination(toFilter);
-    };
+        setFilteredProducts(toFilter)
+        updatePagination(toFilter)
+    }
 
     const updatePagination = (productsList) => {
-        const totalPages = Math.ceil(productsList.length / MAXTOSHOW);
-        setPage(totalPages);
-        const btn = Array.from({ length: totalPages }, (_, i) => i + 1);
-        setPageBtn(btn);
-        setListPosition(0); // Reset to first page
-        showProducts(productsList, 0);
-    };
+        const totalPages = Math.ceil(productsList.length / MAXTOSHOW)
+        setPage(totalPages)
+        const btn = Array.from({ length: totalPages }, (_, i) => i + 1)
+        setPageBtn(btn)
+        setListPosition(0) // Reset to first page
+        showProducts(productsList, 0)
+    }
 
     const showProducts = (productsList, position) => {
-        const toShow = productsList.slice(position, position + MAXTOSHOW);
-        setProducts(toShow);
-    };
+        const toShow = productsList.slice(position, position + MAXTOSHOW)
+        setProducts(toShow)
+    }
 
     const changePageList = (pageNumber) => {
-        const newPosition = (pageNumber - 1) * MAXTOSHOW;
-        setListPosition(newPosition);
-        showProducts(filteredProducts, newPosition);
+        const newPosition = (pageNumber - 1) * MAXTOSHOW
+        setListPosition(newPosition)
+        showProducts(filteredProducts, newPosition)
         window.scrollTo({
             top: 0,
             behavior: 'smooth'
-        });
-    };
+        })
+    }
 
     return (
         <DefaultPageLayout
@@ -92,21 +93,21 @@ export function ProductsList() {
                         <h2 className={style.pageTitle}>Explorar Produtos</h2>
                         <select className={style.selectionButton} value={filter} onChange={(e) => setFilter(e.target.value)}>
                             <option value="default">Padrão</option>
-                            <option value="popularity">Popularidade</option>
-                            <option value="lastpost">Ultimas</option>
+                            {/* <option value="popularity">Popularidade</option> */}
+                            {/* <option value="lastpost">Ultimas</option> */}
                             <option value="lowprice">Menor Preço</option>
                             <option value="highprice">Maior Preço</option>
                         </select>
                     </div>
                     <div className={style.sideFilters}>
-                        <div className={style.sideFilterCheckField}>
+                        {/* <div className={style.sideFilterCheckField}>
                             <label htmlFor="sales">Promoções</label>
                             <input type="checkbox" name="sales" id="sales" />
                         </div>
                         <div className={style.sideFilterCheckField}>
                             <label htmlFor="freeshipping">Frete Grátis</label>
                             <input type="checkbox" name="freeshipping" id="freeshipping" />
-                        </div>
+                        </div> */}
                     </div>
                     {/* Product List */}
                     <div className={style.listContent}>
@@ -134,5 +135,5 @@ export function ProductsList() {
             }
             footer={<Footer />}
         />
-    );
+    )
 }

@@ -37,26 +37,27 @@ export function ProdcutCardList ({ item }) {
 
   }
 
+  const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
+
   return (
     <div className={style.prodcutCard}>
       <ToastContainer/>
       <div className={style.productImage}>
         <img
-          src={"https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"}
+          src={item.cover_img || default_img}
           // alt={`${item.name}_image`}
           onClick={goToDetails}
         />
       </div>
       <div className={style.prodcutInfos}>
         <p className={style.productName} onClick={goToDetails}> {item.name} </p>
-        <p className={style.colors}>2 cores</p>
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
         {/* <PaymentOptions price={item.price} /> */}
         <div className={style.buttons}>
           <span className={style.button} onClick={FavoriteItem}>
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
           </span>
-          <span className={style.button} onClick={AddToCart}> <i class="fa-solid fa-cart-plus"></i> </span>
+          {/* <span className={style.button} onClick={AddToCart}> <i class="fa-solid fa-cart-plus"></i> </span> */}
         </div>
       </div>
     </div>

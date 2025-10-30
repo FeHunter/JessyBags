@@ -95,7 +95,6 @@
 }
 .button i {
     font-size: 1.2em;
-    color: gray;
 }
 
 /* Animaitons */
@@ -114,6 +113,7 @@
 
 @media screen and (min-width: 900px) {
     .prodcutCard {
+        grid-template-columns: 20% 80%;
         width: 90%;
         height: 250px;
     }

@@ -11,7 +11,8 @@
     grid-area: header;
     display: flex;
     justify-content: space-between;
-    padding: 1%;
+    align-items: center;
+    padding: 1% 5% 1% 1%;
 }
 .body {
     grid-area: body;
@@ -31,7 +32,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 40%;
+}
+.button {
+    color: var(--text-color);
+    border: none;
+    background-color: var(--background-color);
+    border-bottom: 1px solid var(--border-color);
 }
 .btn {
     width: 100%;

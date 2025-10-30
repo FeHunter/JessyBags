@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
 import { SetFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
 import { SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
+import { ConverterParaReal } from '../../../../utils/utils'
 
 export function ProductPageDetails ({item}){
 
@@ -40,8 +41,8 @@ export function ProductPageDetails ({item}){
         <div className={style.details}>
             <h2 className={style.title}>{item && item.name || 'Nome do produto'}</h2>
             <div className={style.priceDetails}>
-                <p className={style.price}>R$ {item && item.price || 'Valor'}</p>
-                <p className={style.installments}>5x de R$ Valor</p>
+                <p className={style.price}>{ConverterParaReal(item && item.price || 0)}</p>
+                {/* <p className={style.installments}>5x de R$ Valor</p> */}
             </div>
             {item && <>
                 {item.attributes.colors.length > 0 &&

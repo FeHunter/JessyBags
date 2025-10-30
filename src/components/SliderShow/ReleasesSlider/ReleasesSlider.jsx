@@ -3,8 +3,13 @@ import { ProdcutCard } from '../../ProdcutCard/ProdcutCard'
 import style from './ReleasesSlider.module.css'
 import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { supabase } from '../../../services/supabase/supabaseClient'
+import { Button } from '../../default/buttons/Buttons'
+import { useNavigate } from 'react-router-dom'
+import PagesRoutes from '../../../assets/PagesRoutes'
 
 export function ReleasesSlider (){
+
+    const navigate = useNavigate()
 
     const [products, setProducts] = useState([])
     useEffect(()=>{ loadProducts() },[])
@@ -17,10 +22,9 @@ export function ReleasesSlider (){
         <section className={style.container}>
             <div className={style.header}>
                 <h2 className={style.title}>Lançamentos</h2>
-                {/* <div className={style.buttonsContent}>
-                    <button className={style.btn}> <i class="fa-solid fa-arrow-left"></i> </button>
-                    <button className={style.btn}> <i class="fa-solid fa-arrow-right"></i> </button>
-                </div> */}
+                <div className={style.buttonsContent}>
+                    <button className={style.button} onClick={()=>{ navigate(PagesRoutes.ProductsList) }} >Ver todos...</button>
+                </div>
             </div>
             <div className={style.body}>
                 {products.length != 0 && products.map((p, i) => {
