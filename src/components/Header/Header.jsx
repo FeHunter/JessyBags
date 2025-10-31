@@ -12,6 +12,14 @@ export function Header() {
     const [menuTab, setMenuTab] = useState(false)
     const [searchBoxS, setSearchBoxS] = useState(false)
     const [searchBoxSMobile, setSearchBoxSMobile] = useState(false)
+    const [inputSearch, setInputSearch] = useState('')
+
+    // redirect to product page with search
+    const SearchFor = () => {
+        if (inputSearch.length > 0 && inputSearch != ''){
+            navigate(`/Lista De Produtos/${inputSearch}`)
+        }
+    }
 
     // user
     const [user, setUser] = useState(null)
@@ -48,13 +56,17 @@ export function Header() {
                 {searchBoxSMobile && <input // Mobile
                     className={style.inputFieldMobile}
                     type="text" name="searchBar" id="searchBar"
+                    value={inputSearch}
+                    onChange={(e)=>{ setInputSearch(e.target.value) }}
                     placeholder="O que você está buscando hoje?"
                 />}
                 <input // Desktop
                     className={style.inputField}
                     type="text" name="searchBar" id="searchBar"
+                    value={inputSearch}
+                    onChange={(e)=>{ setInputSearch(e.target.value) }}
                     placeholder="O que você está buscando hoje?"
-                    onMouseEnter={() => setSearchBoxS(true)}
+                    onMouseEnter={() => SearchFor()}
                 />
                 <span onClick={()=>{ setSearchBoxSMobile(!searchBoxSMobile) }}> <i className="fa-solid fa-magnifying-glass"></i> </span>
 

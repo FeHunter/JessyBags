@@ -65,7 +65,8 @@ function App() {
         <Route path={"/ProductPage/:id"} element={<ProductPage/>} />
         <Route path={PagesRoutes.Cart} element={<CartPage/>} />
         <Route path={PagesRoutes.Favorites} element={<FavoritesList/>} />
-        <Route path={PagesRoutes.ProductsList} element={<ProductsList/>} />
+        {/* <Route path={PagesRoutes.ProductsList} element={<ProductsList/>} /> */}
+        <Route path={"/Lista De Produtos/:search"} element={<ProductsList/>} />
         <Route path={PagesRoutes.AboutMe} element={<AboutMe/>} />
         <Route path={PagesRoutes.Contacts} element={<ContactsPage/>} />
         <Route path={PagesRoutes.LoginPage} element={<LoginPage/>} />

@@ -9,8 +9,12 @@ import { Loading } from "../../../assets/Loading"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { ProductList } from "../../../components/ProductList/ProductList"
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { useParams } from "react-router-dom"
 
 export function ProductsList() {
+
+    const { search } = useParams()
+
     // Local list navigation
     const MAXTOSHOW = 8
     const [page, setPage] = useState(0)
@@ -46,15 +50,31 @@ export function ProductsList() {
 
     const applyFilter = (term) => {
         let toFilter = [...loadedList] // Clone the list of products
-
-        if (term.toLowerCase() === "lastpost") {
+    
+        const lowerTerm = term.toLowerCase().trim()
+    
+        if (lowerTerm === "lastpost") {
             toFilter = toFilter.sort((a, b) => new Date(b.postDate) - new Date(a.postDate))
-        } else if (term.toLowerCase() === "highprice") {
+        } else if (lowerTerm === "highprice") {
             toFilter = toFilter.sort((a, b) => b.price - a.price)
-        } else if (term.toLowerCase() === "lowprice") {
+        } else if (lowerTerm === "lowprice") {
             toFilter = toFilter.sort((a, b) => a.price - b.price)
+        } else {
+            toFilter = toFilter.filter(item => {
+                const searchableText = [
+                    item.name,
+                    item.description,
+                    item.category
+                ]
+                .filter(Boolean) // remove undefined ou null
+                .join(" ")
+                .toLowerCase()
+    
+                // Verifica se o termo está contido em qualquer parte do texto
+                return searchableText.includes(lowerTerm)
+            })
         }
-
+    
         setFilteredProducts(toFilter)
         updatePagination(toFilter)
     }
@@ -111,7 +131,7 @@ export function ProductsList() {
                     </div>
                     {/* Product List */}
                     <div className={style.listContent}>
-                        <ProductList list={products} />
+                        <ProductList list={products} searchFor={search} setFilterBySearch={(e)=>{ setFilter(e) }} />
                     </div>
                     {/* List Control */}
                     <div className={style.listNavegation}>

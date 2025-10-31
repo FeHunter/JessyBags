@@ -23,7 +23,7 @@ export function ReleasesSlider (){
             <div className={style.header}>
                 <h2 className={style.title}>Lançamentos</h2>
                 <div className={style.buttonsContent}>
-                    <button className={style.button} onClick={()=>{ navigate(PagesRoutes.ProductsList) }} >Ver todos...</button>
+                    <button className={style.button} onClick={()=>{ navigate('/Lista De Produtos/none') }} >Ver todos...</button>
                 </div>
             </div>
             <div className={style.body}>
