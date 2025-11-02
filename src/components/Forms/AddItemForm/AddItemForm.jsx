@@ -26,6 +26,7 @@ export function AddItemForm ({toEdit}){
         price : '',
         status : 'disponivel',
         cover_img: '',
+        stock: 1,
     })
 
     // images

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
-import { SetFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
+import { AddRemoveToCart, SetFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
 import { SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
 import { ConverterParaReal } from '../../../../utils/utils'
 
@@ -8,7 +8,7 @@ export function ProductPageDetails ({item}){
 
     // Favorite
     const [isFavorited, setIsFavorited] = useState(false)
-    useEffect(()=>{ FavoriteItem() }, [item])
+    useEffect(()=>{ if (item) FavoriteItem() }, [item])
     const FavoriteItem = async () => {
         if (item.id){
             const is = await SetFavoriteItem(item.id, 'get')
@@ -20,6 +20,19 @@ export function ProductPageDetails ({item}){
         if (isFavorited) is = await SetFavoriteItem(item.id, 'remove')
         else is = await SetFavoriteItem(item.id, 'add')
         setIsFavorited(is)
+    }
+
+    // Add to Cart
+    const [isOnCart, setIsOnCart] = useState(false)
+    useEffect(()=>{ if (item) VerifyOnCard() }, [item])
+    const VerifyOnCard = async () => {
+        const onCart = await AddRemoveToCart(null, 'get')
+        setIsOnCart(onCart)
+    }
+    const AddRemoveToCartButton = async () => {
+        const action = isOnCart ? 'remove' : 'add'
+        const status = await AddRemoveToCart({item_id: item.id, qtd: 1}, action)
+        setIsOnCart(status)
     }
 
     // Get DM Button option
@@ -71,13 +84,18 @@ export function ProductPageDetails ({item}){
                     <div className={style.buttonsContainer}>
                         <button className={style.favoriteBtn} onClick={()=>{ RemoveFromFavorite() }}>
                             { isFavorited
-                                && <> <i class="fa-solid fa-heart-circle-check"></i> Remove Favorito </>
+                                && <> <i class="fa-solid fa-heart-circle-check"></i> Remover favorito </>
                                 || <> <i class="fa-regular fa-heart"></i> Favoritar </>
+                            } 
+                        </button>
+                        <button className={style.favoriteBtn} onClick={()=>{ AddRemoveToCartButton() }}>
+                            { isOnCart
+                                && <> <i class="fa-solid fa-bag-shopping"></i> Remover do Carrinho </>
+                                || <> <i class="fa-solid fa-plus"></i> Adicionar ao Carrinho </>
                             } 
                         </button>
                         <a className={style.buyBtn} href={item.payment_link} target='_blank' >Comprar</a>
                         { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
-                        {/* <button className={style.addCartBtn}>Adicionar Ao Carrinho</button> */}
                         {/* <button className={style.shippingTaxBtn}> <i class="fa-solid fa-truck-fast"></i> Calcular Frete</button> */}
                     </div>
                 </>

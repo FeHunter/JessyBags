@@ -10,7 +10,10 @@ const ConvertNameToDB = (string) => {
 export async function InsertOnTable (tableName = '', dataToSend = {}, onConflictKeys = []) {
     try {
         const { data, error } = await supabase.from(tableName).upsert([dataToSend], { onConflict: onConflictKeys, ignoreDuplicates: false}).select().single()
-        if (error) console.log(`Erro: ${error.message}`)
+        if (error) {
+            console.log(`Erro: ${error.message}`)
+            return null
+        }
         else return data
     }catch (error){
         console.log(`${error_message} ${error.message}`)

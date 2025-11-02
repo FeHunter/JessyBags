@@ -51,3 +51,22 @@ export async function SetFavoriteItem (item_id, action = 'get') {
         return false
     }
 }
+
+export async function AddRemoveToCart (item_qtd = {item_id: null, qtd: 1}, action = 'get') {
+    const user = GetUser()
+    if (action == 'get'){
+        const data = await SelectOnTableWhere('storeTest_user_cart', '*', 'UID', user.id, true)
+        if (data) return true
+        return false
+    }else if (action == 'add'){
+        const toSend = {...item_qtd, UID: user.id}
+        const data = await InsertOnTable('storeTest_user_cart', toSend, ['UID', 'item_id'])
+        if (data) return true
+        else {
+            console.log(`Erro ao adicionar item ao carrinho: ${error.message}`)
+            return false
+        }
+    }else if (action == 'remove'){
+        RemoveFromTableWhere('storeTest_user_cart', 'item_id', item_qtd.item_id)
+    }
+}
