@@ -60,7 +60,9 @@ export function AddItemForm ({toEdit}){
         // images: yup.mixed().test('filesRequired', 'Selecione imagens para o produto', value => {
         //         return value && value.length > 0
         //     }),
-        status: yup.string().oneOf(statusVerify, 'Valor inválido').required('Status é obrigatório')
+        status: yup.string().oneOf(statusVerify, 'Valor inválido').required('Status é obrigatório'),
+        payment_link: yup.string().required('Link para pagamento é obrigatório'),
+        stock: yup.number().min(0, 'Valor inválido').nullable(),
     })
 
     // Add to DB
@@ -159,6 +161,11 @@ export function AddItemForm ({toEdit}){
                         <FormInputField id="price" type="number" min="1" name="price" step='.1' placeholder="$" />
                         <ErrorMessage name="price" component="p" className={style.errorMessage}/>
                     </ItemForm>
+                    <ItemForm >
+                        <label htmlFor="stock">Quantidade em Estoque</label>
+                        <FormInputField id="stock" type="number" name="stock" min="0" placeholder="1..." />
+                        <ErrorMessage name="stock" component="p" className={style.errorMessage}/>
+                    </ItemForm>
                     <ItemForm>
                         <AttributesForm getAttributes={(values)=>{ setAttributes(values) }} item_id={toEdit && toEdit.id || null} />
                     </ItemForm>
@@ -235,6 +242,11 @@ export function AddItemForm ({toEdit}){
                             ))}
                         </Field>
                         <ErrorMessage name="status" component="p" className={style.errorMessage}/>
+                    </ItemForm>
+                    <ItemForm >
+                        <label htmlFor="payment_link">Link para pagamento - <b>Infinitepay</b></label>
+                        <FormInputField id="payment_link" type="text" name="payment_link" placeholder="link para pagamento do produto" />
+                        <ErrorMessage name="payment_link" component="p" className={style.errorMessage}/>
                     </ItemForm>
                 </FormSection>
                 <ButtonToConfirm type="submit" icon={"Adicionar"} />

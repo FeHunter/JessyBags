@@ -66,18 +66,24 @@ export function ProductPageDetails ({item}){
                     </div>
                 }
             </>}
-            <div className={style.buttonsContainer}>
-                <button className={style.favoriteBtn} onClick={()=>{ RemoveFromFavorite() }}>
-                    { isFavorited
-                        && <> <i class="fa-solid fa-heart-circle-check"></i> Remove Favorito </>
-                        || <> <i class="fa-regular fa-heart"></i> Favoritar </>
-                    } 
-                </button>
-                {/* <button className={style.buyBtn}>Comprar</button> */}
-                { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
-                {/* <button className={style.addCartBtn}>Adicionar Ao Carrinho</button> */}
-                {/* <button className={style.shippingTaxBtn}> <i class="fa-solid fa-truck-fast"></i> Calcular Frete</button> */}
-            </div>
+            {parseInt(item?.stock) > 0
+                ? <>
+                    <div className={style.buttonsContainer}>
+                        <button className={style.favoriteBtn} onClick={()=>{ RemoveFromFavorite() }}>
+                            { isFavorited
+                                && <> <i class="fa-solid fa-heart-circle-check"></i> Remove Favorito </>
+                                || <> <i class="fa-regular fa-heart"></i> Favoritar </>
+                            } 
+                        </button>
+                        <a className={style.buyBtn} href={item.payment_link} target='_blank' >Comprar</a>
+                        { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
+                        {/* <button className={style.addCartBtn}>Adicionar Ao Carrinho</button> */}
+                        {/* <button className={style.shippingTaxBtn}> <i class="fa-solid fa-truck-fast"></i> Calcular Frete</button> */}
+                    </div>
+                </>
+                : <p className={style.outStock}>Sem estoque</p>
+            }
+            
         </div>
     )
 }

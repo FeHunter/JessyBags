@@ -88,6 +88,7 @@
     border: 1px solid transparent;
     background-color: var(--button-color);
     transition: .1s;
+    border-radius: 5px;
 }
 .buyBtn:hover  {
     background-color: transparent;
