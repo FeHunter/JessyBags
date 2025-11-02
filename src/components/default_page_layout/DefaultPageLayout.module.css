@@ -15,7 +15,7 @@
 
 .pageHeader {
     grid-area: header;
-    z-index: 1;
+    z-index: 100;
 }
 .pageContainer {
     grid-area: container;

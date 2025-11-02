@@ -2,37 +2,52 @@ import style from "./CartPage.module.css"
 import { Header } from "../../../components/Header/Header"
 import { useNavigate } from "react-router-dom"
 import { useEffect, useState } from "react"
-import { PaymentForm } from "../../../components/Forms/PaymentForm/PaymentForm"
-import { AdressForm } from "../../../components/Forms/AdressForm/AdressForm"
-import { ButtonToConfirm, ButtonToDelete } from "../../../components/Buttons/Buttons"
-import { getDatabase, ref, onValue, set } from "firebase/database"
+import { ButtonToBuy } from "../../../components/Buttons/Buttons"
 import { Footer } from "../../../components/Footer/Footer"
-import { loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad"
-import { getAuth, onAuthStateChanged } from "firebase/auth"
 import { toast, ToastContainer } from "react-toastify"
 import { localStorageRoutes } from "../../../assets/localStorageRoutes"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
+import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { GetUser } from "../../../services/supabase/supabaseSiteAction"
+import { ConverterParaReal } from "../../../utils/utils"
 
 export function CartPage() {
   
   const navigate = useNavigate()
 
-  // installments
-  const [paymentOption, setPaymentOption] = useState('pix')
+  const user = GetUser()
 
-  const items = [
-    {name: 'Item 1', price: 8.49, amount: 1},
-    {name: 'Item 2', price: 4.30, amount: 1},
-    {name: 'Item 3', price: 3.89, amount: 1}
-  ]
+  // Load cart
+  const [itens, setItens] = useState(null)
+  useEffect(()=>{ LoadCart() },[])
+  const LoadCart = async () => {
+    const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'UID', user.id, false)
+    if (data) {
+      let products = []
+      for (const p of data){
+        products.push(p.storeTest_itens)
+      }
+      setItens(products)
+    }
+  }
 
   const GetTotalPriceWithTax = () => {
-    let value = 0
-    for (const item of items){
-      value += parseFloat(item.price)
+    if (itens){
+      let value = 0
+      for (const item of itens){
+        value += parseFloat(item.price)
+      }
+      return value
     }
-    return value
+  }
+
+  const goToDetails = (item_id) => {
+    navigate(`/ProductPage/${item_id}`)
+    // Recarregar somente na página do produto
+    if (window.location.pathname.includes("/ProductPage/")) {
+      location.reload()
+    }
   }
 
   return (
@@ -47,17 +62,12 @@ export function CartPage() {
               </p>
               <div className={style.productList}>
                 {
-                  items.map((item, index) => {
+                  itens && itens.map((item, index) => {
                     const imgSrc = "./src/Images/no-image.png"
                     return <CardItem
                       key={`item_card_i:${index}`}
                       item={{...item, img: imgSrc}}
-                      // getItem={(item) => {
-                      //   changeAmount(item, item.amount)
-                      // }}
-                      // itemRemove={(item)=>{
-                      //   removeFromCart(item)
-                      // }}
+                      onClick={()=>{ goToDetails(item.id) }}
                     />
                   })
                 }
@@ -73,11 +83,11 @@ export function CartPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {items && items.length > 0 ? (
-                    items.map((item, index) => (
+                  {itens && itens.length > 0 ? (
+                    itens.map((item, index) => (
                       <tr key={`table_row_${index}`}>
                         <td style={{ borderBottom: "1px dashed gray" }}>
-                          {item.name} x {item.amount}
+                          {item.name}
                         </td>
                         <td
                           style={{
@@ -85,7 +95,7 @@ export function CartPage() {
                             borderBottom: "1px dashed gray",
                           }}
                         >
-                          ${item.price * item.amount}
+                          {ConverterParaReal(item.price)}
                         </td>
                       </tr>
                     ))
@@ -94,29 +104,16 @@ export function CartPage() {
                   )}
                   <tr>
                     <td>Total</td>
-                    <td style={{ textAlign: "center" }}>${GetTotalPriceWithTax()}</td>
+                    <td style={{ textAlign: "center" }}>{ConverterParaReal(GetTotalPriceWithTax())}</td>
                   </tr>
                 </tbody>
               </table>
             </section>
-
-            <section className={style.paymentOption}>
-              <label htmlFor="paymentOption">Forma de Pagamento</label>
-              <select name="paymentOption" id="paymentOption" className={style.InputPaymentOption} onChange={(e) => { setPaymentOption(e.target.value) }} >
-                <option value="pix">Pix</option>
-                <option value="creditcard">Cartão de Crédito</option>
-                <option value="debitcard">Cartão de Débito</option>
-              </select>
-              {paymentOption === 'creditcard' &&
-                <select name="installments" id="installments" className={style.InputPaymentOption} >
-                  <option value="2x">2x R$ {GetTotalPriceWithTax() / 2} sem juros</option>
-                  <option value="3x">3x R$ {GetTotalPriceWithTax() / 3} sem juros</option>
-                  <option value="4x">4x R$ {GetTotalPriceWithTax() / 4} sem juros</option>
-                </select>
-              }
-              <ButtonToConfirm icon={"Confirmar pedido"} />
-            </section>
             
+            <section className={style.btnToPay}>
+              <ButtonToBuy label={'Ir para Pagamento'} customStyle={style.btnPay} />
+            </section>
+
           </section>
         }
         footer={<Footer />}
