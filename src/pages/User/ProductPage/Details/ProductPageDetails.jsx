@@ -26,7 +26,7 @@ export function ProductPageDetails ({item}){
     const [isOnCart, setIsOnCart] = useState(false)
     useEffect(()=>{ if (item) VerifyOnCard() }, [item])
     const VerifyOnCard = async () => {
-        const onCart = await AddRemoveToCart(null, 'get')
+        const onCart = await AddRemoveToCart({item_id: item.id, qtd: 1}, 'get')
         setIsOnCart(onCart)
     }
     const AddRemoveToCartButton = async () => {

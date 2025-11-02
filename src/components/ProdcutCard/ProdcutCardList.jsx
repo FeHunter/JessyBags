@@ -4,7 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { ConverterParaReal } from "../../utils/utils";
 import { PaymentOptions } from "../default/payment_options/PaymentOptions";
 import { useEffect, useState } from "react";
-import { SetFavoriteItem } from "../../services/supabase/supabaseSiteAction";
+import { AddRemoveToCart, SetFavoriteItem } from "../../services/supabase/supabaseSiteAction";
 import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
 
 export function ProdcutCardList ({ item }) {
@@ -33,8 +33,17 @@ export function ProdcutCardList ({ item }) {
     }
   }
 
-  const AddToCart = () => {
-
+  // Add to Cart
+  const [isOnCart, setIsOnCart] = useState(false)
+  useEffect(()=>{ if (item) VerifyOnCard() }, [item])
+  const VerifyOnCard = async () => {
+    const onCart = await AddRemoveToCart({item_id: item.id, qtd: 1}, 'get')
+    setIsOnCart(onCart)
+  }
+  const AddRemoveToCartButton = async () => {
+    const action = isOnCart ? 'remove' : 'add'
+    const status = await AddRemoveToCart({item_id: item.id, qtd: 1}, action)
+    setIsOnCart(status)
   }
 
   const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
@@ -57,7 +66,12 @@ export function ProdcutCardList ({ item }) {
           <span className={style.button} onClick={FavoriteItem}>
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
           </span>
-          {/* <span className={style.button} onClick={AddToCart}> <i class="fa-solid fa-cart-plus"></i> </span> */}
+          <span className={style.button} onClick={AddRemoveToCartButton}>
+            { isOnCart
+                && <> <i title="Remover do Carrinho" class="fa-solid fa-bag-shopping"></i></>
+                || <> <i title="Adicionar ao Carrinho" class="fa-solid fa-plus"></i></>
+            }
+          </span>
         </div>
       </div>
     </div>

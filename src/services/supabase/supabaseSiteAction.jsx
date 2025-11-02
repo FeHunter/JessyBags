@@ -55,7 +55,7 @@ export async function SetFavoriteItem (item_id, action = 'get') {
 export async function AddRemoveToCart (item_qtd = {item_id: null, qtd: 1}, action = 'get') {
     const user = GetUser()
     if (action == 'get'){
-        const data = await SelectOnTableWhere('storeTest_user_cart', '*', 'UID', user.id, true)
+        const { data } = await supabase.from('storeTest_user_cart').select('*').eq('UID', user.id).eq('item_id', item_qtd.item_id).single()
         if (data) return true
         return false
     }else if (action == 'add'){
