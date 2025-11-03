@@ -1,7 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import style from './ListView.module.css'
 
-export function ListView({ list=[], gradeComponent, listComponent }) {
+export function ListView({ list=[], gradeComponent, listComponent, getSearchValue }) {
+
+  const [searchBar, setSearchBar] = useState('')
+  useEffect(()=>{
+    getSearchValue(searchBar)
+  },[searchBar])
+
   const [isGrade, setIsGrade] = useState(true)
 
   return (
@@ -9,7 +15,7 @@ export function ListView({ list=[], gradeComponent, listComponent }) {
       <div className={style.headerContainer}>
         <div className={style.searchArea}>
             <span className={style.searchIconOnBox}> <i class="fa-solid fa-magnifying-glass"></i> </span>
-            <input className={style.inputField} type="text" name="searchBar" id="searchBar" placeholder='Buscar por produtos' />
+            <input className={style.inputField} type="text" value={searchBar} onChange={(e)=>{ setSearchBar(e.target.value) }} name="searchBar" id="searchBar" placeholder='Buscar por produtos' />
         </div>
         <div className={style.selectContainer}>
           <label htmlFor='listType'> {isGrade &&  <i class="fa-solid fa-table-cells-large"></i> || <i class="fa-solid fa-list"></i>} </label>

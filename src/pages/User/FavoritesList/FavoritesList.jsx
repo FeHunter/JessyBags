@@ -1,19 +1,15 @@
 import { useEffect, useState } from 'react'
-import { FavoriteCard } from '../../../components/Favorite/FavoriteCard'
 import { Footer } from '../../../components/Footer/Footer'
 import { Header } from '../../../components/Header/Header'
-import { SearchBar } from '../../../components/SearchBar/SearchBar'
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 import style from './FavoritesList.module.css'
-import { ProductList } from '../../../components/ProductList/ProductList'
 import { ListView } from '../../../components/ListView/ListView'
-import { FavoriteCardList } from '../../../components/Favorite/FavoriteCardList'
 import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
+import { ProdcutCard } from '../../../components/ProdcutCard/ProdcutCard'
+import { ProdcutCardList } from '../../../components/ProdcutCard/ProdcutCardList'
 
 export function FavoritesList (){
-
-    const [searchBarValue , setSearchBarValue] = useState("")
 
     const user = GetUser()
 
@@ -34,6 +30,30 @@ export function FavoritesList (){
         }
     }
 
+    const [searchFor, setSearchFor] = useState('')
+    const [filteredProducts, setFilteredProducts] = useState(null)
+    useEffect(() => {
+        applyFilter(searchFor)
+    }, [searchFor])
+    const applyFilter = (term) => {
+        let toFilter = [...itens] // Clone the list of products
+        const lowerTerm = term.toLowerCase().trim()
+        toFilter = toFilter.filter(item => {
+            const searchableText = [
+                item.name,
+                item.description,
+                item.category
+            ]
+            .filter(Boolean) // remove undefined ou null
+            .join(" ")
+            .toLowerCase()
+
+            // Verifica se o termo está contido em qualquer parte do texto
+            return searchableText.includes(lowerTerm)
+        })
+        setFilteredProducts(toFilter)
+    }
+
     return (
         <DefaultPageLayout
             header={<Header/>}
@@ -41,7 +61,7 @@ export function FavoritesList (){
                 <section className={style.container}>
                     <h2>Lista de favoritos</h2>
                     <div className={style.productsList}>
-                        <ListView list={itens && itens || []} gradeComponent={FavoriteCard} listComponent={FavoriteCardList} />
+                        <ListView list={filteredProducts ? filteredProducts : itens} gradeComponent={ProdcutCard} listComponent={ProdcutCardList} getSearchValue={(e)=>{ setSearchFor(e) }} />
                     </div>
                 </section>
             }

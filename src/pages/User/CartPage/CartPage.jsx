@@ -18,6 +18,23 @@ export function CartPage() {
 
   const user = GetUser()
 
+  const json = {
+    "handle": "felipe-rodrigues-519",
+    "redirect_url": "https://seusite.com/obrigado",
+    "order_nsu": "123456",
+    "customer": {
+      "name": "João Silva",
+      "email": "joao@email.com",
+      "phone_number": "+5511999887766"
+    },
+    "address": {
+      "cep": "12345678",
+      "number": "123",
+      "complement": "Apto 45"
+    },
+    "items": []
+  }
+
   // Load cart
   const [itensJson, setItensJson] = useState(null)
   const [itens, setItens] = useState(null)
