@@ -19,6 +19,7 @@ export function CartPage() {
   const user = GetUser()
 
   // Load cart
+  const [itensJson, setItensJson] = useState(null)
   const [itens, setItens] = useState(null)
   useEffect(()=>{ LoadCart() },[])
   const LoadCart = async () => {
@@ -30,6 +31,29 @@ export function CartPage() {
       }
       setItens(products)
     }
+  }
+
+  const [paymentLink, setPaymentLink] = useState('')
+  useEffect(()=>{ if(itens)ItensToJson() }, [itens])
+  const ItensToJson = () => {
+    if (itens){
+      let itensJson = []
+      for (const i of itens){
+        const item = {
+          quantity: 1,
+          name: i.name,
+          price: ReaisParaCentavos(i.price),
+        }
+        itensJson.push(JSON.stringify(item))
+      }
+      const payment_link = `https://checkout.infinitepay.io/felipe-rodrigues-519?items=[${itensJson}]&redirect_url=https://lalunejessybags.web.app/MeusPedidos`
+      console.log(payment_link)
+      setPaymentLink(payment_link)
+    }
+  }
+  const ReaisParaCentavos = (valorEmReais) => {
+    const valor = parseFloat(valorEmReais.toString().replace('%20/g', '+'))
+    return Math.round(valor * 100)
   }
 
   const GetTotalPriceWithTax = () => {
@@ -111,7 +135,7 @@ export function CartPage() {
             </section>
             
             <section className={style.btnToPay}>
-              <ButtonToBuy label={'Ir para Pagamento'} customStyle={style.btnPay} />
+              <ButtonToBuy label={'Ir para Pagamento'} customStyle={style.btnPay} onClick={()=>{ window.open(paymentLink, '_blank') }} />
             </section>
 
           </section>
