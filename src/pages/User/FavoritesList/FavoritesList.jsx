@@ -26,6 +26,7 @@ export function FavoritesList (){
                     itens.push(item.storeTest_itens)
                 }
                 setItens(itens)
+                setFilteredProducts(itens)
             }
         }
     }

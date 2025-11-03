@@ -7,8 +7,9 @@ const PagesRoutes =  {
     ProductPage: '/Produto',
     Cart: '/Carrinho',
     Favorites: '/Favoritos',
-    ProductsList: '/Lista De Produtos',
+    ProductsList: '/Lista-De-Produtos',
     Contacts: '/Contatos',
+    Orders: '/MinhasCompras',
     // Adm Pages
     AdmPage: '/Admin',
     RegisterProduct: '/AdicionarNovoProduto' 

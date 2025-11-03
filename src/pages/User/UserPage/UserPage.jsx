@@ -85,17 +85,17 @@ export function UserPage (){
                             title={'Endereço'}
                             subTitle={'Rua xxx, N° 12, Cidade Y - CEP'}
                         /> */}
-                        {/* <UserPageOptionCard
-                            onClick={()=> { }}
-                            icon={ <i class="fa-solid fa-bag-shopping"></i> }
-                            title={'Meus Pedidos'}
-                            subTitle={'Veja históricos e acompanhe suas compras'}
-                        /> */}
                         <UserPageOptionCard
                             onClick={()=> { navigate(PagesRoutes.Favorites) }}
                             icon={ <i class="fa-regular fa-heart"></i> }
                             title={'Favoritos'}
                             subTitle={'Sua lista de produtos favoritados'}
+                        />
+                        <UserPageOptionCard
+                            onClick={()=> { navigate(PagesRoutes.Orders) }}
+                            icon={ <i class="fa-solid fa-bag-shopping"></i> }
+                            title={'Meus Pedidos'}
+                            subTitle={'Veja históricos e acompanhe suas compras'}
                         />
                         {/* <UserPageOptionCard
                             onClick={()=> { }}
