@@ -50,7 +50,7 @@ export function AddItemForm ({toEdit}){
     const [attributes, setAttributes] = useState(null)
 
     // Validation
-    const statusVerify = ['disponivel', 'esgotado', 'sem estoque'] // Just like on the DB on supabase verify with constraint
+    const statusVerify = ['disponivel', 'sem estoque', 'vendido'] // Just like on the DB on supabase verify with constraint
     let schemaValidation = yup.object().shape({
         name: yup.string().required('Informe o nome do produto').min(4, "inválido"),
         about: yup.string().required('Informe a descrição para o produto').min(5, "inválida"),
