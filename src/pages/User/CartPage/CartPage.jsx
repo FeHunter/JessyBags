@@ -18,9 +18,9 @@ export function CartPage() {
 
   const user = GetUser()
 
-  const json = {
-    "handle": "felipe-rodrigues-519",
-    "redirect_url": "https://seusite.com/obrigado",
+  const json_payload = {
+    "handle": "lalunebrecho",
+    "redirect_url": "https://lalunejessybags.firebaseapp.com/MinhaConta",
     "order_nsu": "123456",
     "customer": {
       "name": "João Silva",
@@ -50,7 +50,6 @@ export function CartPage() {
     }
   }
 
-  const [paymentLink, setPaymentLink] = useState('')
   useEffect(()=>{ if(itens)ItensToJson() }, [itens])
   const ItensToJson = () => {
     if (itens){
@@ -59,18 +58,47 @@ export function CartPage() {
         const item = {
           quantity: 1,
           name: i.name,
+          icon: i.cover_img,
+          description: GetChar(removeEmojis(i.about), 50),
           price: ReaisParaCentavos(i.price),
         }
-        itensJson.push(JSON.stringify(item))
+        itensJson.push(item)
       }
-      const payment_link = `https://checkout.infinitepay.io/felipe-rodrigues-519?items=[${itensJson}]&redirect_url=https://lalunejessybags.web.app/MeusPedidos`
-      console.log(payment_link)
-      setPaymentLink(payment_link)
+      setItensJson(itensJson)
     }
+  }
+  const createCheckout = async (items) => {
+    const toSend = {...json_payload, items: itensJson}
+    const res = await fetch(
+      'https://jrxdgxvgbwkzclwryzmn.supabase.co/functions/v1/swift-action',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+        },
+        body: JSON.stringify(toSend)
+      }
+    )
+    const data = await res.json()
+    if (data) window.open(data.url, '_blank')
   }
   const ReaisParaCentavos = (valorEmReais) => {
     const valor = parseFloat(valorEmReais.toString().replace('%20/g', '+'))
     return Math.round(valor * 100)
+  }
+  const GetChar = (item, size) => {
+    if (!item) return '...'
+    const str = String(item)
+    const sliced = [...str].slice(0, size).join('')
+    return sliced + (str.length > size ? '...' : '')
+  }
+  const removeEmojis = str => {
+    if (!str) return ''
+    return str.replace(
+      /([\u2700-\u27BF]|[\uE000-\uF8FF]|[\uD83C-\uDBFF][\uDC00-\uDFFF]|\u24C2|\uD83D[\uDC00-\uDE4F]|\uD83D[\uDE80-\uDEFF])/g,
+      ''
+    )
   }
 
   const GetTotalPriceWithTax = () => {
@@ -152,7 +180,10 @@ export function CartPage() {
             </section>
             
             <section className={style.btnToPay}>
-              <ButtonToBuy label={'Ir para Pagamento'} customStyle={style.btnPay} onClick={()=>{ window.open(paymentLink, '_blank') }} />
+              <ButtonToBuy label={'Ir para Pagamento'} customStyle={style.btnPay} onClick={()=>{
+                // window.open(paymentLink, '_blank')
+                createCheckout()
+              }} />
             </section>
 
           </section>
