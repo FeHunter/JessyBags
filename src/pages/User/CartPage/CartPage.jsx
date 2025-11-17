@@ -11,6 +11,7 @@ import { CardItem } from "../../../components/user/cart_page/CardItem"
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
+import { supabase } from "../../../services/supabase/supabaseClient"
 
 export function CartPage() {
   
@@ -68,20 +69,23 @@ export function CartPage() {
     }
   }
   const createCheckout = async (items) => {
-    const toSend = {...json_payload, items: itensJson}
-    const res = await fetch(
-      'https://jrxdgxvgbwkzclwryzmn.supabase.co/functions/v1/swift-action',
-      {
+    // Test, mock itens
+    try {
+      const edge_fuction = "https://jrxdgxvgbwkzclwryzmn.supabase.co/functions/v1/swift-action"
+      const { data, error } = await supabase.functions.invoke('swift-action', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
-        },
-        body: JSON.stringify(toSend)
-      }
-    )
-    const data = await res.json()
-    if (data) window.open(data.url, '_blank')
+        body: {
+          items: [
+            {id: 24, quantity: 1},
+            {id: 30, quantity: 1},
+          ]
+        }
+      })
+      if (data) console.log(data)
+      if (error) console.log(error)
+    }catch (error){
+      console.log(error.message)
+    }
   }
   const ReaisParaCentavos = (valorEmReais) => {
     const valor = parseFloat(valorEmReais.toString().replace('%20/g', '+'))
