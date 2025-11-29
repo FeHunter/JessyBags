@@ -19,90 +19,53 @@ export function CartPage() {
 
   const user = GetUser()
 
-  const json_payload = {
+  const [payload, setPayload] =  useState({
     "handle": "lalunebrecho",
     "redirect_url": "https://lalunejessybags.firebaseapp.com/MinhaConta",
     "order_nsu": "123456",
     "customer": {
       "name": "João Silva",
       "email": "joao@email.com",
-      "phone_number": "+5511999887766"
+      "phone_number": "5511999887766"
     },
-    "address": {
-      "cep": "12345678",
-      "number": "123",
-      "complement": "Apto 45"
-    },
-    "items": []
-  }
+    "items": null
+  })
 
   // Load cart
-  const [itensJson, setItensJson] = useState(null)
   const [itens, setItens] = useState(null)
   useEffect(()=>{ LoadCart() },[])
   const LoadCart = async () => {
     const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'UID', user.id, false)
     if (data) {
+      let productsJson = []
       let products = []
       for (const p of data){
         products.push(p.storeTest_itens)
+        productsJson.push({id: p.storeTest_itens.id, quantity: 1})
       }
       setItens(products)
+      setPayload({...payload, items: productsJson})
     }
   }
 
-  useEffect(()=>{ if(itens)ItensToJson() }, [itens])
-  const ItensToJson = () => {
-    if (itens){
-      let itensJson = []
-      for (const i of itens){
-        const item = {
-          quantity: 1,
-          name: i.name,
-          icon: i.cover_img,
-          description: GetChar(removeEmojis(i.about), 50),
-          price: ReaisParaCentavos(i.price),
-        }
-        itensJson.push(item)
-      }
-      setItensJson(itensJson)
+  const createCheckout = async () => {
+    if (payload.items == null){
+      toast.error('Seu carrinho está vazio!')
+      return
     }
-  }
-  const createCheckout = async (items) => {
-    // Test, mock itens
     try {
-      const edge_fuction = "https://jrxdgxvgbwkzclwryzmn.supabase.co/functions/v1/swift-action"
+      console.log('Payload:', payload)
       const { data, error } = await supabase.functions.invoke('swift-action', {
         method: 'POST',
-        body: {
-          items: [
-            {id: 24, quantity: 1},
-            {id: 30, quantity: 1},
-          ]
-        }
+        body: payload
       })
-      if (data) console.log(data)
+      if (data) {
+        window.open(data.url, '_blank')
+      }
       if (error) console.log(error)
     }catch (error){
       console.log(error.message)
     }
-  }
-  const ReaisParaCentavos = (valorEmReais) => {
-    const valor = parseFloat(valorEmReais.toString().replace('%20/g', '+'))
-    return Math.round(valor * 100)
-  }
-  const GetChar = (item, size) => {
-    if (!item) return '...'
-    const str = String(item)
-    const sliced = [...str].slice(0, size).join('')
-    return sliced + (str.length > size ? '...' : '')
-  }
-  const removeEmojis = str => {
-    if (!str) return ''
-    return str.replace(
-      /([\u2700-\u27BF]|[\uE000-\uF8FF]|[\uD83C-\uDBFF][\uDC00-\uDFFF]|\u24C2|\uD83D[\uDC00-\uDE4F]|\uD83D[\uDE80-\uDEFF])/g,
-      ''
-    )
   }
 
   const GetTotalPriceWithTax = () => {
