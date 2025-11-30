@@ -19,9 +19,11 @@
     position: relative;
     grid-area: banner;
     width: 100%;
-    background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
+    background-size: 150% auto;
+    background-position: left center;
+    animation: slide-bg 60s ease-in-out infinite;
 }
 .bannerBlackBK {
     position: absolute;
@@ -131,4 +133,17 @@
     .highlightsContent h2 {
         font-size: 1.5em;
     }
+}
+
+/* Animations */
+@keyframes slide-bg {
+  0% {
+    background-position: left center;
+  }
+  50% {
+    background-position: right center;
+  }
+  100% {
+    background-position: left center;
+  }
 }
