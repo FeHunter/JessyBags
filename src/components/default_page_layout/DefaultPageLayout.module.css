@@ -24,9 +24,7 @@
     align-items: center;
 }
 .pageFooter {
-    /* margin-top: 10%; */
     grid-area: footer;
-    clear: both;
 }
 
 @media screen and (min-width: 900px) {
@@ -35,6 +33,10 @@
     }
     .pageContainer {
         width: 100dvw;
+        padding: 1px;
         margin: 0;
+    }
+    .pageFooter {
+        margin-top: 5%;
     }
 }

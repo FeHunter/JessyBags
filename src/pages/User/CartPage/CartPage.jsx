@@ -5,10 +5,9 @@ import { useEffect, useState } from "react"
 import { ButtonToBuy } from "../../../components/Buttons/Buttons"
 import { Footer } from "../../../components/Footer/Footer"
 import { toast, ToastContainer } from "react-toastify"
-import { localStorageRoutes } from "../../../assets/localStorageRoutes"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
-import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { RemoveFromTableWhere, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { supabase } from "../../../services/supabase/supabaseClient"
@@ -19,28 +18,47 @@ export function CartPage() {
 
   const user = GetUser()
 
+  const GenerateOrderNSU = () => {
+    const user_name = user.user_metadata.displayName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').toUpperCase()
+    const timestamp = Date.now().toString(36)
+    const random = Math.random().toString(36).substring(2, 10)
+    return `${user_name}-${timestamp}${random}`.toUpperCase()
+  }
+
   const [payload, setPayload] =  useState({
     "handle": "lalunebrecho",
     "redirect_url": "https://lalunejessybags.firebaseapp.com/MinhaConta",
-    "order_nsu": "123456",
+    "order_nsu": GenerateOrderNSU(),
     "customer": {
-      "name": "João Silva",
-      "email": "joao@email.com",
-      "phone_number": "5511999887766"
+      "name": user.user_metadata.displayName,
+      "email": user.user_metadata.email,
+      "phone_number": user.phone || '11900000000'
     },
     "items": null
   })
 
   // Load cart
   const [itens, setItens] = useState(null)
-  useEffect(()=>{ LoadCart() },[])
+  useEffect(()=>{
+    setUserInfoOnPayload()
+    LoadCart()
+  },[])
+
+  const setUserInfoOnPayload = () => {
+    setPayload({...payload, customer: {
+      name: user.user_metadata.displayName,
+      email: user.user_metadata.email,
+      phone_number: user.phone || '11900000000'
+    }})
+  }
+
   const LoadCart = async () => {
     const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'UID', user.id, false)
     if (data) {
       let productsJson = []
       let products = []
       for (const p of data){
-        products.push(p.storeTest_itens)
+        products.push({...p.storeTest_itens, id_cart: p.id}) // set id_cart to item of user cart table
         productsJson.push({id: p.storeTest_itens.id, quantity: 1})
       }
       setItens(products)
@@ -48,13 +66,18 @@ export function CartPage() {
     }
   }
 
+  const RemoveFromCart = async (item_id) => {
+    const data = await RemoveFromTableWhere('storeTest_user_cart', 'id', item_id)
+    if (data) LoadCart()
+  }
+
   const createCheckout = async () => {
     if (payload.items == null){
       toast.error('Seu carrinho está vazio!')
       return
     }
+    console.log(payload)
     try {
-      console.log('Payload:', payload)
       const { data, error } = await supabase.functions.invoke('swift-action', {
         method: 'POST',
         body: payload
@@ -104,6 +127,7 @@ export function CartPage() {
                       key={`item_card_i:${index}`}
                       item={{...item, img: imgSrc}}
                       onClick={()=>{ goToDetails(item.id) }}
+                      itemRemove={()=>{ RemoveFromCart(item.id_cart) }}
                     />
                   })
                 }
@@ -144,15 +168,10 @@ export function CartPage() {
                   </tr>
                 </tbody>
               </table>
-            </section>
-            
-            <section className={style.btnToPay}>
               <ButtonToBuy label={'Ir para Pagamento'} customStyle={style.btnPay} onClick={()=>{
-                // window.open(paymentLink, '_blank')
                 createCheckout()
               }} />
             </section>
-
           </section>
         }
         footer={<Footer />}

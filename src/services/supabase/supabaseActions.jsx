@@ -86,6 +86,7 @@ export async function DeleteImageOnStorage(bucketName = '', pathName = '') {
 export async function  RemoveFromTableWhere (tableName = '', eqColumn = '', eqValue = '') {
     try {
         const {error} = await supabase.from(tableName).delete().eq(eqColumn, eqValue)
+        if (error) return false; else return true
     }catch (error){
         console.log(`Erro: ${error.message}`)
         return null
