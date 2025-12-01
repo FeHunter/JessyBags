@@ -3,11 +3,6 @@ import { GetImagesOnStorage, InsertOnTable, RemoveFromTableWhere, SelectOnTableW
 
 export function GetUser () {
 
-    // try to get from localStorage
-    const local_user = JSON.parse(localStorage.getItem('local_user'))
-    if (local_user) return local_user
-    else GetUserSupabase()
-
     // get user auth with supabase
     const GetUserSupabase = async () => {
         supabase.auth.onAuthStateChange(async (event, session)=>{
@@ -19,6 +14,11 @@ export function GetUser () {
             }
         }})
     }
+
+    // try to get from localStorage
+    const local_user = JSON.parse(localStorage.getItem('local_user'))
+    if (local_user) return local_user
+    else GetUserSupabase()
 
     return null
 }

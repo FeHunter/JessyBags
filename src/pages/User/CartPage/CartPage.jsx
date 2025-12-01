@@ -48,9 +48,13 @@ export function CartPage() {
   }
 
   const createCheckout = async () => {
-    const data = await SuapbaseCallEdgeFunction('swift-action', payload)
-    if (data){
-      window.open(data.url, '_self')
+    if (payload){
+      const data = await SuapbaseCallEdgeFunction('swift-action', payload)
+      if (data){
+        window.open(data.url, '_self')
+      }
+    }else {
+      toast("Algo deu errado, tente novamente.")
     }
   }
 

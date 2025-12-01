@@ -47,6 +47,15 @@ export function Header() {
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
 
+    const navigateTo = (route, alternativeRoute, checkLogin) => {
+        if (checkLogin) {
+            if (user) navigate(route); else navigate(alternativeRoute)
+        }
+        else {
+            navigate(route)
+        }
+    }
+
     return (
         <header
             className={style.header} style={isFixed ? { position: "fixed" } : {}}
@@ -93,19 +102,19 @@ export function Header() {
                     if (!user) navigate(PagesRoutes.LoginPage)
                     else navigate(PagesRoutes.UserPage)
                 }} > <i class="fa-solid fa-user"></i>
-                    &nbsp;{user && user.user_metadata.displayName || 'Minha conta'}
+                    &nbsp;{user && user.user_metadata.displayName || 'Fazer login'}
                 </span>
-                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Favorites) }} > <i class="fa-regular fa-heart"></i> </span>
+                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
                 {/* <CartIcon /> */}
-                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
+                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
             </div>
             <div className={style.buttonsContainerMobile}>
                 <span className={style.btn} onClick={()=>{ 
                     if (!user) navigate(PagesRoutes.LoginPage)
                     else navigate(PagesRoutes.UserPage)
                  }} > <i class="fa-solid fa-user"></i></span>
-                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Favorites) }} > <i class="fa-regular fa-heart"></i> </span>
-                <span className={style.btn} onClick={()=>{ navigate(PagesRoutes.Cart) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
+                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
+                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
             </div>
         </header>
     )
