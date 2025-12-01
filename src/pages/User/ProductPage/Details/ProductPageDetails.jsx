@@ -3,6 +3,8 @@ import style from './ProductPageDetails.module.css'
 import { AddRemoveToCart, SetFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
 import { SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
 import { ConverterParaReal } from '../../../../utils/utils'
+import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
+import { InfinitePayPayLoad } from '../../../../services/infinitePay/payload'
 
 export function ProductPageDetails ({item}){
 
@@ -33,6 +35,15 @@ export function ProductPageDetails ({item}){
         const action = isOnCart ? 'remove' : 'add'
         const status = await AddRemoveToCart({item_id: item.id, qtd: 1}, action)
         setIsOnCart(status)
+    }
+
+    // Create a Checkout
+    const createCheckout = async () => {
+        const payload = {...InfinitePayPayLoad, items: [item]}
+        const data = await SuapbaseCallEdgeFunction('swift-action', payload)
+        if (data){
+            window.open(data.url, '_self')
+        }
     }
 
     // Get DM Button option
@@ -94,7 +105,7 @@ export function ProductPageDetails ({item}){
                                 || <> <i class="fa-solid fa-plus"></i> Adicionar ao Carrinho </>
                             } 
                         </button>
-                        <a className={style.buyBtn} href={item.payment_link} target='_blank' >Comprar</a>
+                        <button className={style.buyBtn} onClick={createCheckout} >Comprar</button>
                         { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
                         {/* <button className={style.shippingTaxBtn}> <i class="fa-solid fa-truck-fast"></i> Calcular Frete</button> */}
                     </div>

@@ -11,6 +11,8 @@ import { RemoveFromTableWhere, SelectOnTableWhere } from "../../../services/supa
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { supabase } from "../../../services/supabase/supabaseClient"
+import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
+import { InfinitePayPayLoad } from "../../../services/infinitePay/payload"
 
 export function CartPage() {
   
@@ -18,39 +20,13 @@ export function CartPage() {
 
   const user = GetUser()
 
-  const GenerateOrderNSU = () => {
-    const user_name = user.user_metadata.displayName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').toUpperCase()
-    const timestamp = Date.now().toString(36)
-    const random = Math.random().toString(36).substring(2, 10)
-    return `${user_name}-${timestamp}${random}`.toUpperCase()
-  }
-
-  const [payload, setPayload] =  useState({
-    "handle": "lalunebrecho",
-    "redirect_url": "https://lalunejessybags.firebaseapp.com/MinhaConta",
-    "order_nsu": GenerateOrderNSU(),
-    "customer": {
-      "name": user.user_metadata.displayName,
-      "email": user.user_metadata.email,
-      "phone_number": user.phone || '11900000000'
-    },
-    "items": null
-  })
+  const [payload, setPayload] =  useState(InfinitePayPayLoad)
 
   // Load cart
   const [itens, setItens] = useState(null)
   useEffect(()=>{
-    setUserInfoOnPayload()
     LoadCart()
   },[])
-
-  const setUserInfoOnPayload = () => {
-    setPayload({...payload, customer: {
-      name: user.user_metadata.displayName,
-      email: user.user_metadata.email,
-      phone_number: user.phone || '11900000000'
-    }})
-  }
 
   const LoadCart = async () => {
     const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'UID', user.id, false)
@@ -72,22 +48,9 @@ export function CartPage() {
   }
 
   const createCheckout = async () => {
-    if (payload.items == null){
-      toast.error('Seu carrinho está vazio!')
-      return
-    }
-    console.log(payload)
-    try {
-      const { data, error } = await supabase.functions.invoke('swift-action', {
-        method: 'POST',
-        body: payload
-      })
-      if (data) {
-        window.open(data.url, '_blank')
-      }
-      if (error) console.log(error)
-    }catch (error){
-      console.log(error.message)
+    const data = await SuapbaseCallEdgeFunction('swift-action', payload)
+    if (data){
+      window.open(data.url, '_self')
     }
   }
 
@@ -168,7 +131,7 @@ export function CartPage() {
                   </tr>
                 </tbody>
               </table>
-              <ButtonToBuy label={'Ir para Pagamento'} customStyle={style.btnPay} onClick={()=>{
+              <ButtonToBuy label={'Ir para Checkout'} customStyle={style.btnPay} onClick={()=>{
                 createCheckout()
               }} />
             </section>
