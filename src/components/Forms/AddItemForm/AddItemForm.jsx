@@ -62,7 +62,6 @@ export function AddItemForm ({toEdit}){
         //         return value && value.length > 0
         //     }),
         status: yup.string().oneOf(statusVerify, 'Valor inválido').required('Status é obrigatório'),
-        payment_link: yup.string().required('Link para pagamento é obrigatório'),
         stock: yup.number().min(0, 'Valor inválido').nullable(),
     })
 
@@ -243,11 +242,6 @@ export function AddItemForm ({toEdit}){
                             ))}
                         </Field>
                         <ErrorMessage name="status" component="p" className={style.errorMessage}/>
-                    </ItemForm>
-                    <ItemForm >
-                        <label htmlFor="payment_link">Link para pagamento - <b>Infinitepay</b></label>
-                        <FormInputField id="payment_link" type="text" name="payment_link" placeholder="link para pagamento do produto" />
-                        <ErrorMessage name="payment_link" component="p" className={style.errorMessage}/>
                     </ItemForm>
                 </FormSection>
                 <ButtonToConfirm type="submit" icon={"Adicionar"} />
