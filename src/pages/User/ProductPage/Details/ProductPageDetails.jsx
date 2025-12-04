@@ -1,12 +1,20 @@
 import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
-import { AddRemoveToCart, SetFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
+import { AddRemoveToCart, GetUser, SetFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
 import { SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
 import { ConverterParaReal } from '../../../../utils/utils'
 import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
 import { InfinitePayPayLoad } from '../../../../services/infinitePay/payload'
+import { useNavigate } from 'react-router-dom'
+import PagesRoutes from '../../../../assets/PagesRoutes'
 
 export function ProductPageDetails ({item}){
+
+    // navigate
+    const navigate = useNavigate()
+
+    // user
+    const user = GetUser()
 
     // Favorite
     const [isFavorited, setIsFavorited] = useState(false)
@@ -39,10 +47,14 @@ export function ProductPageDetails ({item}){
 
     // Create a Checkout
     const createCheckout = async () => {
-        const payload = {...InfinitePayPayLoad, items: [item]}
-        const data = await SuapbaseCallEdgeFunction('swift-action', payload)
-        if (data){
-            window.open(data.url, '_self')
+        if (user){
+            const payload = {...InfinitePayPayLoad, items: [item]}
+            const data = await SuapbaseCallEdgeFunction('swift-action', payload)
+            if (data){
+                window.open(data.url, '_self')
+            }
+        }else {
+            navigate(PagesRoutes.LoginPage)
         }
     }
 

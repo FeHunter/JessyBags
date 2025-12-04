@@ -5,10 +5,12 @@ import { ConverterParaReal } from "../../utils/utils";
 import { PaymentOptions } from "../default/payment_options/PaymentOptions";
 import { useEffect, useState } from "react";
 import PagesRoutes from "../../assets/PagesRoutes";
-import { AddRemoveToCart, SetFavoriteItem } from "../../services/supabase/supabaseSiteAction";
+import { AddRemoveToCart, GetUser, SetFavoriteItem } from "../../services/supabase/supabaseSiteAction";
 import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
 
 export function ProdcutCard({ item }) {
+
+  const user = GetUser()
 
   const navigate = useNavigate()
   const goToDetails = () => {
@@ -29,6 +31,10 @@ export function ProdcutCard({ item }) {
     if (data && data.item_id == item.id) setFavorited(true)
   }
   const FavoriteItem = async () => {
+    if (!IsUserOn()) {
+      navigate(PagesRoutes.LoginPage)
+      return
+    } 
     if (item) {
       const favorited = await SetFavoriteItem(item.id)
       setFavorited(favorited)
@@ -43,6 +49,11 @@ export function ProdcutCard({ item }) {
     setIsOnCart(onCart)
   }
   const AddRemoveToCartButton = async () => {
+    if (!IsUserOn()) {
+      navigate(PagesRoutes.LoginPage)
+      return
+    } 
+    if (user == null || user == undefined) navigate(PagesRoutes.location) 
     const action = isOnCart ? 'remove' : 'add'
     const status = await AddRemoveToCart({item_id: item.id, qtd: 1}, action)
     setIsOnCart(status)
@@ -54,6 +65,11 @@ export function ProdcutCard({ item }) {
           text.push(item.about[index])
       }
       return [...text, '...']
+  }
+
+  const IsUserOn = () => {
+    if (user) return true
+    else false
   }
 
   const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
