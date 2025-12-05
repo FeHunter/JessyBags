@@ -7,8 +7,7 @@
 .headerContainer {
     display: flex;
     justify-content: space-between;
-    padding: .5%;
-    border-bottom: 1px solid gray;
+    padding: 1%;
 }
 
 .searchArea {
@@ -47,7 +46,7 @@
     width: 90%;
     padding: .5%;
     border: none;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid transparent;
     outline: none;
     color: var(--text-color);
 }
@@ -56,6 +55,7 @@
 }
 .selectType:hover, .selectOption:hover {
     cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .list, .grade {

@@ -68,7 +68,8 @@
 
 @media screen and (min-width: 900px) {
     .container {
-        width: 35%;
+        width: 30%;
+        min-height: 200px;
     }
     .shipingStatusTxt {
         padding: 1% 2%;
