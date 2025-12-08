@@ -1,0 +1,25 @@
+.container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100dvw;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background-color);
+    opacity: .5;
+}
+
+.loadIcon {
+    font-size: 2em;
+    animation: spin 4s infinite;
+}
+
+@keyframes spin {
+    0% { 
+        transform: rotate(0deg); 
+    }
+    100%{ 
+        transform: rotate(360deg); 
+    }
+}

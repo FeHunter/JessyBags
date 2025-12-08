@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import style from "./ProductPage.module.css";
 import { Header } from "../../../components/Header/Header";
 import { Footer } from "../../../components/Footer/Footer";
-import { useNavigate, useParams } from "react-router-dom";
-import { toast, ToastContainer } from "react-toastify";
+import { useParams } from "react-router-dom";
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 import { ProductPageImages } from "./Images/ProductPageImages";
 import { ProductPageDetails } from "./Details/ProductPageDetails";
@@ -12,11 +11,11 @@ import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 import { supabase } from "../../../services/supabase/supabaseClient";
 import { GetProductImages } from "../../../services/supabase/supabaseSiteAction";
+import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
 
 export function ProductPage (){
 
     const { id } = useParams();
-    const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true)
 
@@ -36,6 +35,7 @@ export function ProductPage (){
             data.images = { cover: loaded_images.cover_img, images: [...loaded_images.images, loaded_images.cover_img] }
 
             setItem({...data, attributes: att})
+            setLoading(false)
         }
     }
     const GetAttributes = async (data) => {
@@ -56,6 +56,7 @@ export function ProductPage (){
     }
 
     return (
+        loading && <LoadPageIndicator/> ||
         <DefaultPageLayout
             header={<Header/>}
             container={

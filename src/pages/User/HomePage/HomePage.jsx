@@ -1,20 +1,16 @@
 import { Header } from "../../../components/Header/Header";
 import style from "./HomePage.module.css";
 import { Footer } from "../../../components/Footer/Footer";
-import PagesRoutes from "../../../assets/PagesRoutes";
-import { useNavigate } from "react-router-dom";
-import { Loading } from "../../../assets/Loading";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
-import { Banner10Off } from "../../../components/Banners/Sales/Banner10Off/Banner10Off";
 import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/ReleasesSlider";
-import { supabase } from "../../../services/supabase/supabaseClient";
 import { useEffect, useState } from "react";
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 import { HighlightProducts } from "../../../components/HighlightProducts/HighlightProducts";
+import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
 
 export function HomePage() {
     
-    const navigate = useNavigate();
+    const [loading, setLoading] = useState(true)
 
     const [options, setOptions] = useState({
         main_banner: {
@@ -44,6 +40,7 @@ export function HomePage() {
         if (data) {
             const loaded_options = JSON.parse(data.home_page)
             setOptions(loaded_options)
+            setLoading(false)
         }
     }
 
@@ -63,6 +60,7 @@ export function HomePage() {
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     return (
+        loading && <LoadPageIndicator/> ||
         <DefaultPageLayout
             header={<Header />}
             container={

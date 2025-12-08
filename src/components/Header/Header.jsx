@@ -62,11 +62,13 @@ export function Header() {
             onMouseLeave={() => setSearchBoxS(false)} // turn of floating suggestion container
         >
             <div className={style.searchContainer}>
-                {searchBoxSMobile && <input // Mobile
+                {searchBoxSMobile &&
+                    <input // Mobile
                     className={style.inputFieldMobile}
                     type="text" name="searchBar" id="searchBar"
                     value={inputSearch}
                     onChange={(e)=>{ setInputSearch(e.target.value) }}
+                    onBlur={()=> SearchFor()}
                     placeholder="O que você está buscando hoje?"
                 />}
                 <input // Desktop
@@ -78,17 +80,6 @@ export function Header() {
                     onMouseEnter={() => SearchFor()}
                 />
                 <span onClick={()=>{ setSearchBoxSMobile(!searchBoxSMobile) }}> <i className="fa-solid fa-magnifying-glass"></i> </span>
-
-                {/* {searchBoxS && (
-                    <div className={style.searchFloatBox} onMouseLeave={() => setSearchBoxS(false)} >
-                        <p>Sugestões</p>
-                        <nav className={style.suggestionList}>
-                            <li> <a href="">Braceletes</a> </li>
-                            <li> <a href="">Anéis</a> </li>
-                            <li> <a href="">Colares</a> </li>
-                        </nav>
-                    </div>
-                )} */}
             </div>
 
             <div className={style.titleContainer}>
@@ -105,7 +96,6 @@ export function Header() {
                     &nbsp;{user && user.user_metadata.displayName || 'Fazer login'}
                 </span>
                 <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
-                {/* <CartIcon /> */}
                 <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
             </div>
             <div className={style.buttonsContainerMobile}>
