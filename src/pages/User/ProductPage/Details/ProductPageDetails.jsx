@@ -40,9 +40,13 @@ export function ProductPageDetails ({item}){
         setIsOnCart(onCart)
     }
     const AddRemoveToCartButton = async () => {
-        const action = isOnCart ? 'remove' : 'add'
-        const status = await AddRemoveToCart({item_id: item.id, qtd: 1}, action)
-        setIsOnCart(status)
+        if (user){
+            const action = isOnCart ? 'remove' : 'add'
+            const status = await AddRemoveToCart({item_id: item.id, qtd: 1}, action)
+            setIsOnCart(status)
+        }else {
+            navigate(PagesRoutes.LoginPage)
+        }
     }
 
     // Create a Checkout
@@ -105,13 +109,13 @@ export function ProductPageDetails ({item}){
             {parseInt(item?.stock) > 0
                 ? <>
                     <div className={style.buttonsContainer}>
-                        <button className={style.favoriteBtn} onClick={()=>{ RemoveFromFavorite() }}>
+                        <button className={style.favoriteBtn} onClick={()=>{ user && RemoveFromFavorite() || navigate(PagesRoutes.LoginPage) }}>
                             { isFavorited
                                 && <> <i class="fa-solid fa-heart-circle-check"></i> Remover favorito </>
                                 || <> <i class="fa-regular fa-heart"></i> Favoritar </>
                             } 
                         </button>
-                        <button className={style.favoriteBtn} onClick={()=>{ AddRemoveToCartButton() }}>
+                        <button className={style.favoriteBtn} onClick={()=>{ user && AddRemoveToCartButton() || navigate(PagesRoutes.LoginPage) }}>
                             { isOnCart
                                 && <> <i class="fa-solid fa-bag-shopping"></i> Remover do Carrinho </>
                                 || <> <i class="fa-solid fa-plus"></i> Adicionar ao Carrinho </>
