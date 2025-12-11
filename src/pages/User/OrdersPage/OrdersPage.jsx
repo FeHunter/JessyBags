@@ -1,11 +1,27 @@
+import { useEffect, useState } from 'react'
 import { Footer } from '../../../components/Footer/Footer'
-import { FormInputField } from '../../../components/Forms/FormInputField'
 import { Header } from '../../../components/Header/Header'
 import { OrderCard } from '../../../components/OrderCard/OrderCard'
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 import style from './OrdersPage.module.css'
+import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
+import { GetUser } from '../../../services/supabase/supabaseSiteAction'
 
 export function OrdersPage () {
+
+    const user = GetUser()
+
+    const [orders, setOrders] = useState(null)
+
+    useEffect(()=>{
+        if (user && orders == null) LoadOrders()
+    },[user])
+
+    const LoadOrders = async () => {
+        const data = await SelectOnTableWhere('storeTest_orders', '*, storeTest_order_item(*)', 'user_id', user.id, false)
+        if (data) setOrders(data)
+    }
+
     return (
         <DefaultPageLayout
             header={<Header/>}
@@ -25,9 +41,9 @@ export function OrdersPage () {
                     <article className={style.section}>
                         <h2>Meus Pedidos</h2>
                         <div className={style.orderList}>
-                            <OrderCard />
-                            <OrderCard />
-                            <OrderCard />
+                            {orders && orders.map((order, i) => {
+                                return <span key={`order_$`}><OrderCard order={order} /></span>
+                            })}
                         </div>
                     </article>
                 </main>

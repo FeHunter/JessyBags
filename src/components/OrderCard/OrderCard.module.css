@@ -3,24 +3,15 @@
     grid-template-columns: 20% 80%;
     grid-template-rows: 70% 30%;
     grid-template-areas:
-        'img content'
+        'content content'
         'buttons buttons'
     ;
     box-shadow: 2px 2px 5px var(--box-shadow-color);
     width: 90%;
-    min-height: 90px;
+    min-height: 200px;
     border-radius: 5px;
 }
 
-.img {
-    grid-area: img;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-}
 
 .content {
     grid-area: content;
@@ -68,7 +59,7 @@
 
 @media screen and (min-width: 900px) {
     .container {
-        width: 30%;
+        width: 400px;
         min-height: 200px;
     }
     .shipingStatusTxt {
