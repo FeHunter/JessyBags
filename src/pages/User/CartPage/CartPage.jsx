@@ -7,7 +7,7 @@ import { Footer } from "../../../components/Footer/Footer"
 import { toast, ToastContainer } from "react-toastify"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
-import { RemoveFromTableWhere, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { supabase } from "../../../services/supabase/supabaseClient"
@@ -76,6 +76,49 @@ export function CartPage() {
     }
   }
 
+  // test to checkout and payment
+  const CheckoutPaymenteTest = async () => {
+    // add orders to db
+    try {
+      // step 1 - save the order
+      const order = {
+        user_id: user.id,
+        order_number: payload.order_nsu,
+        status: 'recebido',
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        total_price: GetTotalPriceWithTax(),
+        payment_method: ''
+      }
+      const data = await InsertOnTable('storeTest_orders', order, ['id'])
+      if (data){
+        // step 2 - save the products of the order
+        for (const item of itens) {
+          const order_item = {
+            user_id: user.id,
+            order_id: data.id,
+            product_id: item.id,
+            product_name: item.name,
+            unit_price: item.price,
+            quantity: 1, // FIX HERE LATE, CURRENTLY ONLY SELL ONE ITEM
+          }
+          try {
+            const data = await InsertOnTable('storeTest_order_item', order_item, ['id'])
+          }catch (error){
+            toast("Algo de errado aconteceu, tente novamente.")
+            console.log(`O seguinte erro ocorreu: ${error.message}. Contate o admin do sistema.`)
+          }
+        }
+      }
+    }catch (error) {
+      toast("Algo de errado aconteceu, tente novamente.")
+      console.log(`O seguinte erro ocorreu: ${error.message}. Contate o admin do sistema.`)
+    }finally {
+      toast("Pedido realizado com sucesso!")
+    }
+
+  }
+
   return (
     <DefaultPageLayout
         header={<Header />}
@@ -136,7 +179,7 @@ export function CartPage() {
                 </tbody>
               </table>
               <ButtonToBuy label={'Ir para Checkout'} customStyle={style.btnPay} onClick={()=>{
-                createCheckout()
+                CheckoutPaymenteTest()
               }} />
             </section>
           </section>
