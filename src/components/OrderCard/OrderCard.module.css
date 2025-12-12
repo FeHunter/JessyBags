@@ -1,7 +1,7 @@
 .container {
     display: grid;
     grid-template-columns: 20% 80%;
-    grid-template-rows: 70% 30%;
+    grid-template-rows: auto 30%;
     grid-template-areas:
         'content content'
         'buttons buttons'
@@ -17,8 +17,9 @@
     grid-area: content;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: baseline;
     width: 100%;
+    height: 100%;
 }
 .text {
     width: 100%;
@@ -31,6 +32,17 @@
     background-color: var(--button-color);
     color: var(--background-color);
     border-radius: 20px;
+}
+
+.itensList {
+    display: flex;
+    flex-direction: column;
+    height: 80px;
+    transition: .2s;
+}
+.content:hover > .itensList {
+    height: auto;
+    transition: 1s;
 }
 
 .buttons {

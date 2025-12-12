@@ -19,7 +19,20 @@ export function OrdersPage () {
 
     const LoadOrders = async () => {
         const data = await SelectOnTableWhere('storeTest_orders', '*, storeTest_order_item(*)', 'user_id', user.id, false)
-        if (data) setOrders(data)
+        // Get loaded orders, then organize obj with products
+        if (data) {
+            const _orders = []
+            let _itens = []
+            for (const order of data){
+                for (const item of order.storeTest_order_item){
+                    const loaded_item = {name: item.product_name, quantity: item.quantity, price: item.unit_price}
+                    _itens.push(loaded_item)
+                }
+                _orders.push({...order, itens: _itens})
+                _itens = []
+            }
+            setOrders(_orders)
+        }
     }
 
     return (

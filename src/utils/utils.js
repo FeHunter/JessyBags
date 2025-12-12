@@ -13,3 +13,11 @@ export function NormalizePathToDataBase(path) {
     const sanitizedPath = withoutAccents.replace(/[.#$[\]\s]/g, '-')
     return sanitizedPath.toLowerCase()
 }
+
+export const GetCharOfString = (string, size) => {
+    let text = []
+    for (let index = 0; index <= size; index++) {
+        text.push(string[index])
+    }
+    return [...text, '...']
+}
