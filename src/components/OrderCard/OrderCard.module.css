@@ -29,20 +29,21 @@
 .shipingStatusTxt {
     font-style: italic;
     padding: .5% 1.5%;
-    background-color: var(--button-color);
-    color: var(--background-color);
-    border-radius: 20px;
+    background-color: var(--box-shadow-color);
+    color: var(--button-color);
+    border-bottom: 1px solid var(--button-color);
 }
 
 .itensList {
     display: flex;
     flex-direction: column;
-    height: 80px;
-    transition: .2s;
+    max-height: 80px;
+    transition: max-height .5s ease;
+    background-color: var(--box-shadow-color);
 }
 .content:hover > .itensList {
-    height: auto;
-    transition: 1s;
+    max-height: 400px;
+    transition: max-height ease 2s;
 }
 
 .buttons {

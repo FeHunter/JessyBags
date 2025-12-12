@@ -16,8 +16,7 @@ export function OrderCard ({order}) {
     return (
         <div className={style.container}>
             <div className={style.content}>
-                {/* <h2>Nome do produto</h2> */}
-                <p className={style.text}>{order.order_number}</p>
+                <p className={style.text}>Pedido: <span className={style.shipingStatusTxt}>{order.order_number}</span></p>
                 <p className={style.text}>Status do pedido: <span className={style.shipingStatusTxt}>{order.status}</span></p>
                 <div className={style.itensList}>
                     {order.itens && order.itens.map((item, i) => {
