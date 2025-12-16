@@ -20,7 +20,7 @@
     color: var(--background-color);
 }
 
-/* .name {
+.name {
     width: 100%;
     text-align: center;
     font-style: italic;
@@ -28,7 +28,6 @@
     padding: 5% 0;
     margin: 0;
     background: linear-gradient(to top, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0));
-    backdrop-filter: blur(1px);
     transition: .5s;
 }
 .container:hover > .name {
@@ -36,10 +35,9 @@
     font-size: 1em;
     font-weight: bold;
     padding: 10% 0;
-    backdrop-filter: blur(20px);
-    background: linear-gradient(to top, rgba(255, 255, 255, .5), rgba(255, 255, 255, .5));
+    background: linear-gradient(to top, rgba(0, 0, 0, .5), rgba(255, 255, 255, .1));
     transition: .3s;
-} */
+}
 
 @media screen and (min-width: 900px) {
     .container {
@@ -48,9 +46,7 @@
     .name {
         font-size: 1.5em;
     }
-    /* .container:hover > .name {
-        font-size: 2em;
-        font-weight: bold;
-    } */
-    
+    .container:hover > .name {
+        font-size: 2.5em;
+    }
 }

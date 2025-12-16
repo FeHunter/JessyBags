@@ -1,5 +1,5 @@
 .mainContainer {
-    position: absolute;
+    position: fixed;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -17,6 +17,10 @@
     height: 100dvh;
     z-index: 101;
 }
+.toClose:hover {
+    cursor: pointer;
+}
+
 .container {
     display: flex;
     flex-direction: column;

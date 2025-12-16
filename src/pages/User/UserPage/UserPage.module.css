@@ -39,22 +39,22 @@
     margin: 0;
     padding: 0;
 }
-.userSignOut {
+.buttun {
     grid-area: btnSignOut;
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
+    gap: 3%;
     height: 100%;
     border: none;
     outline: none;
     background-color: var(--background-color);
-    transition: .3s;
-}
-.userSignOut:hover {
-    cursor: pointer;
-    font-size: 1.2em;
     transition: .1s;
+}
+.buttun:hover {
+    cursor: pointer;
+    font-size: 1.05em;
+    transition: .3s;
 }
 
 .optionsList {
@@ -63,6 +63,28 @@
     align-items: center;
     padding: 1%;
     gap: 20px;
+}
+
+.userInfoWindow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5%;
+    justify-content: space-evenly;
+    height: 80%;
+    margin: auto 0;
+}
+.userForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10%;
+    width: 80%;
+}
+.userFormProfile {
+    width: 100px;
+    height: 100px;
+    box-shadow: 2px 2px 5px var(--box-shadow-color);
 }
 
 @media screen and (min-width: 900px) {
@@ -83,5 +105,10 @@
         justify-content: flex-start;
         flex-wrap: wrap;
         gap: 50px;
+    }
+
+    .userInfoWindow {
+        width: 50%;
+        margin: auto;
     }
 }
