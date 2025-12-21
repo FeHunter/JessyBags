@@ -1,0 +1,14 @@
+Create a new functions:
+supabase functions new createCheckout
+
+Run localy the functions:
+supabase functions serve createCheckout
+Test:
+curl http://localhost:54321/functions/v1/createCheckout
+
+Deploy the function:
+supabase functions deploy createCheckout
+
+Call the function on the production:
+https://<project-ref>.supabase.co/functions/v1/createCheckout
+
