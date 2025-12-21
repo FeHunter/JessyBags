@@ -48,14 +48,30 @@ export function CartPage() {
   }
 
   const createCheckout = async () => {
-    if (payload){
-      const data = await SuapbaseCallEdgeFunction('swift-action', payload)
-      if (data){
-        window.open(data.url, '_self')
-      }
-    }else {
-      toast("Algo deu errado, tente novamente.")
+    const order_products = itens.map(item => ({id: item.id, quantity: 1})) // 1 to quantity, on this case is allway one product, fix it late
+    // order
+    const order = {
+      user_id: user.id,
+      order_number: payload.order_nsu,
+      status: 'recebido',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      total_price: GetTotalPriceWithTax(),
+      payment_method: ''
     }
+    try {
+      const data = await SuapbaseCallEdgeFunction('cartCheckout', [order_products, order])
+    }catch (error) {
+      console.log(`Error: ${error.message}`)
+    }
+    // if (payload){
+    //   const data = await SuapbaseCallEdgeFunction('swift-action', payload)
+    //   if (data){
+    //     window.open(data.url, '_self')
+    //   }
+    // }else {
+    //   toast("Algo deu errado, tente novamente.")
+    // }
   }
 
   const GetTotalPriceWithTax = () => {
@@ -179,7 +195,7 @@ export function CartPage() {
                 </tbody>
               </table>
               <ButtonToBuy label={'Ir para Checkout'} customStyle={style.btnPay} onClick={()=>{
-                CheckoutPaymenteTest()
+                createCheckout()
               }} />
             </section>
           </section>
