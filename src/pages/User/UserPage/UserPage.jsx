@@ -104,7 +104,12 @@ export function UserPage (){
                                         <ItemForm>
                                             <label htmlFor="user_photo">Foto de perfil</label>
                                             <input type="file" />
-                                            <img src={default_img} className={style.userFormProfile} alt={`user_name_image`} srcset="user_name_image" />
+                                            <div className={style.userFormImages}>
+                                                <p>Foto Atual:</p>
+                                                <img src={default_img} className={style.userFormProfile} alt={`user_name_image`} srcset="user_name_image" />
+                                                <p>Nova Foto:</p>
+                                                <img src={default_img} className={style.userFormProfile} alt={`user_name_image`} srcset="user_name_image" />
+                                            </div>
                                         </ItemForm>
                                         <ItemForm>
                                             <label htmlFor="user_phone">Telefone</label>

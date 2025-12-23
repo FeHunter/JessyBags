@@ -78,13 +78,21 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-evenly;
     gap: 10%;
     width: 80%;
+    height: 100%;
 }
 .userFormProfile {
     width: 100px;
     height: 100px;
     box-shadow: 2px 2px 5px var(--box-shadow-color);
+}
+.userFormImages {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
 @media screen and (min-width: 900px) {
