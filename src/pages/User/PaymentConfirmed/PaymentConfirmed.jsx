@@ -7,7 +7,6 @@ import { Footer } from '../../../components/Footer/Footer'
 import { Button } from '../../../components/default/buttons/Buttons'
 import PagesRoutes from '../../../assets/PagesRoutes'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
-import { ButtonToConfirm } from '../../../components/Buttons/Buttons'
 
 export function PaymentConfirmed () {
 
@@ -29,7 +28,7 @@ export function PaymentConfirmed () {
             header={<Header/>}
             container={
                 <main className={style.container}>
-                    <h2 className={style.title}>Parabéns, {user.user_metadata.displayName}, seu pagamento foi confirmado! <i class="fa-regular fa-face-laugh-wink"></i></h2>
+                    <h2 className={style.title}>Parabéns {user && `, ${user?.user_metadata?.displayName}`}, seu pagamento foi confirmado! <i class="fa-regular fa-face-laugh-wink"></i></h2>
                     <span className={style.receipt}>
                         <i class="fa-solid fa-receipt"></i>
                         <a href={paymentStatus.receiptUrl} target="_blank" rel="noopener noreferrer">Ver Recibo</a>

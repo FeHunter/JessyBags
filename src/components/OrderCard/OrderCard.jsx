@@ -12,17 +12,24 @@ export function OrderCard ({order}) {
         }
         return count
     }
+    function centsToBRL(cents) {
+        return (cents / 100).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        })
+    }
+
 
     return (
         <div className={style.container}>
             <div className={style.content}>
-                <p className={style.text}>Pedido: <span className={style.shipingStatusTxt}>{order.order_number}</span></p>
-                <p className={style.text}>Status do pedido: <span className={style.shipingStatusTxt}>{order.status}</span></p>
+                <p className={style.text}>Pedido: <span className={style.shipingStatusTxt}>{order.order_nsu}</span></p>
+                <p className={style.text}>Status do envio: <span className={style.shipingStatusTxt}>{order.shipping_status}</span></p>
                 <div className={style.itensList}>
                     {order.itens && order.itens.map((item, i) => {
                         return <p>{GetCharOfString(item.name, 20)} {ConverterParaReal(item.price)}</p>
                     })}
-                    <p>Total do pedido: {ConverterParaReal(GetTotalPrice())}</p>
+                    <p>Total do pedido: {centsToBRL(order.total_price)}</p>
                     </div>
             </div>
             <div className={style.buttons}>
