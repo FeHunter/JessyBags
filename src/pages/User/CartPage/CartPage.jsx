@@ -10,7 +10,6 @@ import { CardItem } from "../../../components/user/cart_page/CardItem"
 import { InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
-import { supabase } from "../../../services/supabase/supabaseClient"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import { InfinitePayPayLoad } from "../../../services/infinitePay/payload"
 
@@ -38,7 +37,7 @@ export function CartPage() {
         productsJson.push({id: p.storeTest_itens.id, quantity: 1})
       }
       setItens(products)
-      setPayload({...payload, items: productsJson})
+      // setPayload({...payload, items: productsJson})
     }
   }
 
@@ -51,27 +50,22 @@ export function CartPage() {
     const order_products = itens.map(item => ({id: item.id, quantity: 1})) // 1 to quantity, on this case is allway one product, fix it late
     // order
     const order = {
+      handle: 'lalunebrecho',
       user_id: user.id,
       order_number: payload.order_nsu,
       status: 'recebido',
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
       total_price: GetTotalPriceWithTax(),
-      payment_method: ''
+      payment_method: '',
     }
     try {
-      const data = await SuapbaseCallEdgeFunction('cartCheckout', [order_products, order])
+      const data = await SuapbaseCallEdgeFunction('cartCheckout', {order: order, order_products: order_products})
+      if (data) window.open(data.checkOutURL.url, '_self')
     }catch (error) {
+      toast("Algo deu errado ao gerar Checkout, tente novamente.")
       console.log(`Error: ${error.message}`)
     }
-    // if (payload){
-    //   const data = await SuapbaseCallEdgeFunction('swift-action', payload)
-    //   if (data){
-    //     window.open(data.url, '_self')
-    //   }
-    // }else {
-    //   toast("Algo deu errado, tente novamente.")
-    // }
   }
 
   const GetTotalPriceWithTax = () => {
