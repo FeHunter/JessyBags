@@ -6,6 +6,7 @@ import { DefaultPageLayout } from '../../../components/default_page_layout/Defau
 import style from './OrdersPage.module.css'
 import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
+import { PopUpWindow } from '../../../components/Windows/PopUp/PopUpWindow'
 
 export function OrdersPage () {
 

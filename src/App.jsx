@@ -18,6 +18,7 @@ import { LoginPage } from './pages/User/LoginPage/LoginPage'
 import { FavoritesList } from './pages/User/FavoritesList/FavoritesList'
 import { UserPage } from './pages/User/UserPage/UserPage'
 import { OrdersPage } from './pages/User/OrdersPage/OrdersPage'
+import { PaymentConfirmed } from './pages/User/PaymentConfirmed/PaymentConfirmed'
 
 
 
@@ -65,6 +66,7 @@ function App() {
         <Route path={PagesRoutes.UserPage} element={<UserPage/>} />
         <Route path={"/ProductPage/:id"} element={<ProductPage/>} />
         <Route path={PagesRoutes.Cart} element={<CartPage/>} />
+        <Route path={PagesRoutes.PaymentConfirmed} element={<PaymentConfirmed/> } />
         <Route path={PagesRoutes.Orders} element={<OrdersPage/>} />
         <Route path={PagesRoutes.Favorites} element={<FavoritesList/>} />
         {/* <Route path={PagesRoutes.ProductsList} element={<ProductsList/>} /> */}

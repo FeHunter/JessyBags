@@ -2,14 +2,15 @@ const PagesRoutes =  {
     // Client Pages
     HomePage: '/',
     LoginPage: '/Login',
-    UserPage: '/MinhaConta',
+    UserPage: '/Minha-Conta',
     AboutMe: '/Sobre',
     ProductPage: '/Produto',
     Cart: '/Carrinho',
+    PaymentConfirmed: '/Pagamento-Confirmado',
     Favorites: '/Favoritos',
     ProductsList: '/Lista-De-Produtos',
     Contacts: '/Contatos',
-    Orders: '/MinhasCompras',
+    Orders: '/Minhas-Compras',
     // Adm Pages
     AdmPage: '/Admin',
     RegisterProduct: '/AdicionarNovoProduto' 
