@@ -26,8 +26,6 @@
     flex-direction: column;
     padding: 1%;
     margin: auto;
-    width: 90dvw;
-    height: 80dvh;
     background-color: var(--background-color);
     border-radius: 5px;
     z-index: 102;

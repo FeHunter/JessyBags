@@ -1,11 +1,11 @@
 import style from './PopUpWindow.module.css'
 
-export function PopUpWindow ({toggle, onClose, children}){
+export function PopUpWindow ({toggle, onClose, customStyle, children}){
     return (<>
         {toggle &&
             <main className={style.mainContainer}>
                 <div className={style.toClose} onClick={onClose} title='Voltar'></div>
-                <section className={style.container}>
+                <section className={`${customStyle} ${style.container}`}>
                     {children}
                 </section>
             </main>

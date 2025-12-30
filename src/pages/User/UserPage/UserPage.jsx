@@ -74,7 +74,7 @@ export function UserPage (){
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
 
-                        <PopUpWindow toggle={windowsToggle.profile} onClose={()=>{ setWindowsToggle({...windowsToggle, profile: false}) }} >
+                        <PopUpWindow toggle={windowsToggle.profile} customStyle={style.formPopWindow} onClose={()=>{ setWindowsToggle({...windowsToggle, profile: false}) }} >
                             <UserProfileForm />
                         </PopUpWindow>
                     </article>
