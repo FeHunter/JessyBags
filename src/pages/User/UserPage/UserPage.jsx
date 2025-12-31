@@ -10,7 +10,8 @@ import PagesRoutes from '../../../assets/PagesRoutes'
 import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { ButtonToConfirm } from '../../../components/Buttons/Buttons'
 import { PopUpWindow } from '../../../components/Windows/PopUp/PopUpWindow'
-import { UserProfileForm } from '../../../components/Forms/userProfile/userProfileForm'
+import { UserProfileForm } from '../../../components/Forms/userForms/userProfileForm'
+import { UserAddressForm } from '../../../components/Forms/userForms/userAddressForm'
 
 export function UserPage (){
 
@@ -42,7 +43,8 @@ export function UserPage (){
 
     // Toggle for address form
     const [windowsToggle, setWindowsToggle] = useState({
-        profile: false
+        profile: false,
+        address: false,
     })
 
     //SignOut LogOut
@@ -73,20 +75,16 @@ export function UserPage (){
                             Sair
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
-
-                        <PopUpWindow toggle={windowsToggle.profile} customStyle={style.formPopWindow} onClose={()=>{ setWindowsToggle({...windowsToggle, profile: false}) }} >
-                            <UserProfileForm />
-                        </PopUpWindow>
                     </article>
                     {isAdmin && <ButtonToConfirm icon={'Admin - Gerenciar produtos'} onClick={()=>{ navigate(PagesRoutes.AdmPage) }} />
                     }
                     <article className={style.optionsList}>
-                        {/* <UserPageOptionCard
-                            onClick={()=> { }}
+                        <UserPageOptionCard
+                            onClick={()=> { setWindowsToggle({...windowsToggle, address: true}) }}
                             icon={ <i class="fa-solid fa-location-dot"></i> }
                             title={'Endereço'}
                             subTitle={'Rua xxx, N° 12, Cidade Y - CEP'}
-                        /> */}
+                        />
                         <UserPageOptionCard
                             onClick={()=> { navigate(PagesRoutes.Favorites) }}
                             icon={ <i class="fa-regular fa-heart"></i> }
@@ -106,6 +104,20 @@ export function UserPage (){
                             subTitle={'Avalie suas compras e veja suas avaliações'}
                         /> */}
                     </article>
+
+                    {/* Pop-UP Windows */}
+                    <PopUpWindow
+                        toggle={windowsToggle.profile} customStyle={style.formPopWindow}
+                        onClose={()=>{ setWindowsToggle({...windowsToggle, profile: false}) }}
+                    >
+                        <UserProfileForm />
+                    </PopUpWindow>
+                    <PopUpWindow
+                        toggle={windowsToggle.address} customStyle={style.formPopWindow}
+                        onClose={()=>{ setWindowsToggle({...windowsToggle, address: false}) }}
+                    >
+                        <UserAddressForm />
+                    </PopUpWindow>
                 </section>
             }
             footer={<Footer/>}

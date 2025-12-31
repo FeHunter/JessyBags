@@ -70,7 +70,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 80%;
+    /* height: 80%; */
+    height: auto;
     width: 90%;
     border-radius: 5px;
     background-color: var(--background-color);
@@ -96,6 +97,6 @@
         gap: 50px;
     }
     .formPopWindow {
-        width: 50%;
+        width: 40%;
     }
 }

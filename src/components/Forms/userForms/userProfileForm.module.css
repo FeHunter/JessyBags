@@ -1,0 +1,68 @@
+.formContainer {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto 50px;
+    grid-template-areas: 'container' 'button';
+    width: 100%;
+    height: 100%;
+    padding: 2%;
+    gap: 10px;
+}
+
+.profileContainer {
+    grid-area: container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.profilesPhotos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+.userFormProfile {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+.inputSelectPhoto {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.inputSelectPhoto input {
+    width: 100%;
+}
+
+.profileText {
+    width: 100%;
+}
+
+.button {
+    grid-area: button;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.errorMessage{
+    position: absolute;
+    font-size: .8em;
+    background-color: var(--i-color);
+    color: var(--background-color);
+    top: -10px;
+    right: 0;
+    border-radius: 10px;
+}
+
+@media screen and (min-width: 900px) {
+    .userFormProfile {
+        width: 180px;
+        height: 180px;
+    }
+}

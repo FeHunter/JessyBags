@@ -60,11 +60,11 @@ export function HomePage() {
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     return (
-        loading && <LoadPageIndicator/> ||
         <DefaultPageLayout
             header={<Header />}
             container={
                 <section className={style.homePage}>
+                {loading && <LoadPageIndicator/>}
                     {/* Main - Banner */}
                     <div className={style.BannerContent} style={{ backgroundImage: `URL("${options.main_banner.image || bannerImg}")` }}>
                         <div className={style.bannerBlackBK}></div>

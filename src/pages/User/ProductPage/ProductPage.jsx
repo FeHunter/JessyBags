@@ -56,11 +56,11 @@ export function ProductPage (){
     }
 
     return (
-        loading && <LoadPageIndicator/> ||
         <DefaultPageLayout
             header={<Header/>}
             container={
                 <section className={style.productPage}>
+                    {loading && <LoadPageIndicator/>}
                     <article className={style.productDetails}>
                         <div className={style.imageContent}>
                             <ProductPageImages images={item && item.images || null } name={item?.name} />
