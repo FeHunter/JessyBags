@@ -4,15 +4,25 @@ import { ItemForm } from '../ItemForm'
 import { FormInputField } from '../FormInputField'
 import * as yup from 'yup'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { UserFormContainer } from './userFormContainer'
+import { toast } from 'react-toastify'
+import { SuapbaseCallEdgeFunction } from '../../../services/supabase/supabaseEdgeFunctionsCall'
+import { supabase } from '../../../services/supabase/supabaseClient'
+import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 
-export function UserProfileForm () {
+export function UserProfileForm ({initialData}) {
 
-    const [initialValues, setInitialValues] = useState({
-        name: '',
-        phone: '',
-    })
+    const [isSending, setIsSending] = useState(false)
+    const [initialValues, setInitialValues] = useState(
+        initialData && initialData ||
+        { name: '', phone: '', }
+    )
+
+    // update loaded data from profile
+    useEffect(()=>{
+        setInitialValues(initialData)
+    }, [initialData])
 
     // profile images
     const [currentImg, setCurrentImg] = useState(null)
@@ -42,6 +52,41 @@ export function UserProfileForm () {
         ),
     })
 
+     const SaveOnDB = async (values) => {
+        try {
+            toast('Salvando atualizações...')
+            setIsSending(true)
+
+            const { data: { session } } = await supabase.auth.getSession()
+
+            if (!session) {
+                toast('Usuário não autenticado')
+                return
+            }
+
+            const formData = new FormData()
+            formData.append('name', values.name)
+            formData.append('phone', values.phone)
+            if (newImg) formData.append('file', newImg)
+
+            const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
+
+            await fetch(`${SUPABASE_URL}/functions/v1/userProfileForm`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${session.access_token}`
+            },
+            body: formData
+            })
+
+        } catch (err) {
+            console.log(`Erro on call edge function: ${err.message}`)
+            toast('Algo deu errado, tente novamente.')
+        } finally {
+            setIsSending(false)
+        }
+    }
+
     const default_img = 'https://img.freepik.com/premium-vector/user-profile-icon-circle_1256048-12499.jpg'
 
     return (
@@ -50,7 +95,7 @@ export function UserProfileForm () {
                 initialValues={initialValues}
                 validationSchema={validaiton}
                 onSubmit={(values)=>{
-                    console.log(values)
+                    if (!isSending) SaveOnDB(values)
                 }}
             >
                 <Form className={style.formContainer}>

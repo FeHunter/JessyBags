@@ -83,13 +83,16 @@ export function UserAddressForm (){
         .min(2, 'Cidade muito curta.'),
     })
 
+    const SaveOnDB = async (values) => {
+    }
+
     return (
         <UserFormContainer title={'Endereço'}>
             <Formik
                 initialValues={initialValues}
                 validationSchema={validaiton}
                 onSubmit={(values)=>{
-                    console.log(values)
+                    SaveOnDB(values)
                 }}
             >
             {(formik) => { return <Form className={style.formContainer}>

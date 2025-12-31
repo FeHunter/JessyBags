@@ -31,6 +31,15 @@ export function UserPage (){
         })
     },[])
 
+    useEffect(()=>{
+        if (user) LoadData()
+    },[user])
+    const LoadData = async () => {
+        const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
+        if (data) setProfileData(data)
+    }
+    const [profileData, setProfileData] = useState(null)
+
     // verify if user is admin
     const [isAdmin, setIsAdmin] = useState(false)
     useEffect(()=>{
@@ -65,10 +74,10 @@ export function UserPage (){
                     <h2>Minha Conta</h2>
                     <article className={style.userCard}>
                         <div className={style.userProfileImg}>
-                            <img src={default_img} />
+                            <img src={profileData && profileData.profile.image_url} />
                         </div>
                         <div className={style.userInfo}>
-                            <p className={style.userName}>Bem-vindo, {user && user.user_metadata.displayName}</p>
+                            <p className={style.userName}>Bem-vindo, {profileData && profileData.profile.name || user && user.user_metadata.displayName} </p>
                             <button className={style.buttun} onClick={()=>{ setWindowsToggle({...windowsToggle, profile: true}) }} >Editar <i class="fa-regular fa-pen-to-square"></i> </button>
                         </div>
                         <button className={style.buttun} title='Sair da conta' onClick={()=>{ signOut() }} >
@@ -110,7 +119,7 @@ export function UserPage (){
                         toggle={windowsToggle.profile} customStyle={style.formPopWindow}
                         onClose={()=>{ setWindowsToggle({...windowsToggle, profile: false}) }}
                     >
-                        <UserProfileForm />
+                        <UserProfileForm initialData={profileData} />
                     </PopUpWindow>
                     <PopUpWindow
                         toggle={windowsToggle.address} customStyle={style.formPopWindow}
