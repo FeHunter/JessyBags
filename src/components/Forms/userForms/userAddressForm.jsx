@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import style from './userAddressForm.module.css'
 import { UserFormContainer } from './userFormContainer'
-import { Formik, Form, ErrorMessage } from 'formik'
+import { Formik, ErrorMessage, Form } from 'formik'
 import { ItemForm } from '../ItemForm'
 import { FormInputField } from '../FormInputField'
 import * as yup from 'yup'
@@ -17,73 +17,71 @@ export function UserAddressForm (){
             neighborhood: '',
             city: '',
             state: ''
-        })
-    
-        // Get address using 'cep'
-        const cepVerify = async (cep) => {
-            if (cep !== '' && cep.length === 8) {
-                const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`)
-                if (!res.ok) throw new Error(`HTTP ${res.status}`)
-                const data = await res.json()
-                // apply address
-                const address = {
-                    street: data.logradouro,
-                    neighborhood: data.bairro,
-                    city: data.localidade,
-                    state: data.estado
-                }
-                return address
+    })
+
+    // Get address using 'cep'
+    const cepVerify = async (cep) => {
+        if (cep !== '' && cep.length === 8) {
+            const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`)
+            if (!res.ok) throw new Error(`HTTP ${res.status}`)
+            const data = await res.json()
+            // apply address
+            const address = {
+                street: data.logradouro,
+                neighborhood: data.bairro,
+                city: data.localidade,
+                state: data.estado
             }
+            return address
         }
+    }
+
+    const validaiton = yup.object().shape({
+        // Endereço
+        cep: yup
+        .string()
+        .required('Informe o CEP.')
+        .length(8, 'CEP deve ter 8 dígitos.'),
     
-        const validaiton = yup.object().shape({
-            // Endereço
-            cep: yup
-            .string()
-            .required('Informe o CEP.')
-            .length(8, 'CEP deve ter 8 dígitos.'),
-        
-            street: yup
-            .string()
-            .trim()
-            .required('Informe a rua/logradouro.')
-            .min(2, 'Rua muito curta.'),
-        
-            number: yup
-            .string()
-            .trim()
-            .required('Informe o número.')
-            .test(
-                'valid-number-or-sn',
-                'Número inválido. Use um número (ex.: 123) ou "S/N".',
-                (v) => {
-                const val = (v || '').toUpperCase()
-                if (val === 'S/N' || val === 'SN' || val === 'S.N.') return true
-                // aceita 1–10 caracteres alfanuméricos + / e -
-                return /^[0-9A-Za-z\/\-]{1,10}$/.test(val)
-                }
-            ),
-        
-            complement: yup
-            .string()
-            .trim()
-            .nullable()
-            .max(60, 'Complemento pode ter no máximo 60 caracteres.'),
-        
-            neighborhood: yup
-            .string()
-            .trim()
-            .required('Informe o bairro.')
-            .min(2, 'Bairro muito curto.'),
-        
-            city: yup
-            .string()
-            .trim()
-            .required('Informe a cidade.')
-            .min(2, 'Cidade muito curta.'),
-        })
+        street: yup
+        .string()
+        .trim()
+        .required('Informe a rua/logradouro.')
+        .min(2, 'Rua muito curta.'),
     
-        const default_img = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png'
+        number: yup
+        .string()
+        .trim()
+        .required('Informe o número.')
+        .test(
+            'valid-number-or-sn',
+            'Número inválido. Use um número (ex.: 123) ou "S/N".',
+            (v) => {
+            const val = (v || '').toUpperCase()
+            if (val === 'S/N' || val === 'SN' || val === 'S.N.') return true
+            // aceita 1–10 caracteres alfanuméricos + / e -
+            return /^[0-9A-Za-z\/\-]{1,10}$/.test(val)
+            }
+        ),
+    
+        complement: yup
+        .string()
+        .trim()
+        .nullable()
+        .max(60, 'Complemento pode ter no máximo 60 caracteres.'),
+    
+        neighborhood: yup
+        .string()
+        .trim()
+        .required('Informe o bairro.')
+        .min(2, 'Bairro muito curto.'),
+    
+        city: yup
+        .string()
+        .trim()
+        .required('Informe a cidade.')
+        .min(2, 'Cidade muito curta.'),
+    })
 
     return (
         <UserFormContainer title={'Endereço'}>
@@ -93,8 +91,8 @@ export function UserAddressForm (){
                 onSubmit={(values)=>{
                     console.log(values)
                 }}
-            > {(formik) => (
-            <Form className={style.formContainer}>
+            >
+            {(formik) => { return <Form className={style.formContainer}>
                 <div className={style.addressForm}>
                     <div>
                         <ItemForm>
@@ -105,17 +103,15 @@ export function UserAddressForm (){
                                 placeholder="CEP"
                                 value={formik.values.cep}
                                 onChange={ async (e) => {
-                                    formik.handleChange(e) // mantém Formik
-
-                                    // Normaliza cep: remove não dígitos
+                                    formik.handleChange(e) // get formik values updated
+                                    // normalize cep values
                                     const raw = e.target.value
                                     const cep = raw.replace(/\D/g, '')
-
-                                    // Só busca/atualiza quando CEP completo (8 dígitos)
+                                    // only search for address with it've at least lenght of 8
                                     if (cep.length === 8) {
-                                        const address = await cepVerify(cep) // sua função sincrona
+                                        const address = await cepVerify(cep)
                                         if (address) {
-                                            // Atualize campos individualmente (mais seguro que setValues em digitação)
+                                            // update values to inputs
                                             formik.setFieldValue('street', address.street)
                                             formik.setFieldValue('neighborhood', address.neighborhood)
                                             formik.setFieldValue('city', address.city)
@@ -128,41 +124,29 @@ export function UserAddressForm (){
                             <ErrorMessage name="cep" component="p" className={style.errorMessage} />
                         </ItemForm>
                         <ItemForm>
-                            <FormInputField id="street" type="text" name="street" placeholder="Rua"
-                                
-                            />
+                            <FormInputField id="street" type="text" name="street" placeholder="Rua" />
                             <ErrorMessage name="street" component="p" className={style.errorMessage} />
                         </ItemForm>
                         <ItemForm>
-                            <FormInputField id="number" type="text" name="number" placeholder="Número"
-                            
-                            />
+                            <FormInputField id="number" type="text" name="number" placeholder="Número" />
                             <ErrorMessage name="number" component="p" className={style.errorMessage} />
                         </ItemForm>
                         <ItemForm>
-                            <FormInputField id="complement" type="text" name="complement" placeholder="Complemento"
-                            
-                            />
+                            <FormInputField id="complement" type="text" name="complement" placeholder="Complemento" />
                             <ErrorMessage name="complement" component="p" className={style.errorMessage} />
                         </ItemForm>
                     </div>
                     <div>
                         <ItemForm>
-                            <FormInputField id="neighborhood" type="text" name="neighborhood" placeholder="Bairro"
-                        
-                            />
+                            <FormInputField id="neighborhood" type="text" name="neighborhood" placeholder="Bairro" />
                             <ErrorMessage name="neighborhood" component="p" className={style.errorMessage} />
                         </ItemForm>
                         <ItemForm>
-                            <FormInputField id="city" type="text" name="city" placeholder="Cidade"
-                            
-                            />
+                            <FormInputField id="city" type="text" name="city" placeholder="Cidade" />
                             <ErrorMessage name="city" component="p" className={style.errorMessage} />
                         </ItemForm>
                         <ItemForm>
-                            <FormInputField id="state" type="text" name="state" placeholder="Estado"
-                        
-                            />
+                            <FormInputField id="state" type="text" name="state" placeholder="Estado" />
                             <ErrorMessage name="city" component="p" className={style.errorMessage} />
                         </ItemForm>
                     </div>
@@ -171,7 +155,7 @@ export function UserAddressForm (){
                         <ButtonToConfirm type={'submit'} icon={'Salvar'} onClick={()=>{}} />
                     </span>
                 </Form>
-                )}
+                }}
             </Formik>
         </UserFormContainer>
     )

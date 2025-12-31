@@ -52,8 +52,8 @@ export function UserProfileForm () {
                 onSubmit={(values)=>{
                     console.log(values)
                 }}
-            > {(formik) => (
-            <Form className={style.formContainer}>
+            >
+                <Form className={style.formContainer}>
                     <section className={style.profileContainer}>
                         <div className={style.profilePhoto}>
                             <div className={style.profilesPhotos}>
@@ -83,7 +83,6 @@ export function UserProfileForm () {
                         <ButtonToConfirm type={'submit'} icon={'Salvar'} onClick={()=>{}} />
                     </span>
                 </Form>
-                )}
             </Formik>
         </UserFormContainer>
     )
