@@ -27,8 +27,6 @@ export function UserPage (){
                     setUser(user)
                     localStorage.setItem('local_user', JSON.stringify(user))
                 }
-            }else {
-                localStorage.removeItem('local_user')
             }
         })
     },[])
