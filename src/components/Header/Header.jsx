@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { PageTitle } from "../PageTitle/PageTitle"
 import { useNavigate } from "react-router-dom"
 import { supabase } from "../../services/supabase/supabaseClient"
+import { SelectOnTableWhere } from "../../services/supabase/supabaseActions"
 
 export function Header() {
 
@@ -36,6 +37,15 @@ export function Header() {
             }
         })
     },[])
+
+     useEffect(()=>{
+        if (user) LoadData()
+    },[user])
+    const LoadData = async () => {
+        const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
+        if (data) setProfileData(data.profile)
+    }
+    const [profileData, setProfileData] = useState(null)
 
     // menu fixed
     const [isFixed, setIsFixed] = useState(false)
@@ -92,19 +102,22 @@ export function Header() {
                 <span className={style.btn} onClick={()=>{
                     if (!user) navigate(PagesRoutes.LoginPage)
                     else navigate(PagesRoutes.UserPage)
-                }} > <i class="fa-solid fa-user"></i>
-                    &nbsp;{user && user.user_metadata.displayName || 'Fazer login'}
+                }}>
+                    { profileData && <img src={profileData.image_url} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    &nbsp;{profileData && profileData.name || 'Fazer login'}
                 </span>
                 <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
                 <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
             </div>
             <div className={style.buttonsContainerMobile}>
+                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
+                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
                 <span className={style.btn} onClick={()=>{ 
                     if (!user) navigate(PagesRoutes.LoginPage)
                     else navigate(PagesRoutes.UserPage)
-                 }} > <i class="fa-solid fa-user"></i></span>
-                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
-                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
+                 }}>
+                    { profileData && <img src={profileData.image_url} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                </span>
             </div>
         </header>
     )

@@ -63,6 +63,8 @@
     grid-area: buttons;
 }
 .btn {
+    display: flex;
+    align-items: center;
     padding: 1%;
     border-bottom: 1px solid transparent;
     transition: .3s;
@@ -70,6 +72,13 @@
 .btn:hover {
     cursor: pointer;
     border-bottom: 1px solid var(--button-color);
+}
+.profileImgIcon {
+    width: 25px;
+    height: 25px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
 }
 
 @media screen and (min-width: 900px) {
