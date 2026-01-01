@@ -66,7 +66,7 @@ export function Header() {
         }
     }
 
-    const USER_NAME = profileData && profileData.name || user && user.user_metadata.displayName || 'Fazer Login'
+    const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName) || 'Fazer Login'
 
     return (
         <header

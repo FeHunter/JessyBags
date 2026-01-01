@@ -21,8 +21,8 @@ export function UserProfileForm ({initialData}) {
     // update loaded data from profile
     useEffect(()=>{
         if (initialData){
-            setInitialValues(initialData.profile)
-            setCurrentImg(initialData.profile.image_url)
+            setInitialValues(initialData)
+            setCurrentImg(initialData.image_url)
         }
     }, [initialData])
 
@@ -82,7 +82,7 @@ export function UserProfileForm ({initialData}) {
             })
             
             if (!resp.ok){
-                console.log(resp.json())
+                console.log(resp.json().then((res)=>{console.log(res)}))
                 toast("Algo deu errado, tente novamente.")
                 setIsSending(false)
             }
@@ -93,7 +93,7 @@ export function UserProfileForm ({initialData}) {
             setIsSending(false)
         } finally {
             setIsSending(false)
-            window.location.reload()
+            // window.location.reload()
         }
     }
 

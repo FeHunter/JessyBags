@@ -27,18 +27,25 @@ export function UserPage (){
                     setUser(user)
                     localStorage.setItem('local_user', JSON.stringify(user))
                 }
+            }else {
+                signOut()
             }
         })
     },[])
 
+    // USER PROFILE
+    const [profileData, setProfileData] = useState(null)
     useEffect(()=>{
         if (user) LoadData()
     },[user])
     const LoadData = async () => {
         const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
-        if (data) setProfileData(data)
+        if (data){
+            setProfileData(data.profile)
+        }else{
+            setProfileData({ name: user.user_metadata.displayName })
+        }
     }
-    const [profileData, setProfileData] = useState(null)
 
     // verify if user is admin
     const [isAdmin, setIsAdmin] = useState(false)
@@ -73,8 +80,8 @@ export function UserPage (){
 
     const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
 
-    const USER_NAME = profileData && profileData.profile.name || user && user.user_metadata.displayName
-    const USER_PROFILE_IMG = profileData && profileData.profile.image_url || default_img
+    const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName)
+    const USER_PROFILE_IMG = profileData && profileData.image_url || default_img
 
     return (
         <DefaultPageLayout
