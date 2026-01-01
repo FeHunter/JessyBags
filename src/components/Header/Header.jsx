@@ -66,6 +66,8 @@ export function Header() {
         }
     }
 
+    const USER_NAME = profileData && profileData.name || user && user.user_metadata.displayName || 'Fazer Login'
+
     return (
         <header
             className={style.header} style={isFixed ? { position: "fixed" } : {}}
@@ -104,7 +106,7 @@ export function Header() {
                     else navigate(PagesRoutes.UserPage)
                 }}>
                     { profileData && <img src={profileData.image_url} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
-                    &nbsp;{profileData && profileData.name || 'Fazer login'}
+                    &nbsp;{USER_NAME || 'Fazer login'}
                 </span>
                 <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
                 <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }} > <i class="fa-solid fa-bag-shopping"></i> </span>

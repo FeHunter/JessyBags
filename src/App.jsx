@@ -20,8 +20,6 @@ import { UserPage } from './pages/User/UserPage/UserPage'
 import { OrdersPage } from './pages/User/OrdersPage/OrdersPage'
 import { PaymentConfirmed } from './pages/User/PaymentConfirmed/PaymentConfirmed'
 
-
-
 function App() {
 
   const [colors, setColors] = useState(null)

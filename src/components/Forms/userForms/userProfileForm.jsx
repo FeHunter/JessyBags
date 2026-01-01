@@ -73,17 +73,24 @@ export function UserProfileForm ({initialData}) {
 
             const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
 
-            await fetch(`${SUPABASE_URL}/functions/v1/userProfileForm`, {
+            const resp = await fetch(`${SUPABASE_URL}/functions/v1/userProfileForm`, {
                 method: 'POST',
                 headers: {
                     Authorization: `Bearer ${session.access_token}`
                 },
                 body: formData
             })
+            
+            if (!resp.ok){
+                console.log(resp.json())
+                toast("Algo deu errado, tente novamente.")
+                setIsSending(false)
+            }
 
         } catch (err) {
             console.log(`Erro on call edge function: ${err.message}`)
             toast('Algo deu errado, tente novamente.')
+            setIsSending(false)
         } finally {
             setIsSending(false)
             window.location.reload()

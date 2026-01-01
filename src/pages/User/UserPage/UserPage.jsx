@@ -58,13 +58,23 @@ export function UserPage (){
 
     //SignOut LogOut
     const signOut = async () => {
-        localStorage.removeItem('local_user')
-        const {error} = await supabase.auth.signOut()
-        if (error) console.log("erro ao sair")
-        else navigate(PagesRoutes.HomePage)
+        try {
+            const { error } = await supabase.auth.signOut()
+            if (error) {
+                console.log('Erro ao sair:', error.message)
+            }
+        } catch (err) {
+            console.log('Falha inesperada no signOut:', err?.message)
+        } finally {
+            localStorage.removeItem('local_user')
+            navigate(PagesRoutes.HomePage)
+        }
     }
 
     const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
+
+    const USER_NAME = profileData && profileData.profile.name || user && user.user_metadata.displayName
+    const USER_PROFILE_IMG = profileData && profileData.profile.image_url || default_img
 
     return (
         <DefaultPageLayout
@@ -74,10 +84,10 @@ export function UserPage (){
                     <h2>Minha Conta</h2>
                     <article className={style.userCard}>
                         <div className={style.userProfileImg}>
-                            <img src={profileData && profileData.profile.image_url} />
+                            <img src={USER_PROFILE_IMG} alt={`${USER_NAME}_profile_image`} />
                         </div>
                         <div className={style.userInfo}>
-                            <p className={style.userName}>Bem-vindo, {profileData && profileData.profile.name || user && user.user_metadata.displayName} </p>
+                            <p className={style.userName}>Bem-vindo, {USER_NAME}.</p>
                             <button className={style.buttun} onClick={()=>{ setWindowsToggle({...windowsToggle, profile: true}) }} >Editar <i class="fa-regular fa-pen-to-square"></i> </button>
                         </div>
                         <button className={style.buttun} title='Sair da conta' onClick={()=>{ signOut() }} >
