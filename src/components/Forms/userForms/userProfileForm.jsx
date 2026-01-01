@@ -6,10 +6,9 @@ import * as yup from 'yup'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 import { useEffect, useState } from 'react'
 import { UserFormContainer } from './userFormContainer'
-import { toast } from 'react-toastify'
-import { SuapbaseCallEdgeFunction } from '../../../services/supabase/supabaseEdgeFunctionsCall'
+import { toast, ToastContainer } from 'react-toastify'
 import { supabase } from '../../../services/supabase/supabaseClient'
-import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
+import { LoadIndicator } from '../../LoadIndicator/LoadIndicator'
 
 export function UserProfileForm ({initialData}) {
 
@@ -21,7 +20,10 @@ export function UserProfileForm ({initialData}) {
 
     // update loaded data from profile
     useEffect(()=>{
-        setInitialValues(initialData)
+        if (initialData){
+            setInitialValues(initialData.profile)
+            setCurrentImg(initialData.profile.image_url)
+        }
     }, [initialData])
 
     // profile images
@@ -72,11 +74,11 @@ export function UserProfileForm ({initialData}) {
             const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
 
             await fetch(`${SUPABASE_URL}/functions/v1/userProfileForm`, {
-            method: 'POST',
-            headers: {
-                Authorization: `Bearer ${session.access_token}`
-            },
-            body: formData
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${session.access_token}`
+                },
+                body: formData
             })
 
         } catch (err) {
@@ -84,6 +86,7 @@ export function UserProfileForm ({initialData}) {
             toast('Algo deu errado, tente novamente.')
         } finally {
             setIsSending(false)
+            window.location.reload()
         }
     }
 
@@ -93,40 +96,44 @@ export function UserProfileForm ({initialData}) {
         <UserFormContainer title={'Perfil'} >
             <Formik
                 initialValues={initialValues}
+                enableReinitialize
                 validationSchema={validaiton}
                 onSubmit={(values)=>{
                     if (!isSending) SaveOnDB(values)
                 }}
             >
                 <Form className={style.formContainer}>
-                    <section className={style.profileContainer}>
-                        <div className={style.profilePhoto}>
-                            <div className={style.profilesPhotos}>
-                                <img src={currentImg && currentImg || default_img} className={style.userFormProfile} />
-                                <i class="fa-solid fa-arrow-right-long"></i>
-                                <img src={newImg && URL.createObjectURL(newImg) || default_img} className={style.userFormProfile} />
+                    {isSending && <LoadIndicator/> || <>
+                        <ToastContainer/>
+                        <section className={style.profileContainer}>
+                            <div className={style.profilePhoto}>
+                                <div className={style.profilesPhotos}>
+                                    <img src={currentImg && currentImg || default_img} className={style.userFormProfile} />
+                                    <i class="fa-solid fa-arrow-right-long"></i>
+                                    <img src={newImg && URL.createObjectURL(newImg) || default_img} className={style.userFormProfile} />
+                                </div>
+                                <span className={style.inputSelectPhoto}>
+                                    <label htmlFor="selectProfilePhoto">Adicionar Foto</label>
+                                    <input type="file" id="selectProfilePhoto" name="Selecionar Foto"
+                                        onChange={(e)=>{ setNewImg(e.target.files[0]) }}
+                                    />
+                                </span>
                             </div>
-                            <span className={style.inputSelectPhoto}>
-                                <label htmlFor="selectProfilePhoto">Adicionar Foto</label>
-                                <input type="file" id="selectProfilePhoto" name="Selecionar Foto"
-                                    onChange={(e)=>{ setNewImg(e.target.files[0]) }}
-                                />
-                            </span>
-                        </div>
-                        <div className={style.profileText}>
-                            <ItemForm>
-                                <FormInputField id="name" type="text" name="name" placeholder="Nome de usuário" />
-                                <ErrorMessage name="name" component="p" className={style.errorMessage} />
-                            </ItemForm>
-                            <ItemForm>
-                                <FormInputField id="phone" type="phone" name="phone" placeholder="(11) 9 0000-0000" />
-                                <ErrorMessage name="phone" component="p" className={style.errorMessage} />
-                            </ItemForm>
-                        </div>
-                    </section>
-                    <span className={style.button}>
-                        <ButtonToConfirm type={'submit'} icon={'Salvar'} onClick={()=>{}} />
-                    </span>
+                            <div className={style.profileText}>
+                                <ItemForm>
+                                    <FormInputField id="name" type="text" name="name" placeholder="Nome de usuário" />
+                                    <ErrorMessage name="name" component="p" className={style.errorMessage} />
+                                </ItemForm>
+                                <ItemForm>
+                                    <FormInputField id="phone" type="phone" name="phone" placeholder="(11) 9 0000-0000" />
+                                    <ErrorMessage name="phone" component="p" className={style.errorMessage} />
+                                </ItemForm>
+                            </div>
+                        </section>
+                        <span className={style.button}>
+                            <ButtonToConfirm type={'submit'} icon={'Salvar'} onClick={()=>{}} />
+                        </span>
+                    </>}
                 </Form>
             </Formik>
         </UserFormContainer>

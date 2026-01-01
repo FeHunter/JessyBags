@@ -47,7 +47,7 @@ export function UserPage (){
     }, [user])
     const verifyAdmin = async () => {
         const result = await SelectOnTableWhere('storeTest_admin', 'email', 'email', user.email)
-        if (result.email == user.email) setIsAdmin(true)
+        if (result && result.email == user.email) setIsAdmin(true)
     }
 
     // Toggle for address form
