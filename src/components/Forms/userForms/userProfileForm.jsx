@@ -128,10 +128,12 @@ export function UserProfileForm ({initialData}) {
                             </div>
                             <div className={style.profileText}>
                                 <ItemForm>
+                                    <label htmlFor="name">Nome</label>
                                     <FormInputField id="name" type="text" name="name" placeholder="Nome de usuário" />
                                     <ErrorMessage name="name" component="p" className={style.errorMessage} />
                                 </ItemForm>
                                 <ItemForm>
+                                    <label htmlFor="phone">Telefone</label>
                                     <FormInputField id="phone" type="phone" name="phone" placeholder="(11) 9 0000-0000" />
                                     <ErrorMessage name="phone" component="p" className={style.errorMessage} />
                                 </ItemForm>

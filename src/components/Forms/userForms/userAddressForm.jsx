@@ -139,6 +139,7 @@ export function UserAddressForm ({initialData}){
                     <div className={style.addressForm}>
                         <div>
                             <ItemForm>
+                                <label htmlFor="cep">CEP</label>
                                 <FormInputField
                                     id="cep"
                                     type="text"
@@ -167,30 +168,36 @@ export function UserAddressForm ({initialData}){
                                 <ErrorMessage name="cep" component="p" className={style.errorMessage} />
                             </ItemForm>
                             <ItemForm>
+                                <label htmlFor="street">Rua</label>
                                 <FormInputField id="street" type="text" name="street" placeholder="Rua" />
                                 <ErrorMessage name="street" component="p" className={style.errorMessage} />
                             </ItemForm>
                             <ItemForm>
+                                <label htmlFor="number">Número</label>
                                 <FormInputField id="number" type="text" name="number" placeholder="Número" />
                                 <ErrorMessage name="number" component="p" className={style.errorMessage} />
                             </ItemForm>
                             <ItemForm>
+                                <label htmlFor="complement">Complemento (opcional)</label>
                                 <FormInputField id="complement" type="text" name="complement" placeholder="Complemento" />
                                 <ErrorMessage name="complement" component="p" className={style.errorMessage} />
                             </ItemForm>
                         </div>
                         <div>
                             <ItemForm>
+                                <label htmlFor="neighborhood">Bairro</label>
                                 <FormInputField id="neighborhood" type="text" name="neighborhood" placeholder="Bairro" />
                                 <ErrorMessage name="neighborhood" component="p" className={style.errorMessage} />
                             </ItemForm>
                             <ItemForm>
+                                <label htmlFor="city">Cidade</label>
                                 <FormInputField id="city" type="text" name="city" placeholder="Cidade" />
                                 <ErrorMessage name="city" component="p" className={style.errorMessage} />
                             </ItemForm>
                             <ItemForm>
+                                <label htmlFor="state">Estado</label>
                                 <FormInputField id="state" type="text" name="state" placeholder="Estado" />
-                                <ErrorMessage name="city" component="p" className={style.errorMessage} />
+                                <ErrorMessage name="state" component="p" className={style.errorMessage} />
                             </ItemForm>
                         </div>
                     </div>

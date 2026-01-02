@@ -109,7 +109,7 @@ export function UserPage (){
                             onClick={()=> { setWindowsToggle({...windowsToggle, address: true}) }}
                             icon={ <i class="fa-solid fa-location-dot"></i> }
                             title={'Endereço'}
-                            subTitle={`Rua ${userAddress?.street || '...'}, N° ${userAddress?.number || '...'}, ${userAddress?.city || '...'} - ${userAddress?.cep || '...'}`} 
+                            subTitle={`${userAddress?.street || '...'}, N° ${userAddress?.number || '...'}, ${userAddress?.city || '...'} - ${userAddress?.cep || '...'}`} 
                         />
                         <UserPageOptionCard
                             onClick={()=> { navigate(PagesRoutes.Favorites) }}
