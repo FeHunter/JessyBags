@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { buildCorsHeader } from '../_shared/cors.ts'
 import { getAuthenticatedUser } from '../_shared/getAuthUser.ts'
+import { GetUserData } from '../_shared/getUserProfile.ts'
 
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
@@ -134,6 +135,8 @@ Deno.serve(async (req) => {
 
     // Check autentication
     const user = await getAuthenticatedUser(req)
+    // Load user informations to payload
+    const userData =  await GetUserData(user.id) // get profile and address
 
     // Recevi body
     const body = await req.json().catch(()=>{}) as Payload || null;
@@ -152,9 +155,9 @@ Deno.serve(async (req) => {
       redirect_url: "https://lalunejessybags.firebaseapp.com/Pagamento-Confirmado",
       webhook_url: "https://jrxdgxvgbwkzclwryzmn.supabase.co/functions/v1/webhook-infinitepay",
       customer: {
-        name: user.user_metadata.displayName,
+        name: userData?.profile?.name,
         email: user.user_metadata.email,
-        phone_number: user.phone ? `55${user.phone.replace(/\D/g, '')}` : '5511900000000'
+        phone_number: (userData?.profile?.phone) || '5511900000000'
       }
     }
     // order to save on database, manager control

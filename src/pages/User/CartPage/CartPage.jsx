@@ -14,6 +14,8 @@ import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdg
 
 export function CartPage() {
   
+  const [loading, setLoading] = useState(false)
+
   const navigate = useNavigate()
 
   const user = GetUser()
@@ -44,6 +46,7 @@ export function CartPage() {
   }
 
   const createCheckout = async () => {
+    setLoading(true)
     const order_products = itens.map(item => ({id: item.id, quantity: 1})) // 1 to quantity, on this case is allway one product, fix it late
     try {
       const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products})
@@ -76,6 +79,9 @@ export function CartPage() {
     <DefaultPageLayout
         header={<Header />}
         container={
+          loading ?
+          <section className={style.loading}>Carregando pedido...</section>
+          :
           <section className={style.CartPage}>
             <ToastContainer/>
             <section className={style.sectionContentCart}>
