@@ -6,10 +6,16 @@ import { ItemForm } from '../ItemForm'
 import { FormInputField } from '../FormInputField'
 import * as yup from 'yup'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
+import { toast, ToastContainer } from 'react-toastify'
+import { supabase } from '../../../services/supabase/supabaseClient'
+import { LoadIndicator } from '../../LoadIndicator/LoadIndicator'
 
-export function UserAddressForm (){
+export function UserAddressForm ({initialData}){
 
-    const [initialValues, setInitialValues] = useState({
+    const [isSending, setIsSending] = useState(false)
+    const [initialValues, setInitialValues] = useState(
+        initialData ||
+        {
             cep: '',
             street: '',
             number: '',
@@ -17,7 +23,8 @@ export function UserAddressForm (){
             neighborhood: '',
             city: '',
             state: ''
-    })
+        }
+    )
 
     // Get address using 'cep'
     const cepVerify = async (cep) => {
@@ -40,7 +47,7 @@ export function UserAddressForm (){
         // Endereço
         cep: yup
         .string()
-        .required('Informe o CEP.')
+        .required('Informe o CEP, somente números.')
         .length(8, 'CEP deve ter 8 dígitos.'),
     
         street: yup
@@ -84,6 +91,36 @@ export function UserAddressForm (){
     })
 
     const SaveOnDB = async (values) => {
+        try {
+            toast('Salvando endereço...')
+            setIsSending(true)
+
+            const { data: { session } } = await supabase.auth.getSession()
+            if (!session) {
+                toast('Usuário não autenticado')
+                return
+            }
+
+            const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
+            const resp = await fetch(`${SUPABASE_URL}/functions/v1/userAddressForm`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${session.access_token}`, },
+                body: JSON.stringify(values)
+            })
+
+            if (!resp.ok){
+                console.log(resp.json().then((res)=>{console.log(res)}))
+                toast("Algo deu errado, tente novamente.")
+                setIsSending(false)
+            }
+
+        }catch (err) {
+            console.log('Erro ao salvar endereço:', err?.message)
+            toast('Erro ao salvar endereço.')
+        }finally {
+            setIsSending(false)
+            window.location.reload()
+        }
     }
 
     return (
@@ -91,74 +128,77 @@ export function UserAddressForm (){
             <Formik
                 initialValues={initialValues}
                 validationSchema={validaiton}
+                enableReinitialize
                 onSubmit={(values)=>{
-                    SaveOnDB(values)
+                    if (!isSending) SaveOnDB(values)
                 }}
             >
             {(formik) => { return <Form className={style.formContainer}>
-                <div className={style.addressForm}>
-                    <div>
-                        <ItemForm>
-                            <FormInputField
-                                id="cep"
-                                type="text"
-                                name="cep"
-                                placeholder="CEP"
-                                value={formik.values.cep}
-                                onChange={ async (e) => {
-                                    formik.handleChange(e) // get formik values updated
-                                    // normalize cep values
-                                    const raw = e.target.value
-                                    const cep = raw.replace(/\D/g, '')
-                                    // only search for address with it've at least lenght of 8
-                                    if (cep.length === 8) {
-                                        const address = await cepVerify(cep)
-                                        if (address) {
-                                            // update values to inputs
-                                            formik.setFieldValue('street', address.street)
-                                            formik.setFieldValue('neighborhood', address.neighborhood)
-                                            formik.setFieldValue('city', address.city)
-                                            formik.setFieldValue('state', address.state)
+                {isSending && <LoadIndicator/> ||
+                <>
+                    <div className={style.addressForm}>
+                        <div>
+                            <ItemForm>
+                                <FormInputField
+                                    id="cep"
+                                    type="text"
+                                    name="cep"
+                                    placeholder="CEP"
+                                    value={formik.values.cep}
+                                    onChange={ async (e) => {
+                                        formik.handleChange(e) // get formik values updated
+                                        // normalize cep values
+                                        const raw = e.target.value
+                                        const cep = raw.replace(/\D/g, '')
+                                        // only search for address with it've at least lenght of 8
+                                        if (cep.length === 8) {
+                                            const address = await cepVerify(cep)
+                                            if (address) {
+                                                // update values to inputs
+                                                formik.setFieldValue('street', address.street)
+                                                formik.setFieldValue('neighborhood', address.neighborhood)
+                                                formik.setFieldValue('city', address.city)
+                                                formik.setFieldValue('state', address.state)
+                                            }
                                         }
-                                    }
-                                }}
-                                onBlur={formik.handleBlur}
-                            />
-                            <ErrorMessage name="cep" component="p" className={style.errorMessage} />
-                        </ItemForm>
-                        <ItemForm>
-                            <FormInputField id="street" type="text" name="street" placeholder="Rua" />
-                            <ErrorMessage name="street" component="p" className={style.errorMessage} />
-                        </ItemForm>
-                        <ItemForm>
-                            <FormInputField id="number" type="text" name="number" placeholder="Número" />
-                            <ErrorMessage name="number" component="p" className={style.errorMessage} />
-                        </ItemForm>
-                        <ItemForm>
-                            <FormInputField id="complement" type="text" name="complement" placeholder="Complemento" />
-                            <ErrorMessage name="complement" component="p" className={style.errorMessage} />
-                        </ItemForm>
+                                    }}
+                                    onBlur={formik.handleBlur}
+                                />
+                                <ErrorMessage name="cep" component="p" className={style.errorMessage} />
+                            </ItemForm>
+                            <ItemForm>
+                                <FormInputField id="street" type="text" name="street" placeholder="Rua" />
+                                <ErrorMessage name="street" component="p" className={style.errorMessage} />
+                            </ItemForm>
+                            <ItemForm>
+                                <FormInputField id="number" type="text" name="number" placeholder="Número" />
+                                <ErrorMessage name="number" component="p" className={style.errorMessage} />
+                            </ItemForm>
+                            <ItemForm>
+                                <FormInputField id="complement" type="text" name="complement" placeholder="Complemento" />
+                                <ErrorMessage name="complement" component="p" className={style.errorMessage} />
+                            </ItemForm>
+                        </div>
+                        <div>
+                            <ItemForm>
+                                <FormInputField id="neighborhood" type="text" name="neighborhood" placeholder="Bairro" />
+                                <ErrorMessage name="neighborhood" component="p" className={style.errorMessage} />
+                            </ItemForm>
+                            <ItemForm>
+                                <FormInputField id="city" type="text" name="city" placeholder="Cidade" />
+                                <ErrorMessage name="city" component="p" className={style.errorMessage} />
+                            </ItemForm>
+                            <ItemForm>
+                                <FormInputField id="state" type="text" name="state" placeholder="Estado" />
+                                <ErrorMessage name="city" component="p" className={style.errorMessage} />
+                            </ItemForm>
+                        </div>
                     </div>
-                    <div>
-                        <ItemForm>
-                            <FormInputField id="neighborhood" type="text" name="neighborhood" placeholder="Bairro" />
-                            <ErrorMessage name="neighborhood" component="p" className={style.errorMessage} />
-                        </ItemForm>
-                        <ItemForm>
-                            <FormInputField id="city" type="text" name="city" placeholder="Cidade" />
-                            <ErrorMessage name="city" component="p" className={style.errorMessage} />
-                        </ItemForm>
-                        <ItemForm>
-                            <FormInputField id="state" type="text" name="state" placeholder="Estado" />
-                            <ErrorMessage name="city" component="p" className={style.errorMessage} />
-                        </ItemForm>
-                    </div>
-                </div>
                     <span className={style.button}>
                         <ButtonToConfirm type={'submit'} icon={'Salvar'} onClick={()=>{}} />
                     </span>
-                </Form>
-                }}
+                </>}
+                </Form> }}
             </Formik>
         </UserFormContainer>
     )

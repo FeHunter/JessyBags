@@ -33,6 +33,7 @@ export function UserPage (){
 
     // USER PROFILE
     const [profileData, setProfileData] = useState(null)
+    const [userAddress, setUserAddress] = useState(null)
     useEffect(()=>{
         if (user) LoadData()
     },[user])
@@ -40,6 +41,7 @@ export function UserPage (){
         const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
         if (data){
             setProfileData(data.profile)
+            setUserAddress(data.address)
         }else{
             setProfileData({ name: user.user_metadata.displayName })
         }
@@ -107,7 +109,7 @@ export function UserPage (){
                             onClick={()=> { setWindowsToggle({...windowsToggle, address: true}) }}
                             icon={ <i class="fa-solid fa-location-dot"></i> }
                             title={'Endereço'}
-                            subTitle={'Rua xxx, N° 12, Cidade Y - CEP'}
+                            subTitle={`Rua ${userAddress?.street || '...'}, N° ${userAddress?.number || '...'}, ${userAddress?.city || '...'} - ${userAddress?.cep || '...'}`} 
                         />
                         <UserPageOptionCard
                             onClick={()=> { navigate(PagesRoutes.Favorites) }}
@@ -140,7 +142,7 @@ export function UserPage (){
                         toggle={windowsToggle.address} customStyle={style.formPopWindow}
                         onClose={()=>{ setWindowsToggle({...windowsToggle, address: false}) }}
                     >
-                        <UserAddressForm />
+                        <UserAddressForm initialData={userAddress} />
                     </PopUpWindow>
                 </section>
             }
