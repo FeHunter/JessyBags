@@ -166,6 +166,7 @@ Deno.serve(async (req) => {
       order_nsu: inifitePay_Payload.order_nsu,
       paymente_status: 'processing',
       shipping_status: 'pending',
+      delivery_address: userData?.address,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
       total_price: GetTotalPriceWithTax(products),
