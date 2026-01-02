@@ -7,6 +7,7 @@ import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabase
 import { InfinitePayPayLoad } from '../../../../services/infinitePay/payload'
 import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../../../assets/PagesRoutes'
+import { toast, ToastContainer } from 'react-toastify'
 
 export function ProductPageDetails ({item}){
 
@@ -52,10 +53,13 @@ export function ProductPageDetails ({item}){
     // Create a Checkout
     const createCheckout = async () => {
         if (user){
-            const payload = {...InfinitePayPayLoad, items: [item]}
-            const data = await SuapbaseCallEdgeFunction('swift-action', payload)
-            if (data){
-                window.open(data.url, '_self')
+            const product = [{id: item.id, quantity: 1}]
+            try {
+                const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: product})
+                if (data) window.open(data.checkOutURL.url, '_self')
+            }catch (error) {
+                toast("Algo deu errado ao gerar Checkout, tente novamente.")
+                console.log(`Error: ${error.message}`)
             }
         }else {
             navigate(PagesRoutes.LoginPage)
@@ -79,6 +83,7 @@ export function ProductPageDetails ({item}){
 
     return (
         <div className={style.details}>
+            <ToastContainer/>
             <h2 className={style.title}>{item && item.name || 'Nome do produto'}</h2>
             <div className={style.priceDetails}>
                 <p className={style.price}>{ConverterParaReal(item && item.price || 0)}</p>

@@ -5,7 +5,7 @@ const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE');
 
 // CREATE CLIENT
 const supabase = createClient(URL_SUPABASE, SERVICE_ROLE_KEY_SUPABASE);
-export async function getAuthenticatedUser(req) {
+export async function getAuthenticatedUser(req: Request) {
   const authHeader = req.headers.get('authorization');
   if (!authHeader) throw new Error('Token ausente');
   const { data, error } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));

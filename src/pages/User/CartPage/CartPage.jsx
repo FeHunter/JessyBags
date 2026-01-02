@@ -7,19 +7,16 @@ import { Footer } from "../../../components/Footer/Footer"
 import { toast, ToastContainer } from "react-toastify"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
-import { InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { RemoveFromTableWhere, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
-import { InfinitePayPayLoad } from "../../../services/infinitePay/payload"
 
 export function CartPage() {
   
   const navigate = useNavigate()
 
   const user = GetUser()
-
-  const [payload, setPayload] =  useState(InfinitePayPayLoad)
 
   // Load cart
   const [itens, setItens] = useState(null)
@@ -48,19 +45,8 @@ export function CartPage() {
 
   const createCheckout = async () => {
     const order_products = itens.map(item => ({id: item.id, quantity: 1})) // 1 to quantity, on this case is allway one product, fix it late
-    // order
-    const order = {
-      handle: 'lalunebrecho',
-      user_id: user.id,
-      order_number: payload.order_nsu,
-      status: 'recebido',
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-      total_price: GetTotalPriceWithTax(),
-      payment_method: '',
-    }
     try {
-      const data = await SuapbaseCallEdgeFunction('cartCheckout', {order: order, order_products: order_products})
+      const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products})
       if (data) window.open(data.checkOutURL.url, '_self')
     }catch (error) {
       toast("Algo deu errado ao gerar Checkout, tente novamente.")
@@ -68,7 +54,7 @@ export function CartPage() {
     }
   }
 
-  const GetTotalPriceWithTax = () => {
+  const GetTotalPriceUI = () => {
     if (itens){
       let value = 0
       for (const item of itens){
@@ -84,49 +70,6 @@ export function CartPage() {
     if (window.location.pathname.includes("/ProductPage/")) {
       location.reload()
     }
-  }
-
-  // test to checkout and payment
-  const CheckoutPaymenteTest = async () => {
-    // add orders to db
-    try {
-      // step 1 - save the order
-      const order = {
-        user_id: user.id,
-        order_number: payload.order_nsu,
-        status: 'recebido',
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        total_price: GetTotalPriceWithTax(),
-        payment_method: ''
-      }
-      const data = await InsertOnTable('storeTest_orders', order, ['id'])
-      if (data){
-        // step 2 - save the products of the order
-        for (const item of itens) {
-          const order_item = {
-            user_id: user.id,
-            order_id: data.id,
-            product_id: item.id,
-            product_name: item.name,
-            unit_price: item.price,
-            quantity: 1, // FIX HERE LATE, CURRENTLY ONLY SELL ONE ITEM
-          }
-          try {
-            const data = await InsertOnTable('storeTest_order_item', order_item, ['id'])
-          }catch (error){
-            toast("Algo de errado aconteceu, tente novamente.")
-            console.log(`O seguinte erro ocorreu: ${error.message}. Contate o admin do sistema.`)
-          }
-        }
-      }
-    }catch (error) {
-      toast("Algo de errado aconteceu, tente novamente.")
-      console.log(`O seguinte erro ocorreu: ${error.message}. Contate o admin do sistema.`)
-    }finally {
-      toast("Pedido realizado com sucesso!")
-    }
-
   }
 
   return (
@@ -184,7 +127,7 @@ export function CartPage() {
                   )}
                   <tr>
                     <td>Total</td>
-                    <td style={{ textAlign: "center" }}>{ConverterParaReal(GetTotalPriceWithTax())}</td>
+                    <td style={{ textAlign: "center" }}>{ConverterParaReal(GetTotalPriceUI())}</td>
                   </tr>
                 </tbody>
               </table>

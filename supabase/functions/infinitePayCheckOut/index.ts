@@ -1,0 +1,189 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts"
+import { buildCorsHeader } from '../_shared/cors.ts'
+import { getAuthenticatedUser } from '../_shared/getAuthUser.ts'
+
+const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
+const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
+
+async function LoadProducts(order_products: any[]) {
+  const ids = order_products.map(item => item.id)
+  const query = ids.join(',')
+  const url = `${URL_SUPABASE}/rest/v1/storeTest_itens?id=in.(${query})&select=id,name,price`
+
+  const resp = await fetch(url, {
+    headers: {
+      apikey: SERVICE_ROLE_KEY_SUPABASE
+    }
+  })
+
+  if (!resp.ok) {
+    const txt = await resp.text()
+    throw new Error(txt)
+  }
+  const produtos = await resp.json()
+  // get quantity select by the user for te product
+  for (let i:number = 0; i < order_products.length; i++){
+    produtos[i].quantity = order_products[i].quantity;
+  }
+
+  // put products on format expected for inifite apy
+  const formated_products = produtos.map((p: any)=>{
+    const quantity = Math.max(1, Number(p?.quantity) || 1);
+    const priceCents = Math.round(parseFloat(String(p.price).replace(',', '.')) * 100);
+    return {
+      quantity,
+      price: priceCents,
+      description: p.name || '',
+    };
+  });
+
+  return formated_products
+}
+
+async function SaveOrderOnDB (order: {order_nsu: string}) {
+  console.log(`order: ${order.order_nsu}`)
+  try {
+    const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_orders`, {
+    method: 'POST',
+    headers: {
+      apikey: SERVICE_ROLE_KEY_SUPABASE,
+      Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+      "Content-Type": "application/json",
+      "Prefer": "return=representation"
+    },
+      body: JSON.stringify(order)
+    })
+
+    if (!resp.ok) {
+      const txt = await resp.text()
+      throw new Error(`Erro ao salvar pedido: ${txt}`)
+    }
+  }catch (err: Error | any) {
+    console.log(`Error on update order on DB: ${err.message}`)
+  }
+}
+
+async function callInfinitePay(payload: { items: any; handle: string; order_nsu: string; redirect_url: string; webhook_url: string; customer: { name: any; email: any; phone_number: string; }; }) {
+  try {
+    const url = "https://api.infinitepay.io/invoices/public/checkout/links";
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`Throw Erro InfinitePay: ${text}`);
+    }
+    // Return the URL to payment
+    // return response.url; 
+    return await response.json()
+  }catch (err: Error | any) {
+    console.log(`Catch InfinitePay Erro: ${err.message}`)
+  }
+}
+
+// Auxiliar Functions
+const GenerateOrderNSU = (user: any) => {
+    const user_name = user
+    && user.user_metadata.displayName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').toUpperCase()
+    || ''
+    const timestamp = Date.now().toString(36)
+    const random = Math.random().toString(36).substring(2, 10)
+    return `${user_name}-${timestamp}${random}`.toUpperCase()
+}
+const GetTotalPriceWithTax = (products: any[]) => {
+  return products.reduce((total, item) => {
+    return total + (item.price * item.quantity)
+  }, 0)
+}
+
+type Payload = {
+  order: object,
+  order_products: []
+}
+
+Deno.serve(async (req) => {
+
+  const { allowOrigin, headers: corsHeaders } = await buildCorsHeader(req)
+
+  try {
+    // Origin não permitida
+    if (!allowOrigin) {
+      return new Response(
+        JSON.stringify({ error: 'Origin não permitida' }),
+        { status: 403, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      )
+    }
+
+     // Preflight
+    if (req.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders
+      })
+    }
+    if (req.method !== "POST"){
+      return new Response(null, {
+        status: 405,
+        headers: { "Content-Type": "application/json", ...corsHeaders }
+      })
+    }
+
+    // Check autentication
+    const user = await getAuthenticatedUser(req)
+
+    // Recevi body
+    const body = await req.json().catch(()=>{}) as Payload || null;
+    if (!body.order_products){
+      return new Response(
+        JSON.stringify({ error: 'Produtos do pedido não informados, deve ser uma array' }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      )
+    }
+    const products = await LoadProducts(body.order_products)
+
+    // payload to send do infinitePay api
+    const inifitePay_Payload = {
+      handle: "lalunebrecho",
+      order_nsu: GenerateOrderNSU(user),
+      redirect_url: "https://lalunejessybags.firebaseapp.com/Pagamento-Confirmado",
+      webhook_url: "https://jrxdgxvgbwkzclwryzmn.supabase.co/functions/v1/webhook-infinitepay",
+      customer: {
+        name: user.user_metadata.displayName,
+        email: user.user_metadata.email,
+        phone_number: user.phone ? `55${user.phone.replace(/\D/g, '')}` : '5511900000000'
+      }
+    }
+    // order to save on database, manager control
+    const order_to_DB = {
+      user_id: user.id,
+      order_nsu: inifitePay_Payload.order_nsu,
+      paymente_status: 'processing',
+      shipping_status: 'pending',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      total_price: GetTotalPriceWithTax(products),
+    }
+    console.log(`Order to save: ${order_to_DB}`)
+    await SaveOrderOnDB(order_to_DB)
+
+    // update payload order with DB products loaded
+    const final_payload = {...inifitePay_Payload, items: products}
+    const checkOutURL = await callInfinitePay(final_payload)
+    
+    return new Response(
+      JSON.stringify({ checkOutURL }),
+      { headers: { "Content-Type": "application/json", ...corsHeaders } }
+    )
+  }catch (err: Error | any){
+    console.log(`Error: ${err.message}`)
+    return new Response(
+      JSON.stringify({ error: err.message ?? 'Erro interno' }),
+      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+    )
+  }
+
+})

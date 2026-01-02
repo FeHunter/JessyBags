@@ -1,11 +1,13 @@
 
 // CORS
 const ALLOWED_ORIGINS = new Set([
+  'http://localhost:5173',
+  'https://jessybags-nat4--5173--cf284e50.local-corp.webcontainer.io',
   'https://lalunejessybags.firebaseapp.com',
   'https://lalunejessybags.web.app',
-  'http://localhost:5173'
 ]);
-export async function buildCorsHeader(req) {
+
+export async function buildCorsHeader(req: Request) {
   const origin = req.headers.get('origin') ?? '';
   const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : null;
   return {
