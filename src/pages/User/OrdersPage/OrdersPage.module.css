@@ -8,28 +8,25 @@
 }
 
 .section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
     min-height: 100px;
 }
 
 .header {
     display: flex;
     justify-content: space-evenly;
-}
-.input {
-    padding: 1%;
-    border: none;
-    border-bottom: 1px solid transparent;
-}
-.input:focus {
-    outline: none;
-    border-bottom: 1px solid var(--border-color);
+    width: 100%;
 }
 
 .orderList {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    row-gap: 50px;
+    width: 100%;
 }
 
 @media screen and (min-width: 900px) {

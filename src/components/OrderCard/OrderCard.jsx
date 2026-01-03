@@ -5,37 +5,59 @@ import style from './OrderCard.module.css'
 
 export function OrderCard ({order}) {
 
-    const GetTotalPrice = () => {
-        let count = 0
-        for (const item of order.itens){
-            count += item.price
-        }
-        return count
-    }
-    function centsToBRL(cents) {
-        return (cents / 100).toLocaleString('pt-BR', {
-            style: 'currency',
-            currency: 'BRL'
-        })
-    }
+    const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
 
+    const p = [
+        {name: 'Produto X', price: 22.93, quantity: 1},
+        {name: 'Produto A', price: 22.93, quantity: 1},
+        {name: 'Produto F', price: 22.93, quantity: 1},
+    ]
+
+    const productCard = (item) => {
+        return (
+            <div className={style.productCard}>
+                <img className={style.productCardImage} src={default_img} />
+                <div className={style.productCardText}>
+                    <p>{item.name}</p>
+                    <p>{ConverterParaReal(item.price)}</p>
+                    <p>{item.quantity}</p>
+                </div>
+            </div>
+        )
+    }
 
     return (
-        <div className={style.container}>
-            <div className={style.content}>
-                <p className={style.text}>Pedido: <span className={style.shipingStatusTxt}>{order.order_nsu}</span></p>
-                <p className={style.text}>Status do envio: <span className={style.shipingStatusTxt}>{order.shipping_status}</span></p>
-                <div className={style.itensList}>
-                    {order.itens && order.itens.map((item, i) => {
-                        return <p>{GetCharOfString(item.name, 20)} {ConverterParaReal(item.price)}</p>
+        <section className={style.container}>
+            {/* Header */}
+            <div className={style.header}>
+                <div className={style.headerText}>
+                    <p>{new Date(order.created_at).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }) } </p>
+                    <p className={style.orderNSU}>{order.order_nsu}</p>
+                </div>
+                {/* Cancel button */}
+                {order.paymente_status !== 'processing'
+                    ? <button type="button" className={style.headerButton}>Cancelar</button>
+                    : <button type="button" className={style.headerButton}><i class="fa-solid fa-file-invoice-dollar"></i></button>
+                }
+            </div>
+            {/* Body */}
+            <div className={style.body}>
+                <div className={style.orderInfo}>
+                    <p>Pagamento: {order.paymente_status}</p>
+                    <p>Entrega: {order.shipping_status}</p>
+                </div>
+                <div className={style.productList}>
+                    {p && p.map((item, i) => {
+                        return productCard(item)
                     })}
-                    <p>Total do pedido: {centsToBRL(order.total_price)}</p>
-                    </div>
+                </div>
             </div>
-            <div className={style.buttons}>
-                {order.status != "entregue" && <button className={style.sendMsgBtn}>Envie uma mensagem</button>}
-                {order.status == "entregue" && <button className={style.sendMsgBtn}>Avaliação</button>}
+            {/* Footer */}
+            <div className={style.footer}>
+                <button type="button" className={style.button}><i class="fa-regular fa-comment-dots"></i></button>
+                <button type="button" className={style.button}><i class="fa-solid fa-truck-fast"></i></button>
+                <button type="button" className={style.button}><i class="fa-solid fa-star-half-stroke"></i></button>
             </div>
-        </div>
+        </section>
     )
 }

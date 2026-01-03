@@ -1,81 +1,122 @@
 .container {
     display: grid;
-    grid-template-columns: 20% 80%;
-    grid-template-rows: auto 30%;
-    grid-template-areas:
-        'content content'
-        'buttons buttons'
-    ;
-    box-shadow: 2px 2px 5px var(--box-shadow-color);
-    width: 90%;
+    grid-template-columns: 100%;
+    grid-template-rows: 65px auto 50px;
+    grid-template-areas: 'header' 'body' 'footer';
+    width: 98%;
     min-height: 200px;
     border-radius: 5px;
+    border: 1px solid var(--border-color);
 }
-
-
-.content {
-    grid-area: content;
-    display: flex;
-    flex-direction: column;
-    justify-content: baseline;
-    width: 100%;
-    height: 100%;
-}
-.text {
-    width: 100%;
+.container p {
     text-align: left;
-    font-size: .9em;
-}
-.shipingStatusTxt {
-    font-style: italic;
-    padding: .5% 1.5%;
-    background-color: var(--box-shadow-color);
-    color: var(--button-color);
-    border-bottom: 1px solid var(--button-color);
+    text-indent: 0;
 }
 
-.itensList {
+.header {
+    grid-area: header;
+    display: grid;
+    grid-template-columns: 80% 20%;
+    grid-auto-rows: 100%;
+    grid-template-areas: 'header_text header_btn';
+}
+.headerText {
+    grid-area: header_text;
     display: flex;
     flex-direction: column;
-    max-height: 80px;
-    transition: max-height .5s ease;
-    background-color: var(--box-shadow-color);
+    align-items: center;
+    justify-content: flex-start;
 }
-.content:hover > .itensList {
-    max-height: 400px;
-    transition: max-height ease 2s;
+.orderNSU {
+    font-size: .7em;
+    font-style: italic;
+    border-bottom: 1px solid var(--box-shadow-color);
+}
+.headerButton {
+    grid-area: header_btn;
+    height: 100%;
+    background-color: transparent;
+    border: none;
 }
 
-.buttons {
-    grid-area: buttons;
-    box-shadow: 5px 0px 10px var(--box-shadow-color);
+.body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
-.sendMsgBtn {
+.orderInfo {
+    box-shadow: 0px 2px 10px var(--box-shadow-color);
+}
+.productList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 5px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 2% 0;
+    background-color: rgba(0, 0, 0, .02);
+}
+.productCard {
+    display: grid;
+    grid-auto-columns: 20% 80%;
+    grid-auto-rows: 100%;
+    grid-template-areas: 'productImg productText';
+    width: 95%;
+    height: 60px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+.productCardImage {
+    grid-area: productImg;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+}
+.productCardText {
+    grid-area: productText;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+.productCardText p {
+    width: auto;
+}
+
+.footer {
+    grid-area: footer;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    border-top: 1px solid var(--border-color);
+}
+.button {
     width: 100%;
     height: 100%;
-    font-size: 1.1em;
-    font-weight: bold;
-    color: var(--button-color);
+    color: var(--text-color);
+    text-align: center;
     border: none;
-    background-color: var(--background-color);
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-    transition: .3s;
+    background-color: transparent;
+    outline: none;
 }
-.sendMsgBtn:hover {
+.button:hover, .headerButton:hover {
     cursor: pointer;
+    font-size: 1.1em;
     color: var(--background-color);
-    background-color: var(--button-color);
-    transition: .1s;
+    background-color: var(--border-color);
 }
-
+.button:hover > i , .headerButton:hover i{
+    color: var(--background-color);
+}
+.button:active, .headerButton:active {
+    background-color: transparent;
+}
 
 @media screen and (min-width: 900px) {
     .container {
-        width: 400px;
-        min-height: 200px;
-    }
-    .shipingStatusTxt {
-        padding: 1% 2%;
+        width: 30%;
     }
 }

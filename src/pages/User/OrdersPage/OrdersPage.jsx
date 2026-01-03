@@ -22,6 +22,7 @@ export function OrdersPage () {
         const data = await SelectOnTableWhere('storeTest_orders', '*, storeTest_order_item(*)', 'user_id', user.id, false)
         // Get loaded orders, then organize obj with products
         if (data) {
+            console.log(data)
             const _orders = []
             let _itens = []
             for (const order of data){
@@ -42,21 +43,12 @@ export function OrdersPage () {
             container={
                 <main className={style.container}>
                     <div className={style.header}>
-                        <span style={{display: 'flex', alignItems: 'center'}}>
-                            <i className="fa-solid fa-magnifying-glass"></i>
-                            <input className={style.input} type="text" placeholder='pesquisar' />
-                        </span>
-                        <select name="" id="">
-                            <option value="default">Padrão</option>
-                            <option value="default">Mais Recentes</option>
-                            <option value="default">Mais Antigos</option>
-                        </select>
+                        <h2>Meus Pedidos</h2>
                     </div>
                     <article className={style.section}>
-                        <h2>Meus Pedidos</h2>
                         <div className={style.orderList}>
                             {orders && orders.map((order, i) => {
-                                return <span key={`order_$`}><OrderCard order={order} /></span>
+                                return <OrderCard order={order} key={`order_${i}`} />
                             })}
                         </div>
                     </article>
