@@ -3,12 +3,11 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    top: 0;
-    left: 0;
+    top: 0; left: 0;
     width: 100dvw;
     height: 100dvh;
     background-color: rgba(0, 0, 0, .3);
-    backdrop-filter: blur(2px);
+    backdrop-filter: blur(1px);
     z-index: 100;
     overflow: hidden;
 }
@@ -24,12 +23,31 @@
 }
 
 .container {
+    position: relative;
     display: flex;
     flex-direction: column;
     padding: 1%;
     margin: auto;
     overflow-y: auto;
     background-color: var(--background-color);
-    border-radius: 5px;
+    border-radius: 10px;
     z-index: 102;
+}
+
+.closeBtn {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 0; right: 0;
+    width: 10%;
+    height: 8%;
+    background-color: transparent;
+    border: none;
+    font-size: 1em;
+    transition: .2s;
+}
+.closeBtn:hover {
+    cursor: pointer;
+    transition: 1s;
 }

@@ -2,7 +2,7 @@ import style from "./CartPage.module.css"
 import { Header } from "../../../components/Header/Header"
 import { useNavigate } from "react-router-dom"
 import { useEffect, useState } from "react"
-import { ButtonToBuy } from "../../../components/Buttons/Buttons"
+import { ButtonToBuy, ButtonToConfirm } from "../../../components/Buttons/Buttons"
 import { Footer } from "../../../components/Footer/Footer"
 import { toast, ToastContainer } from "react-toastify"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
@@ -11,6 +11,7 @@ import { RemoveFromTableWhere, SelectOnTableWhere } from "../../../services/supa
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
+import PagesRoutes from "../../../assets/PagesRoutes"
 
 export function CartPage() {
   
@@ -19,6 +20,16 @@ export function CartPage() {
   const navigate = useNavigate()
 
   const user = GetUser()
+
+  // Load to verify user informations
+  const [userInfoValidated, setUserInfoValidated] = useState(false)
+  useEffect(()=>{
+      if (user) LoadData()
+  },[user])
+  const LoadData = async () => {
+      const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
+      if (data && (data.profile && data.address)) setUserInfoValidated(true)
+  }
 
   // Load cart
   const [itens, setItens] = useState(null)
@@ -137,9 +148,22 @@ export function CartPage() {
                   </tr>
                 </tbody>
               </table>
-              <ButtonToBuy label={'Ir para Checkout'} customStyle={style.btnPay} onClick={()=>{
-                createCheckout()
-              }} />
+              {/* Validate user informations to paymente */}
+              {!userInfoValidated ?
+                <div className={style.validateInfoContainer}>
+                  <p className={style.validateInfoText}>Complete suas informações para seguir com suas compras.</p>
+                  <p> <i class="fa-solid fa-id-badge"></i> Informações de contato </p>
+                  <p> <i class="fa-solid fa-location-dot"></i> Endereço para entrega </p>
+                  <ButtonToConfirm icon={'Preencher dados'} onClick={()=>{ navigate(PagesRoutes.UserPage) }} />
+                </div>
+                :
+                  <ButtonToBuy
+                    label={'Ir para Checkout'}
+                    customStyle={style.btnPay}
+                    onClick={()=>{ createCheckout() }}
+                  />
+              }
+              
             </section>
           </section>
         }
