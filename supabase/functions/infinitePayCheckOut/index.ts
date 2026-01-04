@@ -32,6 +32,7 @@ async function LoadProducts(order_products: any[]) {
     const quantity = Math.max(1, Number(p?.quantity) || 1);
     const priceCents = Math.round(parseFloat(String(p.price).replace(',', '.')) * 100);
     return {
+      id: String(p.id),
       quantity,
       price: priceCents,
       description: p.name || '',
@@ -41,26 +42,60 @@ async function LoadProducts(order_products: any[]) {
   return formated_products
 }
 
-async function SaveOrderOnDB (order: {order_nsu: string}) {
+async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, products: any[]) {
   console.log(`order: ${order.order_nsu}`)
   try {
     const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_orders`, {
-    method: 'POST',
-    headers: {
-      apikey: SERVICE_ROLE_KEY_SUPABASE,
-      Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
-      "Content-Type": "application/json",
-      "Prefer": "return=representation"
-    },
+      method: 'POST',
+      headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE,
+        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      },
       body: JSON.stringify(order)
     })
-
     if (!resp.ok) {
       const txt = await resp.text()
       throw new Error(`Erro ao salvar pedido: ${txt}`)
     }
+    // Save each product of the order
+    const order_saved = await resp.json()
+    const order_id = order_saved[0].id
+    await SaveProductsOrderOnDB(order_id, user_id, products)
   }catch (err: Error | any) {
     console.log(`Error on update order on DB: ${err.message}`)
+  }
+}
+
+async function SaveProductsOrderOnDB (order_id: number, user_id: string, products: any[]) {
+  for (const product of products){
+    // on table
+    const body_product = {
+      order_id: order_id,
+      user_id: user_id,
+      product_id: product.id,
+      quantity: product.quantity,
+      unit_price: product.price,
+      product_name: product.description
+    }
+     try {
+      const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_order_item`, {
+        method: 'POST',
+        headers: {
+          apikey: SERVICE_ROLE_KEY_SUPABASE,
+          Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+          "Content-Type": "application/json",
+      },
+        body: JSON.stringify(body_product)
+      })
+      if (!resp.ok) {
+        const txt = await resp.text()
+        throw new Error(`Erro ao salvar produtos do pedido: ${txt}`)
+      }
+    }catch (err: Error | any) {
+      console.log(`Error on save products of the order on DB: ${err.message}`)
+    }
   }
 }
 
@@ -102,7 +137,6 @@ const GetTotalPriceWithTax = (products: any[]) => {
 }
 
 type Payload = {
-  order: object,
   order_products: []
 }
 
@@ -172,7 +206,7 @@ Deno.serve(async (req) => {
       total_price: GetTotalPriceWithTax(products),
     }
     console.log(`Order to save: ${order_to_DB}`)
-    await SaveOrderOnDB(order_to_DB)
+    await SaveOrderOnDB(user.id, order_to_DB, products)
 
     // update payload order with DB products loaded
     const final_payload = {...inifitePay_Payload, items: products}
