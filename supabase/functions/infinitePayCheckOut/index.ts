@@ -100,6 +100,25 @@ async function SaveProductsOrderOnDB (order_id: number, user_id: string, product
   }
 }
 
+async function DeleteProductsFromCartOnDB (user_id: string, products: any[]) {
+  try {
+    const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_user_cart?UID=eq.${user_id}&item_id=in.(${products.map(p=>p.id).join(',')})`, {
+      method: 'DELETE',
+      headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE,
+        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+        "Content-Type": "application/json"
+      }
+    })
+    if (!resp.ok) {
+      const txt = await resp.text()
+      throw new Error(`Erro ao deletar produtos do carrinho: ${txt}`)
+    }
+  }catch (err: Error | any) {
+    console.log(`Error on delete products from cart on DB: ${err.message}`)
+  }
+}
+
 async function callInfinitePay(payload: { items: any; handle: string; order_nsu: string; redirect_url: string; webhook_url: string; customer: { name: any; email: any; phone_number: string; }; }) {
   try {
     const url = "https://api.infinitepay.io/invoices/public/checkout/links";
@@ -212,6 +231,8 @@ Deno.serve(async (req) => {
     const checkOutURL = await callInfinitePay(final_payload)
 
     await SaveOrderOnDB(user.id, order_to_DB, products, checkOutURL.url)
+    // Check products as bought
+    await DeleteProductsFromCartOnDB(user.id, products)
     
     return new Response(
       JSON.stringify({ checkOutURL }),

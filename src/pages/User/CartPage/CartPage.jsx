@@ -57,14 +57,23 @@ export function CartPage() {
   }
 
   const createCheckout = async () => {
-    setLoading(true)
-    const order_products = itens.map(item => ({id: item.id, quantity: 1})) // 1 to quantity, on this case is allway one product, fix it late
-    try {
-      const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products})
-      if (data) window.open(data.checkOutURL.url, '_self')
-    }catch (error) {
-      toast("Algo deu errado ao gerar Checkout, tente novamente.")
-      console.log(`Error: ${error.message}`)
+    if (itens.length > 0){
+      setLoading(true)
+      const order_products = itens.map(item => ({id: item.id, quantity: 1})) // 1 to quantity, on this case is allway one product, fix it late
+      try {
+        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products})
+        if (data) window.open(data.checkOutURL.url, '_self')
+      }catch (error) {
+        toast("Algo deu errado ao gerar Checkout, tente novamente.")
+        console.log(`Error: ${error.message}`)
+        setTimeout(() => {
+          window.location.reload()
+        }, 500);
+      }finally {
+        setLoading(false)
+      }
+    }else {
+      toast("Adicione produtos ao carrinho para continuar.")
     }
   }
 
