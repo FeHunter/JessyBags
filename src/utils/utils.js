@@ -21,3 +21,5 @@ export const GetCharOfString = (string, size) => {
     }
     return [...text, '...']
 }
+
+export const ConvertCentsToReal = (cents) => { return (cents / 100).toFixed(2) }

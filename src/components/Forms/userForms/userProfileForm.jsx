@@ -100,7 +100,7 @@ export function UserProfileForm ({initialData}) {
     const default_img = 'https://img.freepik.com/premium-vector/user-profile-icon-circle_1256048-12499.jpg'
 
     return (
-        <UserFormContainer title={'Perfil'} >
+        <UserFormContainer >
             <Formik
                 initialValues={initialValues}
                 enableReinitialize

@@ -2,12 +2,11 @@
 .buttonToBuy, .buttonToConfirm, .buttonAdmHeader, .ButtonFormValidation, .FieldNumber {
     background-color: var(--button-color);
     border: 1px solid var(--button-border);
-    transition: .2s;
+    transition: .1s;
 }
 
 .buttonToBuy:hover, .buttonToConfirm:hover, .buttonAdmHeader:hover, .ButtonFormValidation:hover {
     background-color: var(--button-border);
-    transition: .5s;
 }
 
 /* BUTTON LIKE A TEXT */
@@ -73,13 +72,13 @@
 }
 .buttonToConfirm:hover {
     cursor: pointer;
-    color: var(--button-text-color);
+    color: var(--background-color);
     background-color: var(--button-color);
     border: 1px solid var(--button-border);
 }
 .buttonToConfirm:active {
     background-color: var(--background-color);
-    color: var(--button-text-color);
+    color: var(--button-color);
 }
 
 /* BUTTON FOOTER */

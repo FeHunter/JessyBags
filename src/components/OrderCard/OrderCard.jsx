@@ -1,25 +1,31 @@
-import { useState } from 'react'
-import { ConverterParaReal, GetCharOfString } from '../../utils/utils'
-import { ButtonToConfirm } from '../Buttons/Buttons'
 import style from './OrderCard.module.css'
+import { ConvertCentsToReal, ConverterParaReal, GetCharOfString } from '../../utils/utils'
+import { toast, ToastContainer } from 'react-toastify'
+import { PopUpWindow } from '../Windows/PopUp/PopUpWindow'
+import { useState } from 'react'
+import { ButtonToConfirm } from '../Buttons/Buttons'
 
 export function OrderCard ({order}) {
 
-    const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
+    const [popUp, setPopUp] = useState({
+        cancelOrder: false
+    })
 
-    const p = [
-        {name: 'Produto X', price: 22.93, quantity: 1},
-        {name: 'Produto A', price: 22.93, quantity: 1},
-        {name: 'Produto F', price: 22.93, quantity: 1},
-    ]
+    const goToCheckOut = () => {
+        if (order.payment_url) {
+            window.open(order.payment_url, '_self')
+        }else {
+            toast('URL de pagamento não encontrada. Delete pedido e tente novamente.')
+        }
+    }
 
     const productCard = (item) => {
         return (
             <div className={style.productCard}>
-                <img className={style.productCardImage} src={default_img} />
+                <img className={style.productCardImage} src={item.storeTest_itens.cover_img} />
                 <div className={style.productCardText}>
-                    <p>{item.name}</p>
-                    <p>{ConverterParaReal(item.price)}</p>
+                    <p>{GetCharOfString(item.product_name, 15)}</p>
+                    <p>{ConverterParaReal(ConvertCentsToReal(item.unit_price))}</p>
                     <p>{item.quantity}</p>
                 </div>
             </div>
@@ -30,13 +36,14 @@ export function OrderCard ({order}) {
         <section className={style.container}>
             {/* Header */}
             <div className={style.header}>
+            <ToastContainer/>
                 <div className={style.headerText}>
                     <p>{new Date(order.created_at).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }) } </p>
                     <p className={style.orderNSU}>{order.order_nsu}</p>
                 </div>
                 {/* Cancel button */}
-                {order.paymente_status !== 'processing'
-                    ? <button type="button" className={style.headerButton}>Cancelar</button>
+                {order.paymente_status !== 'paid'
+                    ? <button type="button" className={style.headerButton} onClick={()=>{ setPopUp({...popUp, cancelOrder: true}) }}>Cancelar</button>
                     : <button type="button" className={style.headerButton}><i class="fa-solid fa-file-invoice-dollar"></i></button>
                 }
             </div>
@@ -47,17 +54,30 @@ export function OrderCard ({order}) {
                     <p>Entrega: {order.shipping_status}</p>
                 </div>
                 <div className={style.productList}>
-                    {p && p.map((item, i) => {
+                    {order.storeTest_order_item && order.storeTest_order_item.map((item, i) => {
                         return productCard(item)
                     })}
                 </div>
             </div>
             {/* Footer */}
             <div className={style.footer}>
-                <button type="button" className={style.button}><i class="fa-regular fa-comment-dots"></i></button>
-                <button type="button" className={style.button}><i class="fa-solid fa-truck-fast"></i></button>
-                <button type="button" className={style.button}><i class="fa-solid fa-star-half-stroke"></i></button>
+                {order.paymente_status !== 'paid'
+                    ?<button type="button" className={style.button} onClick={()=>{ goToCheckOut() }}>Finalizar Compra <i class="fa-solid fa-basket-shopping"></i></button>
+                    :<>
+                        <button type="button" className={style.button}><i class="fa-regular fa-comment-dots"></i></button>
+                        <button type="button" className={style.button}><i class="fa-solid fa-truck-fast"></i></button>
+                        <button type="button" className={style.button}><i class="fa-solid fa-star-half-stroke"></i></button>
+                    </>
+                }
             </div>
+            <PopUpWindow title={'Cancelar Pedido'} toggle={popUp.cancelOrder} onClose={()=>{ setPopUp({...popUp, cancelOrder: false}) }} >
+                <div className={style.cancelOrderPanel}>
+                    <p>Tem certeza que deseja cancelar o pedido {order.order_nsu}?</p>
+                    <p><strong>Atenção:</strong> Esta ação não poderá ser desfeita.</p>
+                    <ButtonToConfirm type={'button'} icon={"Sim, cancelar pedido"} />
+                    <ButtonToConfirm type={'button'} icon={"Não, voltar"} onClick={()=>{ setPopUp({...popUp, cancelOrder: false}) }} />
+                </div>
+            </PopUpWindow>
         </section>
     )
 }

@@ -19,10 +19,9 @@ export function OrdersPage () {
     },[user])
 
     const LoadOrders = async () => {
-        const data = await SelectOnTableWhere('storeTest_orders', '*, storeTest_order_item(*)', 'user_id', user.id, false)
+        const data = await SelectOnTableWhere('storeTest_orders', '*, storeTest_order_item(*, storeTest_itens(cover_img))', 'user_id', user.id, false)
         // Get loaded orders, then organize obj with products
         if (data) {
-            console.log(data)
             const _orders = []
             let _itens = []
             for (const order of data){

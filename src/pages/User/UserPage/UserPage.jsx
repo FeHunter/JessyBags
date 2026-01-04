@@ -133,12 +133,14 @@ export function UserPage (){
 
                     {/* Pop-UP Windows */}
                     <PopUpWindow
+                        title={'Editar Perfil'}
                         toggle={windowsToggle.profile} customStyle={style.formPopWindow}
                         onClose={()=>{ setWindowsToggle({...windowsToggle, profile: false}) }}
                     >
                         <UserProfileForm initialData={profileData} />
                     </PopUpWindow>
                     <PopUpWindow
+                        title={'Editar Endereço'}
                         toggle={windowsToggle.address} customStyle={style.formPopWindow}
                         onClose={()=>{ setWindowsToggle({...windowsToggle, address: false}) }}
                     >

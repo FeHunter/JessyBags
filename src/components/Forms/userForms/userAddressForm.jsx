@@ -124,7 +124,7 @@ export function UserAddressForm ({initialData}){
     }
 
     return (
-        <UserFormContainer title={'Endereço'}>
+        <UserFormContainer>
             <Formik
                 initialValues={initialValues}
                 validationSchema={validaiton}

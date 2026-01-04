@@ -42,8 +42,7 @@ async function LoadProducts(order_products: any[]) {
   return formated_products
 }
 
-async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, products: any[]) {
-  console.log(`order: ${order.order_nsu}`)
+async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, products: any[], checkOutURL: string) {
   try {
     const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_orders`, {
       method: 'POST',
@@ -53,7 +52,7 @@ async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, produ
         "Content-Type": "application/json",
         "Prefer": "return=representation"
       },
-      body: JSON.stringify(order)
+      body: JSON.stringify({...order, payment_url: checkOutURL })
     })
     if (!resp.ok) {
       const txt = await resp.text()
@@ -61,8 +60,10 @@ async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, produ
     }
     // Save each product of the order
     const order_saved = await resp.json()
-    const order_id = order_saved[0].id
+    const order_id = parseInt(order_saved[0].id)
     await SaveProductsOrderOnDB(order_id, user_id, products)
+
+    return order_id
   }catch (err: Error | any) {
     console.log(`Error on update order on DB: ${err.message}`)
   }
@@ -77,7 +78,7 @@ async function SaveProductsOrderOnDB (order_id: number, user_id: string, product
       product_id: product.id,
       quantity: product.quantity,
       unit_price: product.price,
-      product_name: product.description
+      product_name: product.description,
     }
      try {
       const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_order_item`, {
@@ -205,12 +206,12 @@ Deno.serve(async (req) => {
       updated_at: new Date().toISOString(),
       total_price: GetTotalPriceWithTax(products),
     }
-    console.log(`Order to save: ${order_to_DB}`)
-    await SaveOrderOnDB(user.id, order_to_DB, products)
 
     // update payload order with DB products loaded
     const final_payload = {...inifitePay_Payload, items: products}
     const checkOutURL = await callInfinitePay(final_payload)
+
+    await SaveOrderOnDB(user.id, order_to_DB, products, checkOutURL.url)
     
     return new Response(
       JSON.stringify({ checkOutURL }),
