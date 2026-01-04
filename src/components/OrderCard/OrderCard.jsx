@@ -14,7 +14,11 @@ export function OrderCard ({order}) {
 
     const deleteOrder = async () => {
         try {
-            const resp = await SuapbaseCallEdgeFunction ('deleteOrde', JSON.stringify({ order_nsu: order.order_nsu }))
+            const obj = {
+                order_nsu: order.order_nsu,
+                products: order.storeTest_order_item.map((item) => { return { item_id: item.product_id } } )
+            }
+            const resp = await SuapbaseCallEdgeFunction ('deleteOrde', JSON.stringify(obj))
             console.log('Resposta delete order:', resp)
         }catch (err) {
             toast('Erro ao cancelar pedido. Tente novamente mais tarde.')

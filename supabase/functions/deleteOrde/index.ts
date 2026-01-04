@@ -5,9 +5,6 @@ import { getAuthenticatedUser } from '../_shared/getAuthUser.ts'
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
 
-type payload = {
-  order_nsu: number
-}
 
 async function DeleteOrderOnDB (user_id: string, order_nsu: number) {
   const resp = await fetch(
@@ -26,6 +23,32 @@ async function DeleteOrderOnDB (user_id: string, order_nsu: number) {
     const txt = await resp.text()
     throw new Error(`Erro ao deletar pedido: ${txt}`)
   }
+}
+
+async function RemoveProductsAsSold (products: any[]) {
+  const ids = products.map(item => item.item_id)
+  const query = ids.join(',')
+  try {
+    const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_itens_sold?item_id=in.(${query})`, {
+      method: 'DELETE',
+      headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE,
+        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+        Prefer: 'return=minimal'
+      }
+    })
+    if (!resp.ok) {
+      const txt = await resp.text()
+      throw new Error(`Erro ao salvar produtos vendidos: ${txt}`)
+    }
+  }catch(err: Error | any){
+    throw new Error(`Erro ao marcar produtos como vendidos: ${err.message}`)
+  }
+}
+
+type payload = {
+  order_nsu: number,
+  products: any[],
 }
 
 Deno.serve(async (req) => {
@@ -58,8 +81,14 @@ Deno.serve(async (req) => {
 
     // Recevi body
     const body = await req.json().catch(()=>{}) as payload || null;
+    if (!body || !body.order_nsu || !body.products || !Array.isArray(body.products) || body.products.length === 0){
+      return new Response( JSON.stringify({ error: 'Parâmetros inválidos' }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      )
+    }
 
     await DeleteOrderOnDB(user.id, body.order_nsu);
+    await RemoveProductsAsSold(body.products);
 
     return new Response(
       JSON.stringify({message: 'Pedido deletado com sucesso'}),

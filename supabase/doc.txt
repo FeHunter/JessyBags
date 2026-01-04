@@ -1,6 +1,9 @@
 Create a new functions:
 supabase functions new createCheckout
 
+Pull a function:
+supabase functions download nome_da_funcao
+
 Run localy the functions:
 supabase functions serve createCheckout
 Test:
@@ -8,6 +11,9 @@ curl http://localhost:54321/functions/v1/createCheckout
 
 Deploy the function:
 supabase functions deploy createCheckout
+
+Deploy the function without verify_jwt
+supabase functions deploy nome_da_funcao --no-verify-jwt
 
 Call the function on the production:
 https://<project-ref>.supabase.co/functions/v1/createCheckout
