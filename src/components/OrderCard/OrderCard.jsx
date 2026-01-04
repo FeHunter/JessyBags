@@ -4,12 +4,24 @@ import { toast, ToastContainer } from 'react-toastify'
 import { PopUpWindow } from '../Windows/PopUp/PopUpWindow'
 import { useState } from 'react'
 import { ButtonToConfirm } from '../Buttons/Buttons'
+import { SuapbaseCallEdgeFunction } from '../../services/supabase/supabaseEdgeFunctionsCall'
 
 export function OrderCard ({order}) {
 
     const [popUp, setPopUp] = useState({
         cancelOrder: false
     })
+
+    const deleteOrder = async () => {
+        try {
+            const resp = await SuapbaseCallEdgeFunction ('deleteOrde', JSON.stringify({ order_nsu: order.order_nsu }))
+            console.log('Resposta delete order:', resp)
+        }catch (err) {
+            toast('Erro ao cancelar pedido. Tente novamente mais tarde.')
+        }finally {
+            window.location.reload()
+        }
+    }
 
     const goToCheckOut = () => {
         if (order.payment_url) {
@@ -74,7 +86,7 @@ export function OrderCard ({order}) {
                 <div className={style.cancelOrderPanel}>
                     <p>Tem certeza que deseja cancelar o pedido {order.order_nsu}?</p>
                     <p><strong>Atenção:</strong> Esta ação não poderá ser desfeita.</p>
-                    <ButtonToConfirm type={'button'} icon={"Sim, cancelar pedido"} />
+                    <ButtonToConfirm type={'button'} icon={"Sim, cancelar pedido"} onClick={deleteOrder} />
                     <ButtonToConfirm type={'button'} icon={"Não, voltar"} onClick={()=>{ setPopUp({...popUp, cancelOrder: false}) }} />
                 </div>
             </PopUpWindow>
