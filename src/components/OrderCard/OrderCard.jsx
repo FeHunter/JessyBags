@@ -35,6 +35,10 @@ export function OrderCard ({order}) {
         }
     }
 
+    const viewReceipt = () => {
+        if (order.receipt_url) window.open(order.receipt_url, '_blank')
+    }
+
     const productCard = (item) => {
         return (
             <div className={style.productCard}>
@@ -54,20 +58,30 @@ export function OrderCard ({order}) {
             <div className={style.header}>
             <ToastContainer/>
                 <div className={style.headerText}>
-                    <p>{new Date(order.created_at).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }) } </p>
+                    <p className={style.date}>{new Date(order.created_at).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }) } </p>
                     <p className={style.orderNSU}>{order.order_nsu}</p>
                 </div>
                 {/* Cancel button */}
                 {order.paymente_status !== 'paid'
                     ? <button type="button" className={style.headerButton} onClick={()=>{ setPopUp({...popUp, cancelOrder: true}) }}>Cancelar</button>
-                    : <button type="button" className={style.headerButton}><i class="fa-solid fa-file-invoice-dollar"></i></button>
+                    : <button type="button" className={style.headerButton} onClick={viewReceipt} title='Ver Recibo' ><i class="fa-solid fa-file-invoice-dollar"></i></button>
                 }
             </div>
             {/* Body */}
             <div className={style.body}>
                 <div className={style.orderInfo}>
-                    <p>Pagamento: {order.paymente_status}</p>
-                    <p>Entrega: {order.shipping_status}</p>
+                    <p>
+                        Pagamento <></>
+                        {order.paymente_status === 'paid'
+                        && <span style={{color: 'green'}}>
+                                <i class="fa-regular fa-circle-check"></i> Concluido no {order.capture_method}
+                            </span>
+                        || <span style={{color: 'tomato'}}>
+                                <i class="fa-solid fa-hourglass-end"></i> Pendente
+                            </span>
+                        }
+                    </p>
+                    <p>Entrega <i class="fa-solid fa-truck"></i> {order.shipping_status}</p>
                 </div>
                 <div className={style.productList}>
                     {order.storeTest_order_item && order.storeTest_order_item.map((item, i) => {
@@ -80,13 +94,18 @@ export function OrderCard ({order}) {
                 {order.paymente_status !== 'paid'
                     ?<button type="button" className={style.button} onClick={()=>{ goToCheckOut() }}>Finalizar Compra <i class="fa-solid fa-basket-shopping"></i></button>
                     :<>
-                        <button type="button" className={style.button}><i class="fa-regular fa-comment-dots"></i></button>
-                        <button type="button" className={style.button}><i class="fa-solid fa-truck-fast"></i></button>
-                        <button type="button" className={style.button}><i class="fa-solid fa-star-half-stroke"></i></button>
+                        <button type="button" className={style.button} title='Menssagem'><i class="fa-regular fa-comment-dots"></i></button>
+                        <button type="button" className={style.button} title='Rastrear Entrega'><i class="fa-solid fa-truck-fast"></i></button>
+                        <button type="button" className={style.button} title='Avaliar'><i class="fa-solid fa-star-half-stroke"></i></button>
                     </>
                 }
             </div>
-            <PopUpWindow title={'Cancelar Pedido'} toggle={popUp.cancelOrder} onClose={()=>{ setPopUp({...popUp, cancelOrder: false}) }} >
+            <PopUpWindow
+                customStyle={style.cancelOrderPopUpWindow}
+                title={'Cancelar Pedido'}
+                toggle={popUp.cancelOrder}
+                onClose={()=>{ setPopUp({...popUp, cancelOrder: false}) }}
+            >
                 <div className={style.cancelOrderPanel}>
                     <p>Tem certeza que deseja cancelar o pedido {order.order_nsu}?</p>
                     <p><strong>Atenção:</strong> Esta ação não poderá ser desfeita.</p>
