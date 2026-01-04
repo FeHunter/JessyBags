@@ -100,6 +100,26 @@ async function SaveProductsOrderOnDB (order_id: number, user_id: string, product
   }
 }
 
+async function SaveSoldProductsOnDB (products: any[]) {
+  try {
+    const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_itens_sold`, {
+      method: 'POST',
+      headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE,
+        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(products.map(p=>({ item_id: p.id })))
+    })
+    if (!resp.ok) {
+      const txt = await resp.text()
+      throw new Error(`Erro ao salvar produtos vendidos: ${txt}`)
+    }
+  }catch (err: Error | any) {
+    console.log(`Error on save sold products on DB: ${err.message}`)
+  }
+}
+
 async function DeleteProductsFromCartOnDB (user_id: string, products: any[]) {
   try {
     const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_user_cart?UID=eq.${user_id}&item_id=in.(${products.map(p=>p.id).join(',')})`, {
@@ -231,7 +251,7 @@ Deno.serve(async (req) => {
     const checkOutURL = await callInfinitePay(final_payload)
 
     await SaveOrderOnDB(user.id, order_to_DB, products, checkOutURL.url)
-    // Check products as bought
+    await SaveSoldProductsOnDB(products)
     await DeleteProductsFromCartOnDB(user.id, products)
     
     return new Response(
