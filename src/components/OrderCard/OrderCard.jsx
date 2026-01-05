@@ -11,6 +11,8 @@ export function OrderCard ({order}) {
     const [popUp, setPopUp] = useState({
         cancelOrder: false
     })
+    const [buttonPanel, setButtonPanel] = useState('default')
+    // default, message
 
     const deleteOrder = async () => {
         try {
@@ -93,11 +95,29 @@ export function OrderCard ({order}) {
             <div className={style.footer}>
                 {order.paymente_status !== 'paid'
                     ?<button type="button" className={style.button} onClick={()=>{ goToCheckOut() }}>Finalizar Compra <i class="fa-solid fa-basket-shopping"></i></button>
-                    :<>
-                        <button type="button" className={style.button} title='Menssagem'><i class="fa-regular fa-comment-dots"></i></button>
+                    : (
+                    buttonPanel === 'default' &&
+                    <>
+                        <button type="button" className={style.button} title='Contato' onClick={()=>{ setButtonPanel('message') }} >
+                            <i class="fa-regular fa-comment-dots"></i>
+                        </button>
                         <button type="button" className={style.button} title='Rastrear Entrega'><i class="fa-solid fa-truck-fast"></i></button>
                         <button type="button" className={style.button} title='Avaliar'><i class="fa-solid fa-star-half-stroke"></i></button>
                     </>
+                    || buttonPanel === 'message' && 
+                    <>
+                        <button type="button" className={style.button} title='Voltar' onClick={()=>{ setButtonPanel('default') }}>
+                            <i class="fa-solid fa-caret-left"></i>
+                        </button>
+                        <button type="button" className={style.button} title='Mensagem'>
+                            Mensagem
+                        </button>
+                        {/* Pedido so pode ser cancelado contato da data da entrega 7 dias */}
+                        <button type="button" className={style.button} title='Cancelar pedido'>
+                            Cancelar Pedido
+                        </button>
+                    </>
+                    )
                 }
             </div>
             <PopUpWindow
