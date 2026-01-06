@@ -1,0 +1,42 @@
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.currentSelection {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1% 5%;
+    user-select: none;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+.currentSelection:hover {
+    cursor: pointer;
+}
+
+.optionSelectorContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    padding: 2%;
+    background-color: var(--box-shadow-color);
+}
+.optionSelect {
+    text-align: left;
+    padding: 2% 1%;
+    width: 100%;
+    background-color: var(--background-color);
+    border-radius: 3px;
+    border: 1px solid transparent;
+    transition: .1s;
+}
+.optionSelect:hover {
+    cursor: pointer;
+    padding-left: 5%;
+    border: 1px solid var(--border-color);
+    transition: .2s;
+}

@@ -113,8 +113,8 @@ export function OrderCard ({order}) {
                             Mensagem
                         </button>
                         {/* Pedido so pode ser cancelado contato da data da entrega 7 dias */}
-                        <button type="button" className={style.button} title='Cancelar pedido'>
-                            Cancelar Pedido
+                        <button type="button" className={style.button} title='Solicitar cancelamento da compra no prazo de sete dias.'>
+                            Cancelar Compra
                         </button>
                     </>
                     )

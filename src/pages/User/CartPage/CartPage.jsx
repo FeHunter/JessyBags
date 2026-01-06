@@ -12,6 +12,7 @@ import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import PagesRoutes from "../../../assets/PagesRoutes"
+import { Selector } from "../../../components/Selector/Selector"
 
 export function CartPage() {
   
@@ -36,6 +37,26 @@ export function CartPage() {
   useEffect(()=>{
     LoadCart()
   },[])
+
+  // Verify shipping fee
+  const [selectShippingOption, setSelectShippingOption] = useState()
+  const [shippingSevices, setShippingSevices] = useState(null)
+  useEffect(()=>{
+    VerifyShippingFee()
+  }, [])
+  const VerifyShippingFee = async () =>{
+    try {
+      const data = await SuapbaseCallEdgeFunction('calculateShippingFee', {test: 'testando'})
+      if (data) {
+        setShippingSevices(data.ShippingSevicesArray)
+        setSelectShippingOption(data.ShippingSevicesArray[0])
+        console.log(data.ShippingSevicesArray[0])
+        console.log(data.ShippingSevicesArray)
+      }
+    }catch (err){
+      console.log(err.message)
+    }
+  }
 
   const LoadCart = async () => {
     const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'UID', user.id, false)
@@ -83,7 +104,7 @@ export function CartPage() {
       for (const item of itens){
         value += parseFloat(item.price)
       }
-      return value
+      return value += parseFloat(selectShippingOption?.ShippingPrice)
     }
   }
 
@@ -93,6 +114,16 @@ export function CartPage() {
     if (window.location.pathname.includes("/ProductPage/")) {
       location.reload()
     }
+  }
+
+  const ShippingCard = (op) => {
+    return (
+      <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between' }}>
+        <p>{op.Carrier}, {op.ServiceDescription}</p>
+        <p>{ConverterParaReal(op.ShippingPrice)}</p>
+        <p>{op.OriginalDeliveryTime} Dia(s)</p>
+      </div> 
+    )
   }
 
   return (
@@ -152,11 +183,23 @@ export function CartPage() {
                     <></>
                   )}
                   <tr>
+                    <td>Frete</td>
+                    <td style={{ textAlign: "center" }}>{ConverterParaReal(selectShippingOption?.ShippingPrice)}</td>
+                  </tr>
+                  <tr>
                     <td>Total</td>
                     <td style={{ textAlign: "center" }}>{ConverterParaReal(GetTotalPriceUI())}</td>
                   </tr>
                 </tbody>
               </table>
+              {/* Shipping options */}
+              <div style={{ width: '100%' }}>
+                <Selector options={['op_1', 'op_2', 'op_3']} getSelection={(v)=>{ setSelectShippingOption(v); console.log(v) }} />
+                <p> {selectShippingOption && selectShippingOption.Carrier || 'no selection'} </p>
+                {/* {shippingSevices && shippingSevices.map((op, i)=>{
+                  if (parseFloat(op.PresentationalPrice) > 0) return ShippingCard(op)
+                })} */}
+              </div>
               {/* Validate user informations to paymente */}
               {!userInfoValidated ?
                 <div className={style.validateInfoContainer}>
