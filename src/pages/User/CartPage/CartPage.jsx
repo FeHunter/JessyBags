@@ -39,7 +39,7 @@ export function CartPage() {
   },[])
 
   // Verify shipping fee
-  const [selectShippingOption, setSelectShippingOption] = useState()
+  const [selectShippingOption, setSelectShippingOption] = useState(0)
   const [shippingSevices, setShippingSevices] = useState(null)
   useEffect(()=>{
     VerifyShippingFee()
@@ -49,9 +49,6 @@ export function CartPage() {
       const data = await SuapbaseCallEdgeFunction('calculateShippingFee', {test: 'testando'})
       if (data) {
         setShippingSevices(data.ShippingSevicesArray)
-        setSelectShippingOption(data.ShippingSevicesArray[0])
-        console.log(data.ShippingSevicesArray[0])
-        console.log(data.ShippingSevicesArray)
       }
     }catch (err){
       console.log(err.message)
@@ -99,12 +96,14 @@ export function CartPage() {
   }
 
   const GetTotalPriceUI = () => {
-    if (itens){
+    if (itens && typeof(selectShippingOption) === 'number'){
       let value = 0
       for (const item of itens){
         value += parseFloat(item.price)
       }
-      return value += parseFloat(selectShippingOption?.ShippingPrice)
+      // calculete shipping
+      value += parseFloat(selectShippingOption)
+      return parseFloat(value).toFixed(2)
     }
   }
 
@@ -184,7 +183,7 @@ export function CartPage() {
                   )}
                   <tr>
                     <td>Frete</td>
-                    <td style={{ textAlign: "center" }}>{ConverterParaReal(selectShippingOption?.ShippingPrice)}</td>
+                    <td style={{ textAlign: "center" }}>{ ConverterParaReal(selectShippingOption) }</td>
                   </tr>
                   <tr>
                     <td>Total</td>
@@ -193,13 +192,20 @@ export function CartPage() {
                 </tbody>
               </table>
               {/* Shipping options */}
-              <div style={{ width: '100%' }}>
-                <Selector options={['op_1', 'op_2', 'op_3']} getSelection={(v)=>{ setSelectShippingOption(v); console.log(v) }} />
-                <p> {selectShippingOption && selectShippingOption.Carrier || 'no selection'} </p>
-                {/* {shippingSevices && shippingSevices.map((op, i)=>{
-                  if (parseFloat(op.PresentationalPrice) > 0) return ShippingCard(op)
-                })} */}
-              </div>
+              <Selector
+                customStyle={style.shippingSelector}
+                options={ shippingSevices && shippingSevices.map((op)=> {
+                  const option = {
+                    txt: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
+                    value: op.ShippingPrice
+                  } 
+                  return option
+                }) || []}
+                getSelection={(value)=>{
+                  const v = parseFloat(value)
+                  if (typeof(v) === "number") setSelectShippingOption(v)
+                }}
+              />
               {/* Validate user informations to paymente */}
               {!userInfoValidated ?
                 <div className={style.validateInfoContainer}>

@@ -20,7 +20,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 10px;
     width: 100%;
+    min-height: 400px;
 }
 
 .contentTitle {
@@ -64,6 +66,10 @@
 .btnPay:active {
     color: var(--button-color);
     background-color: var(--background-color);
+}
+
+.shippingSelector {
+    width: 90%;
 }
 
 .validateInfoContainer {
@@ -125,6 +131,8 @@
         flex-direction: column;
         align-items: center;
         width: 90%;
+        gap: 0px;
+        min-height: 400px;
     }
 
     .productList {
@@ -146,5 +154,9 @@
         height: 10%;
         padding: 1%;
         margin: auto;
+    }
+
+    .shippingSelector {
+        width: 100%;
     }
 }

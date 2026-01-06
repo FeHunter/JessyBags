@@ -1,19 +1,36 @@
 import { useEffect, useState } from 'react'
 import style from './Selector.module.css'
 
-export function Selector ({options, getSelection}) {
+export function Selector ({options, getSelection, customStyle}) {
+    /*
+        options must by a array with a objet within
+        txt -> text to show
+        value -> value to return
 
-    const [selected, setSelected] = useState(options[0])
+        options[0].value -> return the value of the array obj index 0
+    */
+
+    const [textSelected, setTextSelected] = useState('')
+    const [valueSelected, setvalueSelected] = useState(0)
     const [expandOptions, setExpandOptions] = useState(false)
 
+    // update first values
     useEffect(()=>{
-        getSelection(selected)
-    }, [selected])
+        if (options.length > 0){
+            if (textSelected === '') setTextSelected(options[0].txt)
+            if (valueSelected === 0) setvalueSelected(parseFloat(options[0].value))
+        }
+    }, [options])
+
+    // Return selected value
+    useEffect(()=>{
+        if (valueSelected > 0) getSelection(parseFloat(valueSelected))
+    }, [valueSelected])
 
     return (
-        <section className={style.container}>
+        <section className={`${style.container} ${customStyle}`}>
             <div className={style.currentSelection} onClick={()=>{ setExpandOptions(!expandOptions) }}>
-                <p> {selected} </p>
+                <p className={style.selectedTxt}> {textSelected} </p>
                 {expandOptions
                     && <span> <i class="fa-solid fa-angle-up"></i> </span>
                     || <span> <i class="fa-solid fa-angle-down"></i> </span>
@@ -22,15 +39,16 @@ export function Selector ({options, getSelection}) {
             {expandOptions && 
                  <div className={style.optionSelectorContainer}>
                     {options && options.map((op, i) => {
-                        return (
+                        return op.value > 0 && (
                             <button key={`option_${i}`}
                                 className={style.optionSelect} 
                                 onClick={()=>{
-                                    setSelected(op)
+                                    setTextSelected(op.txt)
+                                    setvalueSelected(op.value)
                                     setExpandOptions(false)
                                 }}
                             >
-                                {op}
+                                <p className={style.optionSelectText}>{op.txt}</p>
                             </button>
                         )
                     })}
