@@ -10,7 +10,7 @@ import { toast, ToastContainer } from 'react-toastify'
 import { supabase } from '../../../services/supabase/supabaseClient'
 import { LoadIndicator } from '../../LoadIndicator/LoadIndicator'
 
-export function UserAddressForm ({initialData}){
+export function UserAddressForm ({initialData, readValues}){
 
     const [isSending, setIsSending] = useState(false)
     const [initialValues, setInitialValues] = useState(
@@ -123,6 +123,10 @@ export function UserAddressForm ({initialData}){
         }
     }
 
+    const ReturnValues = (values) => {
+        readValues(values)
+    }
+
     return (
         <UserFormContainer>
             <Formik
@@ -130,7 +134,8 @@ export function UserAddressForm ({initialData}){
                 validationSchema={validaiton}
                 enableReinitialize
                 onSubmit={(values)=>{
-                    if (!isSending) SaveOnDB(values)
+                    ReturnValues(values)
+                    // if (!isSending) SaveOnDB(values)
                 }}
             >
             {(formik) => { return <Form className={style.formContainer}>

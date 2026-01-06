@@ -12,6 +12,7 @@ import { ButtonToConfirm } from '../../../components/Buttons/Buttons'
 import { PopUpWindow } from '../../../components/Windows/PopUp/PopUpWindow'
 import { UserProfileForm } from '../../../components/Forms/userForms/userProfileForm'
 import { UserAddressForm } from '../../../components/Forms/userForms/userAddressForm'
+import { ToastContainer, toast } from 'react-toastify'
 
 export function UserPage (){
 
@@ -78,6 +79,38 @@ export function UserPage (){
         }
     }
 
+    // Save user address
+    const SaveOnDB = async (values) => {
+        try {
+            toast('Salvando endereço...')
+            const { data: { session } } = await supabase.auth.getSession()
+            if (!session) {
+                toast('Usuário não autenticado')
+                return
+            }
+
+            const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
+            const resp = await fetch(`${SUPABASE_URL}/functions/v1/userAddressForm`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${session.access_token}`, },
+                body: JSON.stringify(values)
+            })
+
+            if (!resp.ok){
+                console.log(resp.json().then((res)=>{console.log(res)}))
+                toast("Algo deu errado, tente novamente.")
+            }
+
+        }catch (err) {
+            console.log('Erro ao salvar endereço:', err?.message)
+            toast('Erro ao salvar endereço.')
+        }finally {
+            setUserAddress(values)
+            setWindowsToggle({...windowsToggle, address: false })
+            // window.location.reload()
+        }
+    }
+
     const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
 
     const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName)
@@ -88,6 +121,7 @@ export function UserPage (){
             header={<Header/>}
             container={
                 <section className={style.container}>
+                    <ToastContainer />
                     <h2>Minha Conta</h2>
                     <article className={style.userCard}>
                         <div className={style.userProfileImg}>
@@ -144,7 +178,7 @@ export function UserPage (){
                         toggle={windowsToggle.address} customStyle={style.formPopWindow}
                         onClose={()=>{ setWindowsToggle({...windowsToggle, address: false}) }}
                     >
-                        <UserAddressForm initialData={userAddress} />
+                        <UserAddressForm initialData={userAddress} readValues={(values) => { SaveOnDB(values) }} />
                     </PopUpWindow>
                 </section>
             }

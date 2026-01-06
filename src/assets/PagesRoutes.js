@@ -13,6 +13,7 @@ const PagesRoutes =  {
     Orders: '/Minhas-Compras',
     // Adm Pages
     AdmPage: '/Admin',
-    RegisterProduct: '/AdicionarNovoProduto' 
+    RegisterProduct: '/AdicionarNovoProduto',
+    ShippingManager: '/Entregas'
 }
 export default PagesRoutes;

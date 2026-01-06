@@ -19,6 +19,7 @@ import { FavoritesList } from './pages/User/FavoritesList/FavoritesList'
 import { UserPage } from './pages/User/UserPage/UserPage'
 import { OrdersPage } from './pages/User/OrdersPage/OrdersPage'
 import { PaymentConfirmed } from './pages/User/PaymentConfirmed/PaymentConfirmed'
+import { Shipping } from './pages/Adm/Shipping'
 
 function App() {
 
@@ -75,6 +76,7 @@ function App() {
         {/* ADM PAGES */}
         <Route path={PagesRoutes.AdmPage} element={<AdmPage/>} />
         <Route path={PagesRoutes.RegisterProduct} element={<RegisterProductPage/>} />
+        <Route path={PagesRoutes.ShippingManager} element={<Shipping/>} />
       </Routes>
     </HistoryRouter>
   )
