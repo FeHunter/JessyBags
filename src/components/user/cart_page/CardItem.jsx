@@ -3,7 +3,13 @@ import { QtdControl } from '../../default/qtd_control/QtdControl'
 import style from './CardItem.module.css'
 import { ConverterParaReal } from '../../../utils/utils'
 
-export function CardItem ({item, onClick, itemRemove}){
+export function CardItem ({item, onClick, readQtd, itemRemove}){
+
+    const [qtd, setQtd] = useState(1)
+
+    useEffect(()=>{
+        readQtd(qtd)
+    }, [qtd])
 
     const removeItem = () =>{
         itemRemove(item)
@@ -18,10 +24,23 @@ export function CardItem ({item, onClick, itemRemove}){
                 <p className={style.productName}>{item.name}</p>
                 <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
             </div>
-            <div className={style.cardRemoveArea}>
+            <div className={style.buttonsArea}>
                 <span className={style.removeButton} onClick={removeItem}>
                     <i class="fa-solid fa-trash"></i>
                 </span>
+                <div className={style.quantityContainer} >
+                    <button className={style.qtdControlBtn} onClick={()=>{
+                        if (qtd > 1) setQtd((prev) => (prev -= 1))
+                    }}>
+                        <i class="fa-solid fa-circle-minus"></i>
+                    </button>
+                    <p className={style.qtdText}> {qtd} </p>
+                    <button className={style.qtdControlBtn} onClick={()=>{
+                        if (qtd < parseInt(item.stock)) setQtd((prev) => (prev += 1))
+                    }} >
+                        <i class="fa-solid fa-circle-plus"></i>
+                    </button>
+                </div>
             </div>
         </div>
     )

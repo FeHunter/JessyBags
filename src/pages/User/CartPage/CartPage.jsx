@@ -65,8 +65,15 @@ export function CartPage() {
         productsJson.push({id: p.storeTest_itens.id, quantity: 1})
       }
       setItens(products)
-      // setPayload({...payload, items: productsJson})
     }
+  }
+
+  const UpdateSelectedQuantity = (id, qtd) => {
+    // Update item value
+    const item_index = itens.findIndex((item) => item.id === id)
+    const upt_itens = itens
+    upt_itens[item_index].quantity = qtd
+    setItens(upt_itens)
   }
 
   const RemoveFromCart = async (item_id) => {
@@ -77,7 +84,7 @@ export function CartPage() {
   const createCheckout = async () => {
     if (itens.length > 0){
       setLoading(true)
-      const order_products = itens.map(item => ({id: item.id, quantity: 1})) // 1 to quantity, on this case is allway one product, fix it late
+      const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
       try {
         const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products})
         if (data) window.open(data.checkOutURL.url, '_self')
@@ -115,16 +122,6 @@ export function CartPage() {
     }
   }
 
-  const ShippingCard = (op) => {
-    return (
-      <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between' }}>
-        <p>{op.Carrier}, {op.ServiceDescription}</p>
-        <p>{ConverterParaReal(op.ShippingPrice)}</p>
-        <p>{op.OriginalDeliveryTime} Dia(s)</p>
-      </div> 
-    )
-  }
-
   return (
     <DefaultPageLayout
         header={<Header />}
@@ -147,6 +144,7 @@ export function CartPage() {
                       item={{...item, img: imgSrc}}
                       onClick={()=>{ goToDetails(item.id) }}
                       itemRemove={()=>{ RemoveFromCart(item.id_cart) }}
+                      readQtd={(qtd) => { UpdateSelectedQuantity(item.id, qtd) }}
                     />
                   })
                 }

@@ -163,7 +163,7 @@ export function AddItemForm ({toEdit}){
                     </ItemForm>
                     <ItemForm >
                         <label htmlFor="stock">Quantidade em Estoque</label>
-                        <FormInputField id="stock" type="number" name="stock" min="0" placeholder="1..." />
+                        <FormInputField id="stock" type="number" name="stock" min="1" placeholder="1..." />
                         <ErrorMessage name="stock" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     <ItemForm>
