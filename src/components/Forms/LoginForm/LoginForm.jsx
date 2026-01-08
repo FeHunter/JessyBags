@@ -27,21 +27,17 @@ export function LoginForm (){
     
     // login with email and password
     const SignInEmailPassword = async (values) => {
-        const { error } = supabase.auth.signInWithPassword({email: values.email, password: values.password})
-        if (error){
-            toast("Erro ao realizar cadastro, tente novamente.")
-            console.log(error)
-        }else {
-            navigate(PagesRoutes.UserPage)
-            setloading(false)
-        }
-    }
-
-    function showLoginErorMessage (msg){
-        if (msg == "Firebase: Error (auth/invalid-credential)."){
-            toast("usuário não encontrado.")
-        }else {
-            toast("Erro ao realizar login, tente novamente.")
+        try {
+            const { error } = await supabase.auth.signInWithPassword({email: values.email, password: values.password})
+            if (error){
+                toast("Erro ao realizar cadastro, tente novamente.")
+                console.log(error)
+            }else {
+                navigate(PagesRoutes.UserPage)
+                setloading(false)
+            }
+        }catch (err){
+            console.log(`Erro no login: ${err.message}`)
         }
     }
 
