@@ -1,47 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { buildCorsHeader } from '../_shared/cors.ts'
-
-const FRENET_TOKEN = 'AD4ACB39RB3D0R4507R9FB5R239F7181DEB4'
-
-async function CalculateShippingWithFrenet () {
-  const body_request = {
-    SellerCEP: "06824030",
-    RecipientCEP: "04538081",
-    ShipmentInvoiceValue: 320.685,
-    ShippingServiceCode: null,
-    ShippingItemArray: [
-      {
-        Height: 2,
-        Length: 33,
-        Quantity: 1,
-        Weight: 1.18,
-        Width: 47,
-        // SKU: "IDW_54626",
-        // Category: "Running"
-      }
-    ],
-    RecipientCountry: "BR"
-  }
-  try {
-    const res = await fetch(`https://api.frenet.com.br/shipping/quote`, {
-      method: 'POST',
-      headers: {
-        "Accept": "application/json",
-        "Content-Type": "application/json",
-        "token": FRENET_TOKEN
-      },body: JSON.stringify(body_request)
-    })
-    if (!res.ok){
-      const text = res.text()
-      console.log(`Erro: ${text}`)
-    }
-    const data = await res.json()
-    console.log(`response: `, data)
-    return data
-  }catch (err: Error | any){
-    console.log(`Erro no fetch: ${err.message}`)
-  }
-}
+import { CalculateShippingWithFrenet } from "../_shared/services/Frenet.ts";
 
 Deno.serve(async (req) => {
   
@@ -73,8 +32,13 @@ Deno.serve(async (req) => {
 
     const shipping = await CalculateShippingWithFrenet()
 
-    return new Response (JSON.stringify(shipping),
-    { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } })
+    if (!shipping){
+      return new Response(JSON.stringify({ error: 'Erro ao calcular o frete' }),
+        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } })
+    }
+    
+    // Return shipping options
+    return new Response (JSON.stringify(shipping), { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } })
 
   } catch (err: Error | any) {
     return new Response(JSON.stringify({ error: `Erro: ${err.message}` }),

@@ -2,6 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { buildCorsHeader } from '../_shared/cors.ts'
 import { getAuthenticatedUser } from '../_shared/getAuthUser.ts'
 import { GetUserData } from '../_shared/getUserProfile.ts'
+import { CalculateShippingWithFrenet } from "../_shared/services/Frenet.ts";
 
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
@@ -66,6 +67,7 @@ async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, produ
     return order_id
   }catch (err: Error | any) {
     console.log(`Error on update order on DB: ${err.message}`)
+    throw err
   }
 }
 
@@ -96,6 +98,7 @@ async function SaveProductsOrderOnDB (order_id: number, user_id: string, product
       }
     }catch (err: Error | any) {
       console.log(`Error on save products of the order on DB: ${err.message}`)
+      throw err
     }
   }
 }
@@ -117,9 +120,10 @@ async function SaveSoldProductsOnDB (order_id: number, products: any[]) {
       console.log(`Erro ao salvar produtos vendidos: ${txt}`)
       return false
     }
+    return true
   }catch (err: Error | any) {
     console.log(`Error on save sold products on DB: ${err.message}`)
-    return false
+    throw err
   }
 }
 
@@ -142,21 +146,38 @@ async function DeleteProductsFromCartOnDB (user_id: string, products: any[]) {
   }
 }
 
-async function GetShippingPrice (shipping: { txt: string, value: number }) {
+async function CreateShippingFee (shipping: { text: string, value: number }) {
+  /* To infinitePay api is necessary to send the shipping price as a product item */
 
   // Get selected shipping option
-  const carrier = `${shipping.txt}`.split(',')[0]
-  const service = `${shipping.txt}`.split('.')[0].split(',')[1]
+  let ShippingPrice: number = 0
+  const text = shipping.text
+  const [carrierRaw, rest] = text.split(',')
+  const carrier = carrierRaw.trim()
+  const service = rest ?.split('.')[0] ?.trim() ?? ''
 
   try {
-    
-    const resp = await fetch(``, {
-      method: 'POST'
-    })
+    const shipping = await CalculateShippingWithFrenet()
+    if (!shipping) {
+      console.log('Erro on calculate shipping with Frenet service')
+      return null
+    }
+    for (const op of shipping.ShippingSevicesArray){
+      if (op.Carrier === carrier && op.ServiceDescription === service){
+        ShippingPrice = parseFloat(op.ShippingPrice)
+      }
+    }
 
+    const shipping_option = {
+      description: `${carrier} - ${service}`,
+      quantity: 1,
+      price: ShippingPrice
+    }
+
+    return shipping_option
   }catch (err: Error | any) {
     console.log(`Erro com frete: ${err.message}`)
-    return false
+    throw err
   }
 }
 
@@ -172,13 +193,14 @@ async function callInfinitePay(payload: { items: any; handle: string; order_nsu:
     });
     if (!response.ok) {
       const text = await response.text();
-      throw new Error(`Throw Erro InfinitePay: ${text}`);
+      console.log(`Erro InfinitePay: ${text}`);
+      throw new Error(`Erro ao salvar pedido: ${text}`)
     }
     // Return the URL to payment
-    // return response.url; 
     return await response.json()
   }catch (err: Error | any) {
     console.log(`Catch InfinitePay Erro: ${err.message}`)
+    throw err
   }
 }
 
@@ -191,11 +213,14 @@ const GenerateOrderNSU = (user: any) => {
     const random = Math.random().toString(36).substring(2, 10)
     return `${user_name}-${timestamp}${random}`.toUpperCase()
 }
-const GetTotalPriceWithTax = (products: any[]) => {
-  return products.reduce((total, item) => {
-    return total + (item.price * item.quantity)
+
+const GetTotalPriceProducts = async (products: any[]) => {
+  const productsTotal = products.reduce((total, item) => {
+    return total + (Number(item.price) * Number(item.quantity))
   }, 0)
+  return productsTotal
 }
+
 
 type Payload = {
   order_products: [],
@@ -236,8 +261,6 @@ Deno.serve(async (req) => {
 
     // Recevi body
     const body = await req.json().catch(()=>{}) as Payload || null;
-    console.log(body)
-    console.log('shipping: ', body.shipping)
     if (!body.order_products || !body.shipping){
       return new Response(
         JSON.stringify({ error: 'Produtos do pedido não informados, deve ser uma array' }),
@@ -256,9 +279,10 @@ Deno.serve(async (req) => {
         name: userData?.profile?.name,
         email: user.user_metadata.email,
         phone_number: (userData?.profile?.phone) || '5511900000000'
-      }
+      },
     }
     // order to save on database, manager control
+    const calculate_total_price_of_products = await GetTotalPriceProducts(products)
     const order_to_DB = {
       user_id: user.id,
       order_nsu: inifitePay_Payload.order_nsu,
@@ -267,15 +291,36 @@ Deno.serve(async (req) => {
       delivery_address: userData?.address,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
-      total_price: GetTotalPriceWithTax(products),
+      total_price: calculate_total_price_of_products,
+    }
+
+    // Create shipping price
+    const shipping_option = await CreateShippingFee(body.shipping)
+    if (!shipping_option) {
+      return new Response(
+        JSON.stringify({ error: 'Erro ao calcular o frete' }),
+        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders }})
     }
 
     // update payload order with DB products loaded
-    const final_payload = {...inifitePay_Payload, items: products}
+    const all_products_with_shipping = [...products, shipping_option]
+    const final_payload = {...inifitePay_Payload, items: all_products_with_shipping}
     const checkOutURL = await callInfinitePay(final_payload)
+    if (!checkOutURL || !checkOutURL.url) {
+      return new Response(
+        JSON.stringify({ error: 'Erro ao gerar link de pagamento' }),
+        { status: 502, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      )
+    }
 
     // Save order
     const order_id = await SaveOrderOnDB(user.id, order_to_DB, products, checkOutURL.url)
+    if (!order_id){
+      // Return erro if order not saved
+      return new Response(
+        JSON.stringify({ error: 'Erro ao criar o pedido, tente novamente.' }),
+        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } })
+    }
 
     // Save products as selled
     const savedSelled = await SaveSoldProductsOnDB(order_id, products)
@@ -288,10 +333,12 @@ Deno.serve(async (req) => {
     // Clear user cart
     await DeleteProductsFromCartOnDB(user.id, products)
     
+    // Return checkout URL
     return new Response(
       JSON.stringify({ checkOutURL }),
-      { headers: { "Content-Type": "application/json", ...corsHeaders } }
+      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
     )
+
   }catch (err: Error | any){
     console.log(`Error: ${err.message}`)
     return new Response(

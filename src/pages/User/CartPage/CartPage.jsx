@@ -39,7 +39,7 @@ export function CartPage() {
   },[])
 
   // Verify shipping fee
-  const [selectShippingOption, setSelectShippingOption] = useState(0)
+  const [selectShippingOption, setSelectShippingOption] = useState({value: 0})
   const [shippingSevices, setShippingSevices] = useState(null)
   useEffect(()=>{
     if (itens && itens.length > 0) VerifyShippingFee()
@@ -50,7 +50,12 @@ export function CartPage() {
       if (data) {
         setShippingSevices(data.ShippingSevicesArray)
         // set the first option as default
-        setSelectShippingOption({value: data.ShippingSevicesArray[0].ShippingPrice})
+        const op = data.ShippingSevicesArray[0]
+        const firstOption = {
+          text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
+          value: op.ShippingPrice
+        }
+        setSelectShippingOption(firstOption)
       }
     }catch (err){
       console.log(err.message)
@@ -84,24 +89,29 @@ export function CartPage() {
   }
 
   const createCheckout = async () => {
-    if (itens.length > 0){
+    if (itens.length > 0 && selectShippingOption.text !== '' && selectShippingOption.value >= 0){
       setLoading(true)
       const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
       try {
         // send the arary with products, and text with shipping informations
         const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products, shipping: selectShippingOption})
-        if (data) window.open(data.checkOutURL.url, '_self')
+        if (data.checkOutURL) {
+          window.open(data.checkOutURL.url, '_self')
+        }else {
+          console.log(data)
+          toast("Algo deu errado ao gerar Checkout, tente novamente.")
+        }
       }catch (error) {
         toast("Algo deu errado ao gerar Checkout, tente novamente.")
         console.log(`Error: ${error.message}`)
-        setTimeout(() => {
-          window.location.reload()
-        }, 500);
+        // setTimeout(() => {
+        //   window.location.reload()
+        // }, 500);
       }finally {
         setLoading(false)
       }
     }else {
-      toast("Adicione produtos ao carrinho para continuar.")
+      toast("Adicione produtos ao carrinho para continuar ou verifique o frete.")
     }
   }
 
@@ -200,12 +210,12 @@ export function CartPage() {
                 customStyle={style.shippingSelector}
                 options={ shippingSevices && shippingSevices.map((op)=> {
                   const option = {
-                    txt: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
+                    text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
                     value: op.ShippingPrice
                   } 
                   return option
                 }) || []}
-                getSelection={(option)=>{ 
+                getSelection={(option)=>{
                   setSelectShippingOption(option)
                 }}
               />}

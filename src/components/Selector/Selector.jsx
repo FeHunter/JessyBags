@@ -18,7 +18,7 @@ export function Selector ({options, getSelection, customStyle}) {
     // update first values
     useEffect(()=>{
         if (options.length > 0){
-            if (textSelected === '') setTextSelected(options[0].txt)
+            if (textSelected === '') setTextSelected(options[0].text)
             if (valueSelected === 0) setvalueSelected(parseFloat(options[0].value))
         }
     }, [options])
@@ -44,13 +44,13 @@ export function Selector ({options, getSelection, customStyle}) {
                             <button key={`option_${i}`}
                                 className={style.optionSelect} 
                                 onClick={()=>{
-                                    setTextSelected(op.txt)
+                                    setTextSelected(op.text)
                                     setvalueSelected(op.value)
                                     setOptionSelected(op)
                                     setExpandOptions(false)
                                 }}
                             >
-                                <p className={style.optionSelectText}>{op.txt}</p>
+                                <p className={style.optionSelectText}>{op.text}</p>
                             </button>
                         )
                     })}
