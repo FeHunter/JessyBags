@@ -114,10 +114,12 @@ async function SaveSoldProductsOnDB (order_id: number, products: any[]) {
     })
     if (!resp.ok) {
       const txt = await resp.text()
-      throw new Error(`Erro ao salvar produtos vendidos: ${txt}`)
+      console.log(`Erro ao salvar produtos vendidos: ${txt}`)
+      return false
     }
   }catch (err: Error | any) {
     console.log(`Error on save sold products on DB: ${err.message}`)
+    return false
   }
 }
 
@@ -137,6 +139,24 @@ async function DeleteProductsFromCartOnDB (user_id: string, products: any[]) {
     }
   }catch (err: Error | any) {
     console.log(`Error on delete products from cart on DB: ${err.message}`)
+  }
+}
+
+async function GetShippingPrice (shipping: { txt: string, value: number }) {
+
+  // Get selected shipping option
+  const carrier = `${shipping.txt}`.split(',')[0]
+  const service = `${shipping.txt}`.split('.')[0].split(',')[1]
+
+  try {
+    
+    const resp = await fetch(``, {
+      method: 'POST'
+    })
+
+  }catch (err: Error | any) {
+    console.log(`Erro com frete: ${err.message}`)
+    return false
   }
 }
 
@@ -178,7 +198,8 @@ const GetTotalPriceWithTax = (products: any[]) => {
 }
 
 type Payload = {
-  order_products: []
+  order_products: [],
+  shipping: any
 }
 
 Deno.serve(async (req) => {
@@ -215,7 +236,9 @@ Deno.serve(async (req) => {
 
     // Recevi body
     const body = await req.json().catch(()=>{}) as Payload || null;
-    if (!body.order_products){
+    console.log(body)
+    console.log('shipping: ', body.shipping)
+    if (!body.order_products || !body.shipping){
       return new Response(
         JSON.stringify({ error: 'Produtos do pedido não informados, deve ser uma array' }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
@@ -251,8 +274,18 @@ Deno.serve(async (req) => {
     const final_payload = {...inifitePay_Payload, items: products}
     const checkOutURL = await callInfinitePay(final_payload)
 
+    // Save order
     const order_id = await SaveOrderOnDB(user.id, order_to_DB, products, checkOutURL.url)
-    await SaveSoldProductsOnDB(order_id, products)
+
+    // Save products as selled
+    const savedSelled = await SaveSoldProductsOnDB(order_id, products)
+    if (!savedSelled) {
+      return new Response (JSON.stringify({ message: 'Este produto já foi vendido' }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders  }}
+      )
+    }
+
+    // Clear user cart
     await DeleteProductsFromCartOnDB(user.id, products)
     
     return new Response(

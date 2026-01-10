@@ -16,8 +16,8 @@ async function CalculateShippingWithFrenet () {
         Quantity: 1,
         Weight: 1.18,
         Width: 47,
-        SKU: "IDW_54626",
-        Category: "Running"
+        // SKU: "IDW_54626",
+        // Category: "Running"
       }
     ],
     RecipientCountry: "BR"

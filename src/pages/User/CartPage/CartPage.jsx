@@ -42,13 +42,15 @@ export function CartPage() {
   const [selectShippingOption, setSelectShippingOption] = useState(0)
   const [shippingSevices, setShippingSevices] = useState(null)
   useEffect(()=>{
-    VerifyShippingFee()
-  }, [])
+    if (itens && itens.length > 0) VerifyShippingFee()
+  }, [itens])
   const VerifyShippingFee = async () =>{
     try {
       const data = await SuapbaseCallEdgeFunction('calculateShippingFee', {test: 'testando'})
       if (data) {
         setShippingSevices(data.ShippingSevicesArray)
+        // set the first option as default
+        setSelectShippingOption({value: data.ShippingSevicesArray[0].ShippingPrice})
       }
     }catch (err){
       console.log(err.message)
@@ -86,7 +88,8 @@ export function CartPage() {
       setLoading(true)
       const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
       try {
-        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products})
+        // send the arary with products, and text with shipping informations
+        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products, shipping: selectShippingOption})
         if (data) window.open(data.checkOutURL.url, '_self')
       }catch (error) {
         toast("Algo deu errado ao gerar Checkout, tente novamente.")
@@ -103,14 +106,16 @@ export function CartPage() {
   }
 
   const GetTotalPriceUI = () => {
-    if (itens && typeof(selectShippingOption) === 'number'){
+    if (itens && itens.length > 0){
       let value = 0
       for (const item of itens){
         value += parseFloat(item.price)
       }
       // calculete shipping
-      value += parseFloat(selectShippingOption)
+      value += parseFloat(selectShippingOption.value)
       return parseFloat(value).toFixed(2)
+    }else {
+      return 0
     }
   }
 
@@ -181,7 +186,7 @@ export function CartPage() {
                   )}
                   <tr>
                     <td>Frete</td>
-                    <td style={{ textAlign: "center" }}>{ ConverterParaReal(selectShippingOption) }</td>
+                    <td style={{ textAlign: "center" }}>{ConverterParaReal( selectShippingOption && parseFloat(selectShippingOption?.value) || 0 )}</td>
                   </tr>
                   <tr>
                     <td>Total</td>
@@ -190,6 +195,7 @@ export function CartPage() {
                 </tbody>
               </table>
               {/* Shipping options */}
+              {(itens && itens.length > 0) &&
               <Selector
                 customStyle={style.shippingSelector}
                 options={ shippingSevices && shippingSevices.map((op)=> {
@@ -199,11 +205,10 @@ export function CartPage() {
                   } 
                   return option
                 }) || []}
-                getSelection={(value)=>{
-                  const v = parseFloat(value)
-                  if (typeof(v) === "number") setSelectShippingOption(v)
+                getSelection={(option)=>{ 
+                  setSelectShippingOption(option)
                 }}
-              />
+              />}
               {/* Validate user informations to paymente */}
               {!userInfoValidated ?
                 <div className={style.validateInfoContainer}>
@@ -213,11 +218,17 @@ export function CartPage() {
                   <ButtonToConfirm icon={'Preencher dados'} onClick={()=>{ navigate(PagesRoutes.UserPage) }} />
                 </div>
                 :
-                  <ButtonToBuy
-                    label={'Ir para Checkout'}
-                    customStyle={style.btnPay}
-                    onClick={()=>{ createCheckout() }}
-                  />
+                  <>
+                  {(itens && itens.length > 0) &&
+                    <ButtonToBuy
+                      label={'Ir para Checkout'}
+                      customStyle={style.btnPay}
+                      onClick={()=>{ createCheckout() }}
+                    />
+                    ||
+                    <p>Carrinho vazio</p>
+                  }
+                  </>
               }
               
             </section>

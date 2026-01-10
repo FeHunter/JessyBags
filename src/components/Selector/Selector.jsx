@@ -12,6 +12,7 @@ export function Selector ({options, getSelection, customStyle}) {
 
     const [textSelected, setTextSelected] = useState('')
     const [valueSelected, setvalueSelected] = useState(0)
+    const [optionSelected, setOptionSelected] = useState(null)
     const [expandOptions, setExpandOptions] = useState(false)
 
     // update first values
@@ -24,8 +25,8 @@ export function Selector ({options, getSelection, customStyle}) {
 
     // Return selected value
     useEffect(()=>{
-        if (valueSelected > 0) getSelection(parseFloat(valueSelected))
-    }, [valueSelected])
+        if (optionSelected !== null) getSelection(optionSelected)
+    }, [optionSelected])
 
     return (
         <section className={`${style.container} ${customStyle}`}>
@@ -45,6 +46,7 @@ export function Selector ({options, getSelection, customStyle}) {
                                 onClick={()=>{
                                     setTextSelected(op.txt)
                                     setvalueSelected(op.value)
+                                    setOptionSelected(op)
                                     setExpandOptions(false)
                                 }}
                             >
