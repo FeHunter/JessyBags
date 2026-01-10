@@ -66,12 +66,14 @@ export function CartPage() {
         if (data) {
           setShippingSevices(data.ShippingSevicesArray)
           // set the first option as default
-          const op = data.ShippingSevicesArray[0]
-          const firstOption = {
-            text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
-            value: op.ShippingPrice
-          }
-          setSelectShippingOption(firstOption)
+          if (!selectShippingOption.text){
+            const op = data.ShippingSevicesArray[0]
+            const firstOption = {
+              text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
+              value: op.ShippingPrice
+            }
+            setSelectShippingOption(firstOption)
+            }
         }
       }catch (err){
         console.log(err.message)
@@ -146,7 +148,6 @@ export function CartPage() {
   useEffect(()=>{
     if (itens && itens.length > 0) {
       VerifyShippingFee()
-      console.log('chamando alterações frete')
     }
   }, [itens, totalPriceUI])
   // Allways update Total price
