@@ -1,24 +1,21 @@
 const FRENET_TOKEN = 'AD4ACB39RB3D0R4507R9FB5R239F7181DEB4'
+const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
+const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
 
-export async function CalculateShippingWithFrenet () {
+export async function CalculateShippingWithFrenet (products: any, total_price: number) {
     /*
         Calculate shipping with Frenet API
         Return the shipping options or null in case of error
     */
+   console.log('total price: ', total_price)
+   console.log('raw products: ', products)
+    const products_for_shipping = await ShippingLoadProductsDetails(products)
     const body_request = {
         SellerCEP: "06824030",
         RecipientCEP: "04538081",
-        ShipmentInvoiceValue: 320.685,
+        ShipmentInvoiceValue: total_price,
         ShippingServiceCode: null,
-        ShippingItemArray: [
-        {
-            Height: 2,
-            Length: 33,
-            Quantity: 1,
-            Weight: 1.18,
-            Width: 47,
-        }
-        ],
+        ShippingItemArray: products_for_shipping,
         RecipientCountry: "BR"
     }
     try {
@@ -42,4 +39,41 @@ export async function CalculateShippingWithFrenet () {
         console.log(`Erro no fetch: ${err.message}`)
         return null
     }
+}
+
+export async function ShippingLoadProductsDetails (products: any) {
+    const ids = products.map(item => item.id)
+    const query = ids.join(',')
+    const url = `${URL_SUPABASE}/rest/v1/storeTest_itens?id=in.(${query})&select=id,name,price,shipping_height,shipping_length,shipping_weight,shipping_width`
+
+    const resp = await fetch(url, {
+        headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE
+        }
+    })
+
+    if (!resp.ok) {
+        const txt = await resp.text()
+        throw new Error(txt)
+    }
+    const produtos = await resp.json()
+    // get quantity select by the user for te product
+    for (let i:number = 0; i < products.length; i++){
+        produtos[i].quantity = products[i].quantity;
+    }
+    // put products on format expected for inifite apy
+    const formated_products = produtos.map((p: any)=>{
+        return {
+            id: String(p.id),
+            name: p.name,
+            price: p.price,
+            quantity: p.quantity,
+            height: p.shipping_height,
+            length: p.shipping_length,
+            weight: p.shipping_weight,
+            width: p.shipping_width,
+        };
+    });
+
+    return formated_products
 }

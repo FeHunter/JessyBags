@@ -1,6 +1,16 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { buildCorsHeader } from '../_shared/cors.ts'
 import { CalculateShippingWithFrenet } from "../_shared/services/Frenet.ts";
+import { ShippingLoadProductsDetails } from "../_shared/services/Frenet.ts";
+
+const GetTotalPriceProducts = (products: any[]) => {
+  let value: number = 0
+  for (let i:number = 0; i < products.length; i++){
+    console.log(`product ${products[i].name} price: `, products[i].price)
+    value += ( parseFloat(products[i].price) * parseInt(products[i].quantity) )
+  }
+  return value
+}
 
 Deno.serve(async (req) => {
   
@@ -28,9 +38,15 @@ Deno.serve(async (req) => {
 
     // body
     const body = await req.json().catch(()=>{})
-    console.log('body', body)
+    if (!body) {
+      return new Response (JSON.stringify({ message: 'Body vazio, nenhum dado recebido.' }),
+      {status: 500, headers: { "Content-Type": "application/json", ...corsHeaders }})
+    }
 
-    const shipping = await CalculateShippingWithFrenet()
+    const products = await ShippingLoadProductsDetails(body.order_products)
+
+    const total_price = GetTotalPriceProducts(products)
+    const shipping = await CalculateShippingWithFrenet(products, total_price)
 
     if (!shipping){
       return new Response(JSON.stringify({ error: 'Erro ao calcular o frete' }),
@@ -42,7 +58,7 @@ Deno.serve(async (req) => {
 
   } catch (err: Error | any) {
     return new Response(JSON.stringify({ error: `Erro: ${err.message}` }),
-      { headers: { "Content-Type": "application/json", ...corsHeaders } },
+      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } },
     )
   }
 })

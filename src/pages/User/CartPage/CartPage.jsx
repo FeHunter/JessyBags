@@ -32,35 +32,14 @@ export function CartPage() {
       if (data && (data.profile && data.address)) setUserInfoValidated(true)
   }
 
+  // total price UI
+  const [totalPriceUI, setTotalPriceUI] = useState(0)
+
   // Load cart
   const [itens, setItens] = useState(null)
   useEffect(()=>{
     LoadCart()
   },[])
-
-  // Verify shipping fee
-  const [selectShippingOption, setSelectShippingOption] = useState({value: 0})
-  const [shippingSevices, setShippingSevices] = useState(null)
-  useEffect(()=>{
-    if (itens && itens.length > 0) VerifyShippingFee()
-  }, [itens])
-  const VerifyShippingFee = async () =>{
-    try {
-      const data = await SuapbaseCallEdgeFunction('calculateShippingFee', {test: 'testando'})
-      if (data) {
-        setShippingSevices(data.ShippingSevicesArray)
-        // set the first option as default
-        const op = data.ShippingSevicesArray[0]
-        const firstOption = {
-          text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
-          value: op.ShippingPrice
-        }
-        setSelectShippingOption(firstOption)
-      }
-    }catch (err){
-      console.log(err.message)
-    }
-  }
 
   const LoadCart = async () => {
     const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'UID', user.id, false)
@@ -72,6 +51,31 @@ export function CartPage() {
         productsJson.push({id: p.storeTest_itens.id, quantity: 1})
       }
       setItens(products)
+      if (productsJson.length > 0) VerifyShippingFee()
+    }
+  }
+
+  // Verify shipping fee
+  const [selectShippingOption, setSelectShippingOption] = useState({value: 0})
+  const [shippingSevices, setShippingSevices] = useState(null)
+  const VerifyShippingFee = async () =>{
+    if (itens && itens.length > 0){
+      try {
+        const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
+        const data = await SuapbaseCallEdgeFunction('calculateShippingFee', {order_products: order_products})
+        if (data) {
+          setShippingSevices(data.ShippingSevicesArray)
+          // set the first option as default
+          const op = data.ShippingSevicesArray[0]
+          const firstOption = {
+            text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
+            value: op.ShippingPrice
+          }
+          setSelectShippingOption(firstOption)
+        }
+      }catch (err){
+        console.log(err.message)
+      }
     }
   }
 
@@ -81,6 +85,7 @@ export function CartPage() {
     const upt_itens = itens
     upt_itens[item_index].quantity = qtd
     setItens(upt_itens)
+    GetTotalPriceUI()
   }
 
   const RemoveFromCart = async (item_id) => {
@@ -119,13 +124,13 @@ export function CartPage() {
     if (itens && itens.length > 0){
       let value = 0
       for (const item of itens){
-        value += parseFloat(item.price)
+        value += ( parseFloat(item.price) * parseInt(item.quantity))
       }
       // calculete shipping
       value += parseFloat(selectShippingOption.value)
-      return parseFloat(value).toFixed(2)
+      setTotalPriceUI(parseFloat(value).toFixed(2))
     }else {
-      return 0
+      setTotalPriceUI(0)
     }
   }
 
@@ -136,6 +141,18 @@ export function CartPage() {
       location.reload()
     }
   }
+
+  // Verify after get itens
+  useEffect(()=>{
+    if (itens && itens.length > 0) {
+      VerifyShippingFee()
+      console.log('chamando alterações frete')
+    }
+  }, [itens, totalPriceUI])
+  // Allways update Total price
+  useEffect(()=>{
+    GetTotalPriceUI()
+  }, [itens, selectShippingOption])
 
   return (
     <DefaultPageLayout
@@ -187,7 +204,7 @@ export function CartPage() {
                             borderBottom: "1px dashed gray",
                           }}
                         >
-                          {ConverterParaReal(item.price)}
+                          {ConverterParaReal(item.price * item.quantity)}
                         </td>
                       </tr>
                     ))
@@ -200,7 +217,7 @@ export function CartPage() {
                   </tr>
                   <tr>
                     <td>Total</td>
-                    <td style={{ textAlign: "center" }}>{ConverterParaReal(GetTotalPriceUI())}</td>
+                    <td style={{ textAlign: "center" }}>{ConverterParaReal(totalPriceUI)}</td>
                   </tr>
                 </tbody>
               </table>
