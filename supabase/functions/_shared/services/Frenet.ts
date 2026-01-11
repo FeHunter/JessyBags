@@ -2,17 +2,21 @@ const FRENET_TOKEN = 'AD4ACB39RB3D0R4507R9FB5R239F7181DEB4'
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
 
-export async function CalculateShippingWithFrenet (products: any, total_price: number) {
+export async function CalculateShippingWithFrenet (products: any, total_price: number, client_CEP: string) {
     /*
         Calculate shipping with Frenet API
         Return the shipping options or null in case of error
     */
-   console.log('total price: ', total_price)
-   console.log('raw products: ', products)
+
+    // Validation
+    if (!products || !total_price || !client_CEP) {
+        throw new Error('Parametros inválidos')
+    }
+
     const products_for_shipping = await ShippingLoadProductsDetails(products)
     const body_request = {
         SellerCEP: "06824030",
-        RecipientCEP: "04538081",
+        RecipientCEP: client_CEP,
         ShipmentInvoiceValue: total_price,
         ShippingServiceCode: null,
         ShippingItemArray: products_for_shipping,

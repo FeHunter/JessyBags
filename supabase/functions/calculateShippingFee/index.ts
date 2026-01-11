@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
     const products = await ShippingLoadProductsDetails(body.order_products)
 
     const total_price = GetTotalPriceProducts(products)
-    const shipping = await CalculateShippingWithFrenet(products, total_price)
+    const shipping = await CalculateShippingWithFrenet(products, total_price, body.cep)
 
     if (!shipping){
       return new Response(JSON.stringify({ error: 'Erro ao calcular o frete' }),

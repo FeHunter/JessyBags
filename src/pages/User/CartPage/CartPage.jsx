@@ -23,13 +23,13 @@ export function CartPage() {
   const user = GetUser()
 
   // Load to verify user informations
-  const [userInfoValidated, setUserInfoValidated] = useState(false)
+  const [userInfoValidated, setUserInfoValidated] = useState(null)
   useEffect(()=>{
       if (user) LoadData()
   },[user])
   const LoadData = async () => {
-      const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
-      if (data && (data.profile && data.address)) setUserInfoValidated(true)
+    const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
+    if (data && (data.profile && data.address)) setUserInfoValidated(data)
   }
 
   // total price UI
@@ -59,10 +59,10 @@ export function CartPage() {
   const [selectShippingOption, setSelectShippingOption] = useState({value: 0})
   const [shippingSevices, setShippingSevices] = useState(null)
   const VerifyShippingFee = async () =>{
-    if (itens && itens.length > 0){
+    if (itens && itens.length > 0 && userInfoValidated){
       try {
         const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
-        const data = await SuapbaseCallEdgeFunction('calculateShippingFee', {order_products: order_products})
+        const data = await SuapbaseCallEdgeFunction('calculateShippingFee', {order_products: order_products, cep: userInfoValidated.address.cep})
         if (data) {
           setShippingSevices(data.ShippingSevicesArray)
           // set the first option as default
@@ -101,7 +101,7 @@ export function CartPage() {
       const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
       try {
         // send the arary with products, and text with shipping informations
-        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products, shipping: selectShippingOption})
+        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products, shipping: selectShippingOption, cep: userInfoValidated.address.cep})
         if (data.checkOutURL) {
           window.open(data.checkOutURL.url, '_self')
         }else {

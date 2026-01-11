@@ -146,7 +146,7 @@ async function DeleteProductsFromCartOnDB (user_id: string, products: any[]) {
   }
 }
 
-async function CreateShippingFee (shipping: { text: string, value: number }, products: any[], total_price: number) {
+async function CreateShippingFee (shipping: { text: string, value: number }, products: any[], total_price: number, cep: string) {
   /* To infinitePay api is necessary to send the shipping price as a product item */
 
   // Get selected shipping option
@@ -157,7 +157,7 @@ async function CreateShippingFee (shipping: { text: string, value: number }, pro
   const service = rest ?.split('.')[0] ?.trim() ?? ''
 
   try {
-    const shipping = await CalculateShippingWithFrenet(products, total_price)
+    const shipping = await CalculateShippingWithFrenet(products, total_price, cep)
     if (!shipping) {
       console.log('Erro on calculate shipping with Frenet service')
       return null
@@ -224,7 +224,8 @@ const GetTotalPriceProducts = async (products: any[]) => {
 
 type Payload = {
   order_products: [],
-  shipping: any
+  shipping: any,
+  cep: string,
 }
 
 Deno.serve(async (req) => {
@@ -295,7 +296,7 @@ Deno.serve(async (req) => {
     }
 
     // Create shipping price
-    const shipping_option = await CreateShippingFee(body.shipping, products, calculate_total_price_of_products)
+    const shipping_option = await CreateShippingFee(body.shipping, products, calculate_total_price_of_products, body.cep)
     if (!shipping_option) {
       return new Response(
         JSON.stringify({ error: 'Erro ao calcular o frete' }),
