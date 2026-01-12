@@ -59,7 +59,7 @@ export function CartPage() {
   const [selectShippingOption, setSelectShippingOption] = useState({value: 0})
   const [shippingSevices, setShippingSevices] = useState(null)
   const VerifyShippingFee = async () =>{
-    if (itens && itens.length > 0 && userInfoValidated){
+    if (itens && itens.length > 0 && !shippingSevices && userInfoValidated){
       try {
         const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
         const data = await SuapbaseCallEdgeFunction('calculateShippingFee', {order_products: order_products, cep: userInfoValidated.address.cep})
@@ -153,7 +153,7 @@ export function CartPage() {
   // Allways update Total price
   useEffect(()=>{
     GetTotalPriceUI()
-  }, [itens, selectShippingOption])
+  }, [itens, selectShippingOption, userInfoValidated])
 
   return (
     <DefaultPageLayout
