@@ -1,0 +1,135 @@
+.container {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-areas: 20px 1fr 20px;
+    grid-template-areas: 'header' 'body' 'footer';
+    gap: 20px;
+    width: 97%;
+    padding: 2% 1%;
+    box-shadow: 2px 2px 5px var(--box-shadow-color);
+    border: 1px solid var(--box-shadow-color);
+    border-radius: 10px;
+    border: 1px dashed var(--border-color);
+}
+.container p {
+    text-align: left;
+    width: auto;
+}
+
+/* HEADER */
+.header {
+    grid-area: header;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-template-areas: auto auto;
+    grid-template-areas:
+        'header_order header_status'
+        'header_client header_client';
+}
+.orderNSU {
+    grid-area: header_order;
+}
+.shippingStatus {
+    grid-area: header_status;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0 2%;
+    min-height: 50%;
+    text-align: left;
+    border-radius: 50px;
+}
+.shippingStatus p {
+    width: 80%;
+    text-align: center;
+    font-weight: bold;
+    color: var(--text-color);
+}
+.statusColorIndication {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    /* background-color: orange; */
+}
+.headerClientDetails {
+    grid-area: header_client;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.headerClientBox {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 2px;
+    min-width: 50%;
+    width: auto;
+    padding: 1%;
+}
+.headerClientDetails p {
+    width: 100%;
+    text-align: left;
+    text-wrap: nowrap;
+}
+
+/* BODY */
+.body {
+    grid-area: body;
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+.box{
+    padding: 1%;
+    width: 45%;
+    min-height: 50px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, .1);
+    border-radius: 5px;
+    border: 2px solid transparent;
+}
+.boxInfo {
+    font-style: italic;
+}
+.boxLink {
+    color: blue;
+    border: none;
+    background-color: transparent;
+}
+.boxLink:active {
+    color: var(--text-color);
+}
+
+/* FOOTER */
+.footer {
+    grid-area: footer;
+    display: flex;
+    gap: 10px;
+    padding: 2%;
+}
+
+
+/* DESKTOP */
+@media screen and (min-width: 900px) {
+    .container {
+        min-width: 45%;
+        width: 45%;
+        transition: .1s;
+    }
+    .container:hover {
+        transform: scale(1.02);
+        transition: .4s;
+    }
+
+    /* BOX */
+    .box:hover{
+        border: 2px solid var(--box-shadow-color);
+    }
+
+    /* BTN LINK */
+    .boxLink:hover {
+        cursor: pointer;
+    }
+}

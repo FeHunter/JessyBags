@@ -1,4 +1,7 @@
 .container{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
     width: 100%;
     height: 100%;
 }
@@ -6,4 +9,66 @@
 .addresForm {
     width: 50%;
     height: auto;
+}
+
+.boxContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1%;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+/* DASH BAORD */
+.headerDashboard{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 1%;
+    border-bottom: 1px solid var(--border-color);
+}
+.headerButtons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.headerInfo {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.headerInfoTxt{
+    font-size: .8em;
+    text-align: left;
+    width: 100%;
+}
+.searchArea {
+    display: flex;
+    align-items: center;
+}
+.headerFilters {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.bodyDashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 50px;
+    padding: 2% 0;
+}
+
+
+/* DESKTOP */
+@media screen and (min-width: 900px) {
+    .bodyDashboard {
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: baseline;
+        flex-wrap: wrap;
+    }
 }

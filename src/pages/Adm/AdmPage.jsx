@@ -19,6 +19,7 @@ import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
 import { supabase } from "../../services/supabase/supabaseClient";
 import { DefaultPageLayout } from "../../components/default_page_layout/DefaultPageLayout";
 import { SiteOptionForm } from "../../components/Forms/SiteOptionForm/SiteOptionForm";
+import { Shipping } from "./Shipping";
 
 export function AdmPage() {
 
@@ -102,6 +103,7 @@ export function AdmPage() {
                             <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-solid fa-share-nodes"></i>Redes Sociais</>} />
                             <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
                             <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-solid fa-money-bill-1"></i>Vendas e Pagamentos</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(7)} label={<><i class="fa-solid fa-money-bill-1"></i>Gestão de Entregas</>} />
                         </div>
                         <div className={style.formsArea}>
                             {visible === 0 && (
@@ -133,6 +135,9 @@ export function AdmPage() {
                                     initialValues={contacts ? { email: contacts.email, phone1: contacts.phone1, phone2: contacts.phone2 } : { email: '', phone1: '', phone2: '' }}
                                     readValues={uploadContacts}
                                 />
+                            )}
+                            {visible === 7 && (
+                                <Shipping />
                             )}
                         </div>
                     </section>
