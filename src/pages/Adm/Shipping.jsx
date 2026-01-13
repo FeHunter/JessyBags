@@ -55,34 +55,33 @@ export function Shipping (){
             </div>
             <div className={style.boxContainer}>
                 <div className={style.headerDashboard}>
-                    <div className={style.headerButtons}>
-                        <div className={style.searchArea}>
-                            <input type="text" name="search" id="search" placeholder='Cliente, N° pedido...' />
-                            <i class="fa-solid fa-magnifying-glass"></i>
+                    <div className={style.searchArea}>
+                        <input className={style.headerInputSearch} type="text" name="search" id="search" placeholder='Cliente, N° pedido...' />
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <div className={style.headerFilters}>
+                        <div className={style.headerFilterContent}>
+                            <label htmlFor='input_search'>Ordenar: </label>
+                            <select id='input_search' className={style.headerSelectBtn}>
+                                <option value="status">Status</option>
+                                <option value="date">Recentes</option>
+                                <option value="date">Antigos</option>
+                            </select>
                         </div>
-                        <div className={style.headerFilters}>
-                            <div>
-                                <p>Ordenar:</p>
-                                <select>
-                                    <option value="status">Status</option>
-                                    <option value="date">Data</option>
-                                </select>
-                            </div>
-                            <div>
-                                <p>Filtrar:</p>
-                                <select>
+                        <div className={style.headerFilterContent}>
+                            <label htmlFor='filter_carrier'>Transportadora: </label>
+                            <select id='filter_carrier' className={style.headerSelectBtn}>
                                 <option value="all">Todos</option>
-                                    <option value="status">Correios</option>
-                                    <option value="date">Sedex</option>
-                                    <option value="date">JadLog</option>
-                                </select>
-                            </div>
+                                <option value="correios">Correios</option>
+                                <option value="sedex">Sedex</option>
+                                <option value="jadlog">JadLog</option>
+                            </select>
                         </div>
                     </div>
                     <div className={style.headerInfo}>
                         <p className={style.headerInfoTxt}>Total: 10</p>
-                        <p className={style.headerInfoTxt}>Em Transporte: 7</p>
-                        <p className={style.headerInfoTxt}>Entregues: 3</p>
+                        <p className={style.headerInfoTxt}>Em Transporte: <span style={{color: 'tomato', fontWeight: 'bold'}}>7</span></p>
+                        <p className={style.headerInfoTxt}>Entregues: <span style={{color: 'green', fontWeight: 'bold'}}>3</span></p>
                     </div>
                 </div>
                 <div className={style.bodyDashboard}>

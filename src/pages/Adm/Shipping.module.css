@@ -22,37 +22,73 @@
 
 /* DASH BAORD */
 .headerDashboard{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+        'h_search_input'
+        'h_filters'
+        'h_info';
     width: 100%;
-    padding: 1%;
+    gap: 10px;
     border-bottom: 1px solid var(--border-color);
 }
-.headerButtons {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-}
 .headerInfo {
+    grid-area: h_info;
     display: flex;
     justify-content: space-between;
     width: 100%;
 }
 .headerInfoTxt{
-    font-size: .8em;
-    text-align: left;
+    font-size: .9em;
+    text-align: center;
     width: 100%;
 }
 .searchArea {
+    grid-area: h_search_input;
     display: flex;
     align-items: center;
+    gap: 2%;
+}
+.headerInputSearch {
+    width: 90%;
+    padding: 1% 2%;
+    border: none;
+    border: 1px solid var(--box-shadow-color);
+    border-radius: 5px;
+}
+.headerInputSearch:hover {
+    outline: 1px solid var(--border-color);
 }
 .headerFilters {
+    grid-area: h_filters;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 5%;
+}
+.headerFilterContent {
     display: flex;
     justify-content: space-between;
+    gap: 5px;
     width: 100%;
+    padding: 1% 2%;
+    border-bottom: 1px solid var(--box-shadow-color);
 }
+.headerSelectBtn {
+    padding: 1%;
+    background-color: var(--background-color);
+    border: none;
+    outline: none;
+    text-align: left;
+    color: var(--text-color);
+}
+.headerSelectBtn:hover {
+    cursor: pointer;
+}
+
+/* BODY */
 .bodyDashboard {
     display: flex;
     flex-direction: column;
@@ -65,10 +101,26 @@
 
 /* DESKTOP */
 @media screen and (min-width: 900px) {
+    .headerDashboard{
+        display: grid;
+        grid-template-columns: 60% 40%;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            'h_search_input h_filters'
+            'h_info h_filters'
+        ;
+        width: 100%;
+        gap: 5px;
+        border-bottom: 1px solid var(--border-color);
+    }
     .bodyDashboard {
         flex-direction: row;
         justify-content: space-evenly;
         align-items: baseline;
         flex-wrap: wrap;
+    }
+    .headerInfoTxt{
+        font-size: 1em;
+        text-align: left;
     }
 }
