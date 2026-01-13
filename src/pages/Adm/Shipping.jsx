@@ -4,6 +4,7 @@ import { UserAddressForm } from '../../components/Forms/userForms/userAddressFor
 import { PopUpWindow } from '../../components/Windows/PopUp/PopUpWindow'
 import { ToastContainer, toast } from 'react-toastify'
 import { ShippingCard } from '../../components/Forms/Shipping/ShippingCard'
+import { ButtonToConfirm } from '../../components/Buttons/Buttons'
 
 export function Shipping (){
 
@@ -24,17 +25,6 @@ export function Shipping (){
                     toast('Usuário não autenticado')
                     return
                 }
-                // const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
-                // const resp = await fetch(`${SUPABASE_URL}/functions/v1/userAddressForm`, {
-                //     method: 'POST',
-                //     headers: { Authorization: `Bearer ${session.access_token}`, },
-                //     body: JSON.stringify(values)
-                // })
-    
-                // if (!resp.ok){
-                //     console.log(resp.json().then((res)=>{console.log(res)}))
-                //     toast("Algo deu errado, tente novamente.")
-                // }
             }catch (err){
                 console.log(`Erro to save host addres: ${err.message}`)
             }finally {
@@ -47,8 +37,11 @@ export function Shipping (){
         <section className={style.container}>
             <ToastContainer />
             <div className={style.boxContainer}>
-                <p>Endereço de saída</p>
-                <button onClick={()=>{ setPopUps({...popUps, address: true }) }} >Alterar Endereço</button>
+                <div className={style.hostAddressContent}>
+                    <span><b>Endereço de saída:</b> Rua , N°, Cidade - CEP: 00000-000</span>
+                    <ButtonToConfirm icon={'Alterar Endereço'} onClick={()=>{ setPopUps({...popUps, address: true }) }} />
+                </div>
+                {/* {`${userAddress?.street || '...'}, N° ${userAddress?.number || '...'}, ${userAddress?.city || '...'} - ${userAddress?.cep || '...'}`}  */}
                 <PopUpWindow title={"Endereço de saída (host)"} customStyle={style.addresForm} toggle={popUps.address} onClose={()=>{ setPopUps({...popUps, address: false }) }} >
                     <UserAddressForm  initialData={{}} readValues={(values)=>{ SaveAddress(values) }} />
                 </PopUpWindow>
@@ -80,8 +73,8 @@ export function Shipping (){
                     </div>
                     <div className={style.headerInfo}>
                         <p className={style.headerInfoTxt}>Total: 10</p>
-                        <p className={style.headerInfoTxt}>Em Transporte: <span style={{color: 'tomato', fontWeight: 'bold'}}>7</span></p>
-                        <p className={style.headerInfoTxt}>Entregues: <span style={{color: 'green', fontWeight: 'bold'}}>3</span></p>
+                        <p className={style.headerInfoTxt}>Em Transporte:7</p>
+                        <p className={style.headerInfoTxt}>Entregues: 3</p>
                     </div>
                 </div>
                 <div className={style.bodyDashboard}>
