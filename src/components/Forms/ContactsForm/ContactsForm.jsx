@@ -14,6 +14,14 @@ export function ContactsForm ({initialValues, readValues}){
     const [loading, setLoading] = useState(true)
 
     const [options, setOptions] = useState({
+        additional_button_1 : {
+            name: '',
+            link: ''
+        },
+        additional_button_2 : {
+            name: '',
+            link: ''
+        },
         dm_button: {
             name: '',
             msg: '',
@@ -56,18 +64,24 @@ export function ContactsForm ({initialValues, readValues}){
             }}
         >
             <Form className={style.formContent}>
-                <FormSection label={'Botão para vender pelo DM'}>
+                <FormSection label={'Botão adicional ( 1 )'}>
                     <ItemForm>
-                        <label htmlFor="dm_button.name">Nome para o botão</label>
-                        <FormInputField id="dm_button.name" name="dm_button.name" placeholder="Chamar no DM" />
+                        <label htmlFor="additional_button_1_name">Nome do Botão</label>
+                        <FormInputField id="additional_button_1_name" name="additional_button_1_name" placeholder="Chamar no DM (Vendas no Instagram)" />
                     </ItemForm>
                     <ItemForm>
-                        <label htmlFor="dm_button.link">Link para redirecionamento</label>
-                        <FormInputField id="dm_button.link" name="dm_button.link" placeholder="https://www.instagram.com/direct/t/<username>/" />
+                        <label htmlFor="additional_button_1_link">Link para o redirecionamento</label>
+                        <FormInputField id="additional_button_1_link" name="additional_button_1_link" placeholder="https://www.instagram.com/direct/t/<username>/" />
+                    </ItemForm>
+                </FormSection>
+                <FormSection label={'Botão adicional ( 2 )'}>
+                    <ItemForm>
+                        <label htmlFor="additional_button_2_name">Nome do Botão</label>
+                        <FormInputField id="additional_button_2_name" name="additional_button_2_name" placeholder="Chamar no Whats... (Vendas no WhataApp)" />
                     </ItemForm>
                     <ItemForm>
-                        <label htmlFor="dm_button.msg">Messagem para padrão (*Somente WhatsApp)</label>
-                        <FormInputField id="dm_button.msg" name="dm_button.msg" placeholder="Olá estou interessada no produto X" />
+                        <label htmlFor="additional_button_2_link">Link para o redirecionamento</label>
+                        <FormInputField id="additional_button_2_link" name="additional_button_2_link" placeholder="https://www.whatsapp.com/direct/t/<username>/" />
                     </ItemForm>
                 </FormSection>
                 <ButtonToConfirm type="submit" icon="Atualizar" />
