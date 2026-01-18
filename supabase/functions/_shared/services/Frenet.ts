@@ -14,6 +14,13 @@ export async function CalculateShippingWithFrenet (products: any, total_price: n
     }
 
     const products_for_shipping = await ShippingLoadProductsDetails(products)
+
+    // validate products
+    if (!products_for_shipping){
+        console.log("Products not found")
+        return null
+    }
+
     const body_request = {
         SellerCEP: "06824030",
         RecipientCEP: client_CEP,

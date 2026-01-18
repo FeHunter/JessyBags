@@ -92,3 +92,19 @@ export async function  RemoveFromTableWhere (tableName = '', eqColumn = '', eqVa
         return null
     }
 }
+
+
+/* FAST ACTIONS */
+export async function GetUserAddress (user_uid) {
+    try {
+        if (user_uid){
+            const data = await supabase.from('storeTest_user').select('address').eq('user_uid', user_uid).single()
+            if (data) return data.data.address
+            else return
+        }else {
+            // console.log('User uid not found')
+        }
+    }catch(err){
+        console.log('Erro on check user address: ', err)
+    }
+}

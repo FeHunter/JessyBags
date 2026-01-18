@@ -113,6 +113,25 @@
     border-bottom: 1px solid var(--button-border);
 }
 
+/* Window - Shipping option */
+.windowShippingOption {
+    width: 95%;
+    min-height: 60%;
+}
+.shippingContentWindow {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5%;
+    width: 100%;
+    min-height: 100%;
+}
+.shippingSelector {
+    width: 90%;
+}
+
+/* DESKTOP */
 @media screen and (min-width: 900px) {
     .details {
         justify-content: space-evenly;
@@ -131,5 +150,12 @@
         width: 70%;
         /* gap: 15px; */
         /* background-color: red; */
+    }
+
+    .windowShippingOption {
+        width: 40%;
+        min-height: 60%;
+    }
+    .shippingContentWindow {
     }
 }

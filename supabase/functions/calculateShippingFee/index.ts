@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
   try {
 
     if (!allowOrigin) {
-      return new Response(JSON.stringify({error: 'Orign não permitida'}),
+      return new Response(JSON.stringify({error: 'Origin não permitida'}),
       {status: 403, headers: { "Content-Type": "application/json", ...corsHeaders }}
     )}
     // Preflight
@@ -47,6 +47,7 @@ Deno.serve(async (req) => {
 
     const total_price = GetTotalPriceProducts(products)
     const shipping = await CalculateShippingWithFrenet(products, total_price, body.cep)
+    console.log("Shipping Response: ", shipping)
 
     if (!shipping){
       return new Response(JSON.stringify({ error: 'Erro ao calcular o frete' }),

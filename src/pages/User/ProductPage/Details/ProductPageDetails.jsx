@@ -1,25 +1,56 @@
 import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
 import { AddRemoveToCart, GetUser, SetFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
-import { SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
+import { GetUserAddress, SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
 import { ConverterParaReal } from '../../../../utils/utils'
 import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
 import { InfinitePayPayLoad } from '../../../../services/infinitePay/payload'
 import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../../../assets/PagesRoutes'
 import { toast, ToastContainer } from 'react-toastify'
+import { PopUpWindow } from '../../../../components/Windows/PopUp/PopUpWindow'
+import { VerifyShippingOptions } from '../../../../services/frenet/verifyShippingOptions/verifyShippingOptions'
+import { Selector } from '../../../../components/Selector/Selector'
 
 export function ProductPageDetails ({item}){
 
     // navigate
     const navigate = useNavigate()
 
-    // user
+    // Variables
     const user = GetUser()
+    const [userAddress, setUserAddress] = useState(null)
+    const [windows, setWindows] = useState({
+        windowShippingOption: false
+    })
+    const [dmButton, setDmButton] = useState(null)
+    const [isOnCart, setIsOnCart] = useState(false)
+    const [isFavorited, setIsFavorited] = useState(false)
+    const [selectedShippingOption, setSelectedShippingOption] = useState(null)
+    const [shippingOption, setShippingOption] = useState(null)
+
+
+    /* Use Effects */
+    useEffect(()=>{
+        LoadDataOnDB()
+        GetUserAddress()
+    },[])
+    useEffect(()=>{
+        if (item) {
+            FavoriteItem()
+            VerifyOnCard()
+        }
+    }, [item])
+    useEffect(()=>{
+        if (user && !userAddress) LoadUserAddress()
+    },[user])
+    useEffect(()=>{
+        GetShippingOptions()
+    }, [userAddress, item])
+
+    /* FUNCTIONS */
 
     // Favorite
-    const [isFavorited, setIsFavorited] = useState(false)
-    useEffect(()=>{ if (item) FavoriteItem() }, [item])
     const FavoriteItem = async () => {
         if (item.id){
             const is = await SetFavoriteItem(item.id, 'get')
@@ -34,8 +65,6 @@ export function ProductPageDetails ({item}){
     }
 
     // Add to Cart
-    const [isOnCart, setIsOnCart] = useState(false)
-    useEffect(()=>{ if (item) VerifyOnCard() }, [item])
     const VerifyOnCard = async () => {
         const onCart = await AddRemoveToCart({item_id: item.id, qtd: 1}, 'get')
         setIsOnCart(onCart)
@@ -50,12 +79,54 @@ export function ProductPageDetails ({item}){
         }
     }
 
+    // Get user address
+    const LoadUserAddress = async () => {
+        if (user){
+            const data = await GetUserAddress(user.id)
+            if (data) setUserAddress(data)
+        }
+    }
+
+    // Get Shipping option
+    const GetShippingOptions = async () => {
+        if (userAddress && item){
+            const order_item = [{id: item.id, quantity: item.quantity}]
+            const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep)
+            if (!shipping_options){
+                // toast('Algo deu errado ao carregar opções de frete, tente novamente.')
+                setTimeout(() => {
+                    GetShippingOptions()
+                }, 1000);
+                return
+            }
+            // Set first option as default
+            const op = shipping_options[0]
+            const firstOption = {
+                text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
+                value: op.ShippingPrice
+            }
+            setShippingOption(shipping_options)
+            if (!selectedShippingOption) setSelectedShippingOption(firstOption)
+        }
+    }
+
     // Create a Checkout
     const createCheckout = async () => {
         if (user){
-            const product = [{id: item.id, quantity: 1}]
+            //validate shipping option
+            if (!shippingOption) {
+                setWindows((prev)=> ({...prev, windowShippingOption: true}))
+                toast('Selecione uma opção para entrega.')
+                return
+            }
+            if (!selectedShippingOption && !userAddress){
+                toast('Algo de errado com o endereço ou frete, tente novamente.')
+                return
+            }
             try {
-                const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: product})
+                // body to send: order_products, shipping, cep
+                const order_item = [{id: item.id, quantity: item.quantity}]
+                const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_item, shipping: selectedShippingOption, cep: userAddress.cep})
                 if (data) window.open(data.checkOutURL.url, '_self')
             }catch (error) {
                 toast("Algo deu errado ao gerar Checkout, tente novamente.")
@@ -67,8 +138,6 @@ export function ProductPageDetails ({item}){
     }
 
     // Get DM Button option
-    const [dmButton, setDmButton] = useState(null)
-    useEffect(()=>{ LoadDataOnDB() }, [])
     const LoadDataOnDB = async () => {
         try {
             const data = await SelectOnTableWhere('storeTest_site_options', 'sales_options', '', '', true)
@@ -128,12 +197,38 @@ export function ProductPageDetails ({item}){
                         </button>
                         <button className={style.buyBtn} onClick={createCheckout} >Comprar</button>
                         { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
-                        {/* <button className={style.shippingTaxBtn}> <i class="fa-solid fa-truck-fast"></i> Calcular Frete</button> */}
+                        <button className={style.shippingTaxBtn} onClick={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: true})) }} >
+                            <i class="fa-solid fa-truck-fast"></i> {selectedShippingOption && selectedShippingOption.text || 'Calcular Frete'}
+                        </button>
                     </div>
                 </>
                 : <p className={style.outStock}>Sem estoque</p>
             }
-            
+            <PopUpWindow
+                customStyle={style.windowShippingOption}
+                title={'Opções de frete'}
+                toggle={windows.windowShippingOption}
+                onClose={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: false})) }}
+            >
+                <div className={style.shippingContentWindow}>
+                    <p>Escolha uma opção de envio.</p>
+                    <Selector
+                        expand={true}
+                        customStyle={style.shippingSelector}
+                        options={ shippingOption && shippingOption.map((op)=> {
+                            const option = {
+                                text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
+                                value: op.ShippingPrice
+                            } 
+                            return option
+                        }) || []}
+                        getSelection={(option)=>{
+                            setSelectedShippingOption(option)
+                            setWindows((prev)=> ({...prev, windowShippingOption: false}))
+                        }}
+                    />
+                </div>
+            </PopUpWindow>
         </div>
     )
 }

@@ -158,6 +158,7 @@ async function CreateShippingFee (shipping: { text: string, value: number }, pro
 
   try {
     const shipping = await CalculateShippingWithFrenet(products, total_price, cep)
+    console.log('Shipping Response: ', shipping)
     if (!shipping) {
       console.log('Erro on calculate shipping with Frenet service')
       return null
@@ -173,7 +174,7 @@ async function CreateShippingFee (shipping: { text: string, value: number }, pro
       quantity: 1,
       price: ShippingPrice
     }
-
+    console.log("Shipping option: ", shipping_option)
     return shipping_option
   }catch (err: Error | any) {
     console.log(`Erro com frete: ${err.message}`)
@@ -264,7 +265,7 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(()=>{}) as Payload || null;
     if (!body.order_products || !body.shipping){
       return new Response(
-        JSON.stringify({ error: 'Produtos do pedido não informados, deve ser uma array' }),
+        JSON.stringify({ error: 'Algo está faltando no body da requisição (order_products, shipping, cep).' }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
       )
     }

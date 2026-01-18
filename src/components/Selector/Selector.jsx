@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import style from './Selector.module.css'
 
-export function Selector ({options, getSelection, customStyle}) {
+export function Selector ({options, getSelection, expand, customStyle}) {
     /*
         options must by a array with a objet within
         txt -> text to show
@@ -13,7 +13,7 @@ export function Selector ({options, getSelection, customStyle}) {
     const [textSelected, setTextSelected] = useState('')
     const [valueSelected, setvalueSelected] = useState(0)
     const [optionSelected, setOptionSelected] = useState(null)
-    const [expandOptions, setExpandOptions] = useState(false)
+    const [expandOptions, setExpandOptions] = useState(expand && expand || false)
 
     // update first values
     useEffect(()=>{
@@ -31,7 +31,7 @@ export function Selector ({options, getSelection, customStyle}) {
     return (
         <section className={`${style.container} ${customStyle}`}>
             <div className={style.currentSelection} onClick={()=>{ setExpandOptions(!expandOptions) }}>
-                <p className={style.selectedTxt}> {textSelected} </p>
+                <p className={style.selectedTxt}> <i class="fa-solid fa-truck-fast"></i> {textSelected} </p>
                 {expandOptions
                     && <span> <i class="fa-solid fa-angle-up"></i> </span>
                     || <span> <i class="fa-solid fa-angle-down"></i> </span>
@@ -50,7 +50,7 @@ export function Selector ({options, getSelection, customStyle}) {
                                     setExpandOptions(false)
                                 }}
                             >
-                                <p className={style.optionSelectText}>{op.text}</p>
+                                <i class="fa-solid fa-truck-ramp-box"></i> <p className={style.optionSelectText}>{op.text}</p>
                             </button>
                         )
                     })}

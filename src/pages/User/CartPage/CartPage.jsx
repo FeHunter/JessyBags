@@ -13,33 +13,43 @@ import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import PagesRoutes from "../../../assets/PagesRoutes"
 import { Selector } from "../../../components/Selector/Selector"
+import { VerifyShippingOptions } from "../../../services/frenet/verifyShippingOptions/verifyShippingOptions"
 
 export function CartPage() {
   
+  // Variables
   const [loading, setLoading] = useState(false)
-
   const navigate = useNavigate()
-
   const user = GetUser()
-
-  // Load to verify user informations
+  const [itens, setItens] = useState(null)
+  const [totalPriceUI, setTotalPriceUI] = useState(0)
+  const [selectShippingOption, setSelectShippingOption] = useState({value: 0})
+  const [shippingSevices, setShippingSevices] = useState(null)
   const [userInfoValidated, setUserInfoValidated] = useState(null)
+
+  // Use Effects
+  useEffect(()=>{
+    LoadCart()
+  },[])
   useEffect(()=>{
       if (user) LoadData()
   },[user])
+  useEffect(()=>{
+    if (itens && itens.length > 0) {
+      VerifyShippingFee()
+    }
+  }, [itens, totalPriceUI])
+  useEffect(()=>{
+    GetTotalPriceUI()
+  }, [itens, selectShippingOption, userInfoValidated])
+
+
+  // Functions
+
   const LoadData = async () => {
     const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
     if (data && (data.profile && data.address)) setUserInfoValidated(data)
   }
-
-  // total price UI
-  const [totalPriceUI, setTotalPriceUI] = useState(0)
-
-  // Load cart
-  const [itens, setItens] = useState(null)
-  useEffect(()=>{
-    LoadCart()
-  },[])
 
   const LoadCart = async () => {
     const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'UID', user.id, false)
@@ -56,24 +66,26 @@ export function CartPage() {
   }
 
   // Verify shipping fee
-  const [selectShippingOption, setSelectShippingOption] = useState({value: 0})
-  const [shippingSevices, setShippingSevices] = useState(null)
   const VerifyShippingFee = async () =>{
     if (itens && itens.length > 0 && !shippingSevices && userInfoValidated){
       try {
         const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
-        const data = await SuapbaseCallEdgeFunction('calculateShippingFee', {order_products: order_products, cep: userInfoValidated.address.cep})
-        if (data) {
-          setShippingSevices(data.ShippingSevicesArray)
+        const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.address.cep)
+        if (!shipping_options){
+            // toast('Algo deu errado ao carregar opções de frete, tente novamente.')
+            return
+        }
+        if (shipping_options) {
+          setShippingSevices(shipping_options)
           // set the first option as default
           if (!selectShippingOption.text){
-            const op = data.ShippingSevicesArray[0]
+            const op = shipping_options[0]
             const firstOption = {
               text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
               value: op.ShippingPrice
             }
             setSelectShippingOption(firstOption)
-            }
+          }
         }
       }catch (err){
         console.log(err.message)
@@ -144,17 +156,6 @@ export function CartPage() {
     }
   }
 
-  // Verify after get itens
-  useEffect(()=>{
-    if (itens && itens.length > 0) {
-      VerifyShippingFee()
-    }
-  }, [itens, totalPriceUI])
-  // Allways update Total price
-  useEffect(()=>{
-    GetTotalPriceUI()
-  }, [itens, selectShippingOption, userInfoValidated])
-
   return (
     <DefaultPageLayout
         header={<Header />}
@@ -197,7 +198,7 @@ export function CartPage() {
                     itens.map((item, index) => (
                       <tr key={`table_row_${index}`}>
                         <td style={{ borderBottom: "1px dashed gray" }}>
-                          {item.name}
+                          {item.name} x {item.quantity}
                         </td>
                         <td
                           style={{
