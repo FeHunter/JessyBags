@@ -5,6 +5,7 @@ import { PageTitle } from "../PageTitle/PageTitle"
 import { useNavigate } from "react-router-dom"
 import { supabase } from "../../services/supabase/supabaseClient"
 import { SelectOnTableWhere } from "../../services/supabase/supabaseActions"
+import { GetUser } from "../../services/supabase/supabaseSiteAction"
 
 export function Header() {
 
@@ -23,20 +24,7 @@ export function Header() {
     }
 
     // user
-    const [user, setUser] = useState(null)
-    useEffect( ()=>{
-        supabase.auth.onAuthStateChange(async (event, session)=>{
-            if (session){
-                const { user } = session
-                if (user) {
-                    setUser(user)
-                    localStorage.setItem('local_user', JSON.stringify(user))
-                }else {
-                    localStorage.removeItem('local_user')
-                }
-            }
-        })
-    },[])
+    const user = GetUser()
 
      useEffect(()=>{
         if (user) LoadData()

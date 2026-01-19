@@ -13,24 +13,14 @@ import { PopUpWindow } from '../../../components/Windows/PopUp/PopUpWindow'
 import { UserProfileForm } from '../../../components/Forms/userForms/userProfileForm'
 import { UserAddressForm } from '../../../components/Forms/userForms/userAddressForm'
 import { ToastContainer, toast } from 'react-toastify'
+import { GetUser } from '../../../services/supabase/supabaseSiteAction'
 
 export function UserPage (){
 
     const navigate = useNavigate()
 
     // User
-    const [user, setUser] = useState(null)
-    useEffect( ()=>{
-        supabase.auth.onAuthStateChange(async (event, session)=>{
-            if (session){
-                const { user } = session
-                if (user) {
-                    setUser(user)
-                    localStorage.setItem('local_user', JSON.stringify(user))
-                }
-            }
-        })
-    },[])
+    const user = GetUser()
 
     // USER PROFILE
     const [profileData, setProfileData] = useState(null)

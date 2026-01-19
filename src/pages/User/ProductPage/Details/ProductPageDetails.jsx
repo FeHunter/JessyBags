@@ -29,7 +29,6 @@ export function ProductPageDetails ({item}){
     const [selectedShippingOption, setSelectedShippingOption] = useState(null)
     const [shippingOption, setShippingOption] = useState(null)
 
-
     /* Use Effects */
     useEffect(()=>{
         LoadDataOnDB()
@@ -89,14 +88,13 @@ export function ProductPageDetails ({item}){
 
     // Get Shipping option
     const GetShippingOptions = async () => {
-        if (userAddress && item){
+        if (user && userAddress && item){
             const order_item = [{id: item.id, quantity: item.quantity}]
             const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep)
             if (!shipping_options){
-                // toast('Algo deu errado ao carregar opções de frete, tente novamente.')
-                setTimeout(() => {
-                    GetShippingOptions()
-                }, 1000);
+                // setTimeout(() => {
+                //     GetShippingOptions()
+                // }, 1000);
                 return
             }
             // Set first option as default
@@ -197,9 +195,11 @@ export function ProductPageDetails ({item}){
                         </button>
                         <button className={style.buyBtn} onClick={createCheckout} >Comprar</button>
                         { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
-                        <button className={style.shippingTaxBtn} onClick={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: true})) }} >
-                            <i class="fa-solid fa-truck-fast"></i> {selectedShippingOption && selectedShippingOption.text || 'Calcular Frete'}
-                        </button>
+                        { user &&
+                            <button className={style.shippingTaxBtn} onClick={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: true})) }} >
+                                <i class="fa-solid fa-truck-fast"></i> {selectedShippingOption && selectedShippingOption.text || 'Calcular Frete'}
+                            </button>
+                        }
                     </div>
                 </>
                 : <p className={style.outStock}>Sem estoque</p>

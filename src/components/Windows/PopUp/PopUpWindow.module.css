@@ -40,6 +40,7 @@
     grid-template-rows: 100%;
     grid-template-areas: 'title closeBtn';
     height: 50px;
+    width: 100%;
     align-items: center;
     box-shadow: 0 2px 5px rgba(0, 0, 0, .1);
 }
