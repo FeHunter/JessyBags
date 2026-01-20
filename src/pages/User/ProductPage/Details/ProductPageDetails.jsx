@@ -28,16 +28,19 @@ export function ProductPageDetails ({item}){
     const [isFavorited, setIsFavorited] = useState(false)
     const [selectedShippingOption, setSelectedShippingOption] = useState(null)
     const [shippingOption, setShippingOption] = useState(null)
+    const [installmentsValue, setInstallmentsValue] = useState(null)
 
     /* Use Effects */
     useEffect(()=>{
+        FirstCheckFavorited()
         LoadDataOnDB()
-        GetUserAddress()
+        GetUserAddress()        
     },[])
     useEffect(()=>{
         if (item) {
-            FavoriteItem()
             VerifyOnCard()
+            // calculate installments
+            setInstallmentsValue(parseFloat(item.price) / 3)
         }
     }, [item])
     useEffect(()=>{
@@ -50,17 +53,16 @@ export function ProductPageDetails ({item}){
     /* FUNCTIONS */
 
     // Favorite
-    const FavoriteItem = async () => {
-        if (item.id){
-            const is = await SetFavoriteItem(item.id, 'get')
-            setIsFavorited(is)
-        }
+    const FirstCheckFavorited = async () => {
+        const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'user_uid', user.id, true)
+        console.log("Data: ", data)
     }
-    const RemoveFromFavorite = async () => {
-        let is;
-        if (isFavorited) is = await SetFavoriteItem(item.id, 'remove')
-        else is = await SetFavoriteItem(item.id, 'add')
-        setIsFavorited(is)
+    const EF_FavoriteItem = async () => {
+        if (item.id){
+            console.log('calling edge function to favorite item')
+            const data = await SuapbaseCallEdgeFunction('userProductActions', {item_id: item.id})
+            setIsFavorited(data.favorited)
+        }
     }
 
     // Add to Cart
@@ -154,7 +156,7 @@ export function ProductPageDetails ({item}){
             <h2 className={style.title}>{item && item.name || 'Nome do produto'}</h2>
             <div className={style.priceDetails}>
                 <p className={style.price}>{ConverterParaReal(item && item.price || 0)}</p>
-                {/* <p className={style.installments}>5x de R$ Valor</p> */}
+                {installmentsValue && <p className={style.installments}> <i class="fa-solid fa-credit-card"></i> Até 3x de {ConverterParaReal(installmentsValue)} </p> }
             </div>
             {item && <>
                 {item.attributes.colors.length > 0 &&
@@ -181,7 +183,7 @@ export function ProductPageDetails ({item}){
             {parseInt(item?.stock) > 0
                 ? <>
                     <div className={style.buttonsContainer}>
-                        <button className={style.favoriteBtn} onClick={()=>{ user && RemoveFromFavorite() || navigate(PagesRoutes.LoginPage) }}>
+                        <button className={style.favoriteBtn} onClick={()=>{ user && EF_FavoriteItem() || navigate(PagesRoutes.LoginPage) }}>
                             { isFavorited
                                 && <> <i class="fa-solid fa-heart-circle-check"></i> Remover favorito </>
                                 || <> <i class="fa-regular fa-heart"></i> Favoritar </>
