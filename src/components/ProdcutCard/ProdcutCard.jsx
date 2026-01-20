@@ -2,17 +2,33 @@ import { useNavigate } from "react-router-dom";
 import style from "./ProdcutCard.module.css";
 import { ToastContainer, toast } from "react-toastify";
 import { ConverterParaReal } from "../../utils/utils";
-import { PaymentOptions } from "../default/payment_options/PaymentOptions";
 import { useEffect, useState } from "react";
 import PagesRoutes from "../../assets/PagesRoutes";
-import { AddRemoveToCart, GetUser, SetFavoriteItem } from "../../services/supabase/supabaseSiteAction";
+import { AddRemoveToCart, GetUser } from "../../services/supabase/supabaseSiteAction";
 import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
+import { SuapbaseCallEdgeFunction } from "../../services/supabase/supabaseEdgeFunctionsCall";
 
 export function ProdcutCard({ item }) {
 
-  const user = GetUser()
-
+  /* VARIABLES */
   const navigate = useNavigate()
+  const user = GetUser()
+  const [favorited, setFavorited] = useState(false)
+  const [isOnCart, setIsOnCart] = useState(false)
+
+
+  /* USE EFFECTS */
+  useEffect(()=>{
+    if (item) VerifyOnCard()
+  }, [item])
+  useEffect(()=>{
+    if (user){
+      FirstCheckFavorited()
+    }
+  }, [user])
+
+  
+  /* FUNCTIONS */
   const goToDetails = () => {
     navigate(`/ProductPage/${item.id}`)
     // Recarregar somente na página do produto
@@ -21,29 +37,22 @@ export function ProdcutCard({ item }) {
     }
   }
   
-  // favorite
-  const [favorited, setFavorited] = useState(false)
-  useEffect(()=> {
-    CheckFavorited()
-  })
-  const CheckFavorited = async () => {
-  const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item.id)
-    if (data && data.item_id == item.id) setFavorited(true)
+  // Favorite
+  const FirstCheckFavorited = async () => {
+    if (user){
+      const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item.id)
+      if (data) setFavorited(true)
+      else setFavorited(false) 
+    }
   }
-  const FavoriteItem = async () => {
-    if (!IsUserOn()) {
-      navigate(PagesRoutes.LoginPage)
-      return
-    } 
-    if (item) {
-      const favorited = await SetFavoriteItem(item.id)
-      setFavorited(favorited)
+  const EF_FavoriteItem = async () => {
+    if (item.id){
+      const data = await SuapbaseCallEdgeFunction('userProductActions', {item_id: item.id, instruction: 'favorite'})
+      setFavorited(data.favorited)
     }
   }
 
   // Add to Cart
-  const [isOnCart, setIsOnCart] = useState(false)
-  useEffect(()=>{ if (item) VerifyOnCard() }, [item])
   const VerifyOnCard = async () => {
     const onCart = await AddRemoveToCart({item_id: item.id, qtd: 1}, 'get')
     setIsOnCart(onCart)
@@ -91,7 +100,7 @@ export function ProdcutCard({ item }) {
         </p>
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
         <div className={style.buttons}>
-          <span className={style.button} onClick={FavoriteItem}>
+          <span className={style.button} onClick={EF_FavoriteItem}>
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
           </span>
           <span className={style.button} onClick={AddRemoveToCartButton}>
