@@ -32,7 +32,6 @@ export function ProductPageDetails ({item}){
 
     /* Use Effects */
     useEffect(()=>{
-        FirstCheckFavorited()
         LoadDataOnDB()
         GetUserAddress()        
     },[])
@@ -45,6 +44,7 @@ export function ProductPageDetails ({item}){
     }, [item])
     useEffect(()=>{
         if (user && !userAddress) LoadUserAddress()
+        if (user) FirstCheckFavorited()
     },[user])
     useEffect(()=>{
         GetShippingOptions()
@@ -54,13 +54,15 @@ export function ProductPageDetails ({item}){
 
     // Favorite
     const FirstCheckFavorited = async () => {
-        const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'user_uid', user.id, true)
-        console.log("Data: ", data)
+        if (user){
+            const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item.id)
+            if (data) setIsFavorited(true)
+            else setIsFavorited(false) 
+        }
     }
     const EF_FavoriteItem = async () => {
         if (item.id){
-            console.log('calling edge function to favorite item')
-            const data = await SuapbaseCallEdgeFunction('userProductActions', {item_id: item.id})
+            const data = await SuapbaseCallEdgeFunction('userProductActions', {item_id: item.id, instruction: 'favorite'})
             setIsFavorited(data.favorited)
         }
     }
