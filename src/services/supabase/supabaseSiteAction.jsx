@@ -1,5 +1,6 @@
 import { supabase } from "./supabaseClient"
 import { GetImagesOnStorage, InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from "./supabaseActions"
+import { SuapbaseCallEdgeFunction } from "./supabaseEdgeFunctionsCall"
 
 export function GetUser () {
 
@@ -37,36 +38,24 @@ export async function GetProductImages (bucketName = '', pathName = '') {
     return obj
 }
 
-export async function SetFavoriteItem (item_id, action = 'get') {
-    // action | get, add or remove
-    if (action == 'get'){
-        const isFavorited = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item_id, true)
-        if (isFavorited && isFavorited.item_id == item_id) return true; else false
-    }else if (action == 'add'){
-        const user = GetUser()
-        await InsertOnTable('storeTest_favorites', {user_uid: user.id, item_id: item_id }, ['id'])
-        return true
-    }else {
-        RemoveFromTableWhere('storeTest_favorites', 'item_id', item_id)
-        return false
-    }
+/* FAVORITE ITEM */
+export async function VerifyFavoritedItem (item_id) {
+    const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item_id)
+    if (data) return true
+    return false
+}
+export async function SupabaseFavoriteItem (item_id) {
+    const data = await SuapbaseCallEdgeFunction('userProductActions', {instruction: 'favorite', item_id: item_id})
+    return data.response
 }
 
-export async function AddRemoveToCart (item_qtd = {item_id: null, qtd: 1}, action = 'get') {
-    const user = GetUser()
-    if (action == 'get'){
-        const { data } = await supabase.from('storeTest_user_cart').select('*').eq('UID', user.id).eq('item_id', item_qtd.item_id).single()
-        if (data) return true
-        return false
-    }else if (action == 'add'){
-        const toSend = {...item_qtd, UID: user.id}
-        const data = await InsertOnTable('storeTest_user_cart', toSend, ['UID', 'item_id'])
-        if (data) return true
-        else {
-            console.log(`Erro ao adicionar item ao carrinho: ${error.message}`)
-            return false
-        }
-    }else if (action == 'remove'){
-        RemoveFromTableWhere('storeTest_user_cart', 'item_id', item_qtd.item_id)
-    }
+/* CART ITEM */
+export async function VerifyOnCartItem (item_id) {
+    const data = await SelectOnTableWhere('storeTest_user_cart', 'item_id', 'item_id', item_id)
+    if (data) return true
+    return false
+}
+export async function SupabaseCartItem (item_id, item_qtd) {
+    const data = await SuapbaseCallEdgeFunction('userProductActions', {instruction: 'cart', item_id: item_id, qtd: item_qtd})
+    return data.response
 }

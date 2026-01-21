@@ -4,9 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { ConverterParaReal } from "../../utils/utils";
 import { useEffect, useState } from "react";
 import PagesRoutes from "../../assets/PagesRoutes";
-import { AddRemoveToCart, GetUser } from "../../services/supabase/supabaseSiteAction";
-import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
-import { SuapbaseCallEdgeFunction } from "../../services/supabase/supabaseEdgeFunctionsCall";
+import { GetUser, SupabaseCartItem, SupabaseFavoriteItem, VerifyFavoritedItem, VerifyOnCartItem } from "../../services/supabase/supabaseSiteAction";
 
 export function ProdcutCard({ item }) {
 
@@ -40,32 +38,29 @@ export function ProdcutCard({ item }) {
   // Favorite
   const FirstCheckFavorited = async () => {
     if (user){
-      const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item.id)
-      if (data) setFavorited(true)
-      else setFavorited(false) 
+      const data = await VerifyFavoritedItem(item.id)
+      setFavorited(data)
     }
   }
   const EF_FavoriteItem = async () => {
-    if (item.id){
-      const data = await SuapbaseCallEdgeFunction('userProductActions', {item_id: item.id, instruction: 'favorite'})
-      setFavorited(data.favorited)
+    if (item){
+        const data = await SupabaseFavoriteItem(item.id)
+        setFavorited(data)
     }
-  }
+}
 
   // Add to Cart
   const VerifyOnCard = async () => {
-    const onCart = await AddRemoveToCart({item_id: item.id, qtd: 1}, 'get')
-    setIsOnCart(onCart)
+    if (item){
+        const data = await VerifyOnCartItem(item.id)
+        setIsOnCart(data)
+    }
   }
-  const AddRemoveToCartButton = async () => {
-    if (!IsUserOn()) {
-      navigate(PagesRoutes.LoginPage)
-      return
-    } 
-    if (user == null || user == undefined) navigate(PagesRoutes.location) 
-    const action = isOnCart ? 'remove' : 'add'
-    const status = await AddRemoveToCart({item_id: item.id, qtd: 1}, action)
-    setIsOnCart(status)
+  const Cart = async () => {
+      if (item){
+          const data = await SupabaseCartItem(item.id, 1) // Fix to user quantity choosen
+          setIsOnCart(data)
+      }
   }
 
   const GetChar = (size) => {
@@ -74,11 +69,6 @@ export function ProdcutCard({ item }) {
           text.push(item.about[index])
       }
       return [...text, '...']
-  }
-
-  const IsUserOn = () => {
-    if (user) return true
-    else false
   }
 
   const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
@@ -103,7 +93,7 @@ export function ProdcutCard({ item }) {
           <span className={style.button} onClick={EF_FavoriteItem}>
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
           </span>
-          <span className={style.button} onClick={AddRemoveToCartButton}>
+          <span className={style.button} onClick={Cart}>
             { isOnCart
                 && <> <i title="Remover do Carrinho" class="fa-solid fa-bag-shopping"></i></>
                 || <> <i title="Adicionar ao Carrinho" class="fa-solid fa-plus"></i></>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
-import { AddRemoveToCart, GetUser } from '../../../../services/supabase/supabaseSiteAction'
+import { GetUser, SupabaseCartItem, SupabaseFavoriteItem, VerifyFavoritedItem, VerifyOnCartItem } from '../../../../services/supabase/supabaseSiteAction'
 import { GetUserAddress, SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
 import { ConverterParaReal } from '../../../../utils/utils'
 import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
@@ -54,30 +54,28 @@ export function ProductPageDetails ({item}){
     // Favorite
     const FirstCheckFavorited = async () => {
         if (user){
-            const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item.id)
-            if (data) setIsFavorited(true)
-            else setIsFavorited(false) 
+            const data = await VerifyFavoritedItem(item.id)
+            setIsFavorited(data)
         }
     }
     const EF_FavoriteItem = async () => {
-        if (item.id){
-            const data = await SuapbaseCallEdgeFunction('userProductActions', {item_id: item.id, instruction: 'favorite'})
-            setIsFavorited(data.favorited)
+        if (item){
+            const data = await SupabaseFavoriteItem(item.id)
+            setIsFavorited(data)
         }
     }
 
     // Add to Cart
     const VerifyOnCard = async () => {
-        const onCart = await AddRemoveToCart({item_id: item.id, qtd: 1}, 'get')
-        setIsOnCart(onCart)
+        if (item){
+            const data = await VerifyOnCartItem(item.id)
+            setIsOnCart(data)
+        }
     }
-    const AddRemoveToCartButton = async () => {
-        if (user){
-            const action = isOnCart ? 'remove' : 'add'
-            const status = await AddRemoveToCart({item_id: item.id, qtd: 1}, action)
-            setIsOnCart(status)
-        }else {
-            navigate(PagesRoutes.LoginPage)
+    const Cart = async () => {
+        if (item){
+            const data = await SupabaseCartItem(item.id, 1) // Fix to user quantity choosen
+            setIsOnCart(data)
         }
     }
 
@@ -190,7 +188,7 @@ export function ProductPageDetails ({item}){
                                 || <> <i class="fa-regular fa-heart"></i> Favoritar </>
                             } 
                         </button>
-                        <button className={style.favoriteBtn} onClick={()=>{ user && AddRemoveToCartButton() || navigate(PagesRoutes.LoginPage) }}>
+                        <button className={style.favoriteBtn} onClick={()=>{ user && Cart() || navigate(PagesRoutes.LoginPage) }}>
                             { isOnCart
                                 && <> <i class="fa-solid fa-bag-shopping"></i> Remover do Carrinho </>
                                 || <> <i class="fa-solid fa-plus"></i> Adicionar ao Carrinho </>
