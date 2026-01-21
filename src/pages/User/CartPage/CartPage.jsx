@@ -7,8 +7,8 @@ import { Footer } from "../../../components/Footer/Footer"
 import { toast, ToastContainer } from "react-toastify"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
-import { RemoveFromTableWhere, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
-import { GetUser } from "../../../services/supabase/supabaseSiteAction"
+import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { GetUser, SupabaseCartItem } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import PagesRoutes from "../../../assets/PagesRoutes"
@@ -17,7 +17,7 @@ import { VerifyShippingOptions } from "../../../services/frenet/verifyShippingOp
 
 export function CartPage() {
   
-  // Variables
+  /* VARIABLES */
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const user = GetUser()
@@ -27,7 +27,7 @@ export function CartPage() {
   const [shippingSevices, setShippingSevices] = useState(null)
   const [userInfoValidated, setUserInfoValidated] = useState(null)
 
-  // Use Effects
+  /* USE EFFECTS */
   useEffect(()=>{
     LoadCart()
   },[])
@@ -44,15 +44,14 @@ export function CartPage() {
   }, [itens, selectShippingOption, userInfoValidated])
 
 
-  // Functions
+  /* FUNCTIONS */
 
   const LoadData = async () => {
     const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
     if (data && (data.profile && data.address)) setUserInfoValidated(data)
   }
-
   const LoadCart = async () => {
-    const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'UID', user.id, false)
+    const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'user_uid', user.id, false)
     if (data) {
       let productsJson = []
       let products = []
@@ -103,8 +102,8 @@ export function CartPage() {
   }
 
   const RemoveFromCart = async (item_id) => {
-    const data = await RemoveFromTableWhere('storeTest_user_cart', 'id', item_id)
-    if (data) LoadCart()
+    await SupabaseCartItem(item_id, 0)
+    LoadCart()
   }
 
   const createCheckout = async () => {
@@ -177,7 +176,7 @@ export function CartPage() {
                       key={`item_card_i:${index}`}
                       item={{...item, img: imgSrc}}
                       onClick={()=>{ goToDetails(item.id) }}
-                      itemRemove={()=>{ RemoveFromCart(item.id_cart) }}
+                      itemRemove={()=>{ RemoveFromCart(item.id) }}
                       readQtd={(qtd) => { UpdateSelectedQuantity(item.id, qtd) }}
                     />
                   })

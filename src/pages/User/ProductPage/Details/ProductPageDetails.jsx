@@ -27,7 +27,6 @@ export function ProductPageDetails ({item}){
     const [isFavorited, setIsFavorited] = useState(false)
     const [selectedShippingOption, setSelectedShippingOption] = useState(null)
     const [shippingOption, setShippingOption] = useState(null)
-    const [installmentsValue, setInstallmentsValue] = useState(null)
 
     /* Use Effects */
     useEffect(()=>{
@@ -37,8 +36,6 @@ export function ProductPageDetails ({item}){
     useEffect(()=>{
         if (item) {
             VerifyOnCard()
-            // calculate installments
-            setInstallmentsValue(parseFloat(item.price) / 3)
         }
     }, [item])
     useEffect(()=>{
@@ -155,7 +152,7 @@ export function ProductPageDetails ({item}){
             <h2 className={style.title}>{item && item.name || 'Nome do produto'}</h2>
             <div className={style.priceDetails}>
                 <p className={style.price}>{ConverterParaReal(item && item.price || 0)}</p>
-                {installmentsValue && <p className={style.installments}> <i class="fa-solid fa-credit-card"></i> Até 3x de {ConverterParaReal(installmentsValue)} </p> }
+                <p className={style.installments}> <i class="fa-solid fa-credit-card"></i> Parcele no cartão </p>
             </div>
             {item && <>
                 {item.attributes.colors.length > 0 &&
