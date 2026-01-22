@@ -1,0 +1,21 @@
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 25%;
+    height: 30px;
+}
+.qtdText {
+    font-size: 1.1em;
+}
+.qtdControlBtn {
+    font-size: 1.3em;
+    background-color: transparent;
+    border: none;
+}
+
+@media screen and (min-width: 900px) {
+    .qtdControlBtn:hover {
+        cursor: pointer;
+    }
+}

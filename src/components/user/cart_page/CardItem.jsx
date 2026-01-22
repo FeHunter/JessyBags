@@ -5,7 +5,7 @@ import { ConverterParaReal } from '../../../utils/utils'
 
 export function CardItem ({item, onClick, readQtd, itemRemove}){
 
-    const [qtd, setQtd] = useState(1)
+    const [qtd, setQtd] = useState(item && item.quantity || 1)
 
     useEffect(()=>{
         readQtd(qtd)

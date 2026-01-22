@@ -8,7 +8,7 @@ import { toast, ToastContainer } from "react-toastify"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
-import { GetUser, SupabaseCartItem } from "../../../services/supabase/supabaseSiteAction"
+import { GetUser, SupabaseCartItem, SupabaseCartItemQuantity } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import PagesRoutes from "../../../assets/PagesRoutes"
@@ -56,8 +56,8 @@ export function CartPage() {
       let productsJson = []
       let products = []
       for (const p of data){
-        products.push({...p.storeTest_itens, id_cart: p.id}) // set id_cart to item of user cart table
-        productsJson.push({id: p.storeTest_itens.id, quantity: 1})
+        products.push({...p.storeTest_itens, id_cart: p.id, quantity: p.quantity}) // set id_cart to item of user cart table
+        productsJson.push({id: p.storeTest_itens.id, quantity: p.quantity})
       }
       setItens(products)
       if (productsJson.length > 0) VerifyShippingFee()
@@ -92,13 +92,15 @@ export function CartPage() {
     }
   }
 
-  const UpdateSelectedQuantity = (id, qtd) => {
+  const UpdateSelectedQuantity = async (id, qtd) => {
     // Update item value
     const item_index = itens.findIndex((item) => item.id === id)
     const upt_itens = itens
     upt_itens[item_index].quantity = qtd
     setItens(upt_itens)
     GetTotalPriceUI()
+    // Update on serve
+    const res = await SupabaseCartItemQuantity(id, qtd)
   }
 
   const RemoveFromCart = async (item_id) => {

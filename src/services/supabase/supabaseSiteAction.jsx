@@ -59,3 +59,7 @@ export async function SupabaseCartItem (item_id, item_qtd) {
     const data = await SuapbaseCallEdgeFunction('userProductActions', {instruction: 'cart', item_id: item_id, qtd: item_qtd})
     return data.response
 }
+export async function SupabaseCartItemQuantity (item_id, item_qtd){
+    const data = await SuapbaseCallEdgeFunction('userProductActions', {instruction: 'cart_quantity', item_id: item_id, qtd: item_qtd})
+    return data.response
+}

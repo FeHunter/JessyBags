@@ -10,6 +10,7 @@ import { toast, ToastContainer } from 'react-toastify'
 import { PopUpWindow } from '../../../../components/Windows/PopUp/PopUpWindow'
 import { VerifyShippingOptions } from '../../../../services/frenet/verifyShippingOptions/verifyShippingOptions'
 import { Selector } from '../../../../components/Selector/Selector'
+import { QuantitySelect } from '../../../../components/Buttons/QuantitySelect'
 
 export function ProductPageDetails ({item}){
 
@@ -18,6 +19,7 @@ export function ProductPageDetails ({item}){
 
     // Variables
     const user = GetUser()
+    const [quantity, setQuantity] = useState(1)
     const [userAddress, setUserAddress] = useState(null)
     const [windows, setWindows] = useState({
         windowShippingOption: false
@@ -71,7 +73,7 @@ export function ProductPageDetails ({item}){
     }
     const Cart = async () => {
         if (item){
-            const data = await SupabaseCartItem(item.id, 1) // Fix to user quantity choosen
+            const data = await SupabaseCartItem(item.id, quantity) // Fix to user quantity choosen
             setIsOnCart(data)
         }
     }
@@ -121,7 +123,7 @@ export function ProductPageDetails ({item}){
             }
             try {
                 // body to send: order_products, shipping, cep
-                const order_item = [{id: item.id, quantity: item.quantity}]
+                const order_item = [{id: item.id, quantity: quantity}]
                 const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_item, shipping: selectedShippingOption, cep: userAddress.cep})
                 if (data) window.open(data.checkOutURL.url, '_self')
             }catch (error) {
@@ -179,6 +181,7 @@ export function ProductPageDetails ({item}){
             {parseInt(item?.stock) > 0
                 ? <>
                     <div className={style.buttonsContainer}>
+                        <QuantitySelect item={item} readQtd={(value)=>{ setQuantity(value) }} />
                         <button className={style.favoriteBtn} onClick={()=>{ user && EF_FavoriteItem() || navigate(PagesRoutes.LoginPage) }}>
                             { isFavorited
                                 && <> <i class="fa-solid fa-heart-circle-check"></i> Remover favorito </>
