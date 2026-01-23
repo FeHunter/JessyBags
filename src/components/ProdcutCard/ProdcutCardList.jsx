@@ -12,7 +12,7 @@ export function ProdcutCardList ({ item }) {
   const navigate = useNavigate()
   const user = GetUser()
   const [favorited, setFavorited] = useState(false)
-
+  const [isOnCart, setIsOnCart] = useState(false)
 
   /* USE EFFECTS */
   useEffect(()=>{
@@ -67,7 +67,7 @@ export function ProdcutCardList ({ item }) {
   return (
     <div className={style.prodcutCard}>
       <ToastContainer/>
-      {item.status != 'disponivel' && <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>}
+      {(item.status != 'disponivel' || item.stock === 0) && <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>}
       <div className={style.productImage}>
         <img
           src={item.cover_img || default_img}
