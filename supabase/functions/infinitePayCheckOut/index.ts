@@ -10,7 +10,7 @@ const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
 async function LoadProducts(order_products: any[]) {
   const ids = order_products.map(item => item.id)
   const query = ids.join(',')
-  const url = `${URL_SUPABASE}/rest/v1/storeTest_itens?id=in.(${query})&select=id,name,price`
+  const url = `${URL_SUPABASE}/rest/v1/storeTest_itens?id=in.(${query})&select=id,name,price,stock`
 
   const resp = await fetch(url, {
     headers: {
@@ -35,6 +35,7 @@ async function LoadProducts(order_products: any[]) {
     return {
       id: String(p.id),
       quantity,
+      stock: p.stock,
       price: priceCents,
       description: p.name || '',
     };
@@ -102,6 +103,32 @@ async function SaveProductsOrderOnDB (order_id: number, user_id: string, product
     }
   }
 }
+async function UpdateProductsStock (products: any[]) {
+  for (const product of products){
+    // Calculate new stock
+    const new_stock = (Number(product.stock) - Number(product.quantity))
+    // on table
+     try {
+      const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_itens?id=eq.${product.id}`, {
+        method: 'PATCH',
+        headers: {
+          apikey: SERVICE_ROLE_KEY_SUPABASE,
+          Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+          "Content-Type": "application/json",
+      },
+        body: JSON.stringify({stock: new_stock})
+      })
+      if (!resp.ok) {
+        const txt = await resp.text()
+        throw new Error(`Erro ao atualizar estoque do produto: ${txt}`)
+      }
+      return true
+    }catch (err: Error | any) {
+      console.log(`Error on updated stock quantity: ${err.message}`)
+      throw err
+    }
+  }
+}
 
 async function SaveSoldProductsOnDB (order_id: number, products: any[]) {
   // Table columns: item_id, status (order, sold), order_id
@@ -129,7 +156,7 @@ async function SaveSoldProductsOnDB (order_id: number, products: any[]) {
 
 async function DeleteProductsFromCartOnDB (user_id: string, products: any[]) {
   try {
-    const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_user_cart?UID=eq.${user_id}&item_id=in.(${products.map(p=>p.id).join(',')})`, {
+    const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_user_cart?user_uid=eq.${user_id}&item_id=in.(${products.map(p=>p.id).join(',')})`, {
       method: 'DELETE',
       headers: {
         apikey: SERVICE_ROLE_KEY_SUPABASE,
@@ -265,7 +292,7 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(()=>{}) as Payload || null;
     if (!body.order_products || !body.shipping){
       return new Response(
-        JSON.stringify({ error: 'Algo está faltando no body da requisição (order_products, shipping, cep).' }),
+        JSON.stringify({ error: 'Produtos do pedido não informados, deve ser uma array' }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
       )
     }
@@ -331,6 +358,9 @@ Deno.serve(async (req) => {
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders  }}
       )
     }
+
+    // Update products stock
+    await UpdateProductsStock(products)
 
     // Clear user cart
     await DeleteProductsFromCartOnDB(user.id, products)
