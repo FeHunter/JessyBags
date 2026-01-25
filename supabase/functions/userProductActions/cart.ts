@@ -7,7 +7,7 @@ export async function Cart (user: any, body: any, corsHeaders: any) {
   const action = await VerifyOnCart(user.id, body.item_id)
   if (action === false){
       // Add to cart
-      const res = await AddToCart(body_table)
+      const res = await AddToCart(user.id, body.item_id, body.qtd)
       if (!res) {
           console.log('erro to add on cart: ', res)
           return new Response(
@@ -91,28 +91,28 @@ async function VerifyOnCart (uid: any,  item_id: number) {
   }
 }
 
-async function AddToCart ( body_table: object ) {
-  try {
-    const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_user_cart`, {
-      method: 'POST',
-      headers: {
-        apikey: SERVICE_ROLE_KEY_SUPABASE,
-        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
-        "Content-Type": "application/json",
-        "Prefer": "return=representation"
-      },
-      body: JSON.stringify(body_table)
+async function AddToCart( user_id: string, product_id: number, quantity: number ) {
+  const resp = await fetch(`${URL_SUPABASE}/rest/v1/rpc/add_to_cart_with_stock_check`, {
+    method: 'POST',
+    headers: {
+      apikey: SERVICE_ROLE_KEY_SUPABASE,
+      Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      p_user_uid: String(user_id),
+      p_item_id: Number(product_id),
+      p_quantity: Number(quantity)
     })
-    if (!resp.ok) {
-      const txt = await resp.text()
-      console.log(`Error to add product on cart 1: ${txt}`)
-      return false
-    }
-    return true
-  }catch (err: any) {
-    console.log('Error to add product on cart 2: ', err.message)
-    return false
+  })
+
+  if (!resp.ok) {
+    const txt = await resp.text()
+    throw new Error(txt)
   }
+
+  const success = await resp.json()
+  return success === true
 }
 
 async function RemoveFromCart ( uid: string, item_id: number ) {

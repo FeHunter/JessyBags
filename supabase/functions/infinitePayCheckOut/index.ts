@@ -8,38 +8,75 @@ const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
 
 async function LoadProducts(order_products: any[]) {
+  // monta ids para buscar os produtos
   const ids = order_products.map(item => item.id)
   const query = ids.join(',')
   const url = `${URL_SUPABASE}/rest/v1/storeTest_itens?id=in.(${query})&select=id,name,price,stock`
-
   const resp = await fetch(url, {
     headers: {
       apikey: SERVICE_ROLE_KEY_SUPABASE
     }
   })
-
   if (!resp.ok) {
     const txt = await resp.text()
     throw new Error(txt)
   }
+
   const produtos = await resp.json()
-  // get quantity select by the user for te product
-  for (let i:number = 0; i < order_products.length; i++){
-    produtos[i].quantity = order_products[i].quantity;
+
+  // Valida e reserva estoque via RPC (SEGURANÇA REAL)
+  const rpcPayload = order_products.map((item: any) => ({
+    item_id: item.id,
+    quantity: item.quantity
+  }))
+
+  const rpcResp = await fetch(
+    `${URL_SUPABASE}/rest/v1/rpc/validate_and_reserve_stock`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE,
+        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        p_items: rpcPayload
+      })
+    }
+  )
+
+  if (!rpcResp.ok) {
+    const txt = await rpcResp.text()
+    throw new Error(`Erro ao validar estoque: ${txt}`)
   }
 
-  // put products on format expected for inifite apy
-  const formated_products = produtos.map((p: any)=>{
-    const quantity = Math.max(1, Number(p?.quantity) || 1);
-    const priceCents = Math.round(parseFloat(String(p.price).replace(',', '.')) * 100);
+  const stockOk = await rpcResp.json()
+
+  if (!stockOk) {
+    throw new Error('Estoque insuficiente para um ou mais produtos')
+  }
+
+  // Anexa a quantidade escolhida pelo usuário
+  for (let i = 0; i < produtos.length; i++) {
+    const selected = order_products.find(p => p.id === produtos[i].id)
+    produtos[i].quantity = selected?.quantity ?? 1
+  }
+
+  // Formata (InfinitePay)
+  const formated_products = produtos.map((p: any) => {
+    const quantity = Math.max(1, Number(p.quantity) || 1)
+    const priceCents = Math.round(
+      parseFloat(String(p.price).replace(',', '.')) * 100
+    )
+
     return {
       id: String(p.id),
       quantity,
-      stock: p.stock,
+      stock: p.stock, // repasse ao infinitePay (já está reservado na tabela)
       price: priceCents,
-      description: p.name || '',
-    };
-  });
+      description: p.name || ''
+    }
+  })
 
   return formated_products
 }
@@ -368,7 +405,7 @@ Deno.serve(async (req) => {
       }
 
       // Update products stock
-      await UpdateProductsStock(products)
+      // await UpdateProductsStock(products)
 
       // Clear user cart
       await DeleteProductsFromCartOnDB(user.id, products)
