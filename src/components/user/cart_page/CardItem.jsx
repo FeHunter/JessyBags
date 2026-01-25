@@ -17,6 +17,11 @@ export function CardItem ({item, onClick, readQtd, itemRemove}){
 
     return (
         <div className={style.card}>
+            {(parseInt(item.stock) < 1) &&
+                <div className={style.statusWarning}>
+                    Produto indisponível
+                </div>
+            }
             <div className={style.cardImageArea} onClick={onClick}>
                 <img src={item.cover_img} alt={`${item.name}_cover_image`} />
             </div>

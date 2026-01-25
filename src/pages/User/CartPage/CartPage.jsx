@@ -109,6 +109,13 @@ export function CartPage() {
   }
 
   const createCheckout = async () => {
+    // Not the final validation, only to UI
+    const stock_validation = ValidateStockQuantity(itens)
+    if (!stock_validation){
+      toast("Produtos indisponíveis no carrinho, remova-os para continuar.")
+      return
+    }
+
     if (itens.length > 0 && selectShippingOption.text !== '' && selectShippingOption.value >= 0){
       setLoading(true)
       const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
@@ -124,15 +131,20 @@ export function CartPage() {
       }catch (error) {
         toast("Algo deu errado ao gerar Checkout, tente novamente.")
         console.log(`Error: ${error.message}`)
-        // setTimeout(() => {
-        //   window.location.reload()
-        // }, 500);
       }finally {
         setLoading(false)
       }
     }else {
       toast("Adicione produtos ao carrinho para continuar ou verifique o frete.")
     }
+  }
+
+  const ValidateStockQuantity = (products = []) => {
+    // Not the final validation, only to UI
+    for (const p of products){
+      if (parseFloat(p.stock) < 1) return false
+    }
+    return true
   }
 
   const GetTotalPriceUI = () => {
@@ -177,7 +189,7 @@ export function CartPage() {
                     return <CardItem
                       key={`item_card_i:${index}`}
                       item={{...item, img: imgSrc}}
-                      onClick={()=>{ goToDetails(item.id) }}
+                      onClick={()=>{ if (parseInt(item.stock) >= 1) goToDetails(item.id) }}
                       itemRemove={()=>{ RemoveFromCart(item.id) }}
                       readQtd={(qtd) => { UpdateSelectedQuantity(item.id, qtd) }}
                     />

@@ -1,4 +1,5 @@
 .CartItemContent {
+    position: relative;
     display: grid;
     grid-auto-columns: 10% 20% 28% 16% 10% 16%;
     grid-auto-rows: 100%;
