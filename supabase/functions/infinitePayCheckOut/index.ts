@@ -405,7 +405,7 @@ Deno.serve(async (req) => {
       }
 
       // Update products stock
-      // await UpdateProductsStock(products)
+      await UpdateProductsStock(products)
 
       // Clear user cart
       await DeleteProductsFromCartOnDB(user.id, products)
