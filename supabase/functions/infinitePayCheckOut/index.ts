@@ -104,28 +104,35 @@ async function SaveProductsOrderOnDB (order_id: number, user_id: string, product
   }
 }
 async function UpdateProductsStock (products: any[]) {
-  for (const product of products){
-    // Calculate new stock
-    const new_stock = (Number(product.stock) - Number(product.quantity))
-    // on table
-     try {
-      const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_itens?id=eq.${product.id}`, {
-        method: 'PATCH',
+  // Call a SQL Function on supabase to change stock
+  for (const item of products) {
+    const resp = await fetch(
+      `${URL_SUPABASE}/rest/v1/rpc/reserve_product_stock`,
+      {
+        method: 'POST',
         headers: {
           apikey: SERVICE_ROLE_KEY_SUPABASE,
           Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
-          "Content-Type": "application/json",
-      },
-        body: JSON.stringify({stock: new_stock})
-      })
-      if (!resp.ok) {
-        const txt = await resp.text()
-        throw new Error(`Erro ao atualizar estoque do produto: ${txt}`)
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          p_product_id: Number(item.id),
+          p_quantity: Number(item.quantity)
+        })
       }
-      return true
-    }catch (err: Error | any) {
-      console.log(`Error on updated stock quantity: ${err.message}`)
-      throw err
+    )
+
+    if (!resp.ok) {
+      const err = await resp.text()
+      throw new Error(`Erro ao reservar estoque: ${err}`)
+    }
+
+    const success = await resp.json()
+
+    if (!success) {
+      throw new Error(
+        `Estoque insuficiente para o produto ${item.product_id}`
+      )
     }
   }
 }
@@ -209,7 +216,7 @@ async function CreateShippingFee (shipping: { text: string, value: number }, pro
   }
 }
 
-async function callInfinitePay(payload: { items: any; handle: string; order_nsu: string; redirect_url: string; webhook_url: string; customer: { name: any; email: any; phone_number: string; }; }) {
+async function callInfinitePay (payload: { items: any; handle: string; order_nsu: string; redirect_url: string; webhook_url: string; customer: { name: any; email: any; phone_number: string; }; }) {
   try {
     const url = "https://api.infinitepay.io/invoices/public/checkout/links";
     const response = await fetch(url, {
@@ -341,35 +348,37 @@ Deno.serve(async (req) => {
         { status: 502, headers: { "Content-Type": "application/json", ...corsHeaders } }
       )
     }
+    // Processed only if infinitePay return payment URL
+    if (checkOutURL.url){
+      // Save order
+      const order_id = await SaveOrderOnDB(user.id, order_to_DB, products, checkOutURL.url)
+      if (!order_id){
+        // Return erro if order not saved
+        return new Response(
+          JSON.stringify({ error: 'Erro ao criar o pedido, tente novamente.' }),
+          { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } })
+      }
 
-    // Save order
-    const order_id = await SaveOrderOnDB(user.id, order_to_DB, products, checkOutURL.url)
-    if (!order_id){
-      // Return erro if order not saved
+      // Save products as selled
+      const savedSelled = await SaveSoldProductsOnDB(order_id, products)
+      if (!savedSelled) {
+        return new Response (JSON.stringify({ message: 'Este produto já foi vendido' }),
+          { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders  }}
+        )
+      }
+
+      // Update products stock
+      await UpdateProductsStock(products)
+
+      // Clear user cart
+      await DeleteProductsFromCartOnDB(user.id, products)
+      
+      // Return checkout URL
       return new Response(
-        JSON.stringify({ error: 'Erro ao criar o pedido, tente novamente.' }),
-        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } })
-    }
-
-    // Save products as selled
-    const savedSelled = await SaveSoldProductsOnDB(order_id, products)
-    if (!savedSelled) {
-      return new Response (JSON.stringify({ message: 'Este produto já foi vendido' }),
-        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders  }}
+        JSON.stringify({ checkOutURL }),
+        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
       )
     }
-
-    // Update products stock
-    await UpdateProductsStock(products)
-
-    // Clear user cart
-    await DeleteProductsFromCartOnDB(user.id, products)
-    
-    // Return checkout URL
-    return new Response(
-      JSON.stringify({ checkOutURL }),
-      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
-    )
 
   }catch (err: Error | any){
     console.log(`Error: ${err.message}`)

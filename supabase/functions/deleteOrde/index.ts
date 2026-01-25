@@ -46,6 +46,34 @@ async function RemoveProductsAsSold (products: any[]) {
   }
 }
 
+async function ReturnProductStock(products: any[]) {
+  console.log('Prodcuts: ', products)
+  for (const item of products) {
+    try {
+      const res =  await fetch(`${URL_SUPABASE}/rest/v1/rpc/return_product_stock`, {
+        method: 'POST',
+        headers: {
+          apikey: SERVICE_ROLE_KEY_SUPABASE,
+          Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          p_product_id: item.item_id,
+          p_quantity: item.quantity
+        })
+      })
+      if (!res.ok) {
+        const txt = await res.text()
+        throw new Error(`Erro ao salvar produtos vendidos: ${txt}`)
+      }
+    } catch (err: any) {
+      throw new Error(
+        `Erro ao retornar estoque do produto ${item.product_name}: ${err.message}`
+      )
+    }
+  }
+}
+
 type payload = {
   order_nsu: number,
   products: any[],
@@ -88,6 +116,7 @@ Deno.serve(async (req) => {
     }
 
     await DeleteOrderOnDB(user.id, body.order_nsu);
+    await ReturnProductStock(body.products)
     await RemoveProductsAsSold(body.products);
 
     return new Response(

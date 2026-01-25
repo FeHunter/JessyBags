@@ -18,7 +18,7 @@ export function OrderCard ({order}) {
         try {
             const obj = {
                 order_nsu: order.order_nsu,
-                products: order.storeTest_order_item.map((item) => { return { item_id: item.product_id } } )
+                products: order.storeTest_order_item.map((item) => { return { item_id: item.product_id, quantity: item.quantity } } )
             }
             const resp = await SuapbaseCallEdgeFunction ('deleteOrde', JSON.stringify(obj))
             console.log('Resposta delete order:', resp)
