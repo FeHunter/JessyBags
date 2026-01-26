@@ -14,6 +14,7 @@ export function ReleasesSlider (){
     const [products, setProducts] = useState([])
     useEffect(()=>{ loadProducts() },[])
     const loadProducts = async () => {
+        // Thist RPC function doesn't return product with no stock or unavailable status 
         const { data } = await supabase.rpc('get_latest_products', { limit_count: 3 })
         if (data) setProducts(data)
     }

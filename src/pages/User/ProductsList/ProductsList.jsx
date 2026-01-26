@@ -2,10 +2,7 @@ import { useEffect, useState } from "react"
 import { Footer } from "../../../components/Footer/Footer"
 import { Header } from "../../../components/Header/Header"
 import style from "./ProductsList.module.css"
-import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard"
 import { ButtonListChange } from "../../../components/Buttons/Buttons"
-import { loadProducts } from "../../../assets/Firebase"
-import { Loading } from "../../../assets/Loading"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { ProductList } from "../../../components/ProductList/ProductList"
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
@@ -13,10 +10,11 @@ import { useParams } from "react-router-dom"
 
 export function ProductsList() {
 
+    /* VARIABLES */
     const { search } = useParams()
-
+    
     // Local list navigation
-    const MAXTOSHOW = 8
+    const MAXTOSHOW = 9
     const [page, setPage] = useState(0)
     const [pageBtn, setPageBtn] = useState([])
     const [listPosition, setListPosition] = useState(0)
@@ -28,19 +26,10 @@ export function ProductsList() {
 
     const [filter, setFilter] = useState("default")
 
+    /* USE EFFECT */
     useEffect(() => {
         getProducts()
     }, [])
-
-    // Load Products
-    const getProducts = async () => {
-       try {
-        const data = await SelectOnTableWhere('storeTest_itens', '*', '', '', false)
-        if (data) setLoadedList(data)
-       }catch (error){
-
-       }
-    }
 
     useEffect(() => {
         if (loadedList && loadedList.length > 0) {
@@ -48,12 +37,28 @@ export function ProductsList() {
         }
     }, [loadedList, filter])
 
+
+    
+    /* FUNCTIONS */
+
+    // Load Products
+    const getProducts = async () => {
+       try {
+        const data = await SelectOnTableWhere('storeTest_itens', '*', '', '', false)
+        if (data) setLoadedList(data)
+       }catch (error){
+        console.log(`error msg: ${error.message}`)
+       }
+    }
+
     const applyFilter = (term) => {
-        let toFilter = [...loadedList] // Clone the list of products
+        let toFilter = loadedList.filter((item) => {
+            return item.status === 'disponivel' && parseInt(item.stock) >= 1
+        })
     
         const lowerTerm = term.toLowerCase().trim()
     
-        if (lowerTerm === "lastpost") {
+        if (lowerTerm === "default") {
             toFilter = toFilter.sort((a, b) => new Date(b.postDate) - new Date(a.postDate))
         } else if (lowerTerm === "highprice") {
             toFilter = toFilter.sort((a, b) => b.price - a.price)
@@ -113,8 +118,6 @@ export function ProductsList() {
                         <h2 className={style.pageTitle}>Explorar Produtos</h2>
                         <select className={style.selectionButton} value={filter} onChange={(e) => setFilter(e.target.value)}>
                             <option value="default">Padrão</option>
-                            {/* <option value="popularity">Popularidade</option> */}
-                            {/* <option value="lastpost">Ultimas</option> */}
                             <option value="lowprice">Menor Preço</option>
                             <option value="highprice">Maior Preço</option>
                         </select>
@@ -135,7 +138,7 @@ export function ProductsList() {
                     </div>
                     {/* List Control */}
                     <div className={style.listNavegation}>
-                        <p>Page {(listPosition / MAXTOSHOW) + 1} of {page}</p>
+                        <p>Página {(listPosition / MAXTOSHOW) + 1} de {page}</p>
                         <div className={style.listNavegationButtons}>
                             {
                                 pageBtn.length > 0 ?
