@@ -25,13 +25,13 @@ export function AttributesForm ({ getAttributes, item_id }) {
     // Load saved data
     useEffect(()=>{
         LoadAttributes ()
-    },[])
+    },[item_id])
     const LoadAttributes = async () => {
         // only to edit
         if (item_id) {
             const data = await SelectOnTableWhere('storeTest_attributes', '*', 'item_id', item_id, true)
-            const colors = JSON.parse(data.colors)
-            const size = JSON.parse(data.size)
+            const colors = data.colors
+            const size = data.size
             setAttributes({...attributes, colors: colors, size: size})
         }
     }
@@ -121,7 +121,7 @@ export function AttributesForm ({ getAttributes, item_id }) {
                 <FormInputField id="size" name="size" placeholder='32, 38... P, M, G...' value={size} onChange={(e)=>{setSize(e.target.value)}} />
                 <ButtonToConfirm type={'button'} icon={'Adicionar'} onClick={()=>{ AddSize() }} />
                 <div className={style.viewValueContainer}>
-                    {attributes.size.length > 0 && attributes.size.map((s, i) => {
+                    {attributes && attributes.size.length > 0 && attributes.size.map((s, i) => {
                         return <span key={`att_${i}_product_size`}> {SizeBox(s)} </span>
                     })}
                 </div>

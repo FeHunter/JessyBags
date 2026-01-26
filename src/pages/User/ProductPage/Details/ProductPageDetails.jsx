@@ -52,7 +52,7 @@ export function ProductPageDetails ({item}){
 
     // Favorite
     const FirstCheckFavorited = async () => {
-        if (user){
+        if (user && item){
             const data = await VerifyFavoritedItem(item.id)
             setIsFavorited(data)
         }

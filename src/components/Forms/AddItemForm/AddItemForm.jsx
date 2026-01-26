@@ -68,15 +68,19 @@ export function AddItemForm ({toEdit}){
 
     // Add to DB
     const UploadProduct = async (values) => {
+        if (!values || !tags || !attributes){
+            toast("Preencha todos os campos para seguir com o cadastro.")
+        }
         try {
             setSaving(true)
-            const res = await SuapbaseCallEdgeFunction('createProduct', values)
+            const res = await SuapbaseCallEdgeFunction('createProduct', { values: values, tags: tags, attributes: attributes })
             console.log(res)
             if (res) {
                 toast('Salvo com sucesso!')
             }else {
                 toast('Não foi possível salvar o produto, tente novamente!')
             }
+
             // setSaving(true)
             // setSavingStatus('Salvando produto')
             // const data = await InsertOnTable('storeTest_itens', values, ['name'])

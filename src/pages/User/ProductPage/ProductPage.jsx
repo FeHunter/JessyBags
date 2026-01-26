@@ -40,8 +40,8 @@ export function ProductPage (){
     }
     const GetAttributes = async (data) => {
         const att = data.storeTest_attributes
-        att.colors = JSON.parse(att.colors)
-        att.size = JSON.parse(att.size)
+        att.colors = att.colors
+        att.size = att.size
         return att
     }
 
