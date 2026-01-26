@@ -13,6 +13,7 @@ import { FormAddTag } from "../FormAddTag"
 import { AttributesForm } from "../AttributesForm/AttributesForm"
 import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
 import { GetProductImages } from "../../../services/supabase/supabaseSiteAction"
+import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 
 export function AddItemForm ({toEdit}){
 
@@ -69,54 +70,62 @@ export function AddItemForm ({toEdit}){
     const UploadProduct = async (values) => {
         try {
             setSaving(true)
-            setSavingStatus('Salvando produto')
-            const data = await InsertOnTable('storeTest_itens', values, ['name'])
-            if (data){
-                const image_folder = `produtos/${data.id}`
-                // cover image
-                if (inputCoverImg != null){
-                    setSavingStatus('Salvando imagem de capa')
-                    const cover_link = await InsertImageOnStorage('storeTest_Images', image_folder, `cover_image`, inputCoverImg)
-                    if (cover_link) values.cover_img = cover_link
-                }
-                // images
-                if (inputImages != null){
-                    setSavingStatus('Salvando imagens')
-                    let count = 0
-                    for (const img of inputImages){
-                        await InsertImageOnStorage('storeTest_Images', image_folder, `image_${count}`, img)
-                        count += 1
-                    }
-                }
-                await InsertOnTable('storeTest_itens', values, ['name'])
-                // tags
-                if (tags) {
-                    setSavingStatus('Salvando tags')
-                    const tags_id = []
-                    for (const tag of tags){
-                        const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
-                        tags_id.push(tag_data.id)
-                    }
-                    for (const id of tags_id){
-                        await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
-                    }
-                }
-                // atributes
-                if (attributes){
-                    setSavingStatus('Salvando atributos')
-                    const id = toEdit && toEdit.id || data.id
-                    attributes.item_id = id
-                    InsertOnTable('storeTest_attributes', attributes, ['item_id'])
-                }
+            const res = await SuapbaseCallEdgeFunction('createProduct', values)
+            console.log(res)
+            if (res) {
+                toast('Salvo com sucesso!')
+            }else {
+                toast('Não foi possível salvar o produto, tente novamente!')
             }
+            // setSaving(true)
+            // setSavingStatus('Salvando produto')
+            // const data = await InsertOnTable('storeTest_itens', values, ['name'])
+            // if (data){
+            //     const image_folder = `produtos/${data.id}`
+            //     // cover image
+            //     if (inputCoverImg != null){
+            //         setSavingStatus('Salvando imagem de capa')
+            //         const cover_link = await InsertImageOnStorage('storeTest_Images', image_folder, `cover_image`, inputCoverImg)
+            //         if (cover_link) values.cover_img = cover_link
+            //     }
+            //     // images
+            //     if (inputImages != null){
+            //         setSavingStatus('Salvando imagens')
+            //         let count = 0
+            //         for (const img of inputImages){
+            //             await InsertImageOnStorage('storeTest_Images', image_folder, `image_${count}`, img)
+            //             count += 1
+            //         }
+            //     }
+            //     await InsertOnTable('storeTest_itens', values, ['name'])
+            //     // tags
+            //     if (tags) {
+            //         setSavingStatus('Salvando tags')
+            //         const tags_id = []
+            //         for (const tag of tags){
+            //             const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
+            //             tags_id.push(tag_data.id)
+            //         }
+            //         for (const id of tags_id){
+            //             await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
+            //         }
+            //     }
+            //     // atributes
+            //     if (attributes){
+            //         setSavingStatus('Salvando atributos')
+            //         const id = toEdit && toEdit.id || data.id
+            //         attributes.item_id = id
+            //         InsertOnTable('storeTest_attributes', attributes, ['item_id'])
+            //     }
+            // }
         }catch (error){
-                console.log(error.message)
-                setSaving(false)
-                toast(`Algo deu errado, tente novamente.`)
+            console.log(error.message)
+            setSaving(false)
+            toast(`Algo deu errado, tente novamente.`)
         }finally {
-                setSaving(false)
-                setSavingStatus('')
-                toast('Item salvo com sucesso!')
+            setSaving(false)
+            setSavingStatus('')
+            toast('Item salvo com sucesso!')
         }
     }
 
