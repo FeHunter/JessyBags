@@ -1,16 +1,17 @@
 import { useNavigate } from "react-router-dom";
-import style from "./ProdcutCard.module.css";
-import { ToastContainer, toast } from "react-toastify";
+import styleCard from "./ProdcutCard.module.css";
+import styleList from "./ProdcutCardList.module.css";
 import { ConverterParaReal } from "../../utils/utils";
 import { useEffect, useState } from "react";
-import PagesRoutes from "../../assets/PagesRoutes";
 import { GetUser, SupabaseCartItem, SupabaseFavoriteItem, VerifyFavoritedItem, VerifyOnCartItem } from "../../services/supabase/supabaseSiteAction";
 
-export function ProdcutCard({ item }) {
+export function ProductCard ({ item, card_list = false }) {
 
   /* VARIABLES */
+  const [style, setStyle] = useState( card_list && styleList ||  styleCard )
   const navigate = useNavigate()
   const user = GetUser()
+  const [image, setImage] = useState(item.cover_img)
   const [favorited, setFavorited] = useState(false)
   const [isOnCart, setIsOnCart] = useState(false)
 
@@ -19,6 +20,9 @@ export function ProdcutCard({ item }) {
   useEffect(()=>{
     if (item) VerifyOnCard()
   }, [item])
+  useEffect(()=>{
+    setStyle(card_list && styleList ||  styleCard)
+  },[card_list])
   useEffect(()=>{
     if (user){
       FirstCheckFavorited()
@@ -44,8 +48,8 @@ export function ProdcutCard({ item }) {
   }
   const EF_FavoriteItem = async () => {
     if (item){
-        const data = await SupabaseFavoriteItem(item.id)
-        setFavorited(data)
+      const data = await SupabaseFavoriteItem(item.id)
+      setFavorited(data)
     }
 }
 
@@ -57,10 +61,10 @@ export function ProdcutCard({ item }) {
     }
   }
   const Cart = async () => {
-      if (item){
-          const data = await SupabaseCartItem(item.id, 1) // Fix to user quantity choosen
-          setIsOnCart(data)
-      }
+    if (item){
+        const data = await SupabaseCartItem(item.id, 1) // Fix to user quantity choosen
+        setIsOnCart(data)
+    }
   }
 
   const GetChar = (size) => {
@@ -75,13 +79,14 @@ export function ProdcutCard({ item }) {
 
   return (
     <div className={style.prodcutCard}>
-      <ToastContainer/>
       {(item.status != 'disponivel' || item.stock === 0) && <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>}
       <div className={style.productImage}>
         <img
-          src={item.cover_img || default_img}
+          src={image || default_img}
           alt={`${item.name}_image`}
-          onClick={goToDetails}
+          // onClick={goToDetails}
+          onMouseEnter={()=>{ setImage(default_img) }}
+          onMouseLeave={()=>{ setImage(item.cover_img) }}
         />
       </div>
       <div className={style.prodcutInfos}>
@@ -102,5 +107,5 @@ export function ProdcutCard({ item }) {
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import style from "./SliderShow.module.css";
-import { ProdcutCard } from "../ProdcutCard/ProdcutCard";
+import { ProductCard } from "../ProdcutCard/ProductCard";
 
 export function SliderShow({ contentToShow = [], product, gallery }) {
   const [index, setIndex] = useState(0);
@@ -62,7 +62,7 @@ export function SliderShow({ contentToShow = [], product, gallery }) {
         <div className={animation}>
           {currentItem ? (
             product ? (
-              <ProdcutCard item={currentItem} />
+              <ProductCard item={currentItem} />
             ) : gallery ? (
               Array.isArray(getNextThreeImages()) && getNextThreeImages().map((imageSrc, i) => (
                 <img key={i} src={imageSrc} className={style.sliderImages} />

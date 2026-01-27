@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import style from './ProductList.module.css'
-import { ProdcutCard } from '../ProdcutCard/ProdcutCard'
-import { ProdcutCardList } from '../ProdcutCard/ProdcutCardList'
+import { ProductCard } from '../ProdcutCard/ProductCard'
 
 export function ProductList ({list, searchFor = '', setFilterBySearch}){
 
@@ -38,20 +37,7 @@ export function ProductList ({list, searchFor = '', setFilterBySearch}){
             </div>
             <div className={isGrade ? style.grade : style.list}>
                 {list && list.map((item, i)=>{
-                    return (<>{
-                        isGrade ? 
-                        <ProdcutCard
-                            key={`Product_Card_${i}`}
-                            item={item}
-                            addToCartFunc={() => addItemToCart(item)}
-                        />
-                        :
-                        <ProdcutCardList
-                            key={`Product_Card_list_${i}`}
-                            item={item}
-                            addToCartFunc={() => addItemToCart(item)}
-                        />
-                    }</>)
+                    return <ProductCard key={`product_card_${i}`} item={item} card_list={!isGrade} />
                 })}
             </div>
         </article>

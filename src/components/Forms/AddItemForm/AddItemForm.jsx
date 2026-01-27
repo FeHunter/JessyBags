@@ -28,6 +28,9 @@ export function AddItemForm ({toEdit}){
         status : 'disponivel',
         cover_img: '',
         stock: 1,
+        shipping_isFragile: false,
+        status: 'disponivel'
+
     })
 
     // images
@@ -73,7 +76,7 @@ export function AddItemForm ({toEdit}){
         }
         try {
             setSaving(true)
-            const res = await SuapbaseCallEdgeFunction('createProduct', { values: values, tags: tags, attributes: attributes })
+            const res = await SuapbaseCallEdgeFunction('createProduct', { values: values, tags: tags, attributes: attributes, cover_img: coverImg, images: images })
             console.log(res)
             if (res) {
                 toast('Salvo com sucesso!')

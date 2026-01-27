@@ -6,8 +6,6 @@ import style from './FavoritesList.module.css'
 import { ListView } from '../../../components/ListView/ListView'
 import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
-import { ProdcutCard } from '../../../components/ProdcutCard/ProdcutCard'
-import { ProdcutCardList } from '../../../components/ProdcutCard/ProdcutCardList'
 
 export function FavoritesList (){
 
@@ -62,7 +60,7 @@ export function FavoritesList (){
                 <section className={style.container}>
                     <h2>Lista de favoritos</h2>
                     <div className={style.productsList}>
-                        <ListView list={filteredProducts ? filteredProducts : itens} gradeComponent={ProdcutCard} listComponent={ProdcutCardList} getSearchValue={(e)=>{ setSearchFor(e) }} />
+                        <ListView list={filteredProducts ? filteredProducts : itens} getSearchValue={(e)=>{ setSearchFor(e) }} />
                     </div>
                 </section>
             }

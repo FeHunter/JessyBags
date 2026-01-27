@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import style from './ListView.module.css'
+import { ProductCard } from '../ProdcutCard/ProductCard'
 
-export function ListView({ list=[], gradeComponent, listComponent, getSearchValue }) {
+export function ListView({ list=[], getSearchValue }) {
 
   const [searchBar, setSearchBar] = useState('')
   useEffect(()=>{
@@ -32,8 +33,9 @@ export function ListView({ list=[], gradeComponent, listComponent, getSearchValu
       </div>
       <div className={isGrade ? style.grade : style.list}>
         {list && list.map((item, i) => {
-            const ComponentToRender = isGrade ? gradeComponent : listComponent
-            return <ComponentToRender key={i} item={item} />
+            <ProductCard key={`item_card_${i}`} item={item} card_list={isGrade} />
+            // const ComponentToRender = isGrade ? gradeComponent : listComponent
+            // return <ComponentToRender key={i} item={item} />
         })}
       </div>
     </section>

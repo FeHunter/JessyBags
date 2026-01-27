@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ProdcutCard } from '../../ProdcutCard/ProdcutCard'
 import style from './ReleasesSlider.module.css'
-import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { supabase } from '../../../services/supabase/supabaseClient'
-import { Button } from '../../default/buttons/Buttons'
 import { useNavigate } from 'react-router-dom'
-import PagesRoutes from '../../../assets/PagesRoutes'
+import { ProductCard } from '../../ProdcutCard/ProductCard'
 
 export function ReleasesSlider (){
 
@@ -29,7 +26,7 @@ export function ReleasesSlider (){
             </div>
             <div className={style.body}>
                 {products.length != 0 && products.map((p, i) => {
-                    return <ProdcutCard key={`product_item_${i}`} item={p} />
+                    return <ProductCard key={`product_item_${i}`} item={p}  />
                 })}
             </div>
         </section>

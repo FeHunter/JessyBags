@@ -6,12 +6,12 @@ import { useParams } from "react-router-dom";
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 import { ProductPageImages } from "./Images/ProductPageImages";
 import { ProductPageDetails } from "./Details/ProductPageDetails";
-import { ProdcutCard } from "../../../components/ProdcutCard/ProdcutCard";
 import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 import { supabase } from "../../../services/supabase/supabaseClient";
 import { GetProductImages } from "../../../services/supabase/supabaseSiteAction";
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
+import { ProductCard } from "../../../components/ProdcutCard/ProductCard";
 
 export function ProductPage (){
 
@@ -81,7 +81,7 @@ export function ProductPage (){
                         <h2 className={style.subTitle}>Você pode gostar</h2>
                         <div className={style.similarProductsList}>
                             {similarProducts && similarProducts.map((item, i) => {
-                                return <ProdcutCard key={`similar_product_${i}`} item={item}  />
+                                return <ProductCard key={`similar_product_${i}`} item={item}  />
                             })}
                         </div>
                     </article>
