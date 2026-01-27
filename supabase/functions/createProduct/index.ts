@@ -1,0 +1,135 @@
+// TO-DO: Verify if user is admin - Fix to validate data
+
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { buildCorsHeader } from '../_shared/cors.ts'
+import { getAuthenticatedUser } from '../_shared/getAuthUser.ts'
+import { SaveCoverImage, SaveImages } from './SaveImages.ts'
+
+const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
+const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
+
+type payload_values = {
+  name: string,
+  about: string,
+  price: number,
+  status: string,
+  insertion_date: any,
+  cover_img: any,
+  stock: number,
+  shipping_height: number,
+  shipping_width: number,
+  shipping_length: number,
+  shipping_isFragile: boolean
+}
+
+type payload_tags = {
+  p_tags: []
+}
+
+type payload_attributes = {
+  p_attributes: {
+    color: string,
+    size: string,
+    item_id: string
+  }
+}
+
+async function CreateProdut (values: payload_values, tags: payload_tags, attributes: payload_attributes) {
+  try {
+    const rpcResp = await fetch(`${URL_SUPABASE}/rest/v1/rpc/create_product`,
+      {
+        method: 'POST',
+        headers: {
+          apikey: SERVICE_ROLE_KEY_SUPABASE,
+          Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          p_item: values,
+          p_tags: tags ?? null,
+          p_attributes: attributes ?? null
+        })
+      }
+    )
+    if (!rpcResp.ok) {
+      const txt = await rpcResp.text()
+      console.log(`Error create product: ${txt}`)
+      return false
+    }
+    const respJson = await rpcResp.json()
+    return respJson
+  }catch (err: any) {
+    console.log('Erro create product: ', err.message)
+    return false
+  }
+}
+
+Deno.serve(async (req: Request) => {
+
+  const {allowOrigin, headers: corsHeaders } = await buildCorsHeader(req)
+
+  try {
+    if (!allowOrigin) {
+      return new Response(JSON.stringify({error: 'Origin não permitida'}),
+      {status: 403, headers: { "Content-Type": "application/json", ...corsHeaders }}
+    )}
+    // Preflight
+    if (req.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders
+      })
+    }
+    if (req.method !== "POST"){
+      return new Response(null, {
+        status: 405,
+        headers: { "Content-Type": "application/json", ...corsHeaders }
+      })
+    }
+
+    const user = await getAuthenticatedUser(req)
+
+    const body = await req.json().catch(()=>{})
+    console.log(body)
+    if (!body.values || !body.tags || !body.attributes) {
+      return new Response (JSON.stringify(`Invalid body, must by (values, tags and attributes)`),
+      { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } })
+    }
+
+    const item_saved = await CreateProdut(body.values, body.tags, body.attributes)
+    console.log(item_saved)
+    
+    if (!item_saved){
+      return new Response (JSON.stringify(`error`),
+      { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } })
+    }
+
+    // Save images
+    if ( body.cover_img ){
+      const saveImages = await SaveImages([], item_saved.id)
+      if (saveImages) {
+        console.log(saveImages)
+      }else {
+        console.log('Error to save cover image')
+      }
+    }
+    // Save Cover Image
+    if ( body.images ){
+      const saveCoverImage = await SaveCoverImage('cover_img', item_saved.id)
+      if (!saveCoverImage){
+        console.log('Error to save images')
+      }
+    }
+
+    console.log('Ok')
+    return new Response (JSON.stringify(`ok`),
+    { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } })
+    
+
+  }catch (err: any) {
+    console.log(err.message)
+    return new Response (JSON.stringify(`error: ${err.message}`),
+    { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } })
+  }
+
+});

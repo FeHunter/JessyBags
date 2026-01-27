@@ -1,8 +1,7 @@
-
 // CORS
 const ALLOWED_ORIGINS = new Set([
   'http://localhost:5173',
-  'https://jessybags-nat4--5173--cf284e50.local-corp.webcontainer.io',
+  'https://jessybags-nat4--5173--31fc58ec.local-corp.webcontainer.io',
   'https://lalunejessybags.firebaseapp.com',
   'https://lalunejessybags.web.app',
 ]);
