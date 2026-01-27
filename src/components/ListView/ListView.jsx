@@ -33,9 +33,7 @@ export function ListView({ list=[], getSearchValue }) {
       </div>
       <div className={isGrade ? style.grade : style.list}>
         {list && list.map((item, i) => {
-            <ProductCard key={`item_card_${i}`} item={item} card_list={isGrade} />
-            // const ComponentToRender = isGrade ? gradeComponent : listComponent
-            // return <ComponentToRender key={i} item={item} />
+          return <ProductCard key={`item_card_${i}`} item={item} card_list={!isGrade} />
         })}
       </div>
     </section>

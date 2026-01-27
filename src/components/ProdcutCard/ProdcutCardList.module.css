@@ -56,7 +56,7 @@
     background-color: black;
 }
 
-.productImage:hover, .productName:hover {
+.productName:hover {
     cursor: pointer;
 }
 

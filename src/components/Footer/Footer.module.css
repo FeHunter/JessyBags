@@ -4,9 +4,7 @@
     grid-template-columns: 100%;
     grid-template-rows: 90% 10%;
     grid-template-areas: 'cards' 'info';
-    padding: 2%;
     background-color: var(--background-color);
-    height: 100%;
 }
 
 .cardsContainer {
@@ -16,7 +14,7 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    gap: 10px;
+    gap: 5px;
 }
 .card {
     display: flex;
@@ -24,27 +22,26 @@
     align-items: center;
     justify-content: flex-start;
     width: 100%;
+    height: 100%;
 }
 .cardList {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-start;
-    gap: 5px;
-    width: 95%;
+    gap: 10px;
+    width: 80%;
     list-style: none;
 }
 .cardListItem {
+    display: flex;
+    gap: 5px;
     width: 100%;
-}
-.cardListItem:hover {
-    cursor: pointer;
-    text-decoration: underline;
 }
 
 .socialBtn {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     text-decoration: none;
     color: var(--text-color);
@@ -53,9 +50,10 @@
     font-size: 1.3em;
 }
 .socialBtn p {
-    font-size: .8em;
+    width: auto;
 }
 .socialBtn:hover {
+    text-decoration: underline;
     cursor: pointer;
 }
 
@@ -80,10 +78,10 @@
         align-items: baseline;
     }
     .cardList {
-        gap: 15px;
+        gap: 10px;
     }
     .card {
-        gap: 30px;
+        gap: 10px;
         width: 30%;
         align-items: flex-start;
     }

@@ -4,7 +4,6 @@
     grid-template-columns: 100%;
     grid-template-rows: 80% 20%;
     grid-template-areas: 'main_image' 'btn_images';
-    height: 100%;
 }
 .mainImage {
     grid-area: main_image;
@@ -44,6 +43,7 @@
         grid-template-columns: 20% 80%;
         grid-template-rows: 100%;
         grid-template-areas: 'btn_images main_image';
+        height: 700px;
     }
     .imagesSliderBtn {
         flex-direction: column;
