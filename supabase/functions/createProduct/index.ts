@@ -8,6 +8,12 @@ import { SaveCoverImage, SaveImages } from './SaveImages.ts'
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
 
+type payload_body = {
+  values: any,
+  tags: any,
+  attributes: any
+}
+
 type payload_values = {
   name: string,
   about: string,
@@ -89,8 +95,13 @@ Deno.serve(async (req: Request) => {
 
     const user = await getAuthenticatedUser(req)
 
-    const body = await req.json().catch(()=>{})
-    console.log(body)
+    // Read body as formData
+    const rawBody = await req.formData()
+    const rawData = rawBody.get('data') as string
+    const body = JSON.parse(rawData)
+    const coverImg = rawBody.get('cover_img') as File
+    const images = rawBody.getAll('images') as File[]
+
     if (!body.values || !body.tags || !body.attributes) {
       return new Response (JSON.stringify(`Invalid body, must by (values, tags and attributes)`),
       { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } })
@@ -105,8 +116,8 @@ Deno.serve(async (req: Request) => {
     }
 
     // Save images
-    if ( body.cover_img ){
-      const saveImages = await SaveImages([], item_saved.id)
+    if ( images ){
+      const saveImages = await SaveImages(images, item_saved.id)
       if (saveImages) {
         console.log(saveImages)
       }else {
@@ -114,8 +125,8 @@ Deno.serve(async (req: Request) => {
       }
     }
     // Save Cover Image
-    if ( body.images ){
-      const saveCoverImage = await SaveCoverImage('cover_img', item_saved.id)
+    if ( coverImg ){
+      const saveCoverImage = await SaveCoverImage(coverImg, item_saved.id)
       if (!saveCoverImage){
         console.log('Error to save images')
       }

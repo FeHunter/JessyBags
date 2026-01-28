@@ -3,7 +3,7 @@ import styleCard from "./ProdcutCard.module.css";
 import styleList from "./ProdcutCardList.module.css";
 import { ConverterParaReal } from "../../utils/utils";
 import { useEffect, useState } from "react";
-import { GetUser, SupabaseCartItem, SupabaseFavoriteItem, VerifyFavoritedItem, VerifyOnCartItem } from "../../services/supabase/supabaseSiteAction";
+import { GetProductUniqueImage, GetUser, SupabaseCartItem, SupabaseFavoriteItem, VerifyFavoritedItem, VerifyOnCartItem } from "../../services/supabase/supabaseSiteAction";
 
 export function ProductCard ({ item, card_list = false }) {
 
@@ -12,13 +12,17 @@ export function ProductCard ({ item, card_list = false }) {
   const navigate = useNavigate()
   const user = GetUser()
   const [image, setImage] = useState(item.cover_img)
+  const [image2, setImage2] = useState(null)
   const [favorited, setFavorited] = useState(false)
   const [isOnCart, setIsOnCart] = useState(false)
 
 
   /* USE EFFECTS */
   useEffect(()=>{
-    if (item) VerifyOnCard()
+    if (item) {
+      VerifyOnCard()
+      LoadSegundImage()
+    }
   }, [item])
   useEffect(()=>{
     setStyle(card_list && styleList ||  styleCard)
@@ -37,6 +41,12 @@ export function ProductCard ({ item, card_list = false }) {
     if (window.location.pathname.includes("/ProductPage/")) {
       location.reload()
     }
+  }
+
+  // load segund image
+  const LoadSegundImage = async () => {
+    const img = await GetProductUniqueImage('storeTest_Images', `produtos/${item.id}/`)
+    setImage2(img)
   }
   
   // Favorite
@@ -85,7 +95,7 @@ export function ProductCard ({ item, card_list = false }) {
           src={image || default_img}
           alt={`${item.name}_image`}
           // onClick={goToDetails}
-          onMouseEnter={()=>{ setImage(default_img) }}
+          onMouseEnter={()=>{ setImage(image2 && image2 || item.cover_img) }}
           onMouseLeave={()=>{ setImage(item.cover_img) }}
         />
       </div>

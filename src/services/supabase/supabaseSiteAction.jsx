@@ -37,6 +37,11 @@ export async function GetProductImages (bucketName = '', pathName = '') {
     if (get_images) obj.images = get_images
     return obj
 }
+export async function GetProductUniqueImage ( bucketName = '', pathName = '') {
+  const images = await GetImagesOnStorage(bucketName, pathName, 'image_0')
+  if (!images || images.length === 0) return null
+  return images[0]
+}
 
 /* FAVORITE ITEM */
 export async function VerifyFavoritedItem (item_id) {

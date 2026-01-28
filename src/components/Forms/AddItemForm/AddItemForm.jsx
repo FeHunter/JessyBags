@@ -14,6 +14,7 @@ import { AttributesForm } from "../AttributesForm/AttributesForm"
 import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
 import { GetProductImages } from "../../../services/supabase/supabaseSiteAction"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
+import { supabase } from "../../../services/supabase/supabaseClient"
 
 export function AddItemForm ({toEdit}){
 
@@ -76,55 +77,41 @@ export function AddItemForm ({toEdit}){
         }
         try {
             setSaving(true)
-            const res = await SuapbaseCallEdgeFunction('createProduct', { values: values, tags: tags, attributes: attributes, cover_img: coverImg, images: images })
-            console.log(res)
+
+            const { data: { session } } = await supabase.auth.getSession()
+            if (!session) {
+                toast('Usuário não autenticado')
+                return
+            }
+
+            const formData = new FormData()
+            // cover image
+            inputCoverImg && formData.append('cover_img', inputCoverImg)
+            // images
+            inputImages && inputImages.forEach((img) => {
+                formData.append('images', img)
+            })
+            // form values
+            formData.append('data', JSON.stringify({
+                values,
+                tags,
+                attributes
+            }))
+
+            const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/createProduct`, {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${session.access_token}`
+                },
+                body: formData
+            })
+
             if (res) {
                 toast('Salvo com sucesso!')
             }else {
                 toast('Não foi possível salvar o produto, tente novamente!')
             }
-
-            // setSaving(true)
-            // setSavingStatus('Salvando produto')
-            // const data = await InsertOnTable('storeTest_itens', values, ['name'])
-            // if (data){
-            //     const image_folder = `produtos/${data.id}`
-            //     // cover image
-            //     if (inputCoverImg != null){
-            //         setSavingStatus('Salvando imagem de capa')
-            //         const cover_link = await InsertImageOnStorage('storeTest_Images', image_folder, `cover_image`, inputCoverImg)
-            //         if (cover_link) values.cover_img = cover_link
-            //     }
-            //     // images
-            //     if (inputImages != null){
-            //         setSavingStatus('Salvando imagens')
-            //         let count = 0
-            //         for (const img of inputImages){
-            //             await InsertImageOnStorage('storeTest_Images', image_folder, `image_${count}`, img)
-            //             count += 1
-            //         }
-            //     }
-            //     await InsertOnTable('storeTest_itens', values, ['name'])
-            //     // tags
-            //     if (tags) {
-            //         setSavingStatus('Salvando tags')
-            //         const tags_id = []
-            //         for (const tag of tags){
-            //             const tag_data = await InsertOnTable('storeTest_tags', {name: tag}, ['name'])
-            //             tags_id.push(tag_data.id)
-            //         }
-            //         for (const id of tags_id){
-            //             await InsertOnTable('storeTest_itens_tags', {item_id: data.id, tag_id: id}, ['id'])
-            //         }
-            //     }
-            //     // atributes
-            //     if (attributes){
-            //         setSavingStatus('Salvando atributos')
-            //         const id = toEdit && toEdit.id || data.id
-            //         attributes.item_id = id
-            //         InsertOnTable('storeTest_attributes', attributes, ['item_id'])
-            //     }
-            // }
         }catch (error){
             console.log(error.message)
             setSaving(false)
@@ -230,7 +217,7 @@ export function AddItemForm ({toEdit}){
                             type="file"
                             multiple="multiple"
                             onChange={(event)=>{
-                                setInputImages(Array.from(event.target.files))
+                                setInputImages(Array.from(event.target.files));
                             }}
                         />
                         {inputImages && <>

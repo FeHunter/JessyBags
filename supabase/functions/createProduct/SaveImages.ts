@@ -8,7 +8,7 @@ const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
 const supabase = createClient( URL_SUPABASE, SERVICE_ROLE_KEY_SUPABASE )
 
 export async function SaveCoverImage (img: File, product_id: number){
-  const ext = img.name.split('.').pop()
+  const ext = img.name?.split('.').pop() ?? 'jpg'
   const image_folder = `produtos/${product_id}/cover_image.${ext}`
 
   const { error } = await supabase.storage .from('storeTest_Images').upload(image_folder, img, {
@@ -23,16 +23,18 @@ export async function SaveCoverImage (img: File, product_id: number){
   const { data } = supabase.storage.from('storeTest_Images').getPublicUrl(image_folder)
 
   // Update cover link on table
-  const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_itens`, {
-    method: 'POST',
-    headers: {
-      apikey: SERVICE_ROLE_KEY_SUPABASE,
-      Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
-      "Content-Type": "application/json",
-      "Prefer": "return=representation"
-    },
-    body: JSON.stringify({ cover_img: data.publicUrl })
-  })
+  const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_itens?id=eq.${product_id}`, 
+    {
+      method: 'PATCH',
+      headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE,
+        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation'
+      },
+      body: JSON.stringify({ cover_img: data.publicUrl })
+    }
+  )
 
   if (!resp.ok) {
     const txt = await resp.text()
