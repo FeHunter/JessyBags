@@ -11,8 +11,8 @@
     gap: 10px; /* Give a extra space to elements */
 }
 
-.productDetails, .about, .similarProducts, .evaluationComments {
-    /* border: 1px solid red; */
+.productDetails, .imageContent, .about, .similarProducts, .evaluationComments {
+    /* border: 1px solid green; */
 }
 
 /* DETAILS */
@@ -20,7 +20,7 @@
     grid-area: product_details;
     display: grid;
     grid-template-columns: 100%;
-    grid-auto-rows: 50% 50%;
+    grid-auto-rows: 500px 50%;
     grid-template-areas: 'images' 'details';
 }
 .imageContent {

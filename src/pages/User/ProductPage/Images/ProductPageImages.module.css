@@ -4,6 +4,7 @@
     grid-template-columns: 100%;
     grid-template-rows: 80% 20%;
     grid-template-areas: 'main_image' 'btn_images';
+    height: 100%;
 }
 .mainImage {
     grid-area: main_image;
@@ -56,6 +57,5 @@
         width: 70px;
         height: 80px;
         border-radius: 5px;
-        /* border: none; */
     }
 }
