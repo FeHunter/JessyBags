@@ -90,13 +90,12 @@ export function ProductCard ({ item, card_list = false }) {
   return (
     <div className={style.prodcutCard}>
       {(item.status != 'disponivel' || item.stock === 0) && <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>}
-      <div className={style.productImage}>
-        <img
-          src={image || default_img}
-          alt={`${item.name}_image`}
-          // onClick={goToDetails}
-          onMouseEnter={()=>{ setImage(image2 && image2 || item.cover_img) }}
-          onMouseLeave={()=>{ setImage(item.cover_img) }}
+      <div className={style.productImage} style={{backgroundImage: `URL(${image})`}} >
+        <img // Segund image hide on translateX(-100%)
+          className={style.segundImage}
+          src={image2 || default_img}
+          alt={`${item.name}_image2`}
+          onClick={goToDetails}
         />
       </div>
       <div className={style.prodcutInfos}>
