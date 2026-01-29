@@ -49,8 +49,8 @@ export async function SaveCoverImage (img: File, product_id: number){
 export async function SaveImages (images: File[], product_id: number){
   for (let i=0; i < images.length; i++){
     const img = images[i]
-    const ext = img.name.split('.').pop()
-    const image_folder = `produtos/${product_id}/image_${i}.${ext}`
+    // const ext = img.name.split('.').pop()
+    const image_folder = `produtos/${product_id}/image_${i}`
 
     const { error } = await supabase.storage .from('storeTest_Images').upload(image_folder, img, {
       contentType: img.type,
