@@ -9,7 +9,7 @@ import PagesRoutes from '../../../../assets/PagesRoutes'
 import { toast, ToastContainer } from 'react-toastify'
 import { PopUpWindow } from '../../../../components/Windows/PopUp/PopUpWindow'
 import { VerifyShippingOptions } from '../../../../services/frenet/verifyShippingOptions/verifyShippingOptions'
-import { Selector } from '../../../../components/Selector/Selector'
+import { ShippintOptionSelector } from '../../CartPage/OptionSelector/ShippintOptionSelector'
 import { QuantitySelect } from '../../../../components/Buttons/QuantitySelect'
 
 export function ProductPageDetails ({item}){
@@ -213,16 +213,10 @@ export function ProductPageDetails ({item}){
             >
                 <div className={style.shippingContentWindow}>
                     <p>Escolha uma opção de envio.</p>
-                    <Selector
+                    <ShippintOptionSelector
                         expand={true}
                         customStyle={style.shippingSelector}
-                        options={ shippingOption && shippingOption.map((op)=> {
-                            const option = {
-                                text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
-                                value: op.ShippingPrice
-                            } 
-                            return option
-                        }) || []}
+                        options={ shippingOption }
                         getSelection={(option)=>{
                             setSelectedShippingOption(option)
                             setWindows((prev)=> ({...prev, windowShippingOption: false}))

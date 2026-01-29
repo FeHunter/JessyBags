@@ -12,7 +12,7 @@ import { GetUser, SupabaseCartItem, SupabaseCartItemQuantity } from "../../../se
 import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import PagesRoutes from "../../../assets/PagesRoutes"
-import { Selector } from "../../../components/Selector/Selector"
+import { ShippintOptionSelector } from "./OptionSelector/ShippintOptionSelector"
 import { VerifyShippingOptions } from "../../../services/frenet/verifyShippingOptions/verifyShippingOptions"
 
 export function CartPage() {
@@ -238,15 +238,9 @@ export function CartPage() {
               </table>
               {/* Shipping options */}
               {(itens && itens.length > 0) &&
-              <Selector
+              <ShippintOptionSelector
                 customStyle={style.shippingSelector}
-                options={ shippingSevices && shippingSevices.map((op)=> {
-                  const option = {
-                    text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
-                    value: op.ShippingPrice
-                  } 
-                  return option
-                }) || []}
+                options={ shippingSevices }
                 getSelection={(option)=>{
                   setSelectShippingOption(option)
                 }}

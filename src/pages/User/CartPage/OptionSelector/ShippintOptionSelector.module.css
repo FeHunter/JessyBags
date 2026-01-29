@@ -1,0 +1,73 @@
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.selectionContainer {
+    display: grid;
+    grid-template-columns: 90% 10%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'selectOption toggleIcon';
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+.selectionContainer:hover {
+    cursor: pointer;
+    box-shadow: 2px 2px 10px var(--box-shadow-color);
+}
+.toggleIcon {
+    grid-area: toggleIcon;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SELECTED OPTION CARD */
+.selectOptionCard {
+    grid-area: selectOption;
+    display: grid;
+    grid-template-columns: 10% 40% 25% 25%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'icon carrie deliveryTime price';
+    min-height: 50px;
+}
+.selectedIcon, .selectedCarrie, .selectedPrice, .selectedDeliveryTime {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-wrap: nowrap;
+    text-align: center;
+}
+
+.selectedIcon {
+    grid-area: icon;
+}
+.selectedCarrie {
+    grid-area: carrie;
+    text-wrap: wrap;
+    text-align: left;
+}
+.selectedDeliveryTime {
+    grid-area: deliveryTime;
+}
+.selectedPrice {
+    grid-area: price;
+}
+
+
+/* OPTION LIST */
+.optionList {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    padding: 2%;
+    background-color: var(--box-shadow-color);
+    box-shadow: 2px 2px 10px var(--box-shadow-color);
+    margin-bottom: 10px;
+}
+
+@media screen and (min-width: 900px) {
+}

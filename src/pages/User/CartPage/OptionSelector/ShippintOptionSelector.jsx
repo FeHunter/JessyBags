@@ -1,0 +1,70 @@
+import { useEffect, useState } from 'react'
+import style from './ShippintOptionSelector.module.css'
+import { OptionCard } from './OpitonCard'
+import { ConverterParaReal } from '../../../../utils/utils'
+
+export function ShippintOptionSelector ({options, getSelection, expand, customStyle}) {
+
+    const [shippingOptions, setShippingOptions] = useState(null)
+    const [selectedOption, setSelectedOption] = useState(null) 
+    const [expandOptions, setExpandOptions] = useState(expand && expand || false)
+
+    // Read and filter options
+    useEffect(()=>{
+        if (options) {
+            let list = []
+            options.map((op)=> {
+                const option = {
+                    carrier: `${op.Carrier} - ${op.ServiceDescription}`,
+                    deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
+                    value: parseFloat(op.ShippingPrice)
+                } 
+                list.push(option)
+            })
+            setShippingOptions(list)
+        }
+    },[options])
+    // update first values and
+    useEffect(()=>{
+        if (shippingOptions && !selectedOption) setSelectedOption(shippingOptions[0])
+    }, [shippingOptions])
+    // return selected value
+    useEffect(()=>{
+        if (selectedOption) getSelection(selectedOption)
+    },[selectedOption])
+
+    return (
+        <section className={`${style.container} ${customStyle}`}>
+            <div className={style.selectionContainer} onClick={()=>{ setExpandOptions(!expandOptions) }}>
+                {selectedOption &&
+                    <div className={style.selectOptionCard}>
+                        <div className={style.selectedIcon} > <i class="fa-solid fa-truck-fast"></i> </div>
+                        <p className={style.selectedCarrie}> {selectedOption.carrier} </p>
+                        <p className={style.selectedDeliveryTime}> {selectedOption.deliveryTime} </p>
+                        <p className={style.selectedPrice}> {ConverterParaReal(selectedOption.value)} </p>
+                    </div>
+                }
+                <div className={style.toggleIcon}>
+                    {expandOptions
+                        && <span> <i class="fa-solid fa-angle-up"></i> </span>
+                        || <span> <i class="fa-solid fa-angle-down"></i> </span>
+                    }
+                </div>
+            </div>
+            {expandOptions && 
+                 <div className={style.optionList}>
+                    {shippingOptions && shippingOptions.map((op, i) => {
+                        return op.value > 0 && <OptionCard
+                            key={`op_${i}_shipping`}
+                            option={op}
+                            getOption={(op)=>{
+                                setSelectedOption(op)
+                                setExpandOptions(false)
+                            }}
+                        />
+                    })}
+                </div>
+            }
+        </section>
+    )
+}
