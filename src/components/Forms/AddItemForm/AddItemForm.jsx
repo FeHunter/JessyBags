@@ -26,12 +26,10 @@ export function AddItemForm ({toEdit}){
         name : '',
         about : '',
         price : '',
-        status : 'disponivel',
         cover_img: '',
         stock: 1,
         shipping_isFragile: false,
         status: 'disponivel'
-
     })
 
     // images

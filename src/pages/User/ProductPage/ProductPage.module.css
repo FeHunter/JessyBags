@@ -8,7 +8,7 @@
         'product_similar'
         'product_comment';
     width: 100%;
-    gap: 10px; /* Give a extra space to elements */
+    gap: 50px; /* Give a extra space to elements */
 }
 
 .productDetails, .imageContent, .about, .similarProducts, .evaluationComments {
