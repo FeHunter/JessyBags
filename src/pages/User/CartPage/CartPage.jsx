@@ -37,6 +37,12 @@ export function CartPage() {
   useEffect(()=>{
     if (itens && itens.length > 0) {
       VerifyShippingFee()
+      if (selectShippingOption.value == 0) {
+        setTimeout(() => {
+          console.log('extra call')
+          VerifyShippingFee()
+        }, 1000);
+      }
     }
   }, [itens, totalPriceUI])
   useEffect(()=>{
@@ -60,13 +66,13 @@ export function CartPage() {
         productsJson.push({id: p.storeTest_itens.id, quantity: p.quantity})
       }
       setItens(products)
-      if (productsJson.length > 0) VerifyShippingFee()
+      VerifyShippingFee()
     }
   }
 
   // Verify shipping fee
   const VerifyShippingFee = async () =>{
-    if (itens && itens.length > 0 && !shippingSevices && userInfoValidated){
+    if (itens && itens.length > 0 && userInfoValidated){
       try {
         const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
         const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.address.cep)
@@ -106,6 +112,7 @@ export function CartPage() {
   const RemoveFromCart = async (item_id) => {
     await SupabaseCartItem(item_id, 0)
     LoadCart()
+    await VerifyShippingFee()
   }
 
   const createCheckout = async () => {

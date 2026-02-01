@@ -1,10 +1,10 @@
 .optionCard {
     display: grid;
-    grid-template-columns: 10% 70% 20%;
+    grid-template-columns: 10% 65% 25%;
     grid-template-rows: 50% 50%;
     grid-template-areas:
         'icon carrie price'
-        'icon delivery price'
+        'iconTime delivery price'
     ;
     background-color: var(--background-color);
     border-radius: 5px;
@@ -13,19 +13,29 @@
 .optionCard:active {
     border: 1px solid var(--border-color);
 }
-.opCardIcon, .opCardPrice {
+.opCardIcon, .opCardIconTime, .opCardPrice {
     display: flex;
     justify-content: center;
     align-items: center;
 }
+.opCardIcon, .opCardIconTime, .opCardCarrie, .opCardDeliveryTime, .opCardPrice {
+    border: 1px solid var(--box-shadow-color);
+    padding: 2%; margin: 0;
+    width: 100%;
+}
+
 .opCardIcon {
     grid-area: icon;
+}
+.opCardIconTime {
+    grid-area: iconTime;
 }
 .opCardCarrie {
     grid-area: carrie;
 }
 .opCardDeliveryTime {
     grid-area: delivery;
+    font-weight: bold;
 }
 .opCardPrice {
     grid-area: price;

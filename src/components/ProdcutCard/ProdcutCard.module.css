@@ -74,7 +74,6 @@
 }
 .productImage:hover > .segundImage {
     cursor: pointer;
-    z-index: 100;
     transform: translateX(0) scale(1.05);
     opacity: 1;
     transition: .3s;
