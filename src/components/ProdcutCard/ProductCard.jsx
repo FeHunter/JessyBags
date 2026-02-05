@@ -22,6 +22,7 @@ export function ProductCard ({ item, card_list = false }) {
     if (item) {
       VerifyOnCard()
       LoadSegundImage()
+      setImage(item.cover_img)
     }
   }, [item])
   useEffect(()=>{

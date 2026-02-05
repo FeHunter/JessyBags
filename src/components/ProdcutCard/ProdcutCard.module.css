@@ -69,14 +69,14 @@
 .segundImage {
     display: block;
     transform: translateX(-100%);
-    opacity: .5;
+    opacity: .3;
     transition: .2s;
 }
 .productImage:hover > .segundImage {
     cursor: pointer;
     transform: translateX(0) scale(1.05);
     opacity: 1;
-    transition: .3s;
+    transition: .2s;
 }
 
 .label {
