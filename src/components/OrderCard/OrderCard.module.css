@@ -85,6 +85,12 @@
     border-top-left-radius: 5px;
     border-bottom-left-radius: 5px;
 }
+.ProductShippingIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3em;
+}
 .productCardText {
     grid-area: productText;
     display: flex;

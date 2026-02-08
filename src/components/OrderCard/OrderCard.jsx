@@ -44,10 +44,12 @@ export function OrderCard ({order}) {
     const productCard = (item) => {
         return (
             <div className={style.productCard}>
-                <img className={style.productCardImage} src={item.storeTest_itens.cover_img} />
+                {item.img
+                    && <img className={style.productCardImage} src={item.img} />
+                    || <span className={style.ProductShippingIcon}> <i class="fa-solid fa-truck"></i> </span> }
                 <div className={style.productCardText}>
-                    <p>{GetCharOfString(item.product_name, 15)}</p>
-                    <p>{ConverterParaReal(ConvertCentsToReal(item.unit_price))}</p>
+                    <p>{GetCharOfString(item.name, 15)}</p>
+                    <p>{ConverterParaReal(ConvertCentsToReal(item.price))}</p>
                     <p>{item.quantity}</p>
                 </div>
             </div>
@@ -86,7 +88,7 @@ export function OrderCard ({order}) {
                     <p>Entrega <i class="fa-solid fa-truck"></i> {order.shipping_status}</p>
                 </div>
                 <div className={style.productList}>
-                    {order.storeTest_order_item && order.storeTest_order_item.map((item, i) => {
+                    {order.itens && order.itens.map((item, i) => {
                         return productCard(item)
                     })}
                 </div>

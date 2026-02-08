@@ -131,7 +131,8 @@ async function CreateShippingTableOnDb (order: any, shippingOption: any){
     label_generated: false,
     carrier_name: shippingOption.description,
     shipping_price: shippingOption.price,
-    shipping_service_code: shippingOption.service_code
+    shipping_service_code: shippingOption.service_code,
+    estimated_delivery_days: shippingOption.delivery_time
   }
   try {
     const res = await fetch(`${URL_SUPABASE}/rest/v1/storetest_shipping`, {
@@ -273,6 +274,7 @@ async function CreateShippingFee (shipping: { carrier: string, value: number }, 
   console.log('received shipping option: ', shipping)
   // Get selected shipping option
   let ServiceCode: string = ''
+  let DeliveryTime: number = 0
   let ShippingPrice: number = 0
   const text = shipping.carrier
   const [carrierRaw, rest] = text.split(' - ')
@@ -292,6 +294,7 @@ async function CreateShippingFee (shipping: { carrier: string, value: number }, 
       if (`${op.Carrier}`.toLowerCase() === carrier.toLowerCase() && `${op.ServiceDescription}`.toLowerCase() === service.toLowerCase()){
         ShippingPrice = parseFloat(op.ShippingPrice)
         ServiceCode = op.ServiceCode
+        DeliveryTime = parseInt(op.DeliveryTime)
       }
     }
 
@@ -299,7 +302,8 @@ async function CreateShippingFee (shipping: { carrier: string, value: number }, 
       description: `${carrier} - ${service}`,
       quantity: 1,
       price: ShippingPrice,
-      service_code: ServiceCode
+      service_code: ServiceCode,
+      delivery_time: DeliveryTime
     }
     console.log("Shipping option: ", shipping_option)
     return shipping_option
