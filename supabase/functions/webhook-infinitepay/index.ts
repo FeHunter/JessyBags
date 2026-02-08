@@ -4,6 +4,7 @@ supabase functions deploy webhook-infinitepay --no-verify-jwt
 */
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+// import { ResendEmail } from '../_shared/services/Resend.ts'
 
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
@@ -91,11 +92,30 @@ async function SetProductsOfTheOrderAsSold (product_ids: number[], order_id: num
 }
 
 // Update shipping table
-async function UpdateShippingTable (body: any) {
+async function UpdateShippingTable (order_nsu: string) {
+
+  if (!order_nsu) return
+
+  const send_body = {
+    status: 'READY_FOR_LABEL',
+    ready_for_label: true,
+  }
+
   try {
-    const res = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_shipping?order_id=eq.${body.order_nsu}`,{
-      method: 'PATCH'
+    const res = await fetch(`${URL_SUPABASE}/rest/v1/storetest_shipping?order_nsu=eq.${order_nsu}`,{
+      method: 'PATCH',
+      headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE,
+        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(send_body)
     })
+    if (!res.ok){
+      const text = await res.text()
+      console.log('Error on update shipping status: ', text)
+      throw new Error(`Error on update shipping status: ${text}`)
+    }
   }catch(err: Error | any){
     console.log('Erro on update shipping table: ', err.message)
   }
@@ -144,6 +164,8 @@ Deno.serve(async (req: Request) => {
     await UpdateOrder(body)
     // Set products as sold
     await SetProductsOfTheOrderAsSold(order.product_ids, order.id)
+    // Update shipping table to ready to label
+    await UpdateShippingTable(body.order_nsu)
 
     // return ok
     return new Response('ok', { status: 200 })
