@@ -75,7 +75,7 @@ export function CartPage() {
     if (itens && itens.length > 0 && userInfoValidated){
       try {
         const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
-        const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.address.cep)
+        const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.address.cep, 'superfrete')
         if (!shipping_options){
             // toast('Algo deu errado ao carregar opções de frete, tente novamente.')
             return
@@ -84,10 +84,22 @@ export function CartPage() {
           setShippingSevices(shipping_options)
           // set the first option as default
           if (!selectShippingOption.text){
-            const op = shipping_options[0]
-            const firstOption = {
-              text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
-              value: op.ShippingPrice
+            
+            let firstOption
+            if (shipping_options.option == 'frenet'){
+                const op = shipping_options.shipping.ShippingSevicesArray[0]
+                firstOption = {
+                    carrier: `${op.Carrier} - ${op.ServiceDescription}`,
+                    deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
+                    value: parseFloat(op.ShippingPrice)
+                } 
+            }else if (shipping_options.option == 'superfrete'){
+                const op = shipping_options.shipping[0]
+                firstOption = {
+                    carrier: `${op.company.name} - ${op.name}`,
+                    deliveryTime: `${op.delivery_time} ${op.delivery_time == 1 && "Dia" || "Dias"} Útil`,
+                    value: parseFloat(op.price)
+                } 
             }
             setSelectShippingOption(firstOption)
           }

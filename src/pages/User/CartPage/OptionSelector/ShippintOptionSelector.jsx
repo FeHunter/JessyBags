@@ -13,12 +13,22 @@ export function ShippintOptionSelector ({options, getSelection, expand, customSt
     useEffect(()=>{
         if (options) {
             let list = []
-            options.map((op)=> {
-                const option = {
-                    carrier: `${op.Carrier} - ${op.ServiceDescription}`,
-                    deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
-                    value: parseFloat(op.ShippingPrice)
-                } 
+            const ops = options.option == 'frenet' ? options.shipping.ShippingSevicesArray : options.shipping
+            ops.map((op)=> {
+                let option
+                if (options.option == 'frenet'){
+                    option = {
+                        carrier: `${op.Carrier} - ${op.ServiceDescription}`,
+                        deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
+                        value: parseFloat(op.ShippingPrice)
+                    } 
+                }else if (options.option == 'superfrete'){
+                    option = {
+                        carrier: `${op.company.name} - ${op.name}`,
+                        deliveryTime: `${op.delivery_time} ${op.delivery_time == 1 && "Dia" || "Dias"} Útil`,
+                        value: parseFloat(op.price)
+                    } 
+                }
                 list.push(option)
             })
             setShippingOptions(list)

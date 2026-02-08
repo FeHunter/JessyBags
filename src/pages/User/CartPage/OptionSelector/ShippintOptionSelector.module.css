@@ -11,6 +11,7 @@
     grid-template-areas: 'selectOption toggleIcon';
     border: 1px solid var(--border-color);
     border-radius: 5px;
+    padding: 2%;
 }
 .selectionContainer:hover {
     cursor: pointer;
@@ -27,7 +28,7 @@
 .selectOptionCard {
     grid-area: selectOption;
     display: grid;
-    grid-template-columns: 10% 40% 25% 25%;
+    grid-template-columns: 0% 33% 33% 33%;
     grid-template-rows: 100%;
     grid-template-areas: 'icon carrie deliveryTime price';
     min-height: 50px;
@@ -48,6 +49,7 @@
 }
 
 .selectedIcon {
+    display: none;
     grid-area: icon;
 }
 .selectedCarrie {
