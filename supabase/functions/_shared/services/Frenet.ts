@@ -24,11 +24,13 @@ export async function CalculateShippingWithFrenet (products: any, total_price: n
     const body_request = {
         SellerCEP: "06824030",
         RecipientCEP: client_CEP,
-        ShipmentInvoiceValue: total_price,
+        ShipmentInvoiceValue: (total_price),
         ShippingServiceCode: null,
         ShippingItemArray: products_for_shipping,
         RecipientCountry: "BR"
     }
+    console.log('Product sending to frenet: ', products_for_shipping)
+    console.log('Total value price sending to frenet: ', total_price)
     try {
         const res = await fetch(`https://api.frenet.com.br/shipping/quote`, {
             method: 'POST',
@@ -40,7 +42,7 @@ export async function CalculateShippingWithFrenet (products: any, total_price: n
             }
         )
         if (!res.ok){
-            const text = await res.text()
+            const text = res.text()
             console.log(`Erro: ${text}`)
             return null
         }
@@ -53,7 +55,7 @@ export async function CalculateShippingWithFrenet (products: any, total_price: n
 }
 
 export async function ShippingLoadProductsDetails (products: any) {
-    const ids = products.map((item: { id: any; }) => item.id)
+    const ids = products.map(item => item.id)
     const query = ids.join(',')
     const url = `${URL_SUPABASE}/rest/v1/storeTest_itens?id=in.(${query})&select=id,name,price,shipping_height,shipping_length,shipping_weight,shipping_width`
 
@@ -83,8 +85,8 @@ export async function ShippingLoadProductsDetails (products: any) {
             length: p.shipping_length,
             weight: p.shipping_weight,
             width: p.shipping_width,
-        }
-    })
+        };
+    });
 
     return formated_products
 }

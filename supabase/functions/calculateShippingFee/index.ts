@@ -13,6 +13,12 @@ const GetTotalPriceProducts = (products: any[]) => {
   return value
 }
 
+type payload_body = {
+  order_products: any[],
+  cep: string,
+  option: string
+}
+
 Deno.serve(async (req) => {
   
   const {allowOrigin, headers: corsHeaders } = await buildCorsHeader(req)
@@ -38,11 +44,13 @@ Deno.serve(async (req) => {
     }
 
     // body
-    const body = await req.json().catch(()=>{})
+    const body = await req.json().catch(()=>{}) as payload_body
     if (!body) {
       return new Response (JSON.stringify({ message: 'Body vazio, nenhum dado recebido.' }),
       {status: 500, headers: { "Content-Type": "application/json", ...corsHeaders }})
     }
+    console.log('Body: ', body)
+    console.log('body option: ', body.option)
     // if (body.option != 'frenet' || body.option != 'superfrete') {
     //   return new Response (JSON.stringify({ message: 'Opções invalidas, valores esperados: frenet ou superfrete' }),
     //   {status: 500, headers: { "Content-Type": "application/json", ...corsHeaders }})

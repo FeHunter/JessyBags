@@ -75,7 +75,7 @@ export function CartPage() {
     if (itens && itens.length > 0 && userInfoValidated){
       try {
         const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
-        const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.address.cep, 'superfrete')
+        const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.address.cep, "frenet")
         if (!shipping_options){
             // toast('Algo deu errado ao carregar opções de frete, tente novamente.')
             return
@@ -135,7 +135,7 @@ export function CartPage() {
       return
     }
 
-    if (itens.length > 0 && selectShippingOption.text !== '' && selectShippingOption.value >= 0){
+    if (itens.length > 0 && selectShippingOption.carrier !== '' && selectShippingOption.value >= 0){
       setLoading(true)
       const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
       try {

@@ -1,5 +1,5 @@
-const SUPERFRETE_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NzA0Nzk1NzQsInN1YiI6Ik5aWUZFUzRCdTNobmJ5dWloaElxUE9UTE55azIifQ.TiagLTk1v-0SE1w9fdIkoLL0iHH8J-UuWB0AP08Gd4Y'
 const SUPERFRETE_TOKEN_SANDBOX = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NzA0ODgwMjYsInN1YiI6IjdKTGZ5RVFwNjZkM3M2dUJpRnp1cHlWOU9naDIifQ.9cZYasCJLq-hImFevHs30oQzoz4NDJPzb6LJrodgR6o'
+const SUPERFRETE_TOKEN = Deno.env.get('SUPERFRETE_TOKEN')
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
 
@@ -34,16 +34,24 @@ export async function SuperFreteCalculator(products: any[], client_CEP: string) 
     try {
         // https://api.superfrete.com/
         // https://sandbox.superfrete.com/api/v0/calculator
-        const res = await fetch('https://api.superfrete.com/api/v0/calculator', {
-            method: 'POST',
-            headers: {
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-                "User-Agent": "LaLuneBrecho (laluncebrecho.oficial@gmail.com)",
-                "Authorization": `Bearer ${SUPERFRETE_TOKEN}`,
-            },
-            body: JSON.stringify(request_body)
+        // const res = await fetch('https://api.superfrete.com/api/v0/calculator', {
+        //     method: 'POST',
+        //     headers: {
+        //         "Accept": "application/json",
+        //         "Content-Type": "application/json",
+        //         "User-Agent": "LaLuneBrecho (laluncebrecho.oficial@gmail.com)",
+        //         "Authorization": `Bearer ${SUPERFRETE_TOKEN}`,
+        //     },
+        //     body: JSON.stringify(request_body)
+        // })
+        const res = await fetch('https://superfrete-proxy.vercel.app/api/superfrete', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(request_body)
         })
+
         const contentType = res.headers.get('content-type')
         if (!contentType?.includes('application/json')) {
             const text = await res.text()

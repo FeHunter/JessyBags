@@ -81,7 +81,7 @@ async function LoadProducts(order_products: any[]) {
   return formated_products
 }
 
-async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, products: any[], checkOutURL: string) {
+async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, products: any[], shippingOption: any, checkOutURL: string) {
   try {
     const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_orders`, {
       method: 'POST',
@@ -99,6 +99,9 @@ async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, produ
     }
     // Save each product of the order
     const order_saved = await resp.json()
+
+    await CreateShippingTableOnDb(order_saved[0], shippingOption)
+
     const order_id = parseInt(order_saved[0].id)
     await SaveProductsOrderOnDB(order_id, user_id, products)
 
@@ -106,6 +109,47 @@ async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, produ
   }catch (err: Error | any) {
     console.log(`Error on update order on DB: ${err.message}`)
     throw err
+  }
+}
+
+async function CreateShippingTableOnDb (order: any, shippingOption: any){
+
+  if (!order?.id){
+    console.log('Error order id not found to create shipping table')
+    return
+  }
+  if (!shippingOption){
+    console.log('Error shippint information not found')
+    return
+  }
+
+  const body = {
+    order_id: order.id,
+    order_nsu: order.order_nsu,
+    status: 'CREATED',
+    ready_for_label: false,
+    label_generated: false,
+    carrier_name: shippingOption.description,
+    shipping_price: shippingOption.price,
+    shipping_service_code: shippingOption.service_code
+  }
+  try {
+    const res = await fetch(`${URL_SUPABASE}/rest/v1/storetest_shipping`, {
+      method: 'POST',
+      headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE,
+        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      },
+      body: JSON.stringify(body)
+    })
+    if (!res.ok){
+      const text = await res.text()
+      console.log('Error on create shipping table: ', text)
+    }
+  }catch(err: Error | any){
+    console.log('Error on create shipping table: ', err.message)
   }
 }
 
@@ -217,33 +261,45 @@ async function DeleteProductsFromCartOnDB (user_id: string, products: any[]) {
   }
 }
 
-async function CreateShippingFee (shipping: { text: string, value: number }, products: any[], total_price: number, cep: string) {
+async function CreateShippingFee (shipping: { carrier: string, value: number }, products: any[], total_price: number, cep: string) {
   /* To infinitePay api is necessary to send the shipping price as a product item */
 
+  /* shipping espected formmat
+    carrier: "Loggi - Loggi"
+    deliveryTime: "3 Dias Útil"
+    value: 13.54
+  */
+
+  console.log('received shipping option: ', shipping)
   // Get selected shipping option
+  let ServiceCode: string = ''
   let ShippingPrice: number = 0
-  const text = shipping.text
-  const [carrierRaw, rest] = text.split(',')
+  const text = shipping.carrier
+  const [carrierRaw, rest] = text.split(' - ')
   const carrier = carrierRaw.trim()
   const service = rest ?.split('.')[0] ?.trim() ?? ''
 
+  const total_price_reais = (total_price / 100)
+
   try {
-    const shipping = await CalculateShippingWithFrenet(products, total_price, cep)
+    const shipping = await CalculateShippingWithFrenet(products, total_price_reais, cep)
     console.log('Shipping Response: ', shipping)
     if (!shipping) {
       console.log('Erro on calculate shipping with Frenet service')
       return null
     }
     for (const op of shipping.ShippingSevicesArray){
-      if (op.Carrier === carrier && op.ServiceDescription === service){
+      if (`${op.Carrier}`.toLowerCase() === carrier.toLowerCase() && `${op.ServiceDescription}`.toLowerCase() === service.toLowerCase()){
         ShippingPrice = parseFloat(op.ShippingPrice)
+        ServiceCode = op.ServiceCode
       }
     }
 
     const shipping_option = {
       description: `${carrier} - ${service}`,
       quantity: 1,
-      price: ShippingPrice
+      price: ShippingPrice,
+      service_code: ServiceCode
     }
     console.log("Shipping option: ", shipping_option)
     return shipping_option
@@ -388,7 +444,7 @@ Deno.serve(async (req) => {
     // Processed only if infinitePay return payment URL
     if (checkOutURL.url){
       // Save order
-      const order_id = await SaveOrderOnDB(user.id, order_to_DB, products, checkOutURL.url)
+      const order_id = await SaveOrderOnDB(user.id, order_to_DB, products, shipping_option, checkOutURL.url)
       if (!order_id){
         // Return erro if order not saved
         return new Response(

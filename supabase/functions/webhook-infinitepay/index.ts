@@ -90,13 +90,19 @@ async function SetProductsOfTheOrderAsSold (product_ids: number[], order_id: num
   }
 }
 
+// Update shipping table
+async function UpdateShippingTable (body: any) {
+  try {
+    const res = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_shipping?order_id=eq.${body.order_nsu}`,{
+      method: 'PATCH'
+    })
+  }catch(err: Error | any){
+    console.log('Erro on update shipping table: ', err.message)
+  }
+}
+
 Deno.serve(async (req: Request) => {
   try {
-
-    // // Return ok allways
-    // if (req.method !== "POST"){
-    //   return new Response('ok', {status: 200})
-    // }
 
     // get body
     const body = await req.json().catch(() => null)
