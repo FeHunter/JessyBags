@@ -115,7 +115,7 @@
 /* Window - Shipping option */
 .windowShippingOption {
     width: 95%;
-    min-height: 60%;
+    min-height: 70%;
 }
 .shippingContentWindow {
     display: flex;
@@ -152,7 +152,7 @@
 
     .windowShippingOption {
         width: 40%;
-        min-height: 60%;
+        min-height: 70%;
     }
     .shippingContentWindow {
     }

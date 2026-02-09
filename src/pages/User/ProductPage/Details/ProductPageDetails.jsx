@@ -12,7 +12,7 @@ import { VerifyShippingOptions } from '../../../../services/frenet/verifyShippin
 import { ShippintOptionSelector } from '../../CartPage/OptionSelector/ShippintOptionSelector'
 import { QuantitySelect } from '../../../../components/Buttons/QuantitySelect'
 
-export function ProductPageDetails ({item}){
+export function ProductPageDetails ({item, loading}){
 
     // navigate
     const navigate = useNavigate()
@@ -22,19 +22,28 @@ export function ProductPageDetails ({item}){
     const [quantity, setQuantity] = useState(1)
     const [userAddress, setUserAddress] = useState(null)
     const [windows, setWindows] = useState({
-        windowShippingOption: false
+        windowShippingOption: true
     })
     const [dmButton, setDmButton] = useState(null)
     const [isOnCart, setIsOnCart] = useState(false)
     const [isFavorited, setIsFavorited] = useState(false)
     const [selectedShippingOption, setSelectedShippingOption] = useState(null)
     const [shippingOption, setShippingOption] = useState(null)
+    const [loadingHidePanel, setLoadingHidePanel] = useState(true)
 
     /* Use Effects */
     useEffect(()=>{
         LoadDataOnDB()
-        GetUserAddress()        
+        GetUserAddress()
     },[])
+    useEffect(()=>{
+        // loading shippings panel, time to reset style to panel appear again. Hide on first segunds of loading options
+        if (!loading){
+            setTimeout(() => {
+                setLoadingHidePanel(false)
+            }, 800);
+        }
+    },[loading])
     useEffect(()=>{
         if (item) {
             VerifyOnCard()
@@ -47,6 +56,12 @@ export function ProductPageDetails ({item}){
     useEffect(()=>{
         GetShippingOptions()
     }, [userAddress, item])
+
+    useEffect(()=>{
+        if (userAddress && selectedShippingOption){
+            setWindows({...windows, windowShippingOption: false})
+        }
+    },[userAddress, selectedShippingOption])
 
     /* FUNCTIONS */
 
@@ -81,16 +96,19 @@ export function ProductPageDetails ({item}){
     // Get user address
     const LoadUserAddress = async () => {
         if (user){
+            setWindows({...windows, windowShippingOption: true})
             const data = await GetUserAddress(user.id)
-            if (data) setUserAddress(data)
+            if (data) {
+                setUserAddress(data)
+            }
         }
     }
 
     // Get Shipping option
     const GetShippingOptions = async () => {
         if (user && userAddress && item){
-            const order_item = [{id: item.id, quantity: item.quantity}]
-            const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep)
+            const order_item = [{id: item.id, quantity: quantity}]
+            const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep, 'frenet')
             if (!shipping_options){
                 // setTimeout(() => {
                 //     GetShippingOptions()
@@ -99,12 +117,15 @@ export function ProductPageDetails ({item}){
             }
             // Set first option as default
             const op = shipping_options[0]
-            const firstOption = {
-                text: `${op.Carrier}, ${op.ServiceDescription}. ${ConverterParaReal(op.ShippingPrice)}, Prazo ${op.OriginalDeliveryTime} Dia(s)`,
-                value: op.ShippingPrice
+            if (op){
+                const firstOption = {
+                    carrier: `${op.Carrier} - ${op.ServiceDescription}`,
+                    deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
+                    value: parseFloat(op.ShippingPrice)
+                }
+                if (!selectedShippingOption) setSelectedShippingOption(firstOption)
             }
             setShippingOption(shipping_options)
-            if (!selectedShippingOption) setSelectedShippingOption(firstOption)
         }
     }
 
@@ -198,13 +219,23 @@ export function ProductPageDetails ({item}){
                         { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
                         { user &&
                             <button className={style.shippingTaxBtn} onClick={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: true})) }} >
-                                <i class="fa-solid fa-truck-fast"></i> {selectedShippingOption && selectedShippingOption.text || 'Calcular Frete'}
+                                <i class="fa-solid fa-truck-fast"></i>
+                                {selectedShippingOption
+                                    && `${selectedShippingOption.carrier} | ${ConverterParaReal(selectedShippingOption.value)}`
+                                    || 'Calcular Frete'
+                                }
                             </button>
                         }
                     </div>
                 </>
                 : <p className={style.outStock}>Sem estoque</p>
             }
+            <span style={ loadingHidePanel ? {
+                // style to hidden shipping options panel on loading
+                position: 'absolute',
+                transform: 'TranslateX(200%)',
+                overflow: 'hidden'
+            } : {}}>
             <PopUpWindow
                 customStyle={style.windowShippingOption}
                 title={'Opções de frete'}
@@ -217,13 +248,15 @@ export function ProductPageDetails ({item}){
                         expand={true}
                         customStyle={style.shippingSelector}
                         options={ shippingOption }
+                        loadedSelection={ selectedShippingOption }
                         getSelection={(option)=>{
                             setSelectedShippingOption(option)
-                            setWindows((prev)=> ({...prev, windowShippingOption: false}))
+                            // setWindows((prev)=> ({...prev, windowShippingOption: false}))
                         }}
                     />
                 </div>
             </PopUpWindow>
+            </span>
         </div>
     )
 }

@@ -15,16 +15,19 @@ import { ProductCard } from "../../../components/ProdcutCard/ProductCard";
 
 export function ProductPage (){
 
-    const { id } = useParams();
-
+    const { id } = useParams()
     const [loading, setLoading] = useState(true)
-
-    // load product
     const [item, setItem] = useState(null)
+    const [isEvaluation, setIsEvaluation] = useState(false)
+    const [similarProducts, setSimilarProducts] = useState(null)
+    
+    // USE EFFECTS
     useEffect(()=>{
         LoadProduct()
         LoadSimilarProducts()
     },[])
+
+    // FUNCTIONS
     const LoadProduct = async () => {
         const data = await SelectOnTableWhere('storeTest_itens', '*, storeTest_attributes(*)', 'id', id, true)
         if (data) {
@@ -44,12 +47,7 @@ export function ProductPage (){
         att.size = att.size
         return att
     }
-
-    // check if the product was evaluation
-    const [isEvaluation, setIsEvaluation] = useState(false)
-
     // get similar products
-    const [similarProducts, setSimilarProducts] = useState(null)
     const LoadSimilarProducts = async () => {
         const { data } = await supabase.rpc('get_similar_products', { produto_id: id })
         if (data) setSimilarProducts(data)
@@ -66,7 +64,7 @@ export function ProductPage (){
                             <ProductPageImages images={item && item.images || null } name={item?.name} />
                         </div>
                         <div className={style.detailsContent}>
-                            <ProductPageDetails item={item} />
+                            <ProductPageDetails item={item} loading={loading} />
                         </div>
                     </article>
 

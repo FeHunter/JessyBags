@@ -3,10 +3,10 @@ import style from './ShippintOptionSelector.module.css'
 import { OptionCard } from './OpitonCard'
 import { ConverterParaReal } from '../../../../utils/utils'
 
-export function ShippintOptionSelector ({options, getSelection, expand, customStyle}) {
+export function ShippintOptionSelector ({options, loadedSelection, getSelection, expand, customStyle}) {
 
     const [shippingOptions, setShippingOptions] = useState(null)
-    const [selectedOption, setSelectedOption] = useState(null) 
+    const [selectedOption, setSelectedOption] = useState(loadedSelection || null) 
     const [expandOptions, setExpandOptions] = useState(expand && expand || false)
 
     // Read and filter options
@@ -14,7 +14,7 @@ export function ShippintOptionSelector ({options, getSelection, expand, customSt
         if (options) {
             let list = []
             const ops = options.option == 'frenet' ? options.shipping.ShippingSevicesArray : options.shipping
-            ops.map((op)=> {
+            ops && ops.map((op)=> {
                 let option
                 if (options.option == 'frenet'){
                     option = {
@@ -69,7 +69,7 @@ export function ShippintOptionSelector ({options, getSelection, expand, customSt
                             option={op}
                             getOption={(op)=>{
                                 setSelectedOption(op)
-                                setExpandOptions(false)
+                                setExpandOptions(expand || false)
                             }}
                         />
                     })}
