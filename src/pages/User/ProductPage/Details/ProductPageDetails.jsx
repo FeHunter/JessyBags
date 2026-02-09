@@ -65,15 +65,20 @@ export function ProductPageDetails ({item, loading}){
 
     /* FUNCTIONS */
 
+    const UserOn = () => {
+        if (user && item) return true
+        else return false
+    }
+
     // Favorite
     const FirstCheckFavorited = async () => {
-        if (user && item){
+        if (UserOn()){
             const data = await VerifyFavoritedItem(item.id)
             setIsFavorited(data)
         }
     }
     const EF_FavoriteItem = async () => {
-        if (item){
+        if (UserOn()){
             const data = await SupabaseFavoriteItem(item.id)
             setIsFavorited(data)
         }
@@ -81,13 +86,13 @@ export function ProductPageDetails ({item, loading}){
 
     // Add to Cart
     const VerifyOnCard = async () => {
-        if (item){
+        if (UserOn()){
             const data = await VerifyOnCartItem(item.id)
             setIsOnCart(data)
         }
     }
     const Cart = async () => {
-        if (item){
+        if (UserOn()){
             const data = await SupabaseCartItem(item.id, quantity) // Fix to user quantity choosen
             setIsOnCart(data)
         }
@@ -230,33 +235,36 @@ export function ProductPageDetails ({item, loading}){
                 </>
                 : <p className={style.outStock}>Sem estoque</p>
             }
-            <span style={ loadingHidePanel ? {
-                // style to hidden shipping options panel on loading
-                position: 'absolute',
-                transform: 'TranslateX(200%)',
-                overflow: 'hidden'
-            } : {}}>
-            <PopUpWindow
-                customStyle={style.windowShippingOption}
-                title={'Opções de frete'}
-                toggle={windows.windowShippingOption}
-                onClose={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: false})) }}
-            >
-                <div className={style.shippingContentWindow}>
-                    <p>Escolha uma opção de envio.</p>
-                    <ShippintOptionSelector
-                        expand={true}
-                        customStyle={style.shippingSelector}
-                        options={ shippingOption }
-                        loadedSelection={ selectedShippingOption }
-                        getSelection={(option)=>{
-                            setSelectedShippingOption(option)
-                            // setWindows((prev)=> ({...prev, windowShippingOption: false}))
-                        }}
-                    />
-                </div>
-            </PopUpWindow>
-            </span>
+            {user &&
+                <span style={ loadingHidePanel ? {
+                    // style to hidden shipping options panel on loading
+                    position: 'absolute',
+                    transform: 'TranslateX(200%)',
+                    overflow: 'hidden'}
+                    : {}
+                }>
+                    <PopUpWindow
+                        customStyle={style.windowShippingOption}
+                        title={'Opções de frete'}
+                        toggle={windows.windowShippingOption}
+                        onClose={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: false})) }}
+                    >
+                        <div className={style.shippingContentWindow}>
+                            <p>Escolha uma opção de envio.</p>
+                            <ShippintOptionSelector
+                                expand={true}
+                                customStyle={style.shippingSelector}
+                                options={ shippingOption }
+                                loadedSelection={ selectedShippingOption }
+                                getSelection={(option)=>{
+                                    setSelectedShippingOption(option)
+                                    // setWindows((prev)=> ({...prev, windowShippingOption: false}))
+                                }}
+                            />
+                        </div>
+                    </PopUpWindow>
+                </span>
+            }
         </div>
     )
 }
