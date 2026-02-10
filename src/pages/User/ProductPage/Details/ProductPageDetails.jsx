@@ -12,7 +12,7 @@ import { VerifyShippingOptions } from '../../../../services/frenet/verifyShippin
 import { ShippintOptionSelector } from '../../CartPage/OptionSelector/ShippintOptionSelector'
 import { QuantitySelect } from '../../../../components/Buttons/QuantitySelect'
 
-export function ProductPageDetails ({item, loading}){
+export function ProductPageDetails ({item}){
 
     // navigate
     const navigate = useNavigate()
@@ -37,14 +37,6 @@ export function ProductPageDetails ({item, loading}){
         GetUserAddress()
     },[])
     useEffect(()=>{
-        // loading shippings panel, time to reset style to panel appear again. Hide on first segunds of loading options
-        if (!loading){
-            setTimeout(() => {
-                setLoadingHidePanel(false)
-            }, 800);
-        }
-    },[loading])
-    useEffect(()=>{
         if (item) {
             VerifyOnCard()
         }
@@ -63,8 +55,8 @@ export function ProductPageDetails ({item, loading}){
         }
     },[userAddress, selectedShippingOption])
 
-    /* FUNCTIONS */
 
+    /* FUNCTIONS */
     const UserOn = () => {
         if (user && item) return true
         else return false
@@ -250,7 +242,7 @@ export function ProductPageDetails ({item, loading}){
                         onClose={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: false})) }}
                     >
                         <div className={style.shippingContentWindow}>
-                            <p>Escolha uma opção de envio.</p>
+                            {/* <p>Escolha uma opção de envio.</p> */}
                             <ShippintOptionSelector
                                 expand={true}
                                 customStyle={style.shippingSelector}
@@ -258,7 +250,8 @@ export function ProductPageDetails ({item, loading}){
                                 loadedSelection={ selectedShippingOption }
                                 getSelection={(option)=>{
                                     setSelectedShippingOption(option)
-                                    // setWindows((prev)=> ({...prev, windowShippingOption: false}))
+                                    if (selectedShippingOption === null) setWindows((prev)=> ({...prev, windowShippingOption: false}))
+                                    setLoadingHidePanel(false)
                                 }}
                             />
                         </div>

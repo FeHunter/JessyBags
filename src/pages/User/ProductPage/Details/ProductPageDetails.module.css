@@ -115,7 +115,7 @@
 /* Window - Shipping option */
 .windowShippingOption {
     width: 95%;
-    min-height: 70%;
+    /* min-height: 70%; */
 }
 .shippingContentWindow {
     display: flex;
@@ -127,7 +127,12 @@
     min-height: 100%;
 }
 .shippingSelector {
+    display: flex;
+    justify-content: baseline;
+    align-items: stretch;
     width: 90%;
+    height: auto;
+    padding: 2%;
 }
 
 /* DESKTOP */

@@ -64,7 +64,7 @@ export function ProductPage (){
                             <ProductPageImages images={item && item.images || null } name={item?.name} />
                         </div>
                         <div className={style.detailsContent}>
-                            <ProductPageDetails item={item} loading={loading} />
+                            <ProductPageDetails item={item} />
                         </div>
                     </article>
 

@@ -32,6 +32,7 @@
     background-color: var(--background-color);
     border-radius: 10px;
     z-index: 102;
+    animation: showUp .5s normal;
 }
 .header {
     grid-area: header;
@@ -73,4 +74,21 @@
 .closeBtn:hover {
     cursor: pointer;
     transition: 1s;
+}
+
+@keyframes showUp {
+    0% {
+        position: absolute;
+        transform: translateY(100%) scale(0);
+        opacity: 0;
+    }
+    99% {
+        position: absolute;
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        position: relative;
+        transform: translateY(0);
+    }
 }

@@ -3,6 +3,14 @@ import style from './ShippintOptionSelector.module.css'
 import { OptionCard } from './OpitonCard'
 import { ConverterParaReal } from '../../../../utils/utils'
 
+/*
+    option: arrays with options to selectd
+    loadedSelection: pre loaded of preview selection
+    getSelection: return the current selection to father element
+    expand: initial state to expand options panel
+    customStyle: custom style
+*/
+
 export function ShippintOptionSelector ({options, loadedSelection, getSelection, expand, customStyle}) {
 
     const [shippingOptions, setShippingOptions] = useState(null)
