@@ -33,9 +33,6 @@
 .inputField {
     display: none;
 }
-.searchFloatBox {
-    display: none;
-}
 .inputFieldMobile {
     position: absolute;
     top: 95%;
@@ -46,6 +43,12 @@
     background-color: var(--header-color);
     border: none;
     outline: none;
+}
+.searchIcon {
+    padding: 1% 3%;
+}
+.searchIcon:hover {
+    cursor: pointer;
 }
 
 /* TITLE */
@@ -105,26 +108,6 @@
     }
     .inputField:hover {
         width: 400px;
-    }
-    .searchFloatBox {
-        display: block;
-        position: absolute;
-        top: 80%;
-        width: 400px;
-        height: 500px;
-        background-color: var(--background-color);
-        box-shadow: 1px 1px 2px var(--box-shadow-color);
-        border-radius: 5px;
-    }
-    .suggestionList {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        padding: 2%;
-        transition: .5s;
-    }
-    .suggestionList li {
-        margin-left: 5%;
     }
 
     /* BUTTONS */

@@ -3,40 +3,25 @@ import PagesRoutes from "../../assets/PagesRoutes"
 import { useEffect, useState } from "react"
 import { PageTitle } from "../PageTitle/PageTitle"
 import { useNavigate } from "react-router-dom"
-import { supabase } from "../../services/supabase/supabaseClient"
 import { SelectOnTableWhere } from "../../services/supabase/supabaseActions"
 import { GetUser } from "../../services/supabase/supabaseSiteAction"
 
 export function Header() {
 
     const navigate = useNavigate()
-
-    const [menuTab, setMenuTab] = useState(false)
-    const [searchBoxS, setSearchBoxS] = useState(false)
+    const user = GetUser()
+    const [profileData, setProfileData] = useState(null)
+    const [isFixed, setIsFixed] = useState(false)
+    const [mobile, setMobile] = useState(false)
     const [searchBoxSMobile, setSearchBoxSMobile] = useState(false)
     const [inputSearch, setInputSearch] = useState('')
+    const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName) || 'Fazer Login'
 
-    // redirect to product page with search
-    const SearchFor = () => {
-        if (inputSearch.length > 0 && inputSearch != ''){
-            navigate(`/Lista De Produtos/${inputSearch}`)
-        }
-    }
-
-    // user
-    const user = GetUser()
-
-     useEffect(()=>{
+    // USE EFFECTS
+    useEffect(()=>{
         if (user) LoadData()
     },[user])
-    const LoadData = async () => {
-        const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
-        if (data) setProfileData(data.profile)
-    }
-    const [profileData, setProfileData] = useState(null)
-
     // menu fixed
-    const [isFixed, setIsFixed] = useState(false)
     useEffect(() => {
         const handleScroll = () => {
             setIsFixed(window.scrollY > 100)
@@ -44,7 +29,23 @@ export function Header() {
         window.addEventListener("scroll", handleScroll)
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
+    useEffect(()=>{
+        const m = verifyIfIsMobile()
+        setMobile(m)
+    }, [])
 
+
+    //FUNCTIONS
+    // redirect to product page with search
+    const SearchFor = () => {
+        if (inputSearch.length > 0 && inputSearch != ''){
+            navigate(`/Lista De Produtos/${inputSearch}`)
+        }
+    }
+    const LoadData = async () => {
+        const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
+        if (data) setProfileData(data.profile)
+    }
     const navigateTo = (route, alternativeRoute, checkLogin) => {
         if (checkLogin) {
             if (user) navigate(route); else navigate(alternativeRoute)
@@ -53,33 +54,48 @@ export function Header() {
             navigate(route)
         }
     }
-
-    const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName) || 'Fazer Login'
+    const verifyIfIsMobile = () => {
+        return window.matchMedia('(max-width: 900px)').matches
+    }
 
     return (
-        <header
-            className={style.header} style={isFixed ? { position: "fixed" } : {}}
-            onMouseLeave={() => setSearchBoxS(false)} // turn of floating suggestion container
-        >
+        <header className={style.header} style={isFixed ? { position: "fixed" } : {}} >
             <div className={style.searchContainer}>
-                {searchBoxSMobile &&
-                    <input // Mobile
-                    className={style.inputFieldMobile}
-                    type="text" name="searchBar" id="searchBar"
-                    value={inputSearch}
-                    onChange={(e)=>{ setInputSearch(e.target.value) }}
-                    onBlur={()=> SearchFor()}
-                    placeholder="O que você está buscando hoje?"
-                />}
-                <input // Desktop
-                    className={style.inputField}
-                    type="text" name="searchBar" id="searchBar"
-                    value={inputSearch}
-                    onChange={(e)=>{ setInputSearch(e.target.value) }}
-                    placeholder="O que você está buscando hoje?"
-                    onMouseEnter={() => SearchFor()}
-                />
-                <span onClick={()=>{ setSearchBoxSMobile(!searchBoxSMobile) }}> <i className="fa-solid fa-magnifying-glass"></i> </span>
+                <form onSubmit={(e) => {
+                    e.preventDefault()
+                    SearchFor()
+                }}>
+                    {(mobile && searchBoxSMobile) &&
+                        <input // Mobile
+                        className={style.inputFieldMobile}
+                        type="text" name="searchBar" id="searchBar"
+                        value={inputSearch}
+                        onChange={(e)=>{ setInputSearch(e.target.value) }}
+                        onSubmit={() => SearchFor()}
+                        onBlur={() => SearchFor()}
+                        placeholder="O que você está buscando hoje?"
+                    />}
+                    <input
+                        className={style.inputField}
+                        type="text" name="searchBar" id="searchBar"
+                        value={inputSearch}
+                        onChange={(e)=>{ setInputSearch(e.target.value) }}
+                        placeholder="O que você está buscando hoje?"
+                        onSubmit={() => SearchFor()}
+                    />
+                </form>
+                <span
+                    className={style.searchIcon}
+                    onClick={()=>{
+                        if (mobile) {
+                            if (inputSearch.length < 1) setSearchBoxSMobile(!searchBoxSMobile)
+                            else SearchFor()
+                        }
+                        else SearchFor()
+                    }
+                }>
+                    <i className="fa-solid fa-magnifying-glass"></i>
+                </span>
             </div>
 
             <div className={style.titleContainer}>
