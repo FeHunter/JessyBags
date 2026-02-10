@@ -1,82 +1,84 @@
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 import style from './ShippingCard.module.css'
 
-export function ShippingCard (){
+export function ShippingCard ({order}){
+
+    const status_colors = {
+        CREATED: 'gray',
+        READY_FOR_LABEL: 'orange',
+        LABEL_GENERATED: 'lightgreen',
+        DELIVERED: 'green'
+    }
+    const statusColor = status_colors[order.status]
+
     return (
         <section className={style.container}>
             <div className={style.header} >
-                <h2 className={style.orderNSU}>Pedido ORD123</h2>
+                <h2 className={style.orderNSU}> {order.order_nsu} </h2>
                 <div className={style.shippingStatus}>
-                    <p>Em trânsito</p>
-                    <span className={style.statusColorIndication} style={{ backgroundColor: 'orange'}} ></span>
+                    <p> {order.status} </p>
+                    <span className={style.statusColorIndication} style={{ backgroundColor: statusColor}} ></span>
                 </div>
                 <div className={style.headerClientDetails}>
                     <div className={style.headerClientBox}>
-                        <span><i class="fa-solid fa-user"></i></span>
-                        <p>Joel</p>
+                        { order.user
+                            && <img className={style.userImage} src={order.user.image_url} alt={`user ${order.user.name} image`} />
+                            || <span><i class="fa-solid fa-user"></i></span>
+                        }
+                        <p> {order.user.name} </p>
                     </div>
                     <div className={style.headerClientBox}>
                         <span><i class="fa-solid fa-phone"></i></span>
-                        (11)91234-5678
-                    </div>
-                    <div className={style.headerClientBox}>
-                        <span><i class="fa-solid fa-envelope"></i></span>
-                        joelMiler@gmail.com
+                        {order.user.phone} 
                     </div>
                 </div>
             </div>
             <div className={style.body}>
                 <div className={style.box}>
+                    <p> Etiqueta Gerada </p>
+                    <p> {order.label_generated && 'SIM' || 'NÃO'} </p>
+                </div>
+                <div className={style.box}>
                     <p >Shipment ID</p>
-                    <p className={style.boxInfo}>1001</p>
+                    <p className={style.boxInfo}> {order.frenet_shipment_id || '---'} </p>
                 </div>
                 <div className={style.box}>
                     <p >Transportadora</p>
-                    <p className={style.boxInfo}>Correios</p>
-                </div>
-                <div className={style.box}>
-                    <p >Serviço</p>
-                    <p className={style.boxInfo}>PAC</p>
+                    <p className={style.boxInfo}> {order.carrier_name} </p>
                 </div>
                 <div className={style.box}>
                     <p >Código de rastreio</p>
-                    <p className={style.boxInfo}>BR123456789</p>
-                </div>
-                <div className={style.box}>
-                    <p >Peso</p>
-                    <p className={style.boxInfo}>1,250 kg</p>
-                </div>
-                <div className={style.box}>
-                    <p >Dimensões</p>
-                    <p className={style.boxInfo}>30×20×15 cm</p>
+                    <p className={style.boxInfo}> {order.tracking_code || '---'} </p>
                 </div>
                 <div className={style.box}>
                     <p>Rastreio</p>
-                    <button className={style.boxLink}>
-                        <span> <i class="fa-solid fa-truck-fast"></i> </span>
-                        Link do Rastreio
-                    </button>
+                    { order.tracking_code &&
+                        <button className={style.boxLink}
+                            onClick={()=>{
+                                window.open(`link + code ${order.tracking_code}`, '_blank')
+                            }}
+                        >
+                            <span> <i class="fa-solid fa-truck-fast"></i> </span>
+                            Link do Rastreio
+                        </button>
+                        ||
+                        '---'
+                    }
                 </div>
                 <div className={style.box}>
-                    <p >Etiqueta</p>
-                    <button className={style.boxLink}>
-                        <span> <i class="fa-solid fa-print"></i> </span>
-                        Link da Etiqueta
-                    </button>
-                </div>
-                <div className={style.box}>
-                    <p >Declaração de conteúdo</p>
-                    <button className={style.boxLink}>
-                        <span> <i class="fa-regular fa-file-pdf"></i> </span>
-                        Baixar PDF
-                    </button>
-                </div>
-                <div className={style.box}>
-                    <p >Aviso de Recebimento (AR)</p>
-                    <button className={style.boxLink}>
-                        <span> <i class="fa-regular fa-file-pdf"></i> </span>
-                        Baixar AR
-                    </button>
+                    <p >Etiqueta URL </p>
+                    { order.label_url &&
+                        <button className={style.boxLink}
+                            onClick={()=>{
+                                window.open(order.label_url, '_blank')
+                            }}
+                        >
+                            <span> <i class="fa-solid fa-print"></i> </span>
+                            Link da Etiqueta
+                        </button>
+                        ||
+                        '---'
+                    }
                 </div>
             </div>
             <div className={style.footer} >

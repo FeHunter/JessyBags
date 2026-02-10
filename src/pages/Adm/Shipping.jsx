@@ -1,19 +1,68 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import style from './Shipping.module.css'
 import { UserAddressForm } from '../../components/Forms/userForms/userAddressForm'
 import { PopUpWindow } from '../../components/Windows/PopUp/PopUpWindow'
 import { ToastContainer, toast } from 'react-toastify'
 import { ShippingCard } from '../../components/Forms/Shipping/ShippingCard'
 import { ButtonToConfirm } from '../../components/Buttons/Buttons'
+import { SelectOnTableWhere } from '../../services/supabase/supabaseActions'
 
 export function Shipping (){
 
     const [loading, setLoading] = useState(true)
-
+    const [orders, serOrders] = useState(null)
+    // BUG on counter status
+    const [orders_status_counter, setOrders_status_counter] = useState({
+        total: 0,
+        in_transit: 0,
+        delivered: 0 
+    })
     // windows
     const [popUps, setPopUps] = useState({
         address: false
     })
+
+
+    // USE EFFECTS
+    useEffect(()=>{
+        LoadOrders()
+    },[])
+
+
+    // FUNCTIONS
+    const LoadOrders = async () => {
+        // reset status counter
+        setOrders_status_counter({
+            total: 0,
+            in_transit: 0,
+            delivered: 0 
+        })
+
+        // Load data
+        const data = await SelectOnTableWhere('storetest_shipping', '*, storeTest_orders(*)', '', '', false)
+        if (data) {
+            let loaded_orders = []
+            for (const order of data){
+                const user_data = await SelectOnTableWhere('storeTest_user', 'profile', 'user_uid', `${order.storeTest_orders.user_id}`, true)
+                order.user = {
+                    name: user_data.profile.name,
+                    phone: user_data.profile.phone,
+                    image_url: user_data.profile.image_url,
+                }
+                loaded_orders.push(order)
+
+                // Count status
+                if (order.status === 'CREATED') {
+                    setOrders_status_counter((prev) => ({ ...prev, total: prev.in_transit ++ }))
+                }else if (order.status === 'DELIVERED') {
+                    setOrders_status_counter((prev) => ({ ...prev, total: prev.delivered ++ }))
+                }
+            }
+            setOrders_status_counter((prev) => ({ ...prev, total: loaded_orders.length }))
+            serOrders(loaded_orders)
+        }
+    }
+
 
     // Save host address
     const SaveAddress = async (values) => {
@@ -72,15 +121,15 @@ export function Shipping (){
                         </div>
                     </div>
                     <div className={style.headerInfo}>
-                        <p className={style.headerInfoTxt}>Total: 10</p>
-                        <p className={style.headerInfoTxt}>Em Transporte:7</p>
-                        <p className={style.headerInfoTxt}>Entregues: 3</p>
+                        <p className={style.headerInfoTxt}>Total: {orders_status_counter.total} </p>
+                        <p className={style.headerInfoTxt}>Em Transporte: {orders_status_counter.in_transit} </p>
+                        <p className={style.headerInfoTxt}>Entregues: {orders_status_counter.delivered} </p>
                     </div>
                 </div>
                 <div className={style.bodyDashboard}>
-                    <ShippingCard />
-                    <ShippingCard />
-                    <ShippingCard />
+                    { orders && orders.map((order, i) => {
+                        return <ShippingCard key={`order_${i}`} order={order} />
+                    }) }
                 </div>
             </div>
         </section>

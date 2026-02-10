@@ -104,7 +104,7 @@ export function OrderCard ({order}) {
                             <i class="fa-regular fa-comment-dots"></i>
                         </button>
                         <button type="button" className={style.button} title='Rastrear Entrega'><i class="fa-solid fa-truck-fast"></i></button>
-                        <button type="button" className={style.button} title='Avaliar'><i class="fa-solid fa-star-half-stroke"></i></button>
+                        {/* <button type="button" className={style.button} title='Avaliar'><i class="fa-solid fa-star-half-stroke"></i></button> */}
                     </>
                     || buttonPanel === 'message' && 
                     <>
@@ -115,9 +115,9 @@ export function OrderCard ({order}) {
                             Mensagem
                         </button>
                         {/* Pedido so pode ser cancelado contato da data da entrega 7 dias */}
-                        <button type="button" className={style.button} title='Solicitar cancelamento da compra no prazo de sete dias.'>
+                        {/* <button type="button" className={style.button} title='Solicitar cancelamento da compra no prazo de sete dias.'>
                             Cancelar Compra
-                        </button>
+                        </button> */}
                     </>
                     )
                 }
