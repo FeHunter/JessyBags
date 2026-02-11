@@ -11,6 +11,7 @@ import { PopUpWindow } from '../../../../components/Windows/PopUp/PopUpWindow'
 import { VerifyShippingOptions } from '../../../../services/frenet/verifyShippingOptions/verifyShippingOptions'
 import { ShippintOptionSelector } from '../../CartPage/OptionSelector/ShippintOptionSelector'
 import { QuantitySelect } from '../../../../components/Buttons/QuantitySelect'
+import { LoadPageIndicator } from '../../../../components/LoadIndicator/LoadPageIndicator'
 
 export function ProductPageDetails ({item}){
 
@@ -19,6 +20,7 @@ export function ProductPageDetails ({item}){
 
     // Variables
     const user = GetUser()
+    const [loading, setLoading] = useState(false)
     const [quantity, setQuantity] = useState(1)
     const [userAddress, setUserAddress] = useState(null)
     const [windows, setWindows] = useState({
@@ -139,6 +141,7 @@ export function ProductPageDetails ({item}){
                 toast('Algo de errado com o endereço ou frete, tente novamente.')
                 return
             }
+            setLoading(true)
             try {
                 // body to send: order_products, shipping, cep
                 const order_item = [{id: item.id, quantity: quantity}]
@@ -147,6 +150,8 @@ export function ProductPageDetails ({item}){
             }catch (error) {
                 toast("Algo deu errado ao gerar Checkout, tente novamente.")
                 console.log(`Error: ${error.message}`)
+            }finally {
+                setLoading(false)
             }
         }else {
             navigate(PagesRoutes.LoginPage)
@@ -168,6 +173,7 @@ export function ProductPageDetails ({item}){
 
     return (
         <div className={style.details}>
+            { loading && <LoadPageIndicator iconType={'checkout'} text={'Preparando seu pedido...'} /> }
             <ToastContainer/>
             <h2 className={style.title}>{item && item.name || 'Nome do produto'}</h2>
             <div className={style.priceDetails}>
@@ -250,7 +256,7 @@ export function ProductPageDetails ({item}){
                                 loadedSelection={ selectedShippingOption }
                                 getSelection={(option)=>{
                                     setSelectedShippingOption(option)
-                                    if (selectedShippingOption === null) setWindows((prev)=> ({...prev, windowShippingOption: false}))
+                                    // if (selectedShippingOption === null) setWindows((prev)=> ({...prev, windowShippingOption: false}))
                                     setLoadingHidePanel(false)
                                 }}
                             />

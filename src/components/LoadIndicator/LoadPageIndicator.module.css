@@ -3,16 +3,37 @@
     top: 0; left: 0;
     width: 100dvw;
     height: 100dvh;
+    background-color: var(--background-color);
+    z-index: 10000;
+}
+.container, .centerContainer {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--background-color);
-    z-index: 10000;
+}
+
+.centerContainer {
+    width: 30%;
+    flex-direction: column;
+    border-bottom: 1px solid var(--box-shadow-color);
+}
+.text {
+    width: 100%;
+    text-align: center;
 }
 
 .loadIcon {
     font-size: 2em;
+}
+
+.defaultAnimation {
     animation: spin 4s infinite;
+}
+.productAnimation {
+    animation: productSpin 2s infinite;
+}
+.checkoutAnimation {
+    animation: checkout 5s infinite;
 }
 
 @keyframes spin {
@@ -21,5 +42,29 @@
     }
     100%{ 
         transform: rotate(360deg); 
+    }
+}
+
+@keyframes productSpin {
+    0% { 
+        transform: rotate(0deg) translateY(-50%);
+    }
+    25%{ 
+        transform: rotate(20deg) translateY(-30%); 
+    }
+    50%{
+        transform: rotate(0deg) translateY(-20%);
+    }
+    100%{
+        transform: rotate(-20deg) translateY(0);
+    }
+}
+
+@keyframes checkout {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
     }
 }

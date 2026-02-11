@@ -58,7 +58,7 @@ export function ProductPage (){
             header={<Header/>}
             container={
                 <section className={style.productPage}>
-                    {loading && <LoadPageIndicator/>}
+                    {loading && <LoadPageIndicator iconType={'product'} text={'Preparando...'} />}
                     <article className={style.productDetails}>
                         <div className={style.imageContent}>
                             <ProductPageImages images={item && item.images || null } name={item?.name} />

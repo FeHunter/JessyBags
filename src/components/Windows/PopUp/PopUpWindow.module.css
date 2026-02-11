@@ -32,7 +32,7 @@
     background-color: var(--background-color);
     border-radius: 10px;
     z-index: 102;
-    animation: showUp .5s normal;
+    animation: showUp .2s normal;
 }
 .header {
     grid-area: header;

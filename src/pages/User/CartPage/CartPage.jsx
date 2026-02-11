@@ -14,6 +14,7 @@ import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdg
 import PagesRoutes from "../../../assets/PagesRoutes"
 import { ShippintOptionSelector } from "./OptionSelector/ShippintOptionSelector"
 import { VerifyShippingOptions } from "../../../services/frenet/verifyShippingOptions/verifyShippingOptions"
+import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator"
 
 export function CartPage() {
   
@@ -193,7 +194,7 @@ export function CartPage() {
         header={<Header />}
         container={
           loading ?
-          <section className={style.loading}>Carregando pedido...</section>
+            <LoadPageIndicator iconType={'checkout'} text={'Carregando pedido...'} />
           :
           <section className={style.CartPage}>
             <ToastContainer/>

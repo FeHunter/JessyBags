@@ -14,8 +14,10 @@ export function Shipping (){
     // BUG on counter status
     const [orders_status_counter, setOrders_status_counter] = useState({
         total: 0,
+        ready_label: 0,
         in_transit: 0,
-        delivered: 0 
+        delivered: 0,
+        not_paid: 0
     })
     // windows
     const [popUps, setPopUps] = useState({
@@ -34,14 +36,22 @@ export function Shipping (){
         // reset status counter
         setOrders_status_counter({
             total: 0,
+            ready_label: 0,
             in_transit: 0,
-            delivered: 0 
+            delivered: 0,
+            not_paid: 0
         })
 
         // Load data
         const data = await SelectOnTableWhere('storetest_shipping', '*, storeTest_orders(*)', '', '', false)
         if (data) {
             let loaded_orders = []
+            let counter_status = {
+                ready_label: [],
+                delivered: [],
+                not_paid: [],
+                in_transit: []
+            }
             for (const order of data){
                 const user_data = await SelectOnTableWhere('storeTest_user', 'profile', 'user_uid', `${order.storeTest_orders.user_id}`, true)
                 order.user = {
@@ -52,13 +62,31 @@ export function Shipping (){
                 loaded_orders.push(order)
 
                 // Count status
-                if (order.status === 'CREATED') {
-                    setOrders_status_counter((prev) => ({ ...prev, total: prev.in_transit ++ }))
+                if (order.label_generated) {
+                    if ( ! counter_status.in_transit.includes(order.order_nsu)){
+                        counter_status.in_transit.push(order.order_nsu)
+                    }
+                }else if (order.status === 'READY_FOR_LABEL') {
+                    if ( ! counter_status.ready_label.includes(order.order_nsu)){
+                        counter_status.ready_label.push(order.order_nsu)
+                    }
                 }else if (order.status === 'DELIVERED') {
-                    setOrders_status_counter((prev) => ({ ...prev, total: prev.delivered ++ }))
+                    if ( ! counter_status.delivered.includes(order.order_nsu)){
+                        counter_status.delivered.push(order.order_nsu)
+                    }
+                }else if (order.status === 'CREATED') {
+                    if ( ! counter_status.not_paid.includes(order.order_nsu)){
+                        counter_status.not_paid.push(order.order_nsu)
+                    }
                 }
             }
-            setOrders_status_counter((prev) => ({ ...prev, total: loaded_orders.length }))
+            setOrders_status_counter((prev) => ({ ...prev,
+                total: loaded_orders.length,
+                ready_label: counter_status.ready_label.length,
+                in_transit: counter_status.in_transit.length,
+                delivered: counter_status.delivered.length,
+                not_paid: counter_status.not_paid.length
+            }))
             serOrders(loaded_orders)
         }
     }
@@ -122,6 +150,8 @@ export function Shipping (){
                     </div>
                     <div className={style.headerInfo}>
                         <p className={style.headerInfoTxt}>Total: {orders_status_counter.total} </p>
+                        <p className={style.headerInfoTxt}>Não pagos: {orders_status_counter.not_paid} </p>
+                        <p className={style.headerInfoTxt}>Etiquetas a imprimir: {orders_status_counter.ready_label} </p>
                         <p className={style.headerInfoTxt}>Em Transporte: {orders_status_counter.in_transit} </p>
                         <p className={style.headerInfoTxt}>Entregues: {orders_status_counter.delivered} </p>
                     </div>
