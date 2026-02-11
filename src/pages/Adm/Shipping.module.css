@@ -45,13 +45,21 @@
     grid-area: h_info;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     width: 100%;
 }
 .headerInfoTxt{
-    font-size: .9em;
+    font-size: .8em;
     text-align: center;
-    width: 100%;
+    /* width: 100%; */
+    width: auto;
+    padding: 1%;
+    border-right: 2px dashed var(--box-shadow-color);
 }
+.headerInfoTxt:last-child {
+    border: none;
+}
+
 .searchArea {
     grid-area: h_search_input;
     display: flex;
@@ -133,8 +141,9 @@
         flex-wrap: wrap;
     }
     .headerInfoTxt{
-        font-size: 1em;
-        text-align: left;
+        font-size: .9em;
+        text-align: center;
+        width: auto;
     }
     
     .addresForm {

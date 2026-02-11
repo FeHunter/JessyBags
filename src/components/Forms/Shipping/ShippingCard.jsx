@@ -1,3 +1,4 @@
+import { ConverterParaReal } from '../../../utils/utils'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 import style from './ShippingCard.module.css'
 
@@ -46,6 +47,10 @@ export function ShippingCard ({order}){
                     <p >Transportadora</p>
                     <p className={style.boxInfo}> {order.carrier_name} </p>
                 </div>
+                <div className={style.box} title='Código de serviço da transportadora'>
+                    <p >Código Trans...</p>
+                    <p className={style.boxInfo}> {order.shipping_service_code} </p>
+                </div>
                 <div className={style.box}>
                     <p >Código de rastreio</p>
                     <p className={style.boxInfo}> {order.tracking_code || '---'} </p>
@@ -80,10 +85,18 @@ export function ShippingCard ({order}){
                         '---'
                     }
                 </div>
+                <div className={style.box} title='Valor do transporte pago pelo cliente'>
+                    <p> Valor (cliente) </p>
+                    <p className={style.boxInfo}> {ConverterParaReal(order.shipping_price)} </p>
+                </div>
             </div>
             <div className={style.footer} >
                 <ButtonToConfirm icon={'Imprimir Etiqueta'} />
                 <ButtonToConfirm icon={'Copiar Rastreio'} />
+            </div>
+            <div>
+                <p>Criado: { new Date(order.created_at).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false }) }</p>
+                <p>Atulizado: { new Date(order.updated_at).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false }) }</p>
             </div>
         </section>
     )

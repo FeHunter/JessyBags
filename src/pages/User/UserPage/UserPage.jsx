@@ -17,43 +17,49 @@ import { GetUser } from '../../../services/supabase/supabaseSiteAction'
 
 export function UserPage (){
 
+    // VARIABLES
     const navigate = useNavigate()
-
     // User
     const user = GetUser()
-
     // USER PROFILE
     const [profileData, setProfileData] = useState(null)
     const [userAddress, setUserAddress] = useState(null)
+    // verify if user is admin
+    const [isAdmin, setIsAdmin] = useState(false)
+    // Toggle for address form
+    const [windowsToggle, setWindowsToggle] = useState({
+        profile: false,
+        address: false,
+    })
+    const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
+    const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName)
+    const USER_PROFILE_IMG = profileData && profileData.image_url || default_img
+
+
+    // USE EFFECT
     useEffect(()=>{
-        if (user) LoadData()
+        if (user && !profileData && !userAddress) LoadData()
     },[user])
+    useEffect(()=>{
+        if (user) verifyAdmin ()
+    }, [user])
+
+
+    // FUNCTIONS
     const LoadData = async () => {
         const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
         if (data){
             setProfileData(data.profile)
             setUserAddress(data.address)
         }else{
-            setProfileData({ name: user.user_metadata.displayName })
+            // setProfileData({ name: user.user_metadata.displayName })
+            signOut()
         }
     }
-
-    // verify if user is admin
-    const [isAdmin, setIsAdmin] = useState(false)
-    useEffect(()=>{
-        if (user) verifyAdmin ()
-    }, [user])
     const verifyAdmin = async () => {
         const result = await SelectOnTableWhere('storeTest_admin', 'email', 'email', user.email)
         if (result && result.email == user.email) setIsAdmin(true)
     }
-
-    // Toggle for address form
-    const [windowsToggle, setWindowsToggle] = useState({
-        profile: false,
-        address: false,
-    })
-
     //SignOut LogOut
     const signOut = async () => {
         try {
@@ -68,7 +74,6 @@ export function UserPage (){
             navigate(PagesRoutes.HomePage)
         }
     }
-
     // Save user address
     const SaveOnDB = async (values) => {
         try {
@@ -100,11 +105,6 @@ export function UserPage (){
             // window.location.reload()
         }
     }
-
-    const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
-
-    const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName)
-    const USER_PROFILE_IMG = profileData && profileData.image_url || default_img
 
     return (
         <DefaultPageLayout

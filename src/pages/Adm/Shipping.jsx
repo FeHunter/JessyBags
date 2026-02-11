@@ -88,9 +88,9 @@ export function Shipping (){
                 not_paid: counter_status.not_paid.length
             }))
             serOrders(loaded_orders)
+            console.log(loaded_orders)
         }
     }
-
 
     // Save host address
     const SaveAddress = async (values) => {
@@ -133,9 +133,12 @@ export function Shipping (){
                         <div className={style.headerFilterContent}>
                             <label htmlFor='input_search'>Ordenar: </label>
                             <select id='input_search' className={style.headerSelectBtn}>
-                                <option value="status">Status</option>
-                                <option value="date">Recentes</option>
-                                <option value="date">Antigos</option>
+                                <option value="new">Recentes</option>
+                                <option value="old">Antigos</option>
+                                <option value="ready_label"> Para Imprimir </option>
+                                <option value="in_transit"> Em Transporte </option>
+                                <option value="delivered"> Entregues </option>
+                                <option value="not_paid"> Não Pagos </option>
                             </select>
                         </div>
                         <div className={style.headerFilterContent}>
@@ -145,15 +148,16 @@ export function Shipping (){
                                 <option value="correios">Correios</option>
                                 <option value="sedex">Sedex</option>
                                 <option value="jadlog">JadLog</option>
+                                <option value="jadlog">Loggi</option>
                             </select>
                         </div>
                     </div>
                     <div className={style.headerInfo}>
-                        <p className={style.headerInfoTxt}>Total: {orders_status_counter.total} </p>
-                        <p className={style.headerInfoTxt}>Não pagos: {orders_status_counter.not_paid} </p>
-                        <p className={style.headerInfoTxt}>Etiquetas a imprimir: {orders_status_counter.ready_label} </p>
-                        <p className={style.headerInfoTxt}>Em Transporte: {orders_status_counter.in_transit} </p>
-                        <p className={style.headerInfoTxt}>Entregues: {orders_status_counter.delivered} </p>
+                        <p className={style.headerInfoTxt}>Total: <b>{orders_status_counter.total}</b> </p>
+                        <p className={style.headerInfoTxt}>Não pagos: <b>{orders_status_counter.not_paid}</b> </p>
+                        <p className={style.headerInfoTxt}>Etiquetas a imprimir: <b>{orders_status_counter.ready_label}</b> </p>
+                        <p className={style.headerInfoTxt}>Em Transporte: <b>{orders_status_counter.in_transit}</b> </p>
+                        <p className={style.headerInfoTxt}>Entregues: <b>{orders_status_counter.delivered}</b> </p>
                     </div>
                 </div>
                 <div className={style.bodyDashboard}>
