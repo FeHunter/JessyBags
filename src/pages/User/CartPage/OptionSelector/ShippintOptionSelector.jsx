@@ -55,13 +55,14 @@ export function ShippintOptionSelector ({options, loadedSelection, getSelection,
     return (
         <section className={`${style.container} ${customStyle}`}>
             <div className={style.selectionContainer} onClick={()=>{ setExpandOptions(!expandOptions) }}>
-                {selectedOption &&
-                    <div className={style.selectOptionCard}>
-                        <div className={style.selectedIcon} > <i class="fa-solid fa-truck-fast"></i> </div>
-                        <p className={style.selectedCarrie}> {selectedOption.carrier} </p>
-                        <p className={style.selectedDeliveryTime}> {selectedOption.deliveryTime} </p>
-                        <p className={style.selectedPrice}> {ConverterParaReal(selectedOption.value)} </p>
-                    </div>
+                {selectedOption
+                    && <div className={style.selectOptionCard}>
+                            <div className={style.selectedIcon} > <i class="fa-solid fa-truck-fast"></i> </div>
+                            <p className={style.selectedCarrie}> {selectedOption.carrier} </p>
+                            <p className={style.selectedDeliveryTime}> {selectedOption.deliveryTime} </p>
+                            <p className={style.selectedPrice}> {ConverterParaReal(selectedOption.value)} </p>
+                        </div>
+                    || <p><i class="fa-solid fa-truck-fast"></i> Carregando Frete</p>
                 }
                 <div className={style.toggleIcon}>
                     {expandOptions

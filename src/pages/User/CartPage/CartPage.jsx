@@ -24,8 +24,9 @@ export function CartPage() {
   const user = GetUser()
   const [itens, setItens] = useState(null)
   const [totalPriceUI, setTotalPriceUI] = useState(0)
-  const [selectShippingOption, setSelectShippingOption] = useState(null)
+  const [selectedShippingOption, setSelectedShippingOption] = useState(null)
   const [shippingSevices, setShippingSevices] = useState(null)
+  const [recalculateShipping, setRecalculateShipping] = useState(false)
   const [userInfoValidated, setUserInfoValidated] = useState(null)
 
   /* USE EFFECTS */
@@ -33,26 +34,32 @@ export function CartPage() {
     LoadCart()
   },[])
   useEffect(()=>{
-      if (user) LoadData()
+    // Load user information as address and profile
+    if (user && !userInfoValidated) LoadData()
   },[user])
   useEffect(()=>{
+    // Get shipping options to first time and update first selection
     if (itens && itens.length > 0) {
-      VerifyShippingFee()
-      if (!selectShippingOption) {
-        setTimeout(() => {
-          console.log('extra call')
-          VerifyShippingFee()
-        }, 1000);
+      if (!shippingSevices) {
+        VerifyShippingFee()
+        return
       }
+      if (!selectedShippingOption) VerifyShippingFee()
     }
-  }, [itens])
+  }, [itens, userInfoValidated, selectedShippingOption, totalPriceUI])
+  useEffect(()=>{
+    // Gets upadates only from quantity changes
+    if (recalculateShipping){
+      VerifyShippingFee()
+      setRecalculateShipping(false)
+    }
+  },[recalculateShipping])
   useEffect(()=>{
     GetTotalPriceUI()
-  }, [itens, selectShippingOption, userInfoValidated])
+  }, [itens, userInfoValidated, selectedShippingOption])
 
 
   /* FUNCTIONS */
-
   const LoadData = async () => {
     const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
     if (data && (data.profile && data.address)) setUserInfoValidated(data)
@@ -67,7 +74,6 @@ export function CartPage() {
         productsJson.push({id: p.storeTest_itens.id, quantity: p.quantity})
       }
       setItens(products)
-      VerifyShippingFee()
     }
   }
 
@@ -77,21 +83,19 @@ export function CartPage() {
       try {
         const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
         const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.address.cep, "frenet")
-        if (!shipping_options){
-            // toast('Algo deu errado ao carregar opções de frete, tente novamente.')
-            return
-        }
+        if (!shipping_options) return
         if (shipping_options) {
+          // setSelectedShippingOption(null)
           setShippingSevices(shipping_options)
           // Set first option as default
-          const op = shipping_options.shipping.ShippingSevicesArray[0]
+          const op = shipping_options.shipping.ShippingSevicesArray[0] // first option
           if (op){
               const firstOption = {
                   carrier: `${op.Carrier} - ${op.ServiceDescription}`,
                   deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
                   value: parseFloat(op.ShippingPrice)
               }
-              setSelectShippingOption(firstOption)
+              setSelectedShippingOption(firstOption)
           }
         }
       }catch (err){
@@ -106,10 +110,10 @@ export function CartPage() {
     const upt_itens = itens
     upt_itens[item_index].quantity = qtd
     setItens(upt_itens)
+    setRecalculateShipping(true)
+    // call others functions
     GetTotalPriceUI()
-    await VerifyShippingFee()
-    // Update on serve
-    await SupabaseCartItemQuantity(id, qtd)
+    await SupabaseCartItemQuantity(id, qtd) // Update on serve
   }
 
   const RemoveFromCart = async (item_id) => {
@@ -126,12 +130,12 @@ export function CartPage() {
       return
     }
 
-    if (itens.length > 0 && selectShippingOption.carrier !== '' && selectShippingOption.value >= 0){
+    if (itens.length > 0 && selectedShippingOption.carrier !== '' && selectedShippingOption.value >= 0){
       setLoading(true)
       const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
       try {
         // send the arary with products, and text with shipping informations
-        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products, shipping: selectShippingOption, cep: userInfoValidated.address.cep})
+        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products, shipping: selectedShippingOption, cep: userInfoValidated.address.cep})
         if (data.checkOutURL) {
           window.open(data.checkOutURL.url, '_self')
         }else {
@@ -164,7 +168,7 @@ export function CartPage() {
         value += ( parseFloat(item.price) * parseInt(item.quantity))
       }
       // calculete shipping
-      value += parseFloat(selectShippingOption?.value || 0)
+      value += parseFloat(selectedShippingOption?.value || 0)
       setTotalPriceUI(parseFloat(value).toFixed(2))
     }else {
       setTotalPriceUI(0)
@@ -239,7 +243,7 @@ export function CartPage() {
                   <tr>
                     <td>Frete</td>
                     <td style={{ textAlign: "center" }}>
-                      {(selectShippingOption) && ConverterParaReal(parseFloat(selectShippingOption?.value) || 0 )}
+                      {(selectedShippingOption) && ConverterParaReal(parseFloat(selectedShippingOption?.value) || 0 )}
                     </td>
                   </tr>
                   <tr>
@@ -249,17 +253,15 @@ export function CartPage() {
                 </tbody>
               </table>
               {/* Shipping options */}
-              {(itens && itens.length > 0 && selectShippingOption)
+              {(itens && itens.length > 0)
                 && <ShippintOptionSelector
                     customStyle={style.shippingSelector}
                     options={ shippingSevices }
-                    loadedSelection={ selectShippingOption }
+                    loadedSelection={ selectedShippingOption }
                     getSelection={(option)=>{
-                      setSelectShippingOption(option)
+                      setSelectedShippingOption(option)
                     }}
-                  />
-                || <p><i class="fa-solid fa-truck-fast"></i> Carregando Frete</p>
-              }
+                  />              }
               {/* Validate user informations to paymente */}
               {!userInfoValidated ?
                 <div className={style.validateInfoContainer}>
