@@ -49,7 +49,7 @@ export function ProductPageDetails ({item}){
     },[user])
     useEffect(()=>{
         GetShippingOptions()
-    }, [userAddress, item])
+    }, [userAddress, item, quantity])
 
     useEffect(()=>{
         if (userAddress && selectedShippingOption){
@@ -109,20 +109,18 @@ export function ProductPageDetails ({item}){
             const order_item = [{id: item.id, quantity: quantity}]
             const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep, 'frenet')
             if (!shipping_options){
-                // setTimeout(() => {
-                //     GetShippingOptions()
-                // }, 1000);
                 return
             }
             // Set first option as default
-            const op = shipping_options[0]
+            setSelectedShippingOption(null)
+            const op = shipping_options.shipping.ShippingSevicesArray[0]
             if (op){
                 const firstOption = {
                     carrier: `${op.Carrier} - ${op.ServiceDescription}`,
                     deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
                     value: parseFloat(op.ShippingPrice)
                 }
-                if (!selectedShippingOption) setSelectedShippingOption(firstOption)
+                setSelectedShippingOption(firstOption)
             }
             setShippingOption(shipping_options)
         }

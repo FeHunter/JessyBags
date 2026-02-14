@@ -14,7 +14,7 @@ import { ConverterParaReal } from '../../../../utils/utils'
 export function ShippintOptionSelector ({options, loadedSelection, getSelection, expand, customStyle}) {
 
     const [shippingOptions, setShippingOptions] = useState(null)
-    const [selectedOption, setSelectedOption] = useState(loadedSelection || null) 
+    const [selectedOption, setSelectedOption] = useState(loadedSelection) 
     const [expandOptions, setExpandOptions] = useState(expand && expand || false)
 
     // Read and filter options
@@ -42,9 +42,10 @@ export function ShippintOptionSelector ({options, loadedSelection, getSelection,
             setShippingOptions(list)
         }
     },[options])
-    // update first values and
+    // // update first values and
     useEffect(()=>{
-        if (shippingOptions && !selectedOption) setSelectedOption(shippingOptions[0])
+        if (loadedSelection !== selectedOption) setSelectedOption(loadedSelection)
+        // if (shippingOptions && !selectedOption) setSelectedOption(shippingOptions[0])
     }, [shippingOptions])
     // return selected value
     useEffect(()=>{
