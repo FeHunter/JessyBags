@@ -76,11 +76,7 @@ export function HomePageForm({user}) {
             if (inputMainBanner) images.push(inputMainBanner)
             if (inputSmallBanner) images.push(inputSmallBanner)
 
-            console.log('Main banner: ', inputMainBanner)
-            console.log('Small banner: ', inputSmallBanner)
-
             const res = await AdminCallEdgeFunctionActions('homepagesettings', user.email, values, images)
-            console.log('Homepage call answer: ', res)
 
         }catch (error) {
             console.log(`Erro: ${error.message}`)

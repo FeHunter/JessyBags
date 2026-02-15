@@ -60,7 +60,7 @@ export function AdmPage() {
                             <ButtonAdmHeader onClick={() => setVisible(1)} label={<><i class="fa-solid fa-house"></i>Home Page</>} />
                             <ButtonAdmHeader onClick={() => setVisible(2)} label={<><i class="fa-solid fa-bag-shopping"></i>Adicionar Produto</>} />
                             <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-note-sticky"></i>Produtos</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-solid fa-share-nodes"></i>Redes Sociais</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-solid fa-share-nodes"></i>Contato</>} />
                             <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
                             <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-circle-check"></i>Página do produto</>} />
                             <ButtonAdmHeader onClick={() => setVisible(7)} label={<><i class="fa-solid fa-dolly"></i>Gestão de Entregas</>} />
@@ -79,7 +79,7 @@ export function AdmPage() {
                                 <EditProductPage />
                             )}
                             {visible === 4 && (
-                                <SocialMediaForm />
+                                <SocialMediaForm user={user} />
                             )}
                             {visible === 5 && (
                                 <AboutMeForm />

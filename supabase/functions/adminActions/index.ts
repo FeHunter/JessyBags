@@ -2,13 +2,17 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { buildCorsHeader } from '../_shared/cors.ts'
 import { AdminVerifiyUserPermission } from '../_shared/adminUserPermission.ts'
+
+// Import Actions
 import { SiteSettings } from './siteSettings.ts'
 import { HomePageSettings } from './homePageSettings.ts'
+import { ContactsAndSocialMedia } from './contactsAndSocial.ts'
 
 const ACTIONS = [
   'verifypermission',
   'sitesettings',
   'homepagesettings',
+  'contactsandsocialmedia'
 ]
 
 Deno.serve(async (req) => {
@@ -67,6 +71,11 @@ Deno.serve(async (req) => {
     if (action === 'homepagesettings'){
       const res = await HomePageSettings(body, files)
       console.log('Saved homepage settings: ', res)
+    }
+    // Save Contacts and social media
+    if (action === 'contactsandsocialmedia'){
+      const res = await ContactsAndSocialMedia(body)
+      console.log('Saved contacts and social media settings: ', res)
     }
 
     return new Response(JSON.stringify('ok'),

@@ -50,6 +50,8 @@
     font-size: 1.3em;
 }
 .socialBtn p {
+    text-align: left;
+    text-wrap: nowrap;
     width: auto;
 }
 .socialBtn:hover {

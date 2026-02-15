@@ -55,7 +55,6 @@ export function SiteOptionForm ({user}) {
                 color_pallet: JSON.stringify(options.colors)
             }
             const res = await AdminCallEdgeFunctionActions('sitesettings', user.email, toSend)
-            console.log('answer: ', res)
         }catch (error) {
             toast('Algo deu errado, tente novamente.')
             console.log(`error: ${error.message}`)
