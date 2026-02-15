@@ -20,6 +20,7 @@ import { UserPage } from './pages/User/UserPage/UserPage'
 import { OrdersPage } from './pages/User/OrdersPage/OrdersPage'
 import { PaymentConfirmed } from './pages/User/PaymentConfirmed/PaymentConfirmed'
 import { Shipping } from './pages/Adm/Shipping'
+import { ScrollToTop } from './utils/IphoneBlankScreenFix'
 
 function App() {
 
@@ -60,6 +61,7 @@ function App() {
 
   return (
     <HistoryRouter history={history}>
+      <ScrollToTop />
       <Routes>
         <Route path={PagesRoutes.HomePage} element={<HomePage />} />
         <Route path={PagesRoutes.UserPage} element={<UserPage/>} />

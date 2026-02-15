@@ -50,10 +50,6 @@ export function Footer (){
     return (
         <footer className={style.footerContent}>
             <div className={style.cardsContainer}>
-                {/* {cards(
-                    'Legal e Cookies',
-                    ['Política de Privacidade', 'Termos gerais de uso', 'Trocas e devoluções', 'Regras de promoções']
-                )} */}
                 {cards(
                     'Nossa Empresa',
                     ['Quem somos',
@@ -83,6 +79,15 @@ export function Footer (){
                                     WhatsApp
                             </a>
                         </>,
+                    ]
+                )}
+                {cards(
+                    'Pagamento Seguro',
+                    [
+                        <div className={style.legalCard}>
+                            <img className={style.legalIcons} src="https://jrxdgxvgbwkzclwryzmn.supabase.co/storage/v1/object/public/storeTest_Images/thirdparty/infinite_pay.png" alt="infinitePay" />
+                            <p className={style.legalText}>Cartão de Crédito e Pix</p>
+                        </div>
                     ]
                 )}
             </div>

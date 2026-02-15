@@ -59,6 +59,20 @@
     cursor: pointer;
 }
 
+.legalCard {
+    display: flex;
+    align-items: center;
+}
+.legalIcons {
+    /* width: 25px; */
+    height: 25px;
+    object-fit: cover;
+    object-position: left;
+}
+.legalText {
+    text-align: left;
+}
+
 .bottomLine {
     grid-row: info;
     display: flex;
