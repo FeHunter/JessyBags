@@ -5,14 +5,6 @@ import { AdminVerifiyUserPermission } from '../_shared/adminUserPermission.ts'
 import { SiteSettings } from './siteSettings.ts'
 import { HomePageSettings } from './homePageSettings.ts'
 
-const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
-const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
-
-type payload = {
-  action: string,
-  email: string,
-  body: any
-}
 const ACTIONS = [
   'verifypermission',
   'sitesettings',
@@ -55,9 +47,9 @@ Deno.serve(async (req) => {
         files.push(value) // this is a file
       }
     }
-    console.log(action)
-    console.log(body)
-    console.log(files)
+    console.log('to execute: ', action)
+    console.log('body: ', body)
+    console.log('files: ', files)
 
     // user permission
     if (action === 'verifypermission'){

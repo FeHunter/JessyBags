@@ -27,6 +27,12 @@ export async function AdminCallEdgeFunctionActions (_action, _user_email, _body,
     return false
   }
 
+  // verify files names, must contain 'file_' int the start string | 'with the file is not found on backend, do not save the image'
+  if (_files && !_files?.every(file => file.name.startsWith('file_'))) {
+    console.log('File name must start with "file_"')
+    return false
+  }
+
   const formData = new FormData()
 
   formData.append('action', _action)

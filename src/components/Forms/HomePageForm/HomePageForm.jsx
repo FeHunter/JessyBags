@@ -52,7 +52,7 @@ export function HomePageForm({user}) {
         try {
             const data = await SelectOnTableWhere('storeTest_site_options', 'home_page', 'config_id', 1, true)
             if (data) {
-                const loaded_options = JSON.parse(data.home_page)
+                const loaded_options = data.home_page
                 setOptions(loaded_options)
                 if (loaded_options.main_banner.image) setCurrentMainBanner(loaded_options.main_banner.image)
                 if (loaded_options.small_banner.image) setCurrentSmallBanner(loaded_options.small_banner.image)
@@ -75,6 +75,9 @@ export function HomePageForm({user}) {
             let images = []
             if (inputMainBanner) images.push(inputMainBanner)
             if (inputSmallBanner) images.push(inputSmallBanner)
+
+            console.log('Main banner: ', inputMainBanner)
+            console.log('Small banner: ', inputSmallBanner)
 
             const res = await AdminCallEdgeFunctionActions('homepagesettings', user.email, values, images)
             console.log('Homepage call answer: ', res)
@@ -123,7 +126,7 @@ export function HomePageForm({user}) {
                                 onChange={(event) => {
                                     const file = event.target.files[0]
                                     if (file) {
-                                        const newFile = new File([file], `main_banner.${file.type}`, {type: file.type})
+                                        const newFile = new File([file], `file_main_banner`, {type: file.type})
                                         setInputMainBanner(newFile)
                                     }
                                 }}
@@ -208,7 +211,7 @@ export function HomePageForm({user}) {
                                 onChange={(event) => {
                                     const file = event.target.files[0]
                                     if (file) {
-                                        const newFile = new File([file], `small_banner.${file.type}`, {type: file.type})
+                                        const newFile = new File([file], `file_small_banner`, {type: file.type})
                                         setInputSmallBanner(newFile)
                                     }
                                 }}
