@@ -14,7 +14,7 @@ import { UserProfileForm } from '../../../components/Forms/userForms/userProfile
 import { UserAddressForm } from '../../../components/Forms/userForms/userAddressForm'
 import { ToastContainer, toast } from 'react-toastify'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
-import { SuapbaseCallEdgeFunction } from '../../../services/supabase/supabaseEdgeFunctionsCall'
+import { AdminCallEdgeFunctionActions } from '../../../services/supabase/supabaseEdgeFunctionsCall'
 
 export function UserPage (){
 
@@ -58,7 +58,7 @@ export function UserPage (){
         }
     }
     const verifyAdmin = async () => {
-        const res = await SuapbaseCallEdgeFunction('adminActions', {action: 'verifypermission', email: user.email})
+        const res = await AdminCallEdgeFunctionActions('verifypermission', user.email, {email: user.email})
         setIsAdmin(res.data)
     }
     //SignOut LogOut

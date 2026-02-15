@@ -12,15 +12,12 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from "react-router-dom";
 import PagesRoutes from "../../assets/PagesRoutes";
 import { HomePageForm } from "../../components/Forms/HomePageForm/HomePageForm";
-import { AdmLoginForm } from "../../components/Forms/AdmLoginForm/AdmLoginForm";
 import { EditProductPage } from "./EditProductPage";
-import { NormalizePathToDataBase } from "../../utils/utils";
-import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
 import { supabase } from "../../services/supabase/supabaseClient";
 import { DefaultPageLayout } from "../../components/default_page_layout/DefaultPageLayout";
 import { SiteOptionForm } from "../../components/Forms/SiteOptionForm/SiteOptionForm";
 import { Shipping } from "./Shipping";
-import { SuapbaseCallEdgeFunction } from "../../services/supabase/supabaseEdgeFunctionsCall";
+import { AdminCallEdgeFunctionActions } from "../../services/supabase/supabaseEdgeFunctionsCall";
 
 export function AdmPage() {
 
@@ -47,8 +44,9 @@ export function AdmPage() {
     
     // FUNCTIONS
     const verifyAdmin = async () => {
-        const res = await SuapbaseCallEdgeFunction('adminActions', {action: 'verifypermission', email: user.email})
-        setIsAdmin(res.data)
+        const body = {email: user.email}
+        const res = await AdminCallEdgeFunctionActions('verifypermission', user.email, body)
+        if (res.data) setIsAdmin(res.data)
     }
     
     return ( isAdmin &&
@@ -72,7 +70,7 @@ export function AdmPage() {
                                 <SiteOptionForm  user={user} />
                             )}
                             {visible === 1 && (
-                                <HomePageForm />
+                                <HomePageForm user={user} />
                             )}
                             {visible === 2 && (
                                 <AddItemForm />

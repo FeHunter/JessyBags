@@ -24,6 +24,8 @@ export async function SiteSettings (body: Payload) {
             console.log('Erro to save site settings: ', text)
             throw new Error(text)
         }
+
+        return true
         
     }catch (err: Error | any){
         console.log('Erro on save site settings: ', err.message)

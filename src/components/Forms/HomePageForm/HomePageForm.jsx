@@ -7,11 +7,11 @@ import { toast } from "react-toastify"
 import { FormInputField } from "../FormInputField"
 import { FormSection } from "../FormSection"
 import { ItemForm } from "../ItemForm"
-import { SiteOptionForm } from "../SiteOptionForm/SiteOptionForm"
 import { DeleteImageOnStorage, InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { Loading } from "../../../assets/Loading"
+import { AdminCallEdgeFunctionActions } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 
-export function HomePageForm() {
+export function HomePageForm({user}) {
 
     const [loading, setLoading] = useState(true)
 
@@ -34,7 +34,6 @@ export function HomePageForm() {
             image: null
         }
     })
-
     // Products to select on highlights
     const [productsToSelect, setProductsToSelect] = useState(null)
     // Main banner
@@ -48,6 +47,7 @@ export function HomePageForm() {
         LoadDataFromDB()
         LoadProductsList()
     }, [])
+    
     const LoadDataFromDB = async () => {
         try {
             const data = await SelectOnTableWhere('storeTest_site_options', 'home_page', 'config_id', 1, true)
@@ -68,22 +68,23 @@ export function HomePageForm() {
         const products = await SelectOnTableWhere('storeTest_itens', 'name, id', '', '', false)
         if (products) setProductsToSelect(products)
     }
-
     const UploadDataOnDB = async (values) => {
         try {
             setLoading(true)
             // Save images
-            let main_banner_link = null, small_banner_link = null
-            if (inputMainBanner){
-                main_banner_link = await InsertImageOnStorage('storeTest_Images', 'site/homepage/', 'main_banner', inputMainBanner)
-                values.main_banner.image = main_banner_link
-            }
-            if (inputSmallBanner){
-                small_banner_link = await InsertImageOnStorage('storeTest_Images', 'site/homepage/', 'small_banner', inputSmallBanner)
-                values.small_banner.image = small_banner_link
-            }
-            // save on db
-            await InsertOnTable('storeTest_site_options', {home_page: JSON.stringify(values)}, ['config_id'])
+            // let main_banner_link = null, small_banner_link = null
+            // if (inputMainBanner){
+            //     main_banner_link = await InsertImageOnStorage('storeTest_Images', 'site/homepage/', 'main_banner', inputMainBanner)
+            //     values.main_banner.image = main_banner_link
+            // }
+            // if (inputSmallBanner){
+            //     small_banner_link = await InsertImageOnStorage('storeTest_Images', 'site/homepage/', 'small_banner', inputSmallBanner)
+            //     values.small_banner.image = small_banner_link
+            // }
+            // // save on db
+            // await InsertOnTable('storeTest_site_options', {home_page: JSON.stringify(values)}, ['config_id'])
+            const res = await AdminCallEdgeFunctionActions('homepagesettings', user.email, values, [inputMainBanner, inputSmallBanner])
+            console.log('Homepage call answer: ', res)
         }catch (error) {
             console.log(`Erro: ${error.message}`)
             setLoading(false)
@@ -91,7 +92,6 @@ export function HomePageForm() {
             setLoading(false)
         }
     }
-
     const DeleteImageFromDB = async (img_name) => {
         try {
             setLoading(true)

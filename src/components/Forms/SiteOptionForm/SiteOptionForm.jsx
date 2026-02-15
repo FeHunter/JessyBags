@@ -4,10 +4,10 @@ import { FormSection } from '../FormSection'
 import { ItemForm } from '../ItemForm'
 import style from './SiteOptionForm.module.css'
 import { useEffect, useState } from 'react'
-import { InsertOnTable, SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
+import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { toast } from 'react-toastify'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
-import { SuapbaseCallEdgeFunction } from '../../../services/supabase/supabaseEdgeFunctionsCall'
+import { AdminCallEdgeFunctionActions } from '../../../services/supabase/supabaseEdgeFunctionsCall'
 
 export function SiteOptionForm ({user}) {
 
@@ -54,7 +54,7 @@ export function SiteOptionForm ({user}) {
                 site_name: `${options.site_name}`,
                 color_pallet: JSON.stringify(options.colors)
             }
-            const res = await SuapbaseCallEdgeFunction('adminActions', { action: 'sitesettings', email: user.email, body: toSend })
+            const res = await AdminCallEdgeFunctionActions('sitesettings', user.email, toSend)
             console.log('answer: ', res)
         }catch (error) {
             toast('Algo deu errado, tente novamente.')

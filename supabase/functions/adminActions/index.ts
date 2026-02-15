@@ -3,6 +3,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { buildCorsHeader } from '../_shared/cors.ts'
 import { AdminVerifiyUserPermission } from '../_shared/adminUserPermission.ts'
 import { SiteSettings } from './siteSettings.ts'
+import { HomePageSettings } from './homePageSettings.ts'
 
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
@@ -15,6 +16,7 @@ type payload = {
 const ACTIONS = [
   'verifypermission',
   'sitesettings',
+  'homepagesettings',
 ]
 
 Deno.serve(async (req) => {
@@ -41,29 +43,38 @@ Deno.serve(async (req) => {
     }
 
     // Get body
-    const body = await req.json().catch(()=>{}) as payload
-    // validate body
-    if (!body?.action || !ACTIONS.includes(body.action)) {
-      return new Response(JSON.stringify(`
-        Body must be at formate: (action: any, email: str, body: any)
-        Action must be: ${ACTIONS.join(', ')}
-      `),
-      { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders} })
+    const formData = await req.formData()
+    const action = formData.get('action')
+    const email = formData.get('email') as string
+    const bodyRaw = formData.get('body')
+    const body = JSON.parse(bodyRaw as string)
+    // Get files/images
+    const files = []
+    for (const [key, value] of formData.entries()) {
+      if (key.startsWith('file_')) {
+        files.push(value) // this is a file
+      }
     }
-    const action = body?.action.toLocaleLowerCase()
+    console.log(action)
     console.log(body)
+    console.log(files)
 
     // user permission
     if (action === 'verifypermission'){
-      const allowed = await AdminVerifiyUserPermission(body.email)
+      const allowed = await AdminVerifiyUserPermission(email)
       console.log('Allowed user: ', allowed) 
       return new Response(JSON.stringify({data: allowed, executedAction: action}),
       { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders} })
     }
     // Save site settings
     if (action === 'sitesettings'){
-      const res = await SiteSettings(body.body)
-      console.log('save site settings: ', res)
+      const res = await SiteSettings(body)
+      console.log('saved site settings: ', res)
+    }
+    // Save Homepage Settings
+    if (action === 'homepagesettings'){
+      const res = await HomePageSettings(body)
+      console.log('Saved homepage settings: ', res)
     }
 
     return new Response(JSON.stringify('ok'),

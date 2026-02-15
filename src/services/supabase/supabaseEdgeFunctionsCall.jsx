@@ -1,3 +1,4 @@
+import { array, object, string } from "yup"
 import { supabase } from "./supabaseClient"
 
 export async function SuapbaseCallEdgeFunction (function_name, body) {
@@ -19,4 +20,52 @@ export async function SuapbaseCallEdgeFunction (function_name, body) {
     }catch (error){
       console.log(error.message)
     }
+}
+
+export async function AdminCallEdgeFunctionActions (_action, _user_email, _body, _files) {
+  if (!_action || !_body || !_user_email) {
+    console.log('missing params')
+    return false
+  }
+
+  const formData = new FormData()
+
+  formData.append('action', _action)
+  formData.append('email', _user_email)
+  formData.append('body', JSON.stringify({..._body, config_id: 1}))
+
+  if (_files?.length) {
+    _files.forEach((file, index) => {
+      formData.append(`file_${index}`, file)
+    })
+  }
+
+  try {
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) {
+      console.log('Usuário não autenticado')
+      return
+    }
+
+    const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
+
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/adminActions`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${session.access_token}`
+      },
+      body: formData
+    })
+
+    if (!res.ok) {
+      const text = await res.text()
+      console.log('Error to call admin action:', text)
+      return null
+    }
+
+    return await res.json()
+
+  } catch (error) {
+    console.log(error.message)
+  }
 }

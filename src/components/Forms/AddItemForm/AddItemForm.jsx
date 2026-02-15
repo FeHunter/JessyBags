@@ -90,7 +90,7 @@ export function AddItemForm ({toEdit}){
                 formData.append('images', img)
             })
             // form values
-            formData.append('data', JSON.stringify({
+            formData.append('data', JSON.parse({
                 values,
                 tags,
                 attributes
