@@ -52,7 +52,7 @@ export async function SaveImages (images: File[], product_id: number){
     // const ext = img.name.split('.').pop()
     const image_folder = `produtos/${product_id}/image_${i}`
 
-    const { error } = await supabase.storage .from('storeTest_Images').upload(image_folder, img, {
+    const { error } = await supabase.storage.from('storeTest_Images').upload(image_folder, img, {
       contentType: img.type,
       upsert: true
     })
@@ -65,4 +65,35 @@ export async function SaveImages (images: File[], product_id: number){
     // return data.publicUrl
   }
   return true
+}
+
+export async function SaveHomePageImages (main_banner: File, small_banner: File) {
+  let main_banner_link:string = ''
+  let small_banner_link:string = ''
+
+  if (main_banner){
+    const { data, error } = await supabase.storage.from('storeTest_Images').upload('site/homepage/main_banner', main_banner, {
+      contentType: main_banner.type,
+      upsert: true
+    })
+    if (error) {
+      console.log(`Erro upload HomePage: ${error.message}`)
+      return false
+    }
+    console.log(data)
+    main_banner_link = `${data}`
+  }
+  if (small_banner){
+    const { data, error } = await supabase.storage.from('storeTest_Images').upload('site/homepage/small_banner', small_banner, {
+      contentType: small_banner.type,
+      upsert: true
+    })
+    if (error) {
+      console.log(`Erro upload HomePage: ${error.message}`)
+      return false
+    }
+    console.log(data)
+    small_banner_link = `${data}`
+  }
+  return { main_banner_link, small_banner_link }
 }

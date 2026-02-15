@@ -72,19 +72,13 @@ export function HomePageForm({user}) {
         try {
             setLoading(true)
             // Save images
-            // let main_banner_link = null, small_banner_link = null
-            // if (inputMainBanner){
-            //     main_banner_link = await InsertImageOnStorage('storeTest_Images', 'site/homepage/', 'main_banner', inputMainBanner)
-            //     values.main_banner.image = main_banner_link
-            // }
-            // if (inputSmallBanner){
-            //     small_banner_link = await InsertImageOnStorage('storeTest_Images', 'site/homepage/', 'small_banner', inputSmallBanner)
-            //     values.small_banner.image = small_banner_link
-            // }
-            // // save on db
-            // await InsertOnTable('storeTest_site_options', {home_page: JSON.stringify(values)}, ['config_id'])
-            const res = await AdminCallEdgeFunctionActions('homepagesettings', user.email, values, [inputMainBanner, inputSmallBanner])
+            let images = []
+            if (inputMainBanner) images.push(inputMainBanner)
+            if (inputSmallBanner) images.push(inputSmallBanner)
+
+            const res = await AdminCallEdgeFunctionActions('homepagesettings', user.email, values, images)
             console.log('Homepage call answer: ', res)
+
         }catch (error) {
             console.log(`Erro: ${error.message}`)
             setLoading(false)
@@ -128,7 +122,10 @@ export function HomePageForm({user}) {
                             <input type="file" className={style.fieldInput}
                                 onChange={(event) => {
                                     const file = event.target.files[0]
-                                    if (file) setInputMainBanner(file)
+                                    if (file) {
+                                        const newFile = new File([file], `main_banner.${file.type}`, {type: file.type})
+                                        setInputMainBanner(newFile)
+                                    }
                                 }}
                             />
                             <ItemForm>
@@ -210,7 +207,10 @@ export function HomePageForm({user}) {
                             <input type="file" className={style.fieldInput}
                                 onChange={(event) => {
                                     const file = event.target.files[0]
-                                    if (file) setInputSmallBanner(file)
+                                    if (file) {
+                                        const newFile = new File([file], `small_banner.${file.type}`, {type: file.type})
+                                        setInputSmallBanner(newFile)
+                                    }
                                 }}
                             />
                             <ItemForm>

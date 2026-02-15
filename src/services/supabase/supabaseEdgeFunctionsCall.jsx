@@ -1,4 +1,3 @@
-import { array, object, string } from "yup"
 import { supabase } from "./supabaseClient"
 
 export async function SuapbaseCallEdgeFunction (function_name, body) {
@@ -52,7 +51,7 @@ export async function AdminCallEdgeFunctionActions (_action, _user_email, _body,
     const res = await fetch(`${SUPABASE_URL}/functions/v1/adminActions`, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${session.access_token}`
+        Authorization: `Bearer ${session.access_token}`,
       },
       body: formData
     })

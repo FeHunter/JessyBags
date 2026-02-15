@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
     }
     // Save Homepage Settings
     if (action === 'homepagesettings'){
-      const res = await HomePageSettings(body)
+      const res = await HomePageSettings(body, files)
       console.log('Saved homepage settings: ', res)
     }
 

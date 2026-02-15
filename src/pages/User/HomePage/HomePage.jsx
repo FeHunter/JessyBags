@@ -38,7 +38,7 @@ export function HomePage() {
     const LoadDataFromDB = async () => {
         const data = await SelectOnTableWhere('storeTest_site_options', 'home_page', 'config_id', 1, true)
         if (data) {
-            const loaded_options = JSON.parse(data.home_page)
+            const loaded_options = data.home_page
             setOptions(loaded_options)
             setLoading(false)
         }
