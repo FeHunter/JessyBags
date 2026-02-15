@@ -23,3 +23,5 @@ export const GetCharOfString = (string, size) => {
 }
 
 export const ConvertCentsToReal = (cents) => { return (cents / 100).toFixed(2) }
+
+export const SanitizePhoneNumber = (phone) => { return phone.replace(/\D/g, '') }

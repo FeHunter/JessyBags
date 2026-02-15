@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
 import { GetUser, SupabaseCartItem, SupabaseFavoriteItem, VerifyFavoritedItem, VerifyOnCartItem } from '../../../../services/supabase/supabaseSiteAction'
 import { GetUserAddress, SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
-import { ConverterParaReal } from '../../../../utils/utils'
+import { ConverterParaReal, SanitizePhoneNumber } from '../../../../utils/utils'
 import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
 import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../../../assets/PagesRoutes'
@@ -20,18 +20,20 @@ export function ProductPageDetails ({item}){
 
     // Variables
     const user = GetUser()
+    const [sellerPhone, setSellerPhone] = useState(null)
     const [loading, setLoading] = useState(false)
     const [quantity, setQuantity] = useState(1)
     const [userAddress, setUserAddress] = useState(null)
     const [windows, setWindows] = useState({
         windowShippingOption: true
     })
-    const [dmButton, setDmButton] = useState(null)
     const [isOnCart, setIsOnCart] = useState(false)
     const [isFavorited, setIsFavorited] = useState(false)
     const [selectedShippingOption, setSelectedShippingOption] = useState(null)
     const [shippingOption, setShippingOption] = useState(null)
     const [loadingHidePanel, setLoadingHidePanel] = useState(true)
+    // Additional buttons
+    const [extraButtons, setExtraButtons] = useState(null)
 
     /* Use Effects */
     useEffect(()=>{
@@ -45,7 +47,9 @@ export function ProductPageDetails ({item}){
     }, [item])
     useEffect(()=>{
         if (user && !userAddress) LoadUserAddress()
-        if (user) FirstCheckFavorited()
+        if (user) {
+            FirstCheckFavorited()
+        }
     },[user])
     useEffect(()=>{
         GetShippingOptions()
@@ -159,14 +163,30 @@ export function ProductPageDetails ({item}){
     // Get DM Button option
     const LoadDataOnDB = async () => {
         try {
-            const data = await SelectOnTableWhere('storeTest_site_options', 'sales_options', '', '', true)
+            const data = await SelectOnTableWhere('storeTest_site_options', 'additional_buttons, social_networks', '', '', true)
             if (data) {
-                const btn = JSON.parse(data.sales_options)
-                setDmButton(btn.dm_button)
+                // Seller phone
+                const selle_phone = data.social_networks.phone.link
+                if (selle_phone) setSellerPhone(SanitizePhoneNumber(selle_phone))
+                // Buttons
+                const btns = data.additional_buttons
+                setExtraButtons(btns)
             }
         }catch (error) {
             console.log(`error: ${error.message}`)
         }
+    }
+
+    // Redirect to WhatsApp
+    const GoToWhatsApp = () => {
+        const whats_msg = `Olá, sou ${user.user_metadata.displayName}! Gostaria de saber mais sobre *${item?.name}*`
+        const url = ` https://wa.me/${SanitizePhoneNumber(sellerPhone)}?text=${encodeURIComponent(whats_msg)} `
+        window.open(url, '_blank')
+    }
+    // Redirect to Instagram
+    const GoToInstagram = () => {
+        const url = `https://ig.me/m/${extraButtons.instagram_button.handle}`
+        window.open(url, '_blank')
     }
 
     return (
@@ -217,7 +237,17 @@ export function ProductPageDetails ({item}){
                             } 
                         </button>
                         <button className={style.buyBtn} onClick={createCheckout} >Comprar</button>
-                        { dmButton && dmButton.name != '' && <a className={style.buyBtn} href={dmButton.link} target='_blank' >{dmButton.name}</a> }
+                        
+                        {/* Additional btn 1 */}
+                        {   user && extraButtons && extraButtons.whatsapp_button.enable === true
+                            && <a className={style.additionalBtn} onClick={GoToWhatsApp} > { extraButtons.whatsapp_button.text || 'WhatsApp' } </a>
+                        }
+                        {/* Additional btn 2 */}
+                        {   extraButtons && extraButtons.instagram_button.enable === true
+                            && <a className={style.additionalBtn} onClick={GoToInstagram} > { extraButtons.instagram_button.text || 'Instagram' } </a>
+                        }
+
+                        {/* Shipping */}
                         { user &&
                             <button className={style.shippingTaxBtn} onClick={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: true})) }} >
                                 <i class="fa-solid fa-truck-fast"></i>

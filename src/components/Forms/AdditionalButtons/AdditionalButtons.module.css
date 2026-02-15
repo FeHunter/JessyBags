@@ -1,0 +1,25 @@
+.formContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    gap: 20px;
+}
+
+.errorMessage {
+    color: red;
+}
+
+.checkboxOption {
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 2%;
+}
+.checkboxOption:hover {
+    cursor: pointer;
+    background-color: var(--box-shadow-color);
+}
+.checkboxOption:active {
+    background-color: var(--background-color);
+}

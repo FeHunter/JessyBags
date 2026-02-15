@@ -6,7 +6,7 @@ import { AddItemForm } from "../../components/Forms/AddItemForm/AddItemForm";
 import { SocialMediaForm } from "../../components/Forms/SocialMediaForm/SocialMediaForm";
 import { AboutMeForm } from "../../components/Forms/AboutMeForm/AboutMeForm";
 import { ButtonAdmHeader } from "../../components/Buttons/Buttons";
-import { ContactsForm } from "../../components/Forms/ContactsForm/ContactsForm";
+import { AdditionalButtons } from "../../components/Forms/AdditionalButtons/AdditionalButtons";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from "react-router-dom";
@@ -62,7 +62,7 @@ export function AdmPage() {
                             <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-note-sticky"></i>Produtos</>} />
                             <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-solid fa-share-nodes"></i>Contato</>} />
                             <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-circle-check"></i>Página do produto</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-circle-check"></i>Botões extras</>} />
                             <ButtonAdmHeader onClick={() => setVisible(7)} label={<><i class="fa-solid fa-dolly"></i>Gestão de Entregas</>} />
                         </div>
                         <div className={style.formsArea}>
@@ -85,7 +85,7 @@ export function AdmPage() {
                                 <AboutMeForm />
                             )}
                             {visible === 6 && (
-                                <ContactsForm />
+                                <AdditionalButtons user={user} />
                             )}
                             {visible === 7 && (
                                 <Shipping />

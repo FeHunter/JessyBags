@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import style from "./Footer.module.css"
 import { SelectOnTableWhere } from "../../services/supabase/supabaseActions"
+import { SanitizePhoneNumber } from "../../utils/utils"
 
 export function Footer (){
 
@@ -46,10 +47,6 @@ export function Footer (){
         )
     }
 
-    const sanitizePhoneNumber = (phone) => {
-        return phone.replace(/\D/g, '')
-    }
-
     return (
         <footer className={style.footerContent}>
             <div className={style.cardsContainer}>
@@ -79,13 +76,13 @@ export function Footer (){
                         <> <i class="fa-solid fa-envelope"></i> <a className={style.socialBtn} href={social?.email.link} target="_blank">Envie um e-mail</a> </>,
                         <> <i class="fa-brands fa-whatsapp"></i>
                             <a className={style.socialBtn}
-                                href={social && `https://wa.me/${sanitizePhoneNumber(social.phone.link)}?text=${encodeURIComponent(
+                                href={social && `https://wa.me/${SanitizePhoneNumber(social.phone.link)}?text=${encodeURIComponent(
                                     userName && `Olá, sou ${userName}. Vim pelo site ${siteName || ''}.` || `Olá, vim pelo site ${siteName || ''}.`
                                 )}` || ''}
                                 target="_blank">
                                     WhatsApp
                             </a>
-                        </>
+                        </>,
                     ]
                 )}
             </div>

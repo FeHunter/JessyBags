@@ -7,12 +7,14 @@ import { AdminVerifiyUserPermission } from '../_shared/adminUserPermission.ts'
 import { SiteSettings } from './siteSettings.ts'
 import { HomePageSettings } from './homePageSettings.ts'
 import { ContactsAndSocialMedia } from './contactsAndSocial.ts'
+import { AdditionalButtons } from './additionalButtons.ts'
 
 const ACTIONS = [
   'verifypermission',
   'sitesettings',
   'homepagesettings',
-  'contactsandsocialmedia'
+  'contactsandsocialmedia',
+  'additional_buttons'
 ]
 
 Deno.serve(async (req) => {
@@ -76,6 +78,11 @@ Deno.serve(async (req) => {
     if (action === 'contactsandsocialmedia'){
       const res = await ContactsAndSocialMedia(body)
       console.log('Saved contacts and social media settings: ', res)
+    }
+    // Save Addtional Buttons
+    if (action === 'additional_buttons'){
+      const res = await AdditionalButtons(body)
+      console.log('Saved Additional Buttons settings: ', res)
     }
 
     return new Response(JSON.stringify('ok'),
