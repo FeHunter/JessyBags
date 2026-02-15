@@ -7,8 +7,9 @@ import { useEffect, useState } from 'react'
 import { InsertOnTable, SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { toast } from 'react-toastify'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
+import { SuapbaseCallEdgeFunction } from '../../../services/supabase/supabaseEdgeFunctionsCall'
 
-export function SiteOptionForm () {
+export function SiteOptionForm ({user}) {
 
     const [options, setOptions] = useState({
         site_name: 'Nome do site',
@@ -21,7 +22,6 @@ export function SiteOptionForm () {
             borders_color: '#a5a1a5',
         }
     })
-
     // Mental map for colors and variables
     // --background-color       | bk_color
     // --header-color           | hd_color
@@ -33,7 +33,11 @@ export function SiteOptionForm () {
     // --box-shadow-color       | shadow_color
     // --border-color           | borders_color
 
-    useEffect(()=>{ LoadOptions() }, [])
+    useEffect(()=>{
+        LoadOptions()
+    }, [])
+
+    // FUNCTIONS
     const LoadOptions = async () => {
         const data = await SelectOnTableWhere('storeTest_site_options', '*', 'config_id', 1)
         if (data) {
@@ -42,17 +46,16 @@ export function SiteOptionForm () {
             localStorage.setItem('site_options', JSON.stringify(loaded_options))
         }
     }
-
     const AddOptions = async () => {
         try {
             toast('salvando dados')
             const toSend = {
                 config_id: 1,
-                site_name: options.site_name,
+                site_name: `${options.site_name}`,
                 color_pallet: JSON.stringify(options.colors)
             }
-            await InsertOnTable('storeTest_site_options', toSend, ['config_id'])
-            localStorage.setItem('site_options', JSON.stringify(toSend))
+            const res = await SuapbaseCallEdgeFunction('adminActions', { action: 'sitesettings', email: user.email, body: toSend })
+            console.log('answer: ', res)
         }catch (error) {
             toast('Algo deu errado, tente novamente.')
             console.log(`error: ${error.message}`)

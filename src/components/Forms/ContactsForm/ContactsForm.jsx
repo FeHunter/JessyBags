@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { Loading } from "../../../assets/Loading";
 import { InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 
-export function ContactsForm ({initialValues, readValues}){
+export function ContactsForm (){
 
     const [loading, setLoading] = useState(true)
 

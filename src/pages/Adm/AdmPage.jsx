@@ -20,14 +20,17 @@ import { supabase } from "../../services/supabase/supabaseClient";
 import { DefaultPageLayout } from "../../components/default_page_layout/DefaultPageLayout";
 import { SiteOptionForm } from "../../components/Forms/SiteOptionForm/SiteOptionForm";
 import { Shipping } from "./Shipping";
+import { SuapbaseCallEdgeFunction } from "../../services/supabase/supabaseEdgeFunctionsCall";
 
 export function AdmPage() {
 
+    // VARIABLES
     const navigate = useNavigate()
+    const [user, setUser] = useState(null)
+    const [isAdmin, setIsAdmin] = useState(false)
     const [visible, setVisible] = useState(1);
 
-    // User
-    const [user, setUser] = useState(null)
+    // USE EFFECTS
     useEffect( ()=>{
         supabase.auth.onAuthStateChange(async (event, session)=>{
             if (session){
@@ -36,57 +39,16 @@ export function AdmPage() {
             }
         })
     },[])
-
     // verify if user is admin
-    const [isAdmin, setIsAdmin] = useState(false)
     useEffect(()=>{
         if (user) verifyAdmin ()
     }, [user])
+
+    
+    // FUNCTIONS
     const verifyAdmin = async () => {
-        const result = await SelectOnTableWhere('storeTest_admin', 'email', 'email', user.email)
-        if (result.email == user.email) setIsAdmin(true)
-    }
-    
-    useEffect(()=>{
-        loadHomePage()
-        loadAboutMeText()
-        socialNetworksLinks()
-        loadContacts()
-    }, [visible])
-
-    // SAVE ON FIREBASE NEW ITEM
-    async function addNewProduct (product) {
-    
-    }
-
-    // HOME PAGE
-    const [homePage, setHomePage] = useState()
-    async function loadHomePage (){
-       
-    }
-    function uploadHomePage (values){
-    }
-
-    // SOCIAL MEDIA LINKS
-    const [socialNetworks, setSocialNetworks] = useState()
-    async function socialNetworksLinks (){
-    
-    }
-    function uploadSocialNetworks (values){
-    }
-
-    // ABOUT ME TEXT
-    const [aboutMeText, setAboutMeText] = useState()
-    async function loadAboutMeText (){
-    }
-    function uploadAboutMeText (values){
-    }
-
-    // CONTACTS
-    const [contacts, setContacts] = useState()
-    async function loadContacts () {
-    }
-    async function uploadContacts (values){
+        const res = await SuapbaseCallEdgeFunction('adminActions', {action: 'verifypermission', email: user.email})
+        setIsAdmin(res.data)
     }
     
     return ( isAdmin &&
@@ -102,39 +64,30 @@ export function AdmPage() {
                             <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-note-sticky"></i>Produtos</>} />
                             <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-solid fa-share-nodes"></i>Redes Sociais</>} />
                             <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-circle-check"></i>Opções de vendas na página do produto</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-circle-check"></i>Página do produto</>} />
                             <ButtonAdmHeader onClick={() => setVisible(7)} label={<><i class="fa-solid fa-dolly"></i>Gestão de Entregas</>} />
                         </div>
                         <div className={style.formsArea}>
                             {visible === 0 && (
-                                <SiteOptionForm />
+                                <SiteOptionForm  user={user} />
                             )}
                             {visible === 1 && (
                                 <HomePageForm />
                             )}
                             {visible === 2 && (
-                                <AddItemForm addNewProduct={addNewProduct} />
+                                <AddItemForm />
                             )}
                             {visible === 3 && (
                                 <EditProductPage />
                             )}
                             {visible === 4 && (
-                                <SocialMediaForm
-                                    initialValues={socialNetworks ? {instagram: socialNetworks.instagram, facebook: socialNetworks.facebook, tiktok: socialNetworks.tiktok} : {instagram: '', facebook: '', tiktok: ''}}
-                                    getValues={uploadSocialNetworks}
-                                />
+                                <SocialMediaForm />
                             )}
                             {visible === 5 && (
-                                <AboutMeForm
-                                    initialValues={aboutMeText ? { description: aboutMeText.description, photosGallery: aboutMeText.photosGallery } : { description: '', photosGallery: [] }}
-                                    readValues={uploadAboutMeText}
-                                />
+                                <AboutMeForm />
                             )}
                             {visible === 6 && (
-                                <ContactsForm
-                                    initialValues={contacts ? { email: contacts.email, phone1: contacts.phone1, phone2: contacts.phone2 } : { email: '', phone1: '', phone2: '' }}
-                                    readValues={uploadContacts}
-                                />
+                                <ContactsForm />
                             )}
                             {visible === 7 && (
                                 <Shipping />

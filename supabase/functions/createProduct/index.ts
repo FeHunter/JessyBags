@@ -4,15 +4,10 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { buildCorsHeader } from '../_shared/cors.ts'
 import { getAuthenticatedUser } from '../_shared/getAuthUser.ts'
 import { SaveCoverImage, SaveImages } from './SaveImages.ts'
+import { AdminVerifiyUserPermission } from '../_shared/adminUserPermission.ts'
 
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
-
-type payload_body = {
-  values: any,
-  tags: any,
-  attributes: any
-}
 
 type payload_values = {
   name: string,
@@ -94,6 +89,14 @@ Deno.serve(async (req: Request) => {
     }
 
     const user = await getAuthenticatedUser(req)
+
+    // Validate user permission
+    const permission = await AdminVerifiyUserPermission(user.email)
+    console.log('User Permission: ', permission)
+    if (!permission) {
+      return new Response(JSON.stringify('User not allowed'),
+      { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } })
+    }
 
     // Read body as formData
     const rawBody = await req.formData()

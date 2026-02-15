@@ -8,8 +8,8 @@ const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get('SERVICE_ROLE_KEY_SUPABASE')
 const supabase = createClient( URL_SUPABASE, SERVICE_ROLE_KEY_SUPABASE )
 
 export async function SaveCoverImage (img: File, product_id: number){
-  const ext = img.name?.split('.').pop() ?? 'jpg'
-  const image_folder = `produtos/${product_id}/cover_image.${ext}`
+  // const ext = img.name?.split('.').pop() ?? 'jpg'
+  const image_folder = `produtos/${product_id}/cover_image`
 
   const { error } = await supabase.storage .from('storeTest_Images').upload(image_folder, img, {
     contentType: img.type,

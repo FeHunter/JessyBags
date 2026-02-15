@@ -8,7 +8,7 @@ import { FormSection } from "../FormSection"
 import { ItemForm } from "../ItemForm"
 import { FormInputField } from "../FormInputField"
 
-export function AboutMeForm({ initialValues, readValues }) {
+export function AboutMeForm() {
     const [aboutMeImage, setAboutImage] = useState(null)
     const [sliderImages, setSliderImages] = useState([])
     const [isUploading, setIsUploading] = useState(false)
@@ -19,7 +19,7 @@ export function AboutMeForm({ initialValues, readValues }) {
 
     return (
         <Formik
-            initialValues={initialValues ? initialValues : { description: '', photosGallery: [] }}
+            initialValues={{ description: '', photosGallery: [] }}
             validationSchema={validationForm}
             onSubmit={(values)=>{
 

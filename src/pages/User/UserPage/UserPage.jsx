@@ -14,6 +14,7 @@ import { UserProfileForm } from '../../../components/Forms/userForms/userProfile
 import { UserAddressForm } from '../../../components/Forms/userForms/userAddressForm'
 import { ToastContainer, toast } from 'react-toastify'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
+import { SuapbaseCallEdgeFunction } from '../../../services/supabase/supabaseEdgeFunctionsCall'
 
 export function UserPage (){
 
@@ -57,8 +58,8 @@ export function UserPage (){
         }
     }
     const verifyAdmin = async () => {
-        const result = await SelectOnTableWhere('storeTest_admin', 'email', 'email', user.email)
-        if (result && result.email == user.email) setIsAdmin(true)
+        const res = await SuapbaseCallEdgeFunction('adminActions', {action: 'verifypermission', email: user.email})
+        setIsAdmin(res.data)
     }
     //SignOut LogOut
     const signOut = async () => {
