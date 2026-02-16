@@ -2,9 +2,12 @@ import { useEffect, useState } from "react"
 import style from "./Footer.module.css"
 import { SelectOnTableWhere } from "../../services/supabase/supabaseActions"
 import { SanitizePhoneNumber } from "../../utils/utils"
+import { useNavigate } from "react-router-dom"
+import PagesRoutes from "../../assets/PagesRoutes"
 
 export function Footer (){
 
+    const navigate = useNavigate()
     const [social, setsocial] = useState(null)
     const [siteName, setSiteName] = useState(null)
     const [userName, setUserName] = useState(null)
@@ -52,9 +55,12 @@ export function Footer (){
             <div className={style.cardsContainer}>
                 {cards(
                     'Nossa Empresa',
-                    ['Quem somos',
+                    [
+                        <a className={style.socialBtn} onClick={()=>{ navigate( PagesRoutes.AboutMe ) }}>
+                            Quem somos
+                        </a>,
                         // Phone
-                        <a className={style.socialBtn} onClick={()=>{}}>
+                        <a className={style.socialBtn}>
                             {social && <> <div dangerouslySetInnerHTML={{ __html: social.phone.icon }} /> <p>{social.phone.name}</p> </>}
                         </a>,
                         // Social network

@@ -1,82 +1,41 @@
 import { useState, useEffect } from "react";
+import style from "./AboutMe.module.css";
 import { Footer } from "../../../components/Footer/Footer";
 import { Header } from "../../../components/Header/Header";
-import style from "./AboutMe.module.css";
-import { firebaseRoutes, loadFromtFirebase } from "../../../assets/Firebase";
 import { SliderShow } from "../../../components/SliderShow/SliderShow";
 import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
+import { AboutContent } from "./AboutContent";
+import { AboutContentReversed } from "./AboutContentReversed";
 
 export function AboutMe() {
 
-    const [gallery, setGallery] = useState([])
-    const [aboutMeText, setAboutMeText] = useState(null)
     const defaultImage = "./src/Images/no-image.png"
 
+    const con_1 = {
+        title: 'O que é a La Lune?',
+        image: defaultImage,
+        text: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis libero dolor blanditiis, neque commodi quisquam. Quidem quasi distinctio nesciunt! Porro ullam, dolores reiciendis recusandae dolore perspiciatis nihil ratione ducimus vero?'
+    }
+
+    const con_2 = {
+        title: 'Sustentabilidade',
+        image: defaultImage,
+        text: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis libero dolor blanditiis, neque commodi quisquam. Quidem quasi distinctio nesciunt! Porro ullam, dolores reiciendis recusandae dolore perspiciatis nihil ratione ducimus vero?'
+    }
+
     useEffect(() => {
-        loadAboutMeText()
-        loadProductImage()
-        loadGallary()
+        
     }, []);
-
-    // Carrega o texto da seção "About Me"
-    async function loadAboutMeText() {
-        try {
-            const data = await loadFromtFirebase(firebaseRoutes.aboutMeTxt, false);
-            setAboutMeText(data);
-        } catch (error) {
-            console.error("Erro ao carregar o texto sobre mim:", error);
-        }
-    }
-    async function loadGallary(params) {
-        try {
-            const data = await loadAllImagesFromFolder(storageLoadRoutes.sliderAboutMe);
-            // Extrai apenas os caminhos dos objetos recebidos
-            const paths = data.map(item => item.url);
-            // Define o estado com os caminhos extraídos
-            setGallery(paths);
-        } catch (error) {
-            console.error("Erro ao carregar galeria:", error);
-        }
-    }
-
-    // Carrega a imagem padrão do Firebase Storage
-    const [aboutMeImage, setAboutMeImage] = useState(null)
-    async function loadProductImage() {
-        try {
-            const urlImage = await loadFromStorage(storageLoadRoutes.aboutMeImage)
-            if (urlImage){
-                setAboutMeImage(urlImage)
-            }
-        } catch (error) {
-            console.error("Error loading default image:", error)
-        }
-    }
 
     return (
         <DefaultPageLayout
             header={<Header />}
             container={
-                <section className={style.aboutMe}>
-                    <div className={style.presentationContent}>
-                        <img
-                            className={style.presentationImage}
-                            src={aboutMeImage ? aboutMeImage : defaultImage}
-                            alt="La Lune Jessy's Bag About Me Image"
-                        />
-                        <div className={style.presentationTextContent}>
-                            <h2>Sobre Nós</h2>
-                            {aboutMeText ? (
-                                <p style={{ whiteSpace: 'pre-wrap' }}>{aboutMeText.description}</p>
-                            ) : (
-                                <p><i className="fa-solid fa-gear"></i> carregando...</p>
-                            )}
-                        </div>
-                    </div>
-                    <div className={style.sliderContent}>
-                        <SliderShow gallery={true} contentToShow={gallery} />
-                    </div>
-                </section>
+                <article className={style.container}>
+                    <AboutContent content={con_1} />
+                    <AboutContentReversed content={con_2} />
+                </article>
             }
             footer={ <Footer />}
         />
