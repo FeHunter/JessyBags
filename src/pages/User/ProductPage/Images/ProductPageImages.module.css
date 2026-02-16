@@ -46,6 +46,9 @@
         grid-template-areas: 'btn_images main_image';
         height: 700px;
     }
+    .mainImage {
+        object-fit: contain;
+    }
     .imagesSliderBtn {
         flex-direction: column;
         padding: 2% 0;

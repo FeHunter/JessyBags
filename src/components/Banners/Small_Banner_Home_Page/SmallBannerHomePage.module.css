@@ -1,0 +1,47 @@
+.smallBannerWrapper {
+  grid-area: small_banners;
+  position: relative;
+  overflow: hidden;
+  width: 98%;
+  height: 100%;
+  margin: 0 auto;
+  border-radius: 50px;
+}
+
+.smallBannerBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  background-size: cover;
+  background-position-x: center;
+  background-position-y: top;
+  backdrop-filter: inherit;
+  z-index: 0;
+  will-change: transform;
+}
+
+.smallBannerContent {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(1px);
+}
+
+.smallBannerTitle {
+    display: flex;
+    justify-content: center; align-items: center;
+    width: 100%;  height: 100%;
+    padding: 1%; margin: 0;
+    text-align: center;
+    font-weight: bold;
+    color: var(--background-color);
+    font-size: 1.5em;
+    background-color: rgba(0, 0, 0, .1);
+    backdrop-filter: blur(1.5px);
+    border-radius: 50px;
+}

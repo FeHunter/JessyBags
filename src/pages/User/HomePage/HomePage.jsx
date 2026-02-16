@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 import { HighlightProducts } from "../../../components/HighlightProducts/HighlightProducts";
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
+import { SmallBannerHomePage } from "../../../components/Banners/Small_Banner_Home_Page/SmallBannerHomePage";
 
 export function HomePage() {
     
@@ -88,9 +89,7 @@ export function HomePage() {
                         </div>
                     </div>
                     {/* Off - sales */}
-                    <div className={style.smallBannerContent} style={{ backgroundImage: `url(${options.small_banner.image || bannerImg})` }}>
-                        {options.small_banner.title && <p className={style.smallBannerTitle}>{options.small_banner.title}</p>}
-                    </div>
+                    <SmallBannerHomePage backgroundImage={options.small_banner.image} text={options.small_banner.title} />
                     {/* Releases */}
                     <div className={style.releasesContent}>
                         <ReleasesSlider />

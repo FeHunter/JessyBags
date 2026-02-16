@@ -1,4 +1,4 @@
-import { unstable_HistoryRouter as HistoryRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter , Route, Routes } from 'react-router-dom'
 import { history } from './history'
 
 import { useEffect, useState } from 'react'
@@ -60,7 +60,7 @@ function App() {
   // --border-color           | borders_color
 
   return (
-    <HistoryRouter history={history}>
+    <BrowserRouter>
       <ScrollToTop />
       <Routes>
         <Route path={PagesRoutes.HomePage} element={<HomePage />} />
@@ -80,7 +80,7 @@ function App() {
         <Route path={PagesRoutes.RegisterProduct} element={<RegisterProductPage/>} />
         <Route path={PagesRoutes.ShippingManager} element={<Shipping/>} />
       </Routes>
-    </HistoryRouter>
+    </BrowserRouter>
   )
 }
 
