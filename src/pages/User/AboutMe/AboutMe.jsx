@@ -2,8 +2,6 @@ import { useState, useEffect } from "react";
 import style from "./AboutMe.module.css";
 import { Footer } from "../../../components/Footer/Footer";
 import { Header } from "../../../components/Header/Header";
-import { SliderShow } from "../../../components/SliderShow/SliderShow";
-import { loadAllImagesFromFolder, loadFromStorage, storageLoadRoutes } from "../../../assets/FBStorage/FirebaseStorageLoad";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
 import { AboutContent } from "./AboutContent";
 import { AboutContentReversed } from "./AboutContentReversed";
