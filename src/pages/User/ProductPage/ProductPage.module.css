@@ -37,11 +37,23 @@
 /* ABOUT */
 .about {
     grid-area: product_about;
+    display: flex;
+    flex-direction: column;
+    /* padding: 3%; */
+}
+.aboutText {
+    line-height: 25px;
+    text-indent: 20px;
+    padding: 1%;
 }
 
 /* SIMILAR PRODUCTS */
-.similarProductsList {
+.similarProducts {
     grid-area: product_similar;
+    display: flex;
+    flex-direction: column;
+}
+.similarProductsList {
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -51,6 +63,11 @@
 }
 .subTitle {
     font-size: 1.3em;
+}
+
+/* SPACING */
+.about, .similarProducts {
+    padding: 2%;
 }
 
 /* COMMENTS */

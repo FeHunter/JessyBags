@@ -70,7 +70,7 @@ export function ProductPage (){
 
                     <article className={style.about}>
                         <h2 className={style.subTitle}>Descrição</h2>
-                        <p style={{ whiteSpace: 'pre-line' }}>
+                        <p className={style.aboutText} style={{ whiteSpace: 'pre-line' }}>
                             {item && item.about}
                         </p>
                     </article>

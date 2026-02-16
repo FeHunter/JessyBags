@@ -1,0 +1,36 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+.cardsList {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 90%;
+    list-style: none;
+}
+.cardListItem {
+    display: flex;
+    width: 100%;
+    padding: 1%;
+}
+
+@media screen and (min-width: 900px) {
+    .container {
+        gap: 10px;
+        width: 30%;
+        align-items: flex-start;
+    }
+    .cardsList {
+        gap: 10px;
+    }
+    .title {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -2,7 +2,7 @@
     position: relative;
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 90% 10%;
+    grid-template-rows: auto auto;
     grid-template-areas: 'cards' 'info';
     background-color: var(--background-color);
 }
@@ -13,30 +13,9 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: 100%;
-    gap: 5px;
-}
-.card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
+    gap: 10px;
     width: 100%;
     height: 100%;
-}
-.cardList {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 10px;
-    width: 80%;
-    list-style: none;
-}
-.cardListItem {
-    display: flex;
-    gap: 5px;
-    width: 100%;
 }
 
 .socialBtn {
@@ -44,15 +23,11 @@
     justify-content: flex-start;
     align-items: center;
     text-decoration: none;
+    gap: 10px;
     color: var(--text-color);
 }
 .socialBtn i {
     font-size: 1.3em;
-}
-.socialBtn p {
-    text-align: left;
-    text-wrap: nowrap;
-    width: auto;
 }
 .socialBtn:hover {
     text-decoration: underline;
@@ -64,7 +39,6 @@
     align-items: center;
 }
 .legalIcons {
-    /* width: 25px; */
     height: 25px;
     object-fit: cover;
     object-position: left;
@@ -81,10 +55,11 @@
     text-align: center;
     width: 100%;
 }
-.bottomLine p {
+.bottomCopyText {
     font-size: .8em;
     color: var(--text-color);
     text-align: center;
+    padding: 2% 1%;
 }
 
 @media screen and (min-width: 900px) {
@@ -92,13 +67,5 @@
         flex-direction: row;
         justify-content: space-evenly;
         align-items: baseline;
-    }
-    .cardList {
-        gap: 10px;
-    }
-    .card {
-        gap: 10px;
-        width: 30%;
-        align-items: flex-start;
     }
 }
