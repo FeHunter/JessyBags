@@ -1,27 +1,31 @@
-import { Header } from "../../../components/Header/Header";
+import { useEffect, useState } from "react";
 import style from "./HomePage.module.css";
+import { useCachedResource } from "../../../services/reactQuery/useCachedResource";
+import { Header } from "../../../components/Header/Header";
 import { Footer } from "../../../components/Footer/Footer";
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
 import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/ReleasesSlider";
-import { useEffect, useState } from "react";
-import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 import { HighlightProducts } from "../../../components/HighlightProducts/HighlightProducts";
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
 import { SmallBannerHomePage } from "../../../components/Banners/Small_Banner_Home_Page/SmallBannerHomePage";
 
 export function HomePage() {
     
-    const [loading, setLoading] = useState(true)
+    // CACHE CONTROL
+    const { data, isLoading, error } = useCachedResource('home_config')
 
+    // VARIABLES
+    const [loading, setLoading] = useState(true)
+    const [highlightsProducts, setHighlightsProducts] = useState(null)
     const [options, setOptions] = useState({
         main_banner: {
             title: '',
             image: null
         },
         services: {
-            service1: 'info... 1',
-            service2: 'info... 2',
-            service3: 'info... 3',
+            service1: '',
+            service2: '',
+            service3: '',
         },
         Highlights: {
             product1: null,
@@ -34,29 +38,13 @@ export function HomePage() {
     })
 
     useEffect(()=>{
-        LoadDataFromDB()
-    }, [])
-    const LoadDataFromDB = async () => {
-        const data = await SelectOnTableWhere('storeTest_site_options', 'home_page', 'config_id', 1, true)
-        if (data) {
-            const loaded_options = data.home_page
-            setOptions(loaded_options)
+        if (data && data.home_page) {
+            setOptions(data.home_page)
+            console.log(data.home_page)
+            setHighlightsProducts(data?.home_page?.highlights_products)
             setLoading(false)
         }
-    }
-
-    // Get Highlights products
-    const [highlightsProducts, setHighlightsProducts] = useState(null)
-    useEffect(()=> {
-        if (options.Highlights.product1 && options.Highlights.product2){
-            LoadHighlightsProducts()
-        }
-    },[options])
-    const LoadHighlightsProducts = async () => {
-        const p1 = await SelectOnTableWhere('storeTest_itens', '*', 'id', options.Highlights.product1, true)
-        const p2 = await SelectOnTableWhere('storeTest_itens', '*', 'id', options.Highlights.product2, true)
-        setHighlightsProducts([p1, p2])
-    }
+    }, [data])
 
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
@@ -92,7 +80,7 @@ export function HomePage() {
                     <SmallBannerHomePage backgroundImage={options.small_banner.image} text={options.small_banner.title} />
                     {/* Releases */}
                     <div className={style.releasesContent}>
-                        <ReleasesSlider />
+                        {/* <ReleasesSlider /> */}
                     </div>
                 </section>
             }
