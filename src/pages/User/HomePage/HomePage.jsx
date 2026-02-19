@@ -40,8 +40,7 @@ export function HomePage() {
     useEffect(()=>{
         if (data && data.home_page) {
             setOptions(data.home_page)
-            console.log(data.home_page)
-            setHighlightsProducts(data?.home_page?.highlights_products)
+            setHighlightsProducts(data?.highlights_products)
             setLoading(false)
         }
     }, [data])
