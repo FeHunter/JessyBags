@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
-import { buildCorsHeader } from '../_shared/cors.ts'
+import { buildPublicCorsHeader } from '../_shared/cors.ts'
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -35,14 +35,10 @@ const allowedResources: Record<string, any> = {
 
 Deno.serve(async (req) => {
 
-  const { allowOrigin, headers: corsHeaders } = await buildCorsHeader(req)
+  const { headers: corsHeaders } = await buildPublicCorsHeader(req)
 
   try {
 
-    if (!allowOrigin) {
-      return new Response(JSON.stringify({error: 'Origin não permitida'}),
-      {status: 403, headers: { "Content-Type": "application/json", ...corsHeaders }}
-    )}
     // Preflight
     if (req.method === 'OPTIONS') {
       return new Response(null, {
@@ -78,9 +74,10 @@ Deno.serve(async (req) => {
     return new Response(
       JSON.stringify(data),
       {headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "public, s-maxage=600, stale-while-revalidate=60", // Cache CDN global
-          ...corsHeaders
+        "Content-Type": "application/json",
+        "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=60",
+        "CDN-Cache-Control": "public, s-maxage=600",
+        ...corsHeaders
       }}
     )
 

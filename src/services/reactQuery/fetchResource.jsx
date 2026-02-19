@@ -3,7 +3,7 @@ export const fetchResource = async (resource, params) => {
         `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/readDb?resource=${resource}`, {
             headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+                // Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`, // JWT Disable to allow chace control
             },
         }
     )
