@@ -49,7 +49,10 @@ export function HomePage() {
 
     return (
         <DefaultPageLayout
-            header={<Header />}
+            header={
+                <></>
+                // <Header />
+            }
             container={
                 <section className={style.homePage}>
                 {loading && <LoadPageIndicator/>}
@@ -84,7 +87,8 @@ export function HomePage() {
                 </section>
             }
             footer={
-                <Footer/>
+                <></>
+                // <Footer/>
             }
         />
     );

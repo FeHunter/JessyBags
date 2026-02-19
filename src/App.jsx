@@ -24,29 +24,29 @@ import { ScrollToTop } from './utils/IphoneBlankScreenFix'
 
 function App() {
 
-  const [colors, setColors] = useState(null)
-  useEffect(()=>{ LoadSiteColors() }, [])
-  const LoadSiteColors = async () => {
-    const data = await SelectOnTableWhere('storeTest_site_options', 'color_pallet', 'config_id', 1, true)
-    if (data){
-      const colors = JSON.parse(data.color_pallet)
-      setColors(colors)
-    }
-  }
-  useEffect(()=>{
-    if (colors != null) ApplyColors()
-  },[colors])
-  const ApplyColors = () => {
-    document.documentElement.style.setProperty('--background-color', colors.bk_color)
-    document.documentElement.style.setProperty('--header-color', colors.hd_color)
-    document.documentElement.style.setProperty('--button-border', colors.main_color)
-    document.documentElement.style.setProperty('--button-color', colors.main_color)
-    document.documentElement.style.setProperty('--button-text-color', colors.btn_txt_color)
-    document.documentElement.style.setProperty('--text-color', colors.main_color)
-    document.documentElement.style.setProperty('--i-color', colors.main_color)
-    document.documentElement.style.setProperty('--box-shadow-color', colors.shadow_color)
-    document.documentElement.style.setProperty('--border-color', colors.borders_color)
-  }
+  // const [colors, setColors] = useState(null)
+  // useEffect(()=>{ LoadSiteColors() }, [])
+  // const LoadSiteColors = async () => {
+  //   const data = await SelectOnTableWhere('storeTest_site_options', 'color_pallet', 'config_id', 1, true)
+  //   if (data){
+  //     const colors = JSON.parse(data.color_pallet)
+  //     setColors(colors)
+  //   }
+  // }
+  // useEffect(()=>{
+  //   if (colors != null) ApplyColors()
+  // },[colors])
+  // const ApplyColors = () => {
+  //   document.documentElement.style.setProperty('--background-color', colors.bk_color)
+  //   document.documentElement.style.setProperty('--header-color', colors.hd_color)
+  //   document.documentElement.style.setProperty('--button-border', colors.main_color)
+  //   document.documentElement.style.setProperty('--button-color', colors.main_color)
+  //   document.documentElement.style.setProperty('--button-text-color', colors.btn_txt_color)
+  //   document.documentElement.style.setProperty('--text-color', colors.main_color)
+  //   document.documentElement.style.setProperty('--i-color', colors.main_color)
+  //   document.documentElement.style.setProperty('--box-shadow-color', colors.shadow_color)
+  //   document.documentElement.style.setProperty('--border-color', colors.borders_color)
+  // }
 
 
   // --background-color       | bk_color
