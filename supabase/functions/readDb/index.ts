@@ -2,34 +2,66 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
 import { buildPublicCorsHeader } from '../_shared/cors.ts'
 
-const supabase = createClient(
-  Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-)
+// Do deploy without JWT: --no-verify-jwt
 
-// whitelist: pre-set acitons
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!
+const SUPABASE_ANON_KEY = Deno.env.get("ANON_KEY_SUPABASE")!
+
+const headers = {
+  apikey: SUPABASE_ANON_KEY,
+  Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+  "Content-Type": "application/json"
+}
+
+// whitelist
 const allowedResources: Record<string, any> = {
   home_config: async () => {
-    const { data: configData, error: configError } = await supabase.from("storeTest_site_options").select("home_page, version").eq("config_id", 1).single()
-    if (configError || !configData) {
-      return { data: null, error: configError }
+
+    // 1️⃣ Buscar config
+    const configRes = await fetch(
+      `${SUPABASE_URL}/rest/v1/storeTest_site_options?select=home_page,version&config_id=eq.1`,
+      { headers }
+    )
+
+    if (!configRes.ok) {
+      return { data: null, error: await configRes.json() }
     }
-    //Extrair ids do JSON
-    const highlightIds = Object.values(configData.home_page?.Highlights)
+
+    const configArray = await configRes.json()
+    const configData = configArray[0]
+
+    if (!configData) {
+      return { data: null, error: { message: "Config not found" } }
+    }
+
+    // 2️⃣ Extrair IDs
+    const highlightIds = Object.values(configData.home_page?.Highlights ?? {})
 
     if (!Array.isArray(highlightIds) || highlightIds.length === 0) {
-      return { data: { ...configData, highlights_products: [] }, error: null }
+      return {
+        data: { ...configData, highlights_products: [] },
+        error: null
+      }
     }
 
-    // Buscar produtos
-    const { data: products, error: productsError } = await supabase.from("storeTest_itens").select("*").in("id", highlightIds)
+    // 3️⃣ Buscar produtos
+    const idsFilter = highlightIds.join(",")
 
-    if (productsError) {
-      return { data: null, error: productsError }
+    const productsRes = await fetch(
+      `${SUPABASE_URL}/rest/v1/storeTest_itens?select=*&id=in.(${idsFilter})`,
+      { headers }
+    )
+
+    if (!productsRes.ok) {
+      return { data: null, error: await productsRes.json() }
     }
 
-    // Retornar tudo junto
-    return { data: {...configData, highlights_products: products }, error: null }
+    const products = await productsRes.json()
+
+    return {
+      data: { ...configData, highlights_products: products },
+      error: null
+    }
   }
 }
 
@@ -75,7 +107,8 @@ Deno.serve(async (req) => {
       JSON.stringify(data),
       {headers: {
         "Content-Type": "application/json",
-        "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=60",
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=60",
+        // "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=60",
         "CDN-Cache-Control": "public, s-maxage=600",
         ...corsHeaders
       }}

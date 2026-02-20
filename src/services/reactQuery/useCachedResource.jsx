@@ -5,7 +5,7 @@ export const useCachedResource = (resource) => {
   return useQuery({
     queryKey: [resource],
     queryFn: () => fetchResource(resource),
-    staleTime: 1000 * 60 * 5,
+    staleTime: 1000 * 60 * (20), // change the number on () is the minutes
     refetchOnWindowFocus: false
   })
 }
