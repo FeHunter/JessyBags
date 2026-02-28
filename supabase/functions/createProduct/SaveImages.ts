@@ -13,7 +13,8 @@ export async function SaveCoverImage (img: File, product_id: number){
 
   const { error } = await supabase.storage .from('storeTest_Images').upload(image_folder, img, {
     contentType: img.type,
-    upsert: true
+    upsert: true,
+    cacheControl: 'public, max-age=31536000'
   })
 
   if (error) {
@@ -54,7 +55,8 @@ export async function SaveImages (images: File[], product_id: number){
 
     const { error } = await supabase.storage .from('storeTest_Images').upload(image_folder, img, {
       contentType: img.type,
-      upsert: true
+      upsert: true,
+      cacheControl: 'public, max-age=31536000'
     })
 
     if (error) {

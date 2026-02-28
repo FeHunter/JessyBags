@@ -1,43 +1,20 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import style from "./Footer.module.css"
-import { SelectOnTableWhere } from "../../services/supabase/supabaseActions"
 import { SanitizePhoneNumber } from "../../utils/utils"
 import { useNavigate } from "react-router-dom"
 import PagesRoutes from "../../assets/PagesRoutes"
 import { FooterCard } from "./FooterCard"
+import { useCachedResource } from "../../services/reactQuery/useCachedResource"
 
 export function Footer (){
 
+    // CACHE CONTROL
+    const { data, isLoading, error } = useCachedResource('home_config')
+
     const navigate = useNavigate()
     const yearCopy = new Date().getFullYear()
-    const [social, setsocial] = useState(null)
-    const [siteName, setSiteName] = useState(null)
     const [userName, setUserName] = useState(null)
 
-    useEffect(()=>{
-        LoadDataFromDB()
-        LoadLoggedUser()
-    },[])
-
-    const LoadDataFromDB = async () => {
-        try {
-            const data = await SelectOnTableWhere('storeTest_site_options', 'social_networks, site_name', '', '', true)
-            if (data) {
-                setSiteName(`*${data.site_name}*`)
-                setsocial(data.social_networks)
-            }
-        }catch (error){
-            console.log(`error: ${error.message}`)
-        }
-    }
-
-    const LoadLoggedUser = () => {
-        const isLogin = localStorage.getItem('local_user')
-        if (isLogin) {
-            const user_name = JSON.parse(isLogin).user_metadata.displayName
-            setUserName(user_name)
-        }
-    }
 
     return (
         <footer className={style.footerContent}>
@@ -50,26 +27,26 @@ export function Footer (){
                         </a>,
                         // Phone
                         <a className={style.socialBtn}>
-                            {social && <> <div dangerouslySetInnerHTML={{ __html: social.phone.icon }} /> {social.phone.name} </>}
+                            {data && <> <div dangerouslySetInnerHTML={{ __html: data?.social_networks.phone.icon }} /> {data?.social_networks.phone.name} </>}
                         </a>,
                         // Social network
-                        <a className={style.socialBtn} href={social?.social_network.link} target="_blank" >
-                            {social && <> <div dangerouslySetInnerHTML={{ __html: social.social_network.icon }} /> {social?.social_network.name} </>}
+                        <a className={style.socialBtn} href={data?.social_networks.social_network.link} target="_blank" >
+                            {data && <> <div dangerouslySetInnerHTML={{ __html: data?.social_networks.social_network.icon }} /> {data?.social_networks.social_network.name} </>}
                         </a>,
                         // Email
-                        <a className={style.socialBtn} href={social?.email.link} target="_blank" >
-                            {social && <> <div dangerouslySetInnerHTML={{ __html: social.email.icon }} /> {social.email.name} </>}
+                        <a className={style.socialBtn} href={data?.social_networks?.email.link} target="_blank" >
+                            {data && <> <div dangerouslySetInnerHTML={{ __html: data?.social_networks.email.icon }} /> {data?.social_networks.email.name} </>}
                         </a>
                     ]}
                 />
                 <FooterCard
                     title={'Atendimento'}
                     contents={[
-                        <a className={style.socialBtn} href={social?.email.link} target="_blank">
+                        <a className={style.socialBtn} href={data?.social_networks.email.link} target="_blank">
                             <i class="fa-solid fa-envelope"></i>
                             Envie um e-mail
                         </a>,
-                        <a className={style.socialBtn} href={social && `https://wa.me/${SanitizePhoneNumber(social.phone.link)}?text=${encodeURIComponent( userName && `Olá, sou ${userName}. Vim pelo site ${siteName || ''}.` || `Olá, vim pelo site ${siteName || ''}.` )}` || ''} target="_blank">
+                        <a className={style.socialBtn} href={`https://wa.me/${SanitizePhoneNumber(data?.social_networks.phone.link)}?text=${encodeURIComponent( userName && `Olá, sou ${userName}. Vim pelo site ${data?.site_name || ''}.` || `Olá, vim pelo site ${data?.site_name || ''}.` )}` || ''} target="_blank">
                                 <i class="fa-brands fa-whatsapp"></i>
                                 WhatsApp
                         </a>,

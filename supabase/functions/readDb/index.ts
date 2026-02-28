@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
+// import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
 import { buildPublicCorsHeader } from '../_shared/cors.ts'
 
 // Do deploy without JWT: --no-verify-jwt
@@ -17,26 +17,22 @@ const headers = {
 const allowedResources: Record<string, any> = {
   home_config: async () => {
 
-    // 1️⃣ Buscar config
+    // Get site opptions on DB
     const configRes = await fetch(
-      `${SUPABASE_URL}/rest/v1/storeTest_site_options?select=home_page,version&config_id=eq.1`,
+      `${SUPABASE_URL}/rest/v1/storeTest_site_options?select=*&config_id=eq.1`,
       { headers }
     )
-
     if (!configRes.ok) {
       return { data: null, error: await configRes.json() }
     }
-
     const configArray = await configRes.json()
     const configData = configArray[0]
-
     if (!configData) {
       return { data: null, error: { message: "Config not found" } }
     }
 
-    // 2️⃣ Extrair IDs
+    // Extract IDS of highlights products to use to get products on data base
     const highlightIds = Object.values(configData.home_page?.Highlights ?? {})
-
     if (!Array.isArray(highlightIds) || highlightIds.length === 0) {
       return {
         data: { ...configData, highlights_products: [] },
@@ -44,18 +40,15 @@ const allowedResources: Record<string, any> = {
       }
     }
 
-    // 3️⃣ Buscar produtos
+    // Search for hightlights products on DB
     const idsFilter = highlightIds.join(",")
-
     const productsRes = await fetch(
       `${SUPABASE_URL}/rest/v1/storeTest_itens?select=*&id=in.(${idsFilter})`,
       { headers }
     )
-
     if (!productsRes.ok) {
       return { data: null, error: await productsRes.json() }
     }
-
     const products = await productsRes.json()
 
     return {

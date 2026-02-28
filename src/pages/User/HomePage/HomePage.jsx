@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
-import style from "./HomePage.module.css";
-import { useCachedResource } from "../../../services/reactQuery/useCachedResource";
-import { Header } from "../../../components/Header/Header";
-import { Footer } from "../../../components/Footer/Footer";
-import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout";
-import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/ReleasesSlider";
-import { HighlightProducts } from "../../../components/HighlightProducts/HighlightProducts";
-import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
-import { SmallBannerHomePage } from "../../../components/Banners/Small_Banner_Home_Page/SmallBannerHomePage";
+import { useEffect, useState } from "react"
+import style from "./HomePage.module.css"
+import { useCachedResource } from "../../../services/reactQuery/useCachedResource"
+import { Header } from "../../../components/Header/Header"
+import { Footer } from "../../../components/Footer/Footer"
+import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
+import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/ReleasesSlider"
+import { HighlightProducts } from "../../../components/HighlightProducts/HighlightProducts"
+import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator"
+import { SmallBannerHomePage } from "../../../components/Banners/Small_Banner_Home_Page/SmallBannerHomePage"
 
 export function HomePage() {
     
@@ -15,7 +15,6 @@ export function HomePage() {
     const { data, isLoading, error } = useCachedResource('home_config')
 
     // VARIABLES
-    const [loading, setLoading] = useState(true)
     const [highlightsProducts, setHighlightsProducts] = useState(null)
     const [options, setOptions] = useState({
         main_banner: {
@@ -39,9 +38,8 @@ export function HomePage() {
 
     useEffect(()=>{
         if (data && data.home_page) {
-            setOptions(data.home_page)
+            setOptions(data?.home_page)
             setHighlightsProducts(data?.highlights_products)
-            setLoading(false)
         }
     }, [data])
 
@@ -50,12 +48,11 @@ export function HomePage() {
     return (
         <DefaultPageLayout
             header={
-                <></>
-                // <Header />
+                <Header />
             }
             container={
                 <section className={style.homePage}>
-                {loading && <LoadPageIndicator/>}
+                {isLoading && <LoadPageIndicator/>}
                     {/* Main - Banner */}
                     <div className={style.BannerContent} style={{ backgroundImage: `URL("${options.main_banner.image || bannerImg}")` }}>
                         <div className={style.bannerBlackBK}></div>
@@ -87,9 +84,8 @@ export function HomePage() {
                 </section>
             }
             footer={
-                <></>
-                // <Footer/>
+                <Footer/>
             }
         />
-    );
+    )
 }

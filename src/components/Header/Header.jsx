@@ -3,10 +3,13 @@ import PagesRoutes from "../../assets/PagesRoutes"
 import { useEffect, useState } from "react"
 import { PageTitle } from "../PageTitle/PageTitle"
 import { useNavigate } from "react-router-dom"
-import { SelectOnTableWhere } from "../../services/supabase/supabaseActions"
 import { GetUser } from "../../services/supabase/supabaseSiteAction"
+import { useCachedResource } from "../../services/reactQuery/useCachedResource"
 
 export function Header() {
+
+    // CACHE CONTROL
+    const { data, isLoading, error } = useCachedResource('home_config')
 
     const navigate = useNavigate()
     const user = GetUser()
@@ -18,9 +21,6 @@ export function Header() {
     const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName) || 'Fazer Login'
 
     // USE EFFECTS
-    useEffect(()=>{
-        if (user) LoadData()
-    },[user])
     // menu fixed
     useEffect(() => {
         const handleScroll = () => {
@@ -36,15 +36,11 @@ export function Header() {
 
 
     //FUNCTIONS
-    // redirect to product page with search
     const SearchFor = () => {
+        // redirect to product page with search
         if (inputSearch.length > 0 && inputSearch != ''){
             navigate(`/Lista De Produtos/${inputSearch}`)
         }
-    }
-    const LoadData = async () => {
-        const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
-        if (data) setProfileData(data.profile)
     }
     const navigateTo = (route, alternativeRoute, checkLogin) => {
         if (checkLogin) {
@@ -100,7 +96,7 @@ export function Header() {
 
             <div className={style.titleContainer}>
                 <span className={style.title} onClick={()=>{ navigate(PagesRoutes.HomePage) }}>
-                    <PageTitle />
+                    <PageTitle title={data?.site_name} />
                 </span>
             </div>
 
