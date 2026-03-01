@@ -1,27 +1,18 @@
 import { supabase } from "./supabaseClient"
-import { GetImagesOnStorage, InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from "./supabaseActions"
+import { GetImagesOnStorage, SelectOnTableWhere } from "./supabaseActions"
 import { SuapbaseCallEdgeFunction } from "./supabaseEdgeFunctionsCall"
+import { useQuery } from "@tanstack/react-query"
 
 export function GetUser () {
-
-    // get user auth with supabase
-    const GetUserSupabase = async () => {
-        supabase.auth.onAuthStateChange(async (event, session)=>{
-        if (session){
-            const { user } = session
-            if (user) {
-                localStorage.setItem('local_user', JSON.stringify(user))
-                return user
-            }
-        }})
-    }
-
-    // try to get from localStorage
-    const local_user = JSON.parse(localStorage.getItem('local_user'))
-    if (local_user) return local_user
-    else GetUserSupabase()
-
-    return null
+    return useQuery({
+        queryKey: ['user'],
+        queryFn: async () => {
+            const { data } = await supabase.auth.getSession()
+            return data.session?.user ?? null
+        },
+        staleTime: Infinity,
+        refetchOnWindowFocus: false
+    })
 }
 
 export async function GetProductImages (bucketName = '', pathName = '') {

@@ -24,8 +24,10 @@ export async function InsertOnTable (tableName = '', dataToSend = {}, onConflict
 // Select data from tables
 export async function SelectOnTableWhere (tableName = '', select = '', eqColumn = '', eqValue = '', single = true) {
     try {
-        const { data, error } = single && await supabase.from(tableName).select(select).eq(eqColumn, eqValue).single()
+        const { data, error } = single
+        && await supabase.from(tableName).select(select).eq(eqColumn, eqValue).single()
         || await supabase.from(tableName).select(select).eq(eqColumn, eqValue)
+        console.log(error)
         if (data) return data
         return null
     }catch (error){

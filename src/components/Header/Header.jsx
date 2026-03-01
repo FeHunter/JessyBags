@@ -12,7 +12,7 @@ export function Header() {
     const { data, isLoading, error } = useCachedResource('home_config')
 
     const navigate = useNavigate()
-    const user = GetUser()
+    const { data: user } = GetUser()
     const [profileData, setProfileData] = useState(null)
     const [isFixed, setIsFixed] = useState(false)
     const [mobile, setMobile] = useState(false)

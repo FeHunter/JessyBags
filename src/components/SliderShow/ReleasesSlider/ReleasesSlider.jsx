@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react'
 import style from './ReleasesSlider.module.css'
-import { supabase } from '../../../services/supabase/supabaseClient'
 import { useNavigate } from 'react-router-dom'
 import { ProductCard } from '../../ProdcutCard/ProductCard'
+import { useCachedRPC } from '../../../services/reactQuery/useCachedResource'
 
 export function ReleasesSlider (){
 
-    const navigate = useNavigate()
+    // CACHE-CONTROL
+    const { data, isLoading, error } = useCachedRPC('get_latest_products')
 
-    const [products, setProducts] = useState([])
-    useEffect(()=>{ loadProducts() },[])
-    const loadProducts = async () => {
-        // Thist RPC function doesn't return product with no stock or unavailable status 
-        const { data } = await supabase.rpc('get_latest_products', { limit_count: 3 })
-        if (data) setProducts(data)
-    }
+    const navigate = useNavigate()
+    const [products, setProducts] = useState(data)
+
+    useEffect(()=>{
+        if (!isLoading) setProducts(data)
+    }, [data, isLoading])
 
     return (
         <section className={style.container}>
@@ -25,7 +25,7 @@ export function ReleasesSlider (){
                 </div>
             </div>
             <div className={style.body}>
-                {products.length != 0 && products.map((p, i) => {
+                {products && products.map((p, i) => {
                     return <ProductCard key={`product_item_${i}`} item={p}  />
                 })}
             </div>

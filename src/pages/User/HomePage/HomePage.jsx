@@ -79,7 +79,7 @@ export function HomePage() {
                     <SmallBannerHomePage backgroundImage={options.small_banner.image} text={options.small_banner.title} />
                     {/* Releases */}
                     <div className={style.releasesContent}>
-                        {/* <ReleasesSlider /> */}
+                        <ReleasesSlider />
                     </div>
                 </section>
             }

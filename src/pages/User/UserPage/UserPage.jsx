@@ -15,6 +15,7 @@ import { UserAddressForm } from '../../../components/Forms/userForms/userAddress
 import { ToastContainer, toast } from 'react-toastify'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
 import { AdminCallEdgeFunctionActions } from '../../../services/supabase/supabaseEdgeFunctionsCall'
+import { QueryClient } from '@tanstack/react-query'
 
 export function UserPage (){
 
@@ -68,6 +69,7 @@ export function UserPage (){
             if (error) {
                 console.log('Erro ao sair:', error.message)
             }
+            QueryClient.invalidateQueries(['user']) // Check this late
         } catch (err) {
             console.log('Falha inesperada no signOut:', err?.message)
         } finally {

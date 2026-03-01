@@ -4,23 +4,36 @@ import styleList from "./ProdcutCardList.module.css";
 import { ConverterParaReal } from "../../utils/utils";
 import { useEffect, useState } from "react";
 import { GetProductUniqueImage, GetUser, SupabaseCartItem, SupabaseFavoriteItem, VerifyFavoritedItem, VerifyOnCartItem } from "../../services/supabase/supabaseSiteAction";
+import { useCachedRPC } from "../../services/reactQuery/useCachedResource";
 
 export function ProductCard ({ item, card_list = false }) {
 
-  /* VARIABLES */
+  // CACHE-CONTROL - favorites and cart
+  const { data, isLoading, error } = useCachedRPC('get_user_product_state', 5)
+
   const [style, setStyle] = useState( card_list && styleList ||  styleCard )
   const navigate = useNavigate()
-  const user = GetUser()
   const [image, setImage] = useState(item.cover_img)
   const [image2, setImage2] = useState(null)
   const [favorited, setFavorited] = useState(false)
   const [isOnCart, setIsOnCart] = useState(false)
 
 
-  /* USE EFFECTS */
+  useEffect(()=>{
+    // Verify if it's favorited or on cart
+    if (!isLoading && data){
+      const favoritesSet = new Set(data.favorites)
+      const cartMap = new Map(
+        data.cart.map(item => [item.product_id, item.quantity])
+      )
+      const isFavorite = favoritesSet.has(item.id)
+      setFavorited(isFavorite)
+      const quantity = cartMap.get(item.id) ?? 0
+      setIsOnCart(quantity)
+    }
+  },[isLoading])
   useEffect(()=>{
     if (item) {
-      VerifyOnCard()
       LoadSegundImage()
       setImage(item.cover_img)
     }
@@ -28,11 +41,6 @@ export function ProductCard ({ item, card_list = false }) {
   useEffect(()=>{
     setStyle(card_list && styleList ||  styleCard)
   },[card_list])
-  useEffect(()=>{
-    if (user){
-      FirstCheckFavorited()
-    }
-  }, [user])
 
   
   /* FUNCTIONS */
@@ -43,39 +51,22 @@ export function ProductCard ({ item, card_list = false }) {
       location.reload()
     }
   }
-
-  // load segund image
   const LoadSegundImage = async () => {
+    // load segund image
     const img = await GetProductUniqueImage('storeTest_Images', `produtos/${item.id}/`)
     setImage2(img)
   }
-  
-  // Favorite
-  const FirstCheckFavorited = async () => {
-    if (user){
-      const data = await VerifyFavoritedItem(item.id)
-      setFavorited(data)
-    }
-  }
   const EF_FavoriteItem = async () => {
-    if (item){
-      const data = await SupabaseFavoriteItem(item.id)
-      setFavorited(data)
-    }
-}
-
-  // Add to Cart
-  const VerifyOnCard = async () => {
-    if (item){
-        const data = await VerifyOnCartItem(item.id)
-        setIsOnCart(data)
-    }
+    // if (item){
+    //   const data = await SupabaseFavoriteItem(item.id)
+    //   setFavorited(data)
+    // }
   }
   const Cart = async () => {
-    if (item){
-        const data = await SupabaseCartItem(item.id, 1) // Fix to user quantity choosen
-        setIsOnCart(data)
-    }
+    // if (item){
+    //   const data = await SupabaseCartItem(item.id, 1) // Fix to user quantity choosen
+    //   setIsOnCart(data)
+    // }
   }
 
   const GetChar = (size) => {
@@ -109,7 +100,7 @@ export function ProductCard ({ item, card_list = false }) {
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
           </span>
           <span className={style.button} onClick={Cart}>
-            { isOnCart
+            { isOnCart !== 0
                 && <> <i title="Remover do Carrinho" class="fa-solid fa-bag-shopping"></i></>
                 || <> <i title="Adicionar ao Carrinho" class="fa-solid fa-plus"></i></>
             } 
