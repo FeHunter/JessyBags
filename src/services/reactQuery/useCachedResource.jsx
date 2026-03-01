@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchResource } from './fetchResource'
 import { CallRPCFunction } from './fetchRPC'
 import { SelectOnTableWhere } from '../supabase/supabaseActions'
+import { AdminCallEdgeFunctionActions } from '../supabase/supabaseEdgeFunctionsCall'
 
 const TIME = 30 // Minutes
 
@@ -34,7 +35,21 @@ export const useCachedRPC = (resource, customTimeCache) => {
   })
 }
 
-export const useCachedResourceFrontTableSelect = (resource, tableName = '', select = '', eqColumn = '', eqValue = '', single = true) => {
+export const useCachedAdminRPC = ( resource, customTimeCache, user ) => {
+  return useQuery({
+    queryKey: ['resource', resource],
+    queryFn: async () => {
+      if (!user?.email) return null
+      const res = await AdminCallEdgeFunctionActions( resource, user.email, { email: user.email } )
+      return res.data
+    },
+    staleTime: 1000 * 60 * (customTimeCache || TIME),
+    enabled: !!resource && !!user?.email,
+    ...refet_options
+  })
+}
+
+export const useCachedResourceFrontTableSelect = (resource, customTimeCache, tableName = '', select = '', eqColumn = '', eqValue = '', single = true) => {
   // To fronend consulting tables with RLS
   return useQuery({
     queryKey: ['resource', resource],
@@ -42,7 +57,7 @@ export const useCachedResourceFrontTableSelect = (resource, tableName = '', sele
       const data = await SelectOnTableWhere(tableName, select, eqColumn, eqValue, single)
       return data
     },
-    staleTime: 1000 * 60 * TIME,
+    staleTime: 1000 * 60 * (customTimeCache || TIME),
     enabled: !!resource,
     ...refet_options
   })

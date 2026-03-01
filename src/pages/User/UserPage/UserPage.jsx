@@ -7,15 +7,14 @@ import style from './UserPage.module.css'
 import { UserPageOptionCard } from '../../../components/UserPage/UserPageOptionCard/UserPageOptionCard'
 import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../../assets/PagesRoutes'
-import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { ButtonToConfirm } from '../../../components/Buttons/Buttons'
 import { PopUpWindow } from '../../../components/Windows/PopUp/PopUpWindow'
 import { UserProfileForm } from '../../../components/Forms/userForms/userProfileForm'
 import { UserAddressForm } from '../../../components/Forms/userForms/userAddressForm'
 import { ToastContainer, toast } from 'react-toastify'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
-import { AdminCallEdgeFunctionActions } from '../../../services/supabase/supabaseEdgeFunctionsCall'
 import { QueryClient } from '@tanstack/react-query'
+import { useCachedAdminRPC } from '../../../services/reactQuery/useCachedResource'
 
 export function UserPage (){
 
@@ -23,11 +22,10 @@ export function UserPage (){
     const navigate = useNavigate()
     // User
     const { data: user } = GetUser()
+    const { data: isAdmin } = useCachedAdminRPC('verifypermission', 60,  user)
     // USER PROFILE
     const [profileData, setProfileData] = useState(null)
     const [userAddress, setUserAddress] = useState(null)
-    // verify if user is admin
-    const [isAdmin, setIsAdmin] = useState(false)
     // Toggle for address form
     const [windowsToggle, setWindowsToggle] = useState({
         profile: false,
@@ -35,16 +33,12 @@ export function UserPage (){
     })
     const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
     const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName)
-    const USER_PROFILE_IMG = profileData && profileData.image_url || default_img
-
+    const USER_PROFILE_IMG = user && user.profile.profile.image_url || default_img
 
     // USE EFFECT
     useEffect(()=>{
         if (user && !profileData && !userAddress) LoadData()
     },[user])
-    useEffect(()=>{
-        if (user) verifyAdmin ()
-    }, [user])
 
 
     // FUNCTIONS
@@ -53,10 +47,6 @@ export function UserPage (){
             setProfileData(user.profile.profile)
             setUserAddress(user.profile.address)
         }
-    }
-    const verifyAdmin = async () => {
-        const res = await AdminCallEdgeFunctionActions('verifypermission', user.email, {email: user.email})
-        setIsAdmin(res.data)
     }
     //SignOut LogOut
     const signOut = async () => {
