@@ -37,7 +37,10 @@ export async function GetProductUniqueImage ( bucketName = '', pathName = '') {
 /* FAVORITE ITEM */
 export function SupabaseFavoriteItem () {
     const {data: user} = GetUser()
-    if (!user) throw new Error('User not authenticated')
+    if (!user) {
+        console.log('User not authenticated')
+        return
+    }
 
     const queryClient = useQueryClient()
     // Update DB
@@ -71,7 +74,10 @@ export function SupabaseFavoriteItem () {
 /* CART ITEM */
 export function SupabaseCartItem () {
     const {data: user} = GetUser()
-    if (!user) throw new Error('User not authenticated')
+    if (!user) {
+        console.log('User not authenticated')
+        return
+    }
 
     const queryClient = useQueryClient()
     return useMutation({

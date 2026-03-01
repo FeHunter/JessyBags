@@ -9,7 +9,7 @@ import { useCachedRPC } from "../../services/reactQuery/useCachedResource";
 export function ProductCard ({ item, card_list = false }) {
 
   // CACHE-CONTROL - favorites and cart
-  const { data, isLoading, error } = useCachedRPC('get_user_product_state', 5)
+  const { data, isLoading, error } = useCachedRPC('get_user_product_state')
   const toggleFavorite = SupabaseFavoriteItem()
   const toggleCart = SupabaseCartItem()
 

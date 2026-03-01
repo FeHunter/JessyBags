@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import style from './ReleasesSlider.module.css'
 import { useNavigate } from 'react-router-dom'
 import { ProductCard } from '../../ProdcutCard/ProductCard'
-import { useCachedRPC } from '../../../services/reactQuery/useCachedResource'
+import { useCachedResource } from '../../../services/reactQuery/useCachedResource'
 
 export function ReleasesSlider (){
 
     // CACHE-CONTROL
-    const { data, isLoading, error } = useCachedRPC('get_latest_products')
+    const { data, isLoading, error } = useCachedResource('get_latest_products')
 
     const navigate = useNavigate()
     const [products, setProducts] = useState(data)

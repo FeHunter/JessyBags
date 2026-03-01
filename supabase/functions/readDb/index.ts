@@ -7,6 +7,11 @@ import { buildPublicCorsHeader } from '../_shared/cors.ts'
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!
 const SUPABASE_ANON_KEY = Deno.env.get("ANON_KEY_SUPABASE")!
 
+const CACHE_TTL_SECONDS = 60 * 60 // 1 hora
+const STALE_WHILE_REVALIDATE = 60
+const CACHE_CONTROL = `public, s-maxage=${CACHE_TTL_SECONDS}, stale-while-revalidate=${STALE_WHILE_REVALIDATE}`
+const CDN_CACHE_CONTROL = `public, s-maxage=${CACHE_TTL_SECONDS}`
+
 const headers = {
   apikey: SUPABASE_ANON_KEY,
   Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
@@ -16,7 +21,7 @@ const headers = {
 // whitelist
 const allowedResources: Record<string, any> = {
   home_config: async () => {
-
+    console.log("Loading: home_config")
     // Get site opptions on DB
     const configRes = await fetch(
       `${SUPABASE_URL}/rest/v1/storeTest_site_options?select=*&config_id=eq.1`,
@@ -55,6 +60,22 @@ const allowedResources: Record<string, any> = {
       data: { ...configData, highlights_products: products },
       error: null
     }
+  },
+  get_latest_products: async () => {
+    console.log("Loading: get_latest_products")
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/rpc/get_latest_products`,
+      {
+        method: 'POST',
+        headers
+      }
+    )
+    const data = await response.json()
+    if (!response.ok) {
+      return { data: null, error: data }
+    }
+    console.log('lasted products: ', data)
+    return { data, error: null }
   }
 }
 
@@ -100,9 +121,9 @@ Deno.serve(async (req) => {
       JSON.stringify(data),
       {headers: {
         "Content-Type": "application/json",
-        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=60",
+        "Cache-Control": CACHE_CONTROL,
+        "CDN-Cache-Control": CDN_CACHE_CONTROL,
         // "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=60",
-        "CDN-Cache-Control": "public, s-maxage=600",
         ...corsHeaders
       }}
     )
