@@ -1,7 +1,7 @@
 import { supabase } from "./supabaseClient"
 import { GetImagesOnStorage, SelectOnTableWhere } from "./supabaseActions"
 import { SuapbaseCallEdgeFunction } from "./supabaseEdgeFunctionsCall"
-import { useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 export function GetUser () {
     return useQuery({
@@ -35,27 +35,73 @@ export async function GetProductUniqueImage ( bucketName = '', pathName = '') {
 }
 
 /* FAVORITE ITEM */
-export async function VerifyFavoritedItem (item_id) {
-    const data = await SelectOnTableWhere('storeTest_favorites', 'item_id', 'item_id', item_id)
-    if (data) return true
-    return false
-}
-export async function SupabaseFavoriteItem (item_id) {
-    const data = await SuapbaseCallEdgeFunction('userProductActions', {instruction: 'favorite', item_id: item_id})
-    return data.response
+export function SupabaseFavoriteItem () {
+    const {data: user} = GetUser()
+    if (!user) throw new Error('User not authenticated')
+
+    const queryClient = useQueryClient()
+    // Update DB
+    return useMutation({
+        mutationFn: async ({ item_id, isFavorite }) => {
+            if (isFavorite) return supabase.from('storeTest_favorites').delete().eq('item_id', item_id).eq('user_uid', user.id)
+            return supabase.from('storeTest_favorites').upsert({ item_id: item_id, user_uid: user.id }, { onConflict: 'user_uid,item_id' })
+        },
+        // Update UI componente
+        onMutate: async ({ item_id }) => {
+            await queryClient.cancelQueries(['get_user_product_state'])
+
+            const previous = queryClient.getQueryData(['get_user_product_state'])
+
+            queryClient.setQueryData(['get_user_product_state'], old => {
+                const newSet = new Set(old.favorites)
+
+                if (newSet.has(item_id)) newSet.delete(item_id)
+                else newSet.add(item_id)
+
+                return { ...old, favorites: newSet }
+            })
+            return { previous }
+        },
+        onError: (err, variables, context) => {
+            if (context?.previous) queryClient.setQueryData(['get_user_product_state'], context.previous)
+        }
+    })
 }
 
 /* CART ITEM */
-export async function VerifyOnCartItem (item_id) {
-    const data = await SelectOnTableWhere('storeTest_user_cart', 'item_id', 'item_id', item_id)
-    if (data) return true
-    return false
-}
-export async function SupabaseCartItem (item_id, item_qtd) {
-    const data = await SuapbaseCallEdgeFunction('userProductActions', {instruction: 'cart', item_id: item_id, qtd: item_qtd})
-    return data.response
-}
-export async function SupabaseCartItemQuantity (item_id, item_qtd){
-    const data = await SuapbaseCallEdgeFunction('userProductActions', {instruction: 'cart_quantity', item_id: item_id, qtd: item_qtd})
-    return data.response
+export function SupabaseCartItem () {
+    const {data: user} = GetUser()
+    if (!user) throw new Error('User not authenticated')
+
+    const queryClient = useQueryClient()
+    return useMutation({
+        // Update DB
+        mutationFn: async ({ item_id, quantity }) => {
+            if (quantity === 0) return supabase.from('storeTest_user_cart').delete().eq('item_id', item_id)
+            return supabase.from('storeTest_user_cart').upsert({ item_id, user_uid: user.id, quantity }, { onConflict: 'user_uid,item_id' })
+        },
+        // Update UI Componente
+        onMutate: async ({ item_id, quantity }) => {
+            await queryClient.cancelQueries(['get_user_product_state'])
+
+            const previous = queryClient.getQueryData(['get_user_product_state'])
+
+            queryClient.setQueryData(['get_user_product_state'], old => {
+                if (!old) return old
+                let updatedCart = [...old.cart]
+                if (quantity === 0) {
+                    updatedCart = updatedCart.filter( item => item.item_id !== item_id )
+                } else {
+                    const index = updatedCart.findIndex( item => item.item_id === item_id )
+                    if (index >= 0) { updatedCart[index] = { ...updatedCart[index], quantity }
+                    } else { updatedCart.push({ item_id, quantity }) }
+                }
+                return { ...old, cart: updatedCart }
+            })
+            return { previous }
+        },
+        onError: (err, variables, context) => {
+            if (context?.previous) queryClient.setQueryData(['get_user_product_state'], context.previous)
+        }
+    })
 }

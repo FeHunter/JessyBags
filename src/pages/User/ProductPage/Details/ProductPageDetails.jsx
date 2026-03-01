@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
-import { GetUser, SupabaseCartItem, SupabaseFavoriteItem, VerifyFavoritedItem, VerifyOnCartItem } from '../../../../services/supabase/supabaseSiteAction'
+import { GetUser } from '../../../../services/supabase/supabaseSiteAction'
 import { GetUserAddress, SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
 import { ConverterParaReal, SanitizePhoneNumber } from '../../../../utils/utils'
 import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
@@ -68,33 +68,33 @@ export function ProductPageDetails ({item}){
         else return false
     }
 
-    // Favorite
-    const FirstCheckFavorited = async () => {
-        if (UserOn()){
-            const data = await VerifyFavoritedItem(item.id)
-            setIsFavorited(data)
-        }
-    }
-    const EF_FavoriteItem = async () => {
-        if (UserOn()){
-            const data = await SupabaseFavoriteItem(item.id)
-            setIsFavorited(data)
-        }
-    }
+    // // Favorite
+    // const FirstCheckFavorited = async () => {
+    //     if (UserOn()){
+    //         const data = await VerifyFavoritedItem(item.id)
+    //         setIsFavorited(data)
+    //     }
+    // }
+    // const EF_FavoriteItem = async () => {
+    //     if (UserOn()){
+    //         const data = await SupabaseFavoriteItem(item.id)
+    //         setIsFavorited(data)
+    //     }
+    // }
 
-    // Add to Cart
-    const VerifyOnCard = async () => {
-        if (UserOn()){
-            const data = await VerifyOnCartItem(item.id)
-            setIsOnCart(data)
-        }
-    }
-    const Cart = async () => {
-        if (UserOn()){
-            const data = await SupabaseCartItem(item.id, quantity) // Fix to user quantity choosen
-            setIsOnCart(data)
-        }
-    }
+    // // Add to Cart
+    // const VerifyOnCard = async () => {
+    //     if (UserOn()){
+    //         const data = await VerifyOnCartItem(item.id)
+    //         setIsOnCart(data)
+    //     }
+    // }
+    // const Cart = async () => {
+    //     if (UserOn()){
+    //         const data = await SupabaseCartItem(item.id, quantity) // Fix to user quantity choosen
+    //         setIsOnCart(data)
+    //     }
+    // }
 
     // Get user address
     const LoadUserAddress = async () => {

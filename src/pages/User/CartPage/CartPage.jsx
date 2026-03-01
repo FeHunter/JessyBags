@@ -8,7 +8,7 @@ import { toast, ToastContainer } from "react-toastify"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
-import { GetUser, SupabaseCartItem, SupabaseCartItemQuantity } from "../../../services/supabase/supabaseSiteAction"
+import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import PagesRoutes from "../../../assets/PagesRoutes"
@@ -113,14 +113,14 @@ export function CartPage() {
     setRecalculateShipping(true)
     // call others functions
     GetTotalPriceUI()
-    await SupabaseCartItemQuantity(id, qtd) // Update on serve
+    // await SupabaseCartItemQuantity(id, qtd) // Update on serve
   }
 
-  const RemoveFromCart = async (item_id) => {
-    await SupabaseCartItem(item_id, 0)
-    LoadCart()
-    await VerifyShippingFee()
-  }
+  // const RemoveFromCart = async (item_id) => {
+  //   await SupabaseCartItem(item_id, 0)
+  //   LoadCart()
+  //   await VerifyShippingFee()
+  // }
 
   const createCheckout = async () => {
     // Not the final validation, only to UI
