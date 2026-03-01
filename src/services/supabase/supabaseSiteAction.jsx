@@ -1,6 +1,5 @@
 import { supabase } from "./supabaseClient"
 import { GetImagesOnStorage, SelectOnTableWhere } from "./supabaseActions"
-import { SuapbaseCallEdgeFunction } from "./supabaseEdgeFunctionsCall"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 export function GetUser () {
@@ -8,9 +7,16 @@ export function GetUser () {
         queryKey: ['user'],
         queryFn: async () => {
             const { data } = await supabase.auth.getSession()
-            return data.session?.user ?? null
+            // get complet profile
+            if (data.session){
+                const extra_data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', data.session.user.id)
+                if (data) return {...data.session.user, profile: extra_data}
+                return data.session.user
+            }
+            return null
         },
         staleTime: Infinity,
+        gcTime: 1000 * 60 * 60,
         refetchOnWindowFocus: false
     })
 }
@@ -38,10 +44,8 @@ export async function GetProductUniqueImage ( bucketName = '', pathName = '') {
 export function SupabaseFavoriteItem () {
     const {data: user} = GetUser()
     if (!user) {
-        console.log('User not authenticated')
-        return
+        return { mutate: () => {} }
     }
-
     const queryClient = useQueryClient()
     // Update DB
     return useMutation({
@@ -52,15 +56,12 @@ export function SupabaseFavoriteItem () {
         // Update UI componente
         onMutate: async ({ item_id }) => {
             await queryClient.cancelQueries(['get_user_product_state'])
-
             const previous = queryClient.getQueryData(['get_user_product_state'])
-
             queryClient.setQueryData(['get_user_product_state'], old => {
+                if (!old) return old
                 const newSet = new Set(old.favorites)
-
                 if (newSet.has(item_id)) newSet.delete(item_id)
                 else newSet.add(item_id)
-
                 return { ...old, favorites: newSet }
             })
             return { previous }
@@ -69,16 +70,15 @@ export function SupabaseFavoriteItem () {
             if (context?.previous) queryClient.setQueryData(['get_user_product_state'], context.previous)
         }
     })
+
 }
 
 /* CART ITEM */
 export function SupabaseCartItem () {
     const {data: user} = GetUser()
     if (!user) {
-        console.log('User not authenticated')
-        return
+        return { mutate: () => {} }
     }
-
     const queryClient = useQueryClient()
     return useMutation({
         // Update DB
@@ -89,9 +89,7 @@ export function SupabaseCartItem () {
         // Update UI Componente
         onMutate: async ({ item_id, quantity }) => {
             await queryClient.cancelQueries(['get_user_product_state'])
-
             const previous = queryClient.getQueryData(['get_user_product_state'])
-
             queryClient.setQueryData(['get_user_product_state'], old => {
                 if (!old) return old
                 let updatedCart = [...old.cart]

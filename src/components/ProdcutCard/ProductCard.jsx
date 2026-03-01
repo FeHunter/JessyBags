@@ -34,7 +34,7 @@ export function ProductCard ({ item, card_list = false }) {
       const quantity = cartMap.get(item.id) ?? 0
       setIsOnCart(quantity)
     }
-  },[data, isLoading, favorited, isOnCart])
+  },[data, isLoading])
   useEffect(()=>{
     if (item) {
       LoadSegundImage()

@@ -13,12 +13,11 @@ export function Header() {
 
     const navigate = useNavigate()
     const { data: user } = GetUser()
-    const [profileData, setProfileData] = useState(null)
     const [isFixed, setIsFixed] = useState(false)
     const [mobile, setMobile] = useState(false)
     const [searchBoxSMobile, setSearchBoxSMobile] = useState(false)
     const [inputSearch, setInputSearch] = useState('')
-    const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName) || 'Fazer Login'
+    const USER_NAME = (user && user.user_metadata.displayName) || 'Fazer Login'
 
     // USE EFFECTS
     // menu fixed
@@ -105,7 +104,7 @@ export function Header() {
                     if (!user) navigate(PagesRoutes.LoginPage)
                     else navigate(PagesRoutes.UserPage)
                 }}>
-                    { profileData && <img src={profileData.image_url} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    { user && <img src={user.profile.profile.image_url} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
                     &nbsp;{USER_NAME || 'Fazer login'}
                 </span>
                 <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
@@ -118,7 +117,7 @@ export function Header() {
                     if (!user) navigate(PagesRoutes.LoginPage)
                     else navigate(PagesRoutes.UserPage)
                  }}>
-                    { profileData && <img src={profileData.image_url} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    { user && <img src={user.profile.profile.image_url} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
                 </span>
             </div>
         </header>

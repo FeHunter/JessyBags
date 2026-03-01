@@ -22,7 +22,7 @@ export function UserPage (){
     // VARIABLES
     const navigate = useNavigate()
     // User
-    const user = GetUser()
+    const { data: user } = GetUser()
     // USER PROFILE
     const [profileData, setProfileData] = useState(null)
     const [userAddress, setUserAddress] = useState(null)
@@ -49,13 +49,9 @@ export function UserPage (){
 
     // FUNCTIONS
     const LoadData = async () => {
-        const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
-        if (data){
-            setProfileData(data.profile)
-            setUserAddress(data.address)
-        }else{
-            // setProfileData({ name: user.user_metadata.displayName })
-            signOut()
+        if (user){
+            setProfileData(user.profile.profile)
+            setUserAddress(user.profile.address)
         }
     }
     const verifyAdmin = async () => {

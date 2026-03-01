@@ -1,11 +1,13 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 // import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
+import { getAuthenticatedUser } from '../_shared/getAuthUser.ts'
 import { buildPublicCorsHeader } from '../_shared/cors.ts'
 
 // Do deploy without JWT: --no-verify-jwt
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!
 const SUPABASE_ANON_KEY = Deno.env.get("ANON_KEY_SUPABASE")!
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SERVICE_ROLE_KEY_SUPABASE")!
 
 const CACHE_TTL_SECONDS = 60 * 60 // 1 hora
 const STALE_WHILE_REVALIDATE = 60
@@ -13,14 +15,14 @@ const CACHE_CONTROL = `public, s-maxage=${CACHE_TTL_SECONDS}, stale-while-revali
 const CDN_CACHE_CONTROL = `public, s-maxage=${CACHE_TTL_SECONDS}`
 
 const headers = {
-  apikey: SUPABASE_ANON_KEY,
-  Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+  apikey: SUPABASE_SERVICE_ROLE_KEY,
+  Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
   "Content-Type": "application/json"
 }
 
 // whitelist
 const allowedResources: Record<string, any> = {
-  home_config: async () => {
+  home_config: async (req: any) => {
     console.log("Loading: home_config")
     // Get site opptions on DB
     const configRes = await fetch(
@@ -61,7 +63,7 @@ const allowedResources: Record<string, any> = {
       error: null
     }
   },
-  get_latest_products: async () => {
+  get_latest_products: async (req: any) => {
     console.log("Loading: get_latest_products")
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/rpc/get_latest_products`,
@@ -74,7 +76,6 @@ const allowedResources: Record<string, any> = {
     if (!response.ok) {
       return { data: null, error: data }
     }
-    console.log('lasted products: ', data)
     return { data, error: null }
   }
 }
@@ -109,7 +110,7 @@ Deno.serve(async (req) => {
     }
 
     // Executa consulta correspondente
-    const { data, error } = await allowedResources[resource]()
+    const { data, error } = await allowedResources[resource](req)
 
     if (error) {
       return new Response( JSON.stringify({ error: error.message }),
