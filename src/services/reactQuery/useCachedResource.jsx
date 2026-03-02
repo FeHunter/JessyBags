@@ -15,10 +15,10 @@ const refet_options = {
   retry: 1
 }
 
-export const useCachedResource = (resource) => {
+export const useCachedResource = (resource, params) => {
   return useQuery({
     queryKey: ['resource', resource],
-    queryFn: () => fetchResource(resource),
+    queryFn: () => fetchResource(resource, params),
     staleTime: 1000 * 60 * TIME,
     enabled: !!resource,
     ...refet_options

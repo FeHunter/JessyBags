@@ -12,7 +12,8 @@ import { SmallBannerHomePage } from "../../../components/Banners/Small_Banner_Ho
 export function HomePage() {
     
     // CACHE CONTROL
-    const { data, isLoading, error } = useCachedResource('home_config')
+    const { data, isLoading, error } = useCachedResource('home_config', {})
+    console.log('home: ', data)
 
     // VARIABLES
     const [highlightsProducts, setHighlightsProducts] = useState(null)

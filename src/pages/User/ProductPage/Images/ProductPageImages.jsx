@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import style from './ProductPageImages.module.css'
 
 export function ProductPageImages ({ images, name }) {
-    const [viewImg, setViewImg] = useState(images?.cover)
+    const [viewImg, setViewImg] = useState(images[0])
     useEffect(()=>{
-        setViewImg(images?.cover)
+        setViewImg(images[0])
     }, [images])
 
     const selectImg = (img) => {
@@ -17,7 +17,7 @@ export function ProductPageImages ({ images, name }) {
         <div className={style.images}>
             <img src={viewImg || img} alt={`product_${name}_img`} className={style.mainImage} />
             <div className={style.imagesSliderBtn}>
-                {images && images.images.map((img, i) => {
+                {images && images.map((img, i) => {
                     return <img key={`img_product_${i}`}
                         className={style.sliderImage}
                         alt={`img_${name}_${img}`}

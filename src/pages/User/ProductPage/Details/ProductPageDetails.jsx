@@ -42,13 +42,13 @@ export function ProductPageDetails ({item}){
     },[])
     useEffect(()=>{
         if (item) {
-            VerifyOnCard()
+            // VerifyOnCard()
         }
     }, [item])
     useEffect(()=>{
-        if (user && !userAddress) LoadUserAddress()
+        // if (user && !userAddress) LoadUserAddress()
         if (user) {
-            FirstCheckFavorited()
+            // FirstCheckFavorited()
         }
     },[user])
     useEffect(()=>{
@@ -97,37 +97,37 @@ export function ProductPageDetails ({item}){
     // }
 
     // Get user address
-    const LoadUserAddress = async () => {
-        if (user){
-            setWindows({...windows, windowShippingOption: true})
-            const data = await GetUserAddress(user.id)
-            if (data) {
-                setUserAddress(data)
-            }
-        }
-    }
+    // const LoadUserAddress = async () => {
+    //     if (user){
+    //         setWindows({...windows, windowShippingOption: true})
+    //         const data = await GetUserAddress(user.id)
+    //         if (data) {
+    //             setUserAddress(data)
+    //         }
+    //     }
+    // }
 
     // Get Shipping option
     const GetShippingOptions = async () => {
-        if (user && userAddress && item){
-            const order_item = [{id: item.id, quantity: quantity}]
-            const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep, 'frenet')
-            if (!shipping_options){
-                return
-            }
-            // Set first option as default
-            setSelectedShippingOption(null)
-            const op = shipping_options.shipping.ShippingSevicesArray[0]
-            if (op){
-                const firstOption = {
-                    carrier: `${op.Carrier} - ${op.ServiceDescription}`,
-                    deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
-                    value: parseFloat(op.ShippingPrice)
-                }
-                setSelectedShippingOption(firstOption)
-            }
-            setShippingOption(shipping_options)
-        }
+        // if (user && userAddress && item){
+        //     const order_item = [{id: item.id, quantity: quantity}]
+        //     const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep, 'frenet')
+        //     if (!shipping_options){
+        //         return
+        //     }
+        //     // Set first option as default
+        //     setSelectedShippingOption(null)
+        //     const op = shipping_options.shipping.ShippingSevicesArray[0]
+        //     if (op){
+        //         const firstOption = {
+        //             carrier: `${op.Carrier} - ${op.ServiceDescription}`,
+        //             deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
+        //             value: parseFloat(op.ShippingPrice)
+        //         }
+        //         setSelectedShippingOption(firstOption)
+        //     }
+        //     setShippingOption(shipping_options)
+        // }
     }
 
     // Create a Checkout
@@ -162,19 +162,19 @@ export function ProductPageDetails ({item}){
 
     // Get DM Button option
     const LoadDataOnDB = async () => {
-        try {
-            const data = await SelectOnTableWhere('storeTest_site_options', 'additional_buttons, social_networks', '', '', true)
-            if (data) {
-                // Seller phone
-                const selle_phone = data.social_networks.phone.link
-                if (selle_phone) setSellerPhone(SanitizePhoneNumber(selle_phone))
-                // Buttons
-                const btns = data.additional_buttons
-                setExtraButtons(btns)
-            }
-        }catch (error) {
-            console.log(`error: ${error.message}`)
-        }
+        // try {
+        //     const data = await SelectOnTableWhere('storeTest_site_options', 'additional_buttons, social_networks', '', '', true)
+        //     if (data) {
+        //         // Seller phone
+        //         const selle_phone = data.social_networks.phone.link
+        //         if (selle_phone) setSellerPhone(SanitizePhoneNumber(selle_phone))
+        //         // Buttons
+        //         const btns = data.additional_buttons
+        //         setExtraButtons(btns)
+        //     }
+        // }catch (error) {
+        //     console.log(`error: ${error.message}`)
+        // }
     }
 
     // Redirect to WhatsApp
@@ -199,21 +199,21 @@ export function ProductPageDetails ({item}){
                 <p className={style.installments}> <i class="fa-solid fa-credit-card"></i> Parcele no cartão </p>
             </div>
             {item && <>
-                {item.attributes.colors.length > 0 &&
+                {item.attributes[0].colors.length > 0 &&
                     <div className={style.optionContainer}>
                         <p className={style.optionContainerText}>Cores do Produto</p>
                         <div className={style.colorsContainer}>
-                            {item && item.attributes.colors.map((color, i) => {
+                            {item && item.attributes[0].colors.map((color, i) => {
                                 return <span key={`_${i}_color`} style={{backgroundColor: `${color.color}`}} className={style.colorBox} title={color.color_name}></span>
                             })}
                         </div>
                     </div>
                 }
-                {item.attributes.size.length > 0 &&
+                {item.attributes[0].size.length > 0 &&
                     <div className={style.optionContainer}>
                         <p className={style.optionContainerText}>Tamanho</p>
                         <div className={style.colorsContainer}>
-                            {item && item.attributes.size.map((size, i) => {
+                            {item && item.attributes[0].size.map((size, i) => {
                                 return <span key={`_${i}_size`} className={style.sizeBox}>{size}</span>
                             })}
                         </div>

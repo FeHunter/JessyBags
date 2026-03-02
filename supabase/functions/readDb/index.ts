@@ -22,13 +22,15 @@ const headers = {
 
 // whitelist
 const allowedResources: Record<string, any> = {
-  home_config: async (req: any) => {
+  home_config: async (req: any, params: any) => {
     console.log("Loading: home_config")
     // Get site opptions on DB
     const configRes = await fetch(
       `${SUPABASE_URL}/rest/v1/storeTest_site_options?select=*&config_id=eq.1`,
       { headers }
     )
+    console.log(configRes)
+    console.log('Erro on home config')
     if (!configRes.ok) {
       return { data: null, error: await configRes.json() }
     }
@@ -63,7 +65,7 @@ const allowedResources: Record<string, any> = {
       error: null
     }
   },
-  get_latest_products: async (req: any) => {
+  get_latest_products: async (req: any, params: any) => {
     console.log("Loading: get_latest_products")
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/rpc/get_latest_products`,
@@ -72,6 +74,19 @@ const allowedResources: Record<string, any> = {
         headers
       }
     )
+    const data = await response.json()
+    if (!response.ok) {
+      return { data: null, error: data }
+    }
+    return { data, error: null }
+  },
+  get_product_full: async (req: any, params: any) => {
+    console.log(`Loading: get_product_full - id: ${params.id}`)
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_product_full`, {
+      method: 'POST',
+      body: JSON.stringify({ p_product_id: params.id }),
+      headers
+    })
     const data = await response.json()
     if (!response.ok) {
       return { data: null, error: data }
@@ -102,6 +117,18 @@ Deno.serve(async (req) => {
 
     const url = new URL(req.url)
     const resource = url.searchParams.get("resource")
+    let params = null
+    const rawParams = url.searchParams.get('params')
+    if (rawParams) {
+      try {
+        params = JSON.parse(rawParams)
+      } catch (err) {
+        return new Response(
+          JSON.stringify({ error: 'Invalid params JSON' }),
+          { status: 400 }
+        )
+      }
+    }
 
     if (!resource || !allowedResources[resource]) {
       return new Response( JSON.stringify({ error: "Invalid resource" }),
@@ -110,7 +137,7 @@ Deno.serve(async (req) => {
     }
 
     // Executa consulta correspondente
-    const { data, error } = await allowedResources[resource](req)
+    const { data, error } = await allowedResources[resource](req, params)
 
     if (error) {
       return new Response( JSON.stringify({ error: error.message }),

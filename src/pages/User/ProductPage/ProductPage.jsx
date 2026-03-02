@@ -8,49 +8,39 @@ import { ProductPageImages } from "./Images/ProductPageImages";
 import { ProductPageDetails } from "./Details/ProductPageDetails";
 import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
-import { supabase } from "../../../services/supabase/supabaseClient";
+import { supabase } from "../../../sefrvices/supabase/supabaseClient";
 import { GetProductImages } from "../../../services/supabase/supabaseSiteAction";
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
 import { ProductCard } from "../../../components/ProdcutCard/ProductCard";
+import { useCachedResource, useCachedResourceFrontTableSelect } from "../../../services/reactQuery/useCachedResource";
 
 export function ProductPage (){
 
     const { id } = useParams()
-    const [loading, setLoading] = useState(true)
-    const [item, setItem] = useState(null)
+
+    // CACHE - CONTROL
+    const { data: item, isLoading } = useCachedResource('get_product_full', {id})
+    // const { data: item, isLoading } = useCachedResourceFrontTableSelect(`storeTest_itens_${id}`, 60, 'storeTest_itens', '*, storeTest_attributes(*)', 'id', id)
+    // console.log(item)
+
+    // const [item, setItem] = useState(null)
     const [isEvaluation, setIsEvaluation] = useState(false)
-    const [similarProducts, setSimilarProducts] = useState(null)
     
     // USE EFFECTS
     useEffect(()=>{
-        LoadProduct()
-        LoadSimilarProducts()
+        // LoadProduct()
+        // LoadSimilarProducts()
     },[])
 
     // FUNCTIONS
     const LoadProduct = async () => {
-        const data = await SelectOnTableWhere('storeTest_itens', '*, storeTest_attributes(*)', 'id', id, true)
-        if (data) {
-            const att = await GetAttributes(data) // get attributes
-
+        if (item) {
             // put all imagens together
             const loaded_images = await GetProductImages('storeTest_Images', `produtos/${data.id}/`)
             data.images = { cover: loaded_images.cover_img, images: [...loaded_images.images, loaded_images.cover_img] }
-
             setItem({...data, attributes: att})
-            setLoading(false)
+            // setLoading(false)
         }
-    }
-    const GetAttributes = async (data) => {
-        const att = data.storeTest_attributes
-        att.colors = att.colors
-        att.size = att.size
-        return att
-    }
-    // get similar products
-    const LoadSimilarProducts = async () => {
-        const { data } = await supabase.rpc('get_similar_products', { produto_id: id })
-        if (data) setSimilarProducts(data)
     }
 
     return (
@@ -58,10 +48,10 @@ export function ProductPage (){
             header={<Header/>}
             container={
                 <section className={style.productPage}>
-                    {loading && <LoadPageIndicator iconType={'product'} text={'Preparando...'} />}
+                    {isLoading && <LoadPageIndicator iconType={'product'} text={'Preparando...'} />}
                     <article className={style.productDetails}>
                         <div className={style.imageContent}>
-                            <ProductPageImages images={item && item.images || null } name={item?.name} />
+                            <ProductPageImages images={item && [item.cover_img] || [] } name={item?.name} />
                         </div>
                         <div className={style.detailsContent}>
                             <ProductPageDetails item={item} />
@@ -78,7 +68,7 @@ export function ProductPage (){
                     <article className={style.similarProducts}>
                         <h2 className={style.subTitle}>Você pode gostar</h2>
                         <div className={style.similarProductsList}>
-                            {similarProducts && similarProducts.map((item, i) => {
+                            {item && item.similar.map((item, i) => {
                                 return <ProductCard key={`similar_product_${i}`} item={item}  />
                             })}
                         </div>

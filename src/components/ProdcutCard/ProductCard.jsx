@@ -37,7 +37,7 @@ export function ProductCard ({ item, card_list = false }) {
   },[data, isLoading])
   useEffect(()=>{
     if (item) {
-      LoadSegundImage()
+      // LoadSegundImage()
       setImage(item.cover_img)
     }
   }, [item])
