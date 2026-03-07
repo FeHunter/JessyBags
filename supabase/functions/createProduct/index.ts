@@ -3,7 +3,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { buildCorsHeader } from '../_shared/cors.ts'
 import { getAuthenticatedUser } from '../_shared/getAuthUser.ts'
-import { SaveCoverImage, SaveImages } from './SaveImages.ts'
+import { SaveCoverImage, SaveImages, SaveSegundImage } from './SaveImages.ts'
 import { AdminVerifiyUserPermission } from '../_shared/adminUserPermission.ts'
 
 const URL_SUPABASE = Deno.env.get('URL_SUPABASE')
@@ -16,6 +16,7 @@ type payload_values = {
   status: string,
   insertion_date: any,
   cover_img: any,
+  segund_img: any,
   stock: number,
   shipping_height: number,
   shipping_width: number,
@@ -103,6 +104,7 @@ Deno.serve(async (req: Request) => {
     const rawData = rawBody.get('data') as string
     const body = JSON.parse(rawData)
     const coverImg = rawBody.get('cover_img') as File
+    const segundImg = rawBody.get('segund_img') as File
     const images = rawBody.getAll('images') as File[]
 
     if (!body.values || !body.tags || !body.attributes) {
@@ -131,6 +133,14 @@ Deno.serve(async (req: Request) => {
     if ( coverImg ){
       const saveCoverImage = await SaveCoverImage(coverImg, item_saved.id)
       if (!saveCoverImage){
+        console.log('Error to save images')
+      }
+    }
+    // Save Segund Image
+    if ( segundImg ){
+      console.log('Saving segund iamge', segundImg)
+      const saveSegundImage = await SaveSegundImage(segundImg, item_saved.id)
+      if (!saveSegundImage){
         console.log('Error to save images')
       }
     }

@@ -13,7 +13,6 @@ export function HomePage() {
     
     // CACHE CONTROL
     const { data, isLoading, error } = useCachedResource('home_config', {})
-    console.log('home: ', data)
 
     // VARIABLES
     const [highlightsProducts, setHighlightsProducts] = useState(null)

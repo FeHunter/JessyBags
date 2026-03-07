@@ -27,6 +27,7 @@ export function AddItemForm ({toEdit}){
         about : '',
         price : '',
         cover_img: '',
+        segund_img: '',
         stock: 1,
         shipping_isFragile: false,
         status: 'disponivel'
@@ -35,15 +36,19 @@ export function AddItemForm ({toEdit}){
     // images
     const [inputCoverImg, setInputCoverImg] = useState(null)
     const [inputImages, setInputImages] = useState(null)
+    const [inputSegundImg, setInputSegundImg] = useState(null)
     const [coverImg, setCoverImg] = useState(null)
     const [images, setImages] = useState(null)
+    const [segundImg, setSegundImg] = useState(null)
     useEffect(()=>{
         if (toEdit) GetImages()
     },[toEdit])
     const GetImages = async () => {
         const images = await GetProductImages('storeTest_Images', `produtos/${toEdit.id}/`)
         if (images.cover_img) setCoverImg(images.cover_img)
+        if (images.segund_img) setSegundImg(images.segund_img)
         if (images.images) setImages(images.images)
+        console.log('Images: ', images)
     }
 
     // tags
@@ -70,6 +75,7 @@ export function AddItemForm ({toEdit}){
 
     // Add to DB
     const UploadProduct = async (values) => {
+        console.log(values)
         if (!values || !tags || !attributes){
             toast("Preencha todos os campos para seguir com o cadastro.")
         }
@@ -85,12 +91,14 @@ export function AddItemForm ({toEdit}){
             const formData = new FormData()
             // cover image
             inputCoverImg && formData.append('cover_img', inputCoverImg)
+            // Segund image
+            inputSegundImg && formData.append('segund_img', inputSegundImg); console.log(inputSegundImg)
             // images
             inputImages && inputImages.forEach((img) => {
                 formData.append('images', img)
             })
             // form values
-            formData.append('data', JSON.parse({
+            formData.append('data', JSON.stringify({
                 values,
                 tags,
                 attributes
@@ -179,7 +187,7 @@ export function AddItemForm ({toEdit}){
                     <ItemForm>
                         <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} />
                     </ItemForm>
-                    {/* Images */}
+                    {/* Cover Image */}
                     <ItemForm>
                         <label htmlFor="cover_img">Imagem capa do produto *</label>
                         <FormInputImage
@@ -208,6 +216,34 @@ export function AddItemForm ({toEdit}){
                         <ErrorMessage name="cover_img" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     {/* Cover Image */}
+                    <ItemForm>
+                        <label htmlFor="segund_img">Segunda Imagem em destaque para o cartão *</label>
+                        <FormInputImage
+                            name="segund_img"
+                            type="file"
+                            onChange={(event) => {
+                                setInputSegundImg(event.target.files[0])
+                            }}
+                        />
+                        {inputSegundImg && <>
+                            <p>Segunda imagem selecionada</p>
+                            <div className={style.imagesPreview}>
+                                <div className={style.imagePreviewContent}>
+                                    <img className={style.imgPreview} src={URL.createObjectURL(inputSegundImg)} alt={`new_segund_img_preview`} />
+                                </div>
+                            </div>
+                        </>}
+                        {segundImg && <>
+                            <p>Segunda imagem atual</p>
+                            <div className={style.imagesPreview}>
+                                <div className={style.imagePreviewContent}>
+                                    <img className={style.imgPreview} src={segundImg} alt={`segund_img${toEdit.name}_preview`} />
+                                </div>
+                            </div>
+                        </>}
+                        <ErrorMessage name="segund_img" component="p" className={style.errorMessage}/>
+                    </ItemForm>
+                    {/* Images */}
                     <ItemForm >
                         <label htmlFor="images">Imagens do produto</label>
                         <FormInputImage

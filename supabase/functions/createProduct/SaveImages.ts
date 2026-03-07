@@ -47,6 +47,46 @@ export async function SaveCoverImage (img: File, product_id: number){
 
 }
 
+export async function SaveSegundImage (img: File, product_id: number){
+  // const ext = img.name?.split('.').pop() ?? 'jpg'
+  const image_folder = `produtos/${product_id}/segund_image`
+
+  const { error } = await supabase.storage .from('storeTest_Images').upload(image_folder, img, {
+    contentType: img.type,
+    upsert: true,
+    cacheControl: 'public, max-age=31536000'
+  })
+
+  if (error) {
+    console.log(`Erro upload storage: ${error.message}`)
+    return false
+  }
+  const { data } = supabase.storage.from('storeTest_Images').getPublicUrl(image_folder)
+
+  // Update cover link on table
+  const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_itens?id=eq.${product_id}`, 
+    {
+      method: 'PATCH',
+      headers: {
+        apikey: SERVICE_ROLE_KEY_SUPABASE,
+        Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation'
+      },
+      body: JSON.stringify({ segund_img: data.publicUrl })
+    }
+  )
+
+  if (!resp.ok) {
+    const txt = await resp.text()
+    console.log(`Error to update segund_img link on table : ${txt}`)
+    return false
+  }
+
+  return true
+
+}
+
 export async function SaveImages (images: File[], product_id: number){
   for (let i=0; i < images.length; i++){
     const img = images[i]

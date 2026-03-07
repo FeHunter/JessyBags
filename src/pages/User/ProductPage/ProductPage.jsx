@@ -7,8 +7,6 @@ import { DefaultPageLayout } from '../../../components/default_page_layout/Defau
 import { ProductPageImages } from "./Images/ProductPageImages";
 import { ProductPageDetails } from "./Details/ProductPageDetails";
 import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
-import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
-import { supabase } from "../../../sefrvices/supabase/supabaseClient";
 import { GetProductImages } from "../../../services/supabase/supabaseSiteAction";
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
 import { ProductCard } from "../../../components/ProdcutCard/ProductCard";

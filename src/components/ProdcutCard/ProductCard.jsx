@@ -3,7 +3,7 @@ import styleCard from "./ProdcutCard.module.css";
 import styleList from "./ProdcutCardList.module.css";
 import { ConverterParaReal } from "../../utils/utils";
 import { useEffect, useState } from "react";
-import { GetProductUniqueImage, SupabaseCartItem, SupabaseFavoriteItem } from "../../services/supabase/supabaseSiteAction";
+import { SupabaseCartItem, SupabaseFavoriteItem } from "../../services/supabase/supabaseSiteAction";
 import { useCachedRPC } from "../../services/reactQuery/useCachedResource";
 
 export function ProductCard ({ item, card_list = false }) {
@@ -16,7 +16,7 @@ export function ProductCard ({ item, card_list = false }) {
   const [style, setStyle] = useState( card_list && styleList ||  styleCard )
   const navigate = useNavigate()
   const [image, setImage] = useState(item.cover_img)
-  const [image2, setImage2] = useState(null)
+  const [image2, setImage2] = useState(item.segund_img)
   const [favorited, setFavorited] = useState(false)
   const [isOnCart, setIsOnCart] = useState(false)
 
@@ -37,7 +37,7 @@ export function ProductCard ({ item, card_list = false }) {
   },[data, isLoading])
   useEffect(()=>{
     if (item) {
-      // LoadSegundImage()
+      setImage2(item.segund_img)
       setImage(item.cover_img)
     }
   }, [item])
@@ -54,11 +54,6 @@ export function ProductCard ({ item, card_list = false }) {
       location.reload()
     }
   }
-  const LoadSegundImage = async () => {
-    // load segund image
-    const img = await GetProductUniqueImage('storeTest_Images', `produtos/${item.id}/`)
-    setImage2(img)
-  }
   const Favorite = () => {
     toggleFavorite.mutate({ item_id: item.id, isFavorite: favorited })
   }
@@ -74,18 +69,17 @@ export function ProductCard ({ item, card_list = false }) {
     return [...text, '...']
   }
 
-  const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
-
   return (
     <div className={style.prodcutCard}>
       {(item.status != 'disponivel' || item.stock === 0) && <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>}
       <div className={style.productImage} style={{backgroundImage: `URL(${image})`}} >
-        <img // Segund image hide on translateX(-100%)
+        { image2 && <img // Segund image hide on translateX(-100%)
           className={style.segundImage}
-          src={image2 || default_img}
+          style={{ opacity: image2 ? '1' : '0' }}
+          src={image2}
           alt={`${item.name}_image2`}
           onClick={goToDetails}
-        />
+        />}
       </div>
       <div className={style.prodcutInfos}>
         <p className={style.productName} onClick={goToDetails}>
