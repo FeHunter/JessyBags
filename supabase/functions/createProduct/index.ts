@@ -138,7 +138,6 @@ Deno.serve(async (req: Request) => {
     }
     // Save Segund Image
     if ( segundImg ){
-      console.log('Saving segund iamge', segundImg)
       const saveSegundImage = await SaveSegundImage(segundImg, item_saved.id)
       if (!saveSegundImage){
         console.log('Error to save images')

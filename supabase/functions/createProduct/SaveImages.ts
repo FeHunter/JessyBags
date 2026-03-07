@@ -88,6 +88,7 @@ export async function SaveSegundImage (img: File, product_id: number){
 }
 
 export async function SaveImages (images: File[], product_id: number){
+  const images_links = []
   for (let i=0; i < images.length; i++){
     const img = images[i]
     // const ext = img.name.split('.').pop()
@@ -103,8 +104,28 @@ export async function SaveImages (images: File[], product_id: number){
       console.log(`Erro upload storage: ${error.message}`)
       return false
     }
-    // const { data } = supabase.storage.from('storeTest_Images').getPublicUrl(image_folder)
-    // return data.publicUrl
+    const { data } = supabase.storage.from('storeTest_Images').getPublicUrl(image_folder)
+    if (data) images_links.push(data.publicUrl)
+  }
+  if (images_links.length > 0){
+    // const images_to_json = JSON.stringify(images_links)
+    const res = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_itens?id=eq.${product_id}`, {
+        method: 'PATCH',
+        headers: {
+          apikey: SERVICE_ROLE_KEY_SUPABASE,
+          Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation'
+        },
+        body: JSON.stringify({ images: images_links })
+      }
+    )
+
+    if (!res.ok) {
+      const txt = await res.text()
+      console.log(`Error to update all images links on table : ${txt}`)
+      return false
+    }
   }
   return true
 }

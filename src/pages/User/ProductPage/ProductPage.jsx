@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import style from "./ProductPage.module.css";
 import { Header } from "../../../components/Header/Header";
 import { Footer } from "../../../components/Footer/Footer";
@@ -7,10 +7,9 @@ import { DefaultPageLayout } from '../../../components/default_page_layout/Defau
 import { ProductPageImages } from "./Images/ProductPageImages";
 import { ProductPageDetails } from "./Details/ProductPageDetails";
 import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
-import { GetProductImages } from "../../../services/supabase/supabaseSiteAction";
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
 import { ProductCard } from "../../../components/ProdcutCard/ProductCard";
-import { useCachedResource, useCachedResourceFrontTableSelect } from "../../../services/reactQuery/useCachedResource";
+import { useCachedResource } from "../../../services/reactQuery/useCachedResource";
 
 export function ProductPage (){
 
@@ -18,28 +17,10 @@ export function ProductPage (){
 
     // CACHE - CONTROL
     const { data: item, isLoading } = useCachedResource('get_product_full', {id})
-    // const { data: item, isLoading } = useCachedResourceFrontTableSelect(`storeTest_itens_${id}`, 60, 'storeTest_itens', '*, storeTest_attributes(*)', 'id', id)
-    // console.log(item)
 
     // const [item, setItem] = useState(null)
     const [isEvaluation, setIsEvaluation] = useState(false)
-    
-    // USE EFFECTS
-    useEffect(()=>{
-        // LoadProduct()
-        // LoadSimilarProducts()
-    },[])
 
-    // FUNCTIONS
-    const LoadProduct = async () => {
-        if (item) {
-            // put all imagens together
-            const loaded_images = await GetProductImages('storeTest_Images', `produtos/${data.id}/`)
-            data.images = { cover: loaded_images.cover_img, images: [...loaded_images.images, loaded_images.cover_img] }
-            setItem({...data, attributes: att})
-            // setLoading(false)
-        }
-    }
 
     return (
         <DefaultPageLayout
@@ -49,7 +30,7 @@ export function ProductPage (){
                     {isLoading && <LoadPageIndicator iconType={'product'} text={'Preparando...'} />}
                     <article className={style.productDetails}>
                         <div className={style.imageContent}>
-                            <ProductPageImages images={item && [item.cover_img] || [] } name={item?.name} />
+                            <ProductPageImages images={item?.images && [...item.images, item.cover_img] || [item?.cover_img] } name={item?.name} />
                         </div>
                         <div className={style.detailsContent}>
                             <ProductPageDetails item={item} />
