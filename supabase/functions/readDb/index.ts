@@ -105,6 +105,19 @@ const allowedResources: Record<string, any> = {
       return { data: null, error: data }
     }
     return { data, error: null }
+  },
+  get_cart_products: async (req: any, params: any) => {
+    console.log("Loading: products_on_cart")
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_user_cart_products`, {
+      method: 'POST',
+      body: JSON.stringify({ p_user_uid: params.id }),
+      headers
+    })
+    const data = await response.json()
+    if (!response.ok) {
+      return { data: null, error: data }
+    }
+    return { data, error: null }
   }
 }
 

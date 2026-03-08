@@ -7,7 +7,6 @@ import { Footer } from "../../../components/Footer/Footer"
 import { toast, ToastContainer } from "react-toastify"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
-import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
@@ -15,14 +14,18 @@ import PagesRoutes from "../../../assets/PagesRoutes"
 import { ShippintOptionSelector } from "./OptionSelector/ShippintOptionSelector"
 import { VerifyShippingOptions } from "../../../services/frenet/verifyShippingOptions/verifyShippingOptions"
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator"
+import { useCachedResource } from "../../../services/reactQuery/useCachedResource"
 
 export function CartPage() {
   
+  // CACHE CONTROL
+  const { data: user } = GetUser()
+  const { data: loaded_itens } = useCachedResource('get_cart_products', {id: user?.id}, { enabled: !!user?.id })
+
   /* VARIABLES */
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
-  const {data: user} = GetUser()
-  const [itens, setItens] = useState(null)
+  const [itens, setItens] = useState(loaded_itens)
   const [totalPriceUI, setTotalPriceUI] = useState(0)
   const [selectedShippingOption, setSelectedShippingOption] = useState(null)
   const [shippingSevices, setShippingSevices] = useState(null)
@@ -31,11 +34,11 @@ export function CartPage() {
 
   /* USE EFFECTS */
   useEffect(()=>{
-    LoadCart()
-  },[])
+    if (!itens) setItens(loaded_itens)
+  },[loaded_itens])
   useEffect(()=>{
     // Load user information as address and profile
-    if (user && !userInfoValidated) LoadData()
+    if (user && !userInfoValidated) { setUserInfoValidated(user.profile.address) }
   },[user])
   useEffect(()=>{
     // Get shipping options to first time and update first selection
@@ -60,29 +63,13 @@ export function CartPage() {
 
 
   /* FUNCTIONS */
-  const LoadData = async () => {
-    const data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', user.id)
-    if (data && (data.profile && data.address)) setUserInfoValidated(data)
-  }
-  const LoadCart = async () => {
-    const data = await SelectOnTableWhere('storeTest_user_cart', '*, storeTest_itens(*)', 'user_uid', user.id, false)
-    if (data) {
-      let productsJson = []
-      let products = []
-      for (const p of data){
-        products.push({...p.storeTest_itens, id_cart: p.id, quantity: p.quantity}) // set id_cart to item of user cart table
-        productsJson.push({id: p.storeTest_itens.id, quantity: p.quantity})
-      }
-      setItens(products)
-    }
-  }
 
   // Verify shipping fee
   const VerifyShippingFee = async () =>{
     if (itens && itens.length > 0 && userInfoValidated){
       try {
         const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
-        const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.address.cep, "frenet")
+        const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.cep, "frenet")
         if (!shipping_options) return
         if (shipping_options) {
           // setSelectedShippingOption(null)
@@ -103,7 +90,6 @@ export function CartPage() {
       }
     }
   }
-
   const UpdateSelectedQuantity = async (id, qtd) => {
     // Update item value
     const item_index = itens.findIndex((item) => item.id === id)
@@ -115,7 +101,6 @@ export function CartPage() {
     GetTotalPriceUI()
     // await SupabaseCartItemQuantity(id, qtd) // Update on serve
   }
-
   // const RemoveFromCart = async (item_id) => {
   //   await SupabaseCartItem(item_id, 0)
   //   LoadCart()
@@ -165,10 +150,10 @@ export function CartPage() {
     if (itens && itens.length > 0){
       let value = 0
       for (const item of itens){
-        value += ( parseFloat(item.price) * parseInt(item.quantity))
+        value += ( parseFloat(item.product.price) * parseInt(item.quantity))
       }
       // calculete shipping
-      value += parseFloat(selectedShippingOption?.value || 0)
+      if (selectedShippingOption?.value) value += parseFloat(selectedShippingOption?.value || 0)
       setTotalPriceUI(parseFloat(value).toFixed(2))
     }else {
       setTotalPriceUI(0)
@@ -202,7 +187,7 @@ export function CartPage() {
                     const imgSrc = "./src/Images/no-image.png"
                     return <CardItem
                       key={`item_card_i:${index}`}
-                      item={{...item, img: imgSrc}}
+                      item={{...item.product, img: imgSrc}}
                       onClick={()=>{ if (parseInt(item.stock) >= 1) goToDetails(item.id) }}
                       itemRemove={()=>{ RemoveFromCart(item.id) }}
                       readQtd={(qtd) => { UpdateSelectedQuantity(item.id, qtd) }}
@@ -225,7 +210,7 @@ export function CartPage() {
                     itens.map((item, index) => (
                       <tr key={`table_row_${index}`}>
                         <td style={{ borderBottom: "1px dashed gray" }}>
-                          {item.name} x {item.quantity}
+                          {item.product.name} x {item.quantity}
                         </td>
                         <td
                           style={{
@@ -233,7 +218,7 @@ export function CartPage() {
                             borderBottom: "1px dashed gray",
                           }}
                         >
-                          {ConverterParaReal(item.price * item.quantity)}
+                          {ConverterParaReal(item.product.price * item.quantity)}
                         </td>
                       </tr>
                     ))
