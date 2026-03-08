@@ -18,9 +18,7 @@ export function ProductPage (){
     // CACHE - CONTROL
     const { data: item, isLoading } = useCachedResource('get_product_full', {id})
 
-    // const [item, setItem] = useState(null)
     const [isEvaluation, setIsEvaluation] = useState(false)
-
 
     return (
         <DefaultPageLayout

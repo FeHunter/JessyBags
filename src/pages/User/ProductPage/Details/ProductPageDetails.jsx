@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
-import { GetUser } from '../../../../services/supabase/supabaseSiteAction'
-import { GetUserAddress, SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
+import { GetUser, SupabaseCartItem, SupabaseFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
 import { ConverterParaReal, SanitizePhoneNumber } from '../../../../utils/utils'
 import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
 import { useNavigate } from 'react-router-dom'
@@ -12,14 +11,21 @@ import { VerifyShippingOptions } from '../../../../services/frenet/verifyShippin
 import { ShippintOptionSelector } from '../../CartPage/OptionSelector/ShippintOptionSelector'
 import { QuantitySelect } from '../../../../components/Buttons/QuantitySelect'
 import { LoadPageIndicator } from '../../../../components/LoadIndicator/LoadPageIndicator'
+import { useCachedResource, useCachedRPC } from '../../../../services/reactQuery/useCachedResource'
 
 export function ProductPageDetails ({item}){
+
+    // CACHE-CONTROL
+    const { data: user } = GetUser()
+    const { data: site_opptions } = useCachedResource('home_config', {})
+    const { data: product_status, isLoading: product_status_loading } = useCachedRPC('get_user_product_state')
+    const toggleFavorite = SupabaseFavoriteItem()
+    const toggleCart = SupabaseCartItem()
 
     // navigate
     const navigate = useNavigate()
 
     // Variables
-    const user = GetUser()
     const [sellerPhone, setSellerPhone] = useState(null)
     const [loading, setLoading] = useState(false)
     const [quantity, setQuantity] = useState(1)
@@ -28,7 +34,7 @@ export function ProductPageDetails ({item}){
         windowShippingOption: true
     })
     const [isOnCart, setIsOnCart] = useState(false)
-    const [isFavorited, setIsFavorited] = useState(false)
+    const [favorited, setFavorited] = useState(false)
     const [selectedShippingOption, setSelectedShippingOption] = useState(null)
     const [shippingOption, setShippingOption] = useState(null)
     const [loadingHidePanel, setLoadingHidePanel] = useState(true)
@@ -37,25 +43,43 @@ export function ProductPageDetails ({item}){
 
     /* Use Effects */
     useEffect(()=>{
-        LoadDataOnDB()
-        GetUserAddress()
-    },[])
-    useEffect(()=>{
-        if (item) {
-            // VerifyOnCard()
+        // Verify if it's favorited or on cart
+        if (item && product_status){
+            if (product_status.favorites){
+                const favoritesSet = new Set(product_status.favorites)
+                const isFavorite = favoritesSet.has(item.id)
+                setFavorited(isFavorite)
+            }
+            if (product_status.cart){
+                const cartMap = new Map(
+                    product_status.cart.map(cart_item => [cart_item.item_id, cart_item.quantity])
+                )
+                const quantity = cartMap.get(item.id) ?? 0
+                setIsOnCart(quantity)
+            }
         }
-    }, [item])
+    },[item, product_status, product_status_loading])
     useEffect(()=>{
-        // if (user && !userAddress) LoadUserAddress()
-        if (user) {
-            // FirstCheckFavorited()
+        // Get buttons and user address
+        if (site_opptions && (!sellerPhone || !extraButtons)){
+            // Seller phone
+            const selle_phone = site_opptions.social_networks.phone.link
+            if (selle_phone) setSellerPhone(SanitizePhoneNumber(selle_phone))
+            // Buttons
+            const btns = site_opptions.additional_buttons
+            setExtraButtons(btns)
         }
-    },[user])
+        // address
+        if (user && !userAddress && user?.profile){
+            setUserAddress(user.profile.address)
+        }
+    },[user, site_opptions])
     useEffect(()=>{
+        // Shipping fee
         GetShippingOptions()
     }, [userAddress, item, quantity])
-
     useEffect(()=>{
+        // Close shipping window
         if (userAddress && selectedShippingOption){
             setWindows({...windows, windowShippingOption: false})
         }
@@ -63,71 +87,35 @@ export function ProductPageDetails ({item}){
 
 
     /* FUNCTIONS */
-    const UserOn = () => {
-        if (user && item) return true
-        else return false
+    const Favorite = () => {
+        toggleFavorite.mutate({ item_id: item.id, isFavorite: favorited })
     }
-
-    // // Favorite
-    // const FirstCheckFavorited = async () => {
-    //     if (UserOn()){
-    //         const data = await VerifyFavoritedItem(item.id)
-    //         setIsFavorited(data)
-    //     }
-    // }
-    // const EF_FavoriteItem = async () => {
-    //     if (UserOn()){
-    //         const data = await SupabaseFavoriteItem(item.id)
-    //         setIsFavorited(data)
-    //     }
-    // }
-
-    // // Add to Cart
-    // const VerifyOnCard = async () => {
-    //     if (UserOn()){
-    //         const data = await VerifyOnCartItem(item.id)
-    //         setIsOnCart(data)
-    //     }
-    // }
-    // const Cart = async () => {
-    //     if (UserOn()){
-    //         const data = await SupabaseCartItem(item.id, quantity) // Fix to user quantity choosen
-    //         setIsOnCart(data)
-    //     }
-    // }
-
-    // Get user address
-    // const LoadUserAddress = async () => {
-    //     if (user){
-    //         setWindows({...windows, windowShippingOption: true})
-    //         const data = await GetUserAddress(user.id)
-    //         if (data) {
-    //             setUserAddress(data)
-    //         }
-    //     }
-    // }
+    const Cart = async () => {
+        const add_remove = isOnCart === 1 ? 0 : 1
+        toggleCart.mutate({ item_id: item.id, quantity: add_remove })
+    }
 
     // Get Shipping option
     const GetShippingOptions = async () => {
-        // if (user && userAddress && item){
-        //     const order_item = [{id: item.id, quantity: quantity}]
-        //     const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep, 'frenet')
-        //     if (!shipping_options){
-        //         return
-        //     }
-        //     // Set first option as default
-        //     setSelectedShippingOption(null)
-        //     const op = shipping_options.shipping.ShippingSevicesArray[0]
-        //     if (op){
-        //         const firstOption = {
-        //             carrier: `${op.Carrier} - ${op.ServiceDescription}`,
-        //             deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
-        //             value: parseFloat(op.ShippingPrice)
-        //         }
-        //         setSelectedShippingOption(firstOption)
-        //     }
-        //     setShippingOption(shipping_options)
-        // }
+        if (user && userAddress && item){
+            const order_item = [{id: item.id, quantity: quantity}]
+            const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep, 'frenet')
+            if (!shipping_options){
+                return
+            }
+            // Set first option as default
+            setSelectedShippingOption(null)
+            const op = shipping_options.shipping.ShippingSevicesArray[0]
+            if (op){
+                const firstOption = {
+                    carrier: `${op.Carrier} - ${op.ServiceDescription}`,
+                    deliveryTime: `${op.OriginalDeliveryTime} ${op.OriginalDeliveryTime == 1 && "Dia" || "Dias"} Útil`,
+                    value: parseFloat(op.ShippingPrice)
+                }
+                setSelectedShippingOption(firstOption)
+            }
+            setShippingOption(shipping_options)
+        }
     }
 
     // Create a Checkout
@@ -158,23 +146,6 @@ export function ProductPageDetails ({item}){
         }else {
             navigate(PagesRoutes.LoginPage)
         }
-    }
-
-    // Get DM Button option
-    const LoadDataOnDB = async () => {
-        // try {
-        //     const data = await SelectOnTableWhere('storeTest_site_options', 'additional_buttons, social_networks', '', '', true)
-        //     if (data) {
-        //         // Seller phone
-        //         const selle_phone = data.social_networks.phone.link
-        //         if (selle_phone) setSellerPhone(SanitizePhoneNumber(selle_phone))
-        //         // Buttons
-        //         const btns = data.additional_buttons
-        //         setExtraButtons(btns)
-        //     }
-        // }catch (error) {
-        //     console.log(`error: ${error.message}`)
-        // }
     }
 
     // Redirect to WhatsApp
@@ -224,14 +195,14 @@ export function ProductPageDetails ({item}){
                 ? <>
                     <div className={style.buttonsContainer}>
                         <QuantitySelect item={item} readQtd={(value)=>{ setQuantity(value) }} />
-                        <button className={style.favoriteBtn} onClick={()=>{ user && EF_FavoriteItem() || navigate(PagesRoutes.LoginPage) }}>
-                            { isFavorited
+                        <button className={style.favoriteBtn} onClick={Favorite}>
+                            { favorited
                                 && <> <i class="fa-solid fa-heart-circle-check"></i> Remover favorito </>
                                 || <> <i class="fa-regular fa-heart"></i> Favoritar </>
                             } 
                         </button>
-                        <button className={style.favoriteBtn} onClick={()=>{ user && Cart() || navigate(PagesRoutes.LoginPage) }}>
-                            { isOnCart
+                        <button className={style.favoriteBtn} onClick={Cart}>
+                            { isOnCart !== 0
                                 && <> <i class="fa-solid fa-bag-shopping"></i> Remover do Carrinho </>
                                 || <> <i class="fa-solid fa-plus"></i> Adicionar ao Carrinho </>
                             } 

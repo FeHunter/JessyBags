@@ -33,7 +33,7 @@ export function UserPage (){
     })
     const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
     const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName)
-    const USER_PROFILE_IMG = user && user.profile.profile.image_url || default_img
+    const USER_PROFILE_IMG = user?.profile && user.profile.profile.image_url || default_img
 
     // USE EFFECT
     useEffect(()=>{

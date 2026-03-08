@@ -18,6 +18,7 @@ export function Header() {
     const [searchBoxSMobile, setSearchBoxSMobile] = useState(false)
     const [inputSearch, setInputSearch] = useState('')
     const USER_NAME = (user && user.user_metadata.displayName) || 'Fazer Login'
+    const USER_IMG =  (user?.profile && `${user?.profile.profile.image_url}?width=150&height=150&resize=cover&format=webp&quality=80` || '')
 
     // USE EFFECTS
     // menu fixed
@@ -104,7 +105,7 @@ export function Header() {
                     if (!user) navigate(PagesRoutes.LoginPage)
                     else navigate(PagesRoutes.UserPage)
                 }}>
-                    { user && <img src={`${user.profile.profile.image_url}?width=150&height=150&resize=cover&format=webp&quality=80`} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    { user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
                     &nbsp;{USER_NAME || 'Fazer login'}
                 </span>
                 <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
@@ -117,7 +118,7 @@ export function Header() {
                     if (!user) navigate(PagesRoutes.LoginPage)
                     else navigate(PagesRoutes.UserPage)
                  }}>
-                    { user && <img src={user.profile.profile.image_url} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    { user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
                 </span>
             </div>
         </header>
