@@ -4,36 +4,20 @@ import { Header } from '../../../components/Header/Header'
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 import style from './FavoritesList.module.css'
 import { ListView } from '../../../components/ListView/ListView'
-import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
+import { useCachedResource } from '../../../services/reactQuery/useCachedResource'
+import { LoadIndicator } from '../../../components/LoadIndicator/LoadIndicator'
 
 export function FavoritesList (){
 
-    const user = GetUser()
-
-    const [itens, setItens] = useState([])
-    useEffect(()=>{
-        if (itens.length <= 0) GetFavoritedProducts()
-    },[user])
-    const GetFavoritedProducts = async () => {
-        if (user){
-            const data = await SelectOnTableWhere('storeTest_favorites', '*, storeTest_itens(*)', 'user_uid', user.id, false)
-            if (data) {
-                let itens = []
-                for (const item of data){
-                    itens.push(item.storeTest_itens)
-                }
-                setItens(itens)
-                setFilteredProducts(itens)
-            }
-        }
-    }
+    const {data: user} = GetUser()
+    const { data: itens, isLoading } = useCachedResource('get_favorites_products', { id: user?.id }, { enabled: !!user?.id })
 
     const [searchFor, setSearchFor] = useState('')
-    const [filteredProducts, setFilteredProducts] = useState(null)
+    const [filteredProducts, setFilteredProducts] = useState(itens)
     useEffect(() => {
-        applyFilter(searchFor)
-    }, [searchFor])
+        if (!isLoading && itens) applyFilter(searchFor)
+    }, [isLoading, searchFor, itens])
     const applyFilter = (term) => {
         let toFilter = [...itens] // Clone the list of products
         const lowerTerm = term.toLowerCase().trim()
@@ -57,6 +41,7 @@ export function FavoritesList (){
         <DefaultPageLayout
             header={<Header/>}
             container={
+                isLoading && <LoadIndicator /> ||
                 <section className={style.container}>
                     <h2>Lista de favoritos</h2>
                     <div className={style.productsList}>

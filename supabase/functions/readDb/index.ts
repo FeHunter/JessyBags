@@ -92,6 +92,19 @@ const allowedResources: Record<string, any> = {
       return { data: null, error: data }
     }
     return { data, error: null }
+  },
+  get_favorites_products: async (req: any, params: any) => {
+    console.log("Loading: products_favorites")
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_favorited_itens`, {
+      method: 'POST',
+      body: JSON.stringify({ p_user_uid: params.id }),
+      headers
+    })
+    const data = await response.json()
+    if (!response.ok) {
+      return { data: null, error: data }
+    }
+    return { data, error: null }
   }
 }
 
@@ -129,6 +142,7 @@ Deno.serve(async (req) => {
         )
       }
     }
+    console.log('Params: ', params)
 
     if (!resource || !allowedResources[resource]) {
       return new Response( JSON.stringify({ error: "Invalid resource" }),

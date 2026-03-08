@@ -21,7 +21,7 @@ export function CartPage() {
   /* VARIABLES */
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
-  const user = GetUser()
+  const {data: user} = GetUser()
   const [itens, setItens] = useState(null)
   const [totalPriceUI, setTotalPriceUI] = useState(0)
   const [selectedShippingOption, setSelectedShippingOption] = useState(null)

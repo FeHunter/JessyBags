@@ -10,9 +10,9 @@ export function Header() {
 
     // CACHE CONTROL
     const { data, isLoading, error } = useCachedResource('home_config')
+    const { data: user } = GetUser()
 
     const navigate = useNavigate()
-    const { data: user } = GetUser()
     const [isFixed, setIsFixed] = useState(false)
     const [mobile, setMobile] = useState(false)
     const [searchBoxSMobile, setSearchBoxSMobile] = useState(false)
@@ -104,7 +104,7 @@ export function Header() {
                     if (!user) navigate(PagesRoutes.LoginPage)
                     else navigate(PagesRoutes.UserPage)
                 }}>
-                    { user && <img src={user.profile.profile.image_url} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    { user && <img src={`${user.profile.profile.image_url}?width=150&height=150&resize=cover&format=webp&quality=80`} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
                     &nbsp;{USER_NAME || 'Fazer login'}
                 </span>
                 <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>

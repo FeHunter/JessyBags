@@ -15,13 +15,15 @@ const refet_options = {
   retry: 1
 }
 
-export const useCachedResource = (resource, params) => {
+export const useCachedResource = (resource, params, options = {}) => {
+  const defaultEnabled = params ? Object.values(params).every(Boolean) : true
   return useQuery({
-    queryKey: ['resource', resource],
+    queryKey: ['resource', resource, params],
     queryFn: () => fetchResource(resource, params),
     staleTime: 1000 * 60 * TIME,
-    enabled: !!resource,
-    ...refet_options
+    enabled: options.enabled ?? defaultEnabled,
+    ...refet_options,
+    ...options
   })
 }
 
