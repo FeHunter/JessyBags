@@ -8,6 +8,12 @@ import { SuapbaseCallEdgeFunction } from '../../services/supabase/supabaseEdgeFu
 
 export function OrderCard ({order}) {
 
+    // Shipping as a product list
+    const shippingProduct ={
+        product_name: order.shipping.carrier_name,
+        unit_price: order.shipping.shipping_price * 100,
+    }
+
     const [popUp, setPopUp] = useState({
         cancelOrder: false
     })
@@ -18,7 +24,7 @@ export function OrderCard ({order}) {
         try {
             const obj = {
                 order_nsu: order.order_nsu,
-                products: order.storeTest_order_item.map((item) => { return { item_id: item.product_id, quantity: item.quantity } } )
+                products: order.itens.map((item) => { return { item_id: item.product_id, quantity: item.quantity } } )
             }
             const resp = await SuapbaseCallEdgeFunction ('deleteOrde', JSON.stringify(obj))
             console.log('Resposta delete order:', resp)
@@ -41,15 +47,15 @@ export function OrderCard ({order}) {
         if (order.receipt_url) window.open(order.receipt_url, '_blank')
     }
 
-    const productCard = (item) => {
+    const productCard = (item, i) => {
         return (
-            <div className={style.productCard}>
-                {item.img
-                    && <img className={style.productCardImage} src={item.img} />
+            <div className={style.productCard} key={`order_product_${item.product_name}_${i}`}>
+                {item.cover_img
+                    && <img className={style.productCardImage} src={item.cover_img} />
                     || <span className={style.ProductShippingIcon}> <i class="fa-solid fa-truck"></i> </span> }
                 <div className={style.productCardText}>
-                    <p>{GetCharOfString(item.name, 15)}</p>
-                    <p>{ConverterParaReal(ConvertCentsToReal(item.price))}</p>
+                    <p>{GetCharOfString(item.product_name, 15)}</p>
+                    <p>{ConverterParaReal(ConvertCentsToReal(item.unit_price))}</p>
                     <p>{item.quantity}</p>
                 </div>
             </div>
@@ -88,8 +94,8 @@ export function OrderCard ({order}) {
                     <p>Entrega <i class="fa-solid fa-truck"></i> {order.shipping_status}</p>
                 </div>
                 <div className={style.productList}>
-                    {order.itens && order.itens.map((item, i) => {
-                        return productCard(item)
+                    {order.itens && [...order.itens, shippingProduct].map((item, i) => {
+                        return productCard(item, i)
                     })}
                 </div>
             </div>

@@ -118,6 +118,19 @@ const allowedResources: Record<string, any> = {
       return { data: null, error: data }
     }
     return { data, error: null }
+  },
+  get_user_orders: async (req: any, params: any) => {
+    console.log("Loading: get_user_orders: ", params.id)
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_user_orders`, {
+      method: 'POST',
+      body: JSON.stringify({ p_user_uid: params.id }),
+      headers
+    })
+    const data = await response.json()
+    if (!response.ok) {
+      return { data: null, error: data }
+    }
+    return { data, error: null }
   }
 }
 
