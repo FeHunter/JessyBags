@@ -9,8 +9,14 @@ import { ItemForm } from "../ItemForm"
 import { FormInputField } from "../FormInputField"
 import { FormInputImage } from "../FormInputImage"
 import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
+import { supabase } from "../../../services/supabase/supabaseClient"
+import { AdminCallEdgeFunctionActions } from "../../../services/supabase/supabaseEdgeFunctionsCall"
+import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 
 export function AboutMeForm() {
+
+    // CACHE CONTROL
+    const { data: user } = GetUser()
 
     const [loading, setLoading] = useState(false)
     const [contents, setContents] = useState([])
@@ -62,6 +68,52 @@ export function AboutMeForm() {
         }
     }
 
+    const SaveAllPosts = async () => {
+        setLoading(true)
+        // about_me_posts
+        if (contents.length > 0){
+            for (const post of contents){
+                await SavePost(post)
+            }
+        }
+        setLoading(false)
+    }
+
+    const SavePost = async (post) => {
+        // console.log(values)
+        if (!post){
+            toast("Adicione ao menos um Post.")
+            return
+        }
+        console.log(user.email)
+        if (!user) {
+            toast('Não logado')
+            return
+        }
+        try {
+
+            const { data: { session } } = await supabase.auth.getSession()
+            if (!session) {
+                toast('Usuário não autenticado')
+                return
+            }
+
+            const post_text = { title: post.title, text: post.text }
+
+            const res = await AdminCallEdgeFunctionActions('about_me_posts', user.email, post_text)
+            console.log(res)
+
+            if (res) {
+                toast(`Post ${post.title} salvo com sucesso!`)
+            }else {
+                toast(`Não foi possível salvar o post ${post.title}, tente novamente.`)
+            }
+        }catch (error){
+            console.log(error.message)
+            toast(`Algo deu errado, tente novamente.`)
+        }
+    }
+
     return (
         <Formik
             initialValues={contentText}
@@ -88,7 +140,11 @@ export function AboutMeForm() {
                             <label htmlFor="image"> Imagem Destaque </label>
                             <FormInputImage name="image" type="file"
                                 onChange={(event) => {
-                                    setInputImage(event.target.files[0])
+                                    const file = event.target.files[0]
+                                    if (file) {
+                                        const newFile = new File([file], `file_post.${file.type}`, {type: file.type})
+                                        setInputImage(newFile)
+                                    }
                                 }}
                             />
                             {inputImage && <>
@@ -118,7 +174,7 @@ export function AboutMeForm() {
                             )
                         })}
                     </FormSection>
-                    <ButtonToConfirm type="button" icon="Salvar Todos" />
+                    <ButtonToConfirm type="button" icon="Salvar Posts" onClick={SaveAllPosts} />
                 </Form>
                 || <LoadIndicator />
             }</>

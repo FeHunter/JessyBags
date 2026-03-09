@@ -39,7 +39,7 @@ export async function AdminCallEdgeFunctionActions (_action, _user_email, _body,
   formData.append('email', _user_email)
   formData.append('body', JSON.stringify({..._body, config_id: 1}))
 
-  if (_files?.length) {
+  if (_files && _files?.length) {
     _files.forEach((file, index) => {
       formData.append(`file_${index}`, file)
     })

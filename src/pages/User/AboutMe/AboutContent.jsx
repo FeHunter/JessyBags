@@ -1,11 +1,15 @@
 import style from './AboutContent.module.css'
+import styleReverse from './AboutContentReversed.module.css'
 
-export function AboutContent ({content}) {
+export function AboutContent ({content, reverse = false}) {
+
+    const current_style = !reverse ? style : styleReverse
+
     return (
-        <section className={style.content}>
-            <img className={style.image} src={content?.image} />
-            <h2 className={style.title}> {content?.title} </h2>
-            <p className={style.text}>
+        <section className={current_style.content}>
+            <img className={current_style.image} src={content?.image} />
+            <h2 className={current_style.title}> {content?.title} </h2>
+            <p className={current_style.text}>
                 {content?.text}
             </p>
         </section>

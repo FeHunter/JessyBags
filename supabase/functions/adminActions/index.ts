@@ -8,13 +8,15 @@ import { SiteSettings } from './siteSettings.ts'
 import { HomePageSettings } from './homePageSettings.ts'
 import { ContactsAndSocialMedia } from './contactsAndSocial.ts'
 import { AdditionalButtons } from './additionalButtons.ts'
+import { SaveAboutMePost } from "./aboutMe.ts";
 
 const ACTIONS = [
   'verifypermission',
   'sitesettings',
   'homepagesettings',
   'contactsandsocialmedia',
-  'additional_buttons'
+  'additional_buttons',
+  'about_me_posts'
 ]
 
 Deno.serve(async (req) => {
@@ -83,6 +85,12 @@ Deno.serve(async (req) => {
     if (action === 'additional_buttons'){
       const res = await AdditionalButtons(body)
       console.log('Saved Additional Buttons settings: ', res)
+    }
+
+    if (action === 'about_me_posts'){
+      const file = files
+      const res = await SaveAboutMePost(body, file)
+      console.log('Saved Post About Me: ', res)
     }
 
     return new Response(JSON.stringify('ok'),

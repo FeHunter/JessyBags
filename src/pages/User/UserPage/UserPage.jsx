@@ -13,10 +13,13 @@ import { UserProfileForm } from '../../../components/Forms/userForms/userProfile
 import { UserAddressForm } from '../../../components/Forms/userForms/userAddressForm'
 import { ToastContainer, toast } from 'react-toastify'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
-import { QueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { useCachedAdminRPC } from '../../../services/reactQuery/useCachedResource'
 
 export function UserPage (){
+
+    // CACHE CONTROL
+    const queryClient = useQueryClient()
 
     // VARIABLES
     const navigate = useNavigate()
@@ -52,10 +55,13 @@ export function UserPage (){
     const signOut = async () => {
         try {
             const { error } = await supabase.auth.signOut()
+
             if (error) {
                 console.log('Erro ao sair:', error.message)
             }
-            QueryClient.invalidateQueries(['user']) // Check this late
+
+            await queryClient.invalidateQueries({ queryKey: ['user'] })
+
         } catch (err) {
             console.log('Falha inesperada no signOut:', err?.message)
         } finally {

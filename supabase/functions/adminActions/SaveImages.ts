@@ -13,7 +13,8 @@ export async function SaveCoverImage (img: File, product_id: number){
 
   const { error } = await supabase.storage .from('storeTest_Images').upload(image_folder, img, {
     contentType: img.type,
-    upsert: true
+    upsert: true,
+    cacheControl: '31536000' // 1 ano
   })
 
   if (error) {
@@ -54,7 +55,8 @@ export async function SaveImages (images: File[], product_id: number){
 
     const { error } = await supabase.storage.from('storeTest_Images').upload(image_folder, img, {
       contentType: img.type,
-      upsert: true
+      upsert: true,
+      cacheControl: '31536000' // 1 ano
     })
 
     if (error) {
@@ -76,7 +78,8 @@ export async function SaveHomePageImages (main_banner: File, small_banner: File)
     console.log('Saving main banner img')
     const { error } = await supabase.storage.from('storeTest_Images').upload(path, main_banner, {
       contentType: main_banner.type,
-      upsert: true
+      upsert: true,
+      cacheControl: '31536000' // 1 ano
     })
     if (error) {
       console.log(`Erro upload HomePage: ${error.message}`)
@@ -92,7 +95,8 @@ export async function SaveHomePageImages (main_banner: File, small_banner: File)
     console.log('Saving small banner img')
     const { error } = await supabase.storage.from('storeTest_Images').upload(path, small_banner, {
       contentType: small_banner.type,
-      upsert: true
+      upsert: true,
+      cacheControl: '31536000' // 1 ano
     })
     if (error) {
       console.log(`Erro upload HomePage: ${error.message}`)

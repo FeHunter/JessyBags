@@ -75,7 +75,7 @@ export function AddItemForm ({toEdit}){
 
     // Add to DB
     const UploadProduct = async (values) => {
-        console.log(values)
+        // console.log(values)
         if (!values || !tags || !attributes){
             toast("Preencha todos os campos para seguir com o cadastro.")
         }
