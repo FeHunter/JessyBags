@@ -49,12 +49,23 @@ Deno.serve(async (req) => {
     const bodyRaw = formData.get('body')
     const body = JSON.parse(bodyRaw as string)
     // Get files/images
-    const files = []
+    // const files = []
+    // for (const [key, value] of formData.entries()) {
+    //   if (key.startsWith('file_')) {
+    //     files.push(value) // this is a file
+    //   }
+    // }
+    let files: File[] | null = null
+    const extractedFiles: File[] = []
     for (const [key, value] of formData.entries()) {
-      if (key.startsWith('file_')) {
-        files.push(value) // this is a file
+      if (key.startsWith('file_') && value instanceof File) {
+        extractedFiles.push(value)
       }
     }
+    if (extractedFiles.length > 0) {
+      files = extractedFiles
+    }
+    
     console.log('to execute: ', action)
     console.log('body: ', body)
     console.log('files: ', files)

@@ -47,11 +47,10 @@ export async function SaveAboutMePost(body: Payload, file: any) {
 }
 
 async function SavePostImage(image: File, postId: string) {
-    const extension = image.name.split('.').pop()
-    const fileName = `posts/${postId}.${extension}`
-    const { error } = await supabase.storage.from('storeTest_Images').upload(fileName, image, {
+    const path = `posts/${postId}.png`
+    const { error } = await supabase.storage.from('storeTest_Images').upload(path, image, {
         contentType: image.type,
-        upsert: false,
+        upsert: true,
         cacheControl: '31536000'
     })
 
@@ -59,6 +58,6 @@ async function SavePostImage(image: File, postId: string) {
         throw error
     }
 
-    const { data } = supabase.storage.from('storeTest_Images').getPublicUrl(fileName)
+    const { data } = supabase.storage.from('storeTest_Images').getPublicUrl(path)
     return data.publicUrl
 }
