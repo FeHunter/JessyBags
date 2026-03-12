@@ -47,17 +47,20 @@ export async function SaveAboutMePost(body: Payload, file: any) {
 }
 
 async function SavePostImage(image: File, postId: string) {
-    const path = `posts/${postId}.png`
+    const path = `posts/post_${postId}.png`
     const { error } = await supabase.storage.from('storeTest_Images').upload(path, image, {
-        contentType: image.type,
+        contentType: 'image/png',
         upsert: true,
         cacheControl: '31536000'
     })
 
     if (error) {
+        console.log('Erro to save post image: ', error.message)
         throw error
     }
 
     const { data } = supabase.storage.from('storeTest_Images').getPublicUrl(path)
     return data.publicUrl
 }
+
+// ...Delete post

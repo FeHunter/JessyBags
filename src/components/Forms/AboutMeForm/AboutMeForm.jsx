@@ -110,12 +110,7 @@ export function AboutMeForm() {
 
         const post_image = post.image ? [post.image] : []
 
-        const res = await AdminCallEdgeFunctionActions(
-            'about_me_posts',
-            user.email,
-            post_text,
-            post_image
-        )
+        const res = await AdminCallEdgeFunctionActions( 'about_me_posts', user.email, post_text, post_image )
 
         if (res) {
             toast(`Post "${post.title}" salvo com sucesso!`)
@@ -167,15 +162,8 @@ export function AboutMeForm() {
                     onChange={(event) => {
                         const file = event.target.files[0]
                         if (!file) return
-
                         const extension = file.name.split('.').pop()
-
-                        const newFile = new File(
-                        [file],
-                        `file_${Date.now()}.${extension}`,
-                        { type: file.type }
-                        )
-
+                        const newFile = new File( [file], `file_${Date.now()}.${extension}`, { type: file.type } )
                         setInputImage(newFile)
                     }}
                     />

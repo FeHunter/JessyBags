@@ -49,21 +49,11 @@ Deno.serve(async (req) => {
     const bodyRaw = formData.get('body')
     const body = JSON.parse(bodyRaw as string)
     // Get files/images
-    // const files = []
-    // for (const [key, value] of formData.entries()) {
-    //   if (key.startsWith('file_')) {
-    //     files.push(value) // this is a file
-    //   }
-    // }
-    let files: File[] | null = null
-    const extractedFiles: File[] = []
+    const files = []
     for (const [key, value] of formData.entries()) {
-      if (key.startsWith('file_') && value instanceof File) {
-        extractedFiles.push(value)
+      if (key.startsWith('file_')) {
+        files.push(value) // this is a file
       }
-    }
-    if (extractedFiles.length > 0) {
-      files = extractedFiles
     }
     
     console.log('to execute: ', action)
@@ -99,7 +89,7 @@ Deno.serve(async (req) => {
     }
 
     if (action === 'about_me_posts'){
-      const file = files
+      const file = files[0]
       const res = await SaveAboutMePost(body, file)
       console.log('Saved Post About Me: ', res)
     }
