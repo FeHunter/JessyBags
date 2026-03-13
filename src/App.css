@@ -53,6 +53,11 @@ html, body, section {
   scroll-behavior: smooth;
 }
 
+button:focus {
+  /* outline: 1px solid var(--border-color); */
+  outline: 1px solid rgba(0, 0, 0, .1);
+}
+
 i {
   color: var(--i-color);
 }

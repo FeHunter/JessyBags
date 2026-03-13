@@ -7,6 +7,8 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    border: none;
+    background-color: transparent;
 }
 .container:hover {
     cursor: pointer;

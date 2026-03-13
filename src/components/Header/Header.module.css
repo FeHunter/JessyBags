@@ -10,6 +10,10 @@
     backdrop-filter: blur(2px);
 }
 
+.title {
+    background-color: transparent;
+    border: none;
+}
 .title:hover {
     cursor: pointer;
 }

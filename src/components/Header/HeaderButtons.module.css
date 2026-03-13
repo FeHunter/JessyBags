@@ -1,0 +1,10 @@
+.button {
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: var(--text-color);
+}
+
+.button:hover  {
+    cursor: pointer;
+    border-bottom: 1px solid var(--button-border);
+}

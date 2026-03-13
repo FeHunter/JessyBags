@@ -3,6 +3,7 @@ import style from './SmallBannerHomePage.module.css'
 
 export function SmallBannerHomePage ({backgroundImage, text}) {
     
+    const alt_text = `Imagem do banner promocional: ${text}.`
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     const bgRef = useRef(null)
@@ -23,11 +24,13 @@ export function SmallBannerHomePage ({backgroundImage, text}) {
 
 
     return (
-        <div className={style.smallBannerWrapper}>
+        <button className={style.smallBannerWrapper} title={alt_text}>
             <div
                 ref={bgRef}
                 className={style.smallBannerBg}
                 style={{ backgroundImage: `url(${backgroundImage || bannerImg})` }}
+                
+                alt={alt_text}
             />
 
             <div className={style.smallBannerContent}>
@@ -37,6 +40,6 @@ export function SmallBannerHomePage ({backgroundImage, text}) {
                 </p>
                 )}
             </div>
-        </div>
+        </button>
     )
 }

@@ -2,6 +2,7 @@ import style from "./Header.module.css"
 import PagesRoutes from "../../assets/PagesRoutes"
 import { useEffect, useState } from "react"
 import { PageTitle } from "../PageTitle/PageTitle"
+import { HeaderButtons } from './HeaderButtons.jsx'
 import { useNavigate } from "react-router-dom"
 import { GetUser } from "../../services/supabase/supabaseSiteAction"
 import { useCachedResource } from "../../services/reactQuery/useCachedResource"
@@ -63,63 +64,83 @@ export function Header() {
                 }}>
                     {(mobile && searchBoxSMobile) &&
                         <input // Mobile
-                        className={style.inputFieldMobile}
-                        type="text" name="searchBar" id="searchBar"
-                        value={inputSearch}
-                        onChange={(e)=>{ setInputSearch(e.target.value) }}
-                        onSubmit={() => SearchFor()}
-                        onBlur={() => SearchFor()}
-                        placeholder="O que você está buscando hoje?"
-                    />}
+                            className={style.inputFieldMobile}
+                            type="text" name="Barra_De_Pesquisa" id="Barra_De_Pesquisa" title="Barra de Pesquisa"
+                            value={inputSearch}
+                            onChange={(e)=>{ setInputSearch(e.target.value) }}
+                            onSubmit={() => SearchFor()}
+                            onBlur={() => SearchFor()}
+                            placeholder="O que você está buscando hoje?"
+                        />
+                    }
                     <input
                         className={style.inputField}
-                        type="text" name="searchBar" id="searchBar"
+                        type="text" name="Barra_De_Pesquisa" id="Barra_De_Pesquisa" title="Barra de Pesquisa"
                         value={inputSearch}
                         onChange={(e)=>{ setInputSearch(e.target.value) }}
                         placeholder="O que você está buscando hoje?"
                         onSubmit={() => SearchFor()}
                     />
                 </form>
-                <span
-                    className={style.searchIcon}
+                <HeaderButtons
+                    label='Botão de lupa para pesquisa'
+                    title=''
+                    icon={ <i className="fa-solid fa-magnifying-glass"></i> }
                     onClick={()=>{
                         if (mobile) {
                             if (inputSearch.length < 1) setSearchBoxSMobile(!searchBoxSMobile)
                             else SearchFor()
                         }
                         else SearchFor()
-                    }
-                }>
-                    <i className="fa-solid fa-magnifying-glass"></i>
-                </span>
+                    }}
+                />
             </div>
 
             <div className={style.titleContainer}>
-                <span className={style.title} onClick={()=>{ navigate(PagesRoutes.HomePage) }}>
+                <button className={style.title} title={'Retornar à página principal'} onClick={()=>{ navigate(PagesRoutes.HomePage) }}>
                     <PageTitle title={data?.site_name} />
-                </span>
+                </button>
             </div>
 
             <div className={style.buttonsContainerDesktop}>
-                <span className={style.btn} onClick={()=>{
-                    if (!user) navigate(PagesRoutes.LoginPage)
-                    else navigate(PagesRoutes.UserPage)
-                }}>
-                    { user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
-                    &nbsp;{USER_NAME || 'Fazer login'}
-                </span>
-                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
-                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
+                <HeaderButtons
+                    label='Conta do usuário'
+                    title='Fazer login'
+                    icon={ user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    onClick={()=>{ !user && navigate(PagesRoutes.LoginPage) || navigate(PagesRoutes.UserPage) }}
+                />
+                <HeaderButtons
+                    label='Favoritos'
+                    title=''
+                    icon={ <i class="fa-regular fa-heart"></i> }
+                    onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }}
+                />
+                <HeaderButtons
+                    label='Carrinho'
+                    title=''
+                    icon={ <i class="fa-solid fa-bag-shopping"></i> }
+                    onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }}
+                />
             </div>
             <div className={style.buttonsContainerMobile}>
-                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }} > <i class="fa-regular fa-heart"></i> </span>
-                <span className={style.btn} onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }} > <i class="fa-solid fa-bag-shopping"></i> </span>
-                <span className={style.btn} onClick={()=>{ 
-                    if (!user) navigate(PagesRoutes.LoginPage)
-                    else navigate(PagesRoutes.UserPage)
-                 }}>
-                    { user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
-                </span>
+                <HeaderButtons
+                    label='Favoritos'
+                    title=''
+                    icon={ <i class="fa-regular fa-heart"></i> }
+                    onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }}
+                />
+                <HeaderButtons
+                    label='Carrinho'
+                    title=''
+                    icon={ <i class="fa-solid fa-bag-shopping"></i> }
+                    onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }}
+                />
+                <HeaderButtons
+                    label='Conta do usuário'
+                    title=''
+                    icon={ user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    onClick={()=>{ !user && navigate(PagesRoutes.LoginPage) || navigate(PagesRoutes.UserPage) }}
+                />
             </div>
         </header>
     )

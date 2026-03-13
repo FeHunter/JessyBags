@@ -19,10 +19,14 @@ export function ReleasesSlider (){
     return (
         <section className={style.container}>
             <div className={style.header}>
-                <h2 className={style.title}>Lançamentos</h2>
-                <div className={style.buttonsContent}>
-                    <button className={style.button} onClick={()=>{ navigate('/Lista De Produtos/none') }} >Ver todos...</button>
-                </div>
+                <button
+                    className={style.AllProductsBTN}
+                    onClick={()=>{ navigate('/Lista De Produtos/none') }}
+                    title='Ver todos os produtos.'
+                >
+                    <h2 className={style.title}>Lançamentos</h2>
+                    <p>Ver todos...</p>
+                </button>
             </div>
             <div className={style.body}>
                 {products && products.map((p, i) => {

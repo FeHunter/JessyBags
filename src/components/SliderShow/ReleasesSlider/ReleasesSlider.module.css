@@ -10,9 +10,8 @@
 .header {
     grid-area: header;
     display: flex;
-    gap: 5%;
     align-items: center;
-    padding: 1% 5% 1% 1%;
+    padding: 1%;
 }
 .body {
     grid-area: body;
@@ -20,7 +19,6 @@
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
-    gap: 50px;
     padding: 1%;
     overflow-x: auto;
 }
@@ -28,20 +26,19 @@
     font-size: 1.2em;
     font-weight: bold;
 }
-.buttonsContent {
+.AllProductsBTN {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.button {
-    font-size: 1.1em;
+    align-items: flex-end;
+    gap: 10px;
+    width: auto;
     color: var(--text-color);
-    border: none;
-    background-color: var(--background-color);
-    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    background-color: transparent;
+    border: 1px solid transparent;
 }
-.button:hover {
+.AllProductsBTN:hover {
     cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
 }
 .btn {
     width: 100%;
@@ -59,9 +56,6 @@
 @media screen and (min-width: 900px) {
     .title {
         font-size: 1.5em;
-    }
-    .buttonsContent {
-        width: 20%;
     }
     .body {
         width: 100%;

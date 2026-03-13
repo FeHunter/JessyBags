@@ -54,7 +54,12 @@ export function HomePage() {
                 <section className={style.homePage}>
                 {isLoading && <LoadPageIndicator/>}
                     {/* Main - Banner */}
-                    <div className={style.BannerContent} style={{ backgroundImage: `URL("${options.main_banner.image || bannerImg}")` }}>
+                    <div
+                        className={style.BannerContent}
+                        style={{ backgroundImage: `URL("${options.main_banner.image || bannerImg}")` }}
+                        title={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
+                        alt={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
+                    >
                         <div className={style.bannerBlackBK}></div>
                         <div className={style.bannerInformations}>
                             <p className={style.bannerTitle}>{options.main_banner.title}</p>
