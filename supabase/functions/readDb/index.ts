@@ -6,7 +6,7 @@ import { buildPublicCorsHeader } from '../_shared/cors.ts'
 // Do deploy without JWT: --no-verify-jwt
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!
-const SUPABASE_ANON_KEY = Deno.env.get("ANON_KEY_SUPABASE")!
+// const SUPABASE_ANON_KEY = Deno.env.get("ANON_KEY_SUPABASE")!
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SERVICE_ROLE_KEY_SUPABASE")!
 
 const CACHE_TTL_SECONDS = 60 * 60 // 1 hora
@@ -121,13 +121,26 @@ const allowedResources: Record<string, any> = {
   },
   get_user_orders: async (req: any, params: any) => {
     console.log("Loading: get_user_orders: ", params.id)
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_user_orders`, {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/get_user_orders`, {
       method: 'POST',
       body: JSON.stringify({ p_user_uid: params.id }),
       headers
     })
     const data = await response.json()
     if (!response.ok) {
+      return { data: null, error: data }
+    }
+    return { data, error: null }
+  },
+  get_about_me_posts: async (req: any, params: any) => {
+    console.log("Loading: About me Posts: ")
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/storeTest_about_me_posts?select=*`, {
+      method: 'GET',
+      headers
+    })
+    const data = await response.json()
+    if (!response.ok) {
+      console.log('Erro to read table Posts: ', data)
       return { data: null, error: data }
     }
     return { data, error: null }

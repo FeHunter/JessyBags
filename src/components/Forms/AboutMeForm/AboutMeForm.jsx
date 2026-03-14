@@ -11,16 +11,20 @@ import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
 import { supabase } from "../../../services/supabase/supabaseClient"
 import { AdminCallEdgeFunctionActions } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
+import { useCachedResource } from "../../../services/reactQuery/useCachedResource"
 
 export function AboutMeForm() {
     
+    // CACHE CONTROL
+    const { data: posts, error: posts_error, isLoading: post_loading } = useCachedResource('get_about_me_posts')
     const { data: user } = GetUser()
 
     const [loading, setLoading] = useState(false)
-    const [contents, setContents] = useState([])
+    const [savedPosts, setSavedPosts] = useState(posts)
+    const [contents, setContents] = useState( posts || [])
     const [contentText, setContentText] = useState({
         title: '',
-        text: ''
+        text: '',
     })
     const [inputImage, setInputImage] = useState(null)
 
@@ -31,7 +35,7 @@ export function AboutMeForm() {
         }, 500)
         return () => clearTimeout(timer)
         }
-    }, [loading])
+    }, [loading, post_loading]) 
 
 
     // FUNCTIOSN
@@ -42,7 +46,7 @@ export function AboutMeForm() {
         const newPost = {
             title: values.title,
             text: values.text,
-            image: inputImage || null
+            files: [inputImage] || null
         }
 
         setContents(prev => [...prev, newPost])
@@ -105,10 +109,11 @@ export function AboutMeForm() {
 
         const post_text = {
             title: post.title,
-            text: post.text
+            text: post.text,
+            action: 'create'
         }
 
-        const post_image = post.image ? [post.image] : []
+        const post_image = post.files ? post.files : []
 
         const res = await AdminCallEdgeFunctionActions( 'about_me_posts', user.email, post_text, post_image )
 
@@ -190,51 +195,30 @@ export function AboutMeForm() {
 
                 </FormSection>
 
-                <FormSection label={'Conteúdo'}>
-
-                <p>Caixas de texto</p>
-
-                {contents.length > 0 && contents.map((content, i) => (
-                    <div
-                    key={`${content.title}_${i}`}
-                    className={style.contentPreviewBox}
-                    >
-
-                    {content.image &&
-                        <img
-                        src={URL.createObjectURL(content.image)}
-                        alt="preview"
-                        className={style.imgPreview}
-                        style={{ width: '100px' }}
-                        />
-                    }
-
-                    <div style={{ width: '50%' }}>
-                        <p style={{ fontWeight: 'bold' }}>
-                        {content.title}
-                        </p>
-                        <p>
-                        {content.text}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        onClick={() => RemoveContentFromList(i)}
-                    >
-                        Remover
-                    </button>
-
-                    </div>
-                ))}
-
+                <FormSection label={'Posts'}>
+                    {contents.length > 0 && contents.map((content, i) => {
+                        return (
+                            <div key={`${content.title}_${i}`} className={style.contentPreviewBox} >
+                                {content.files &&
+                                    <img
+                                        src={typeof(content.files[0]) === 'string' ? content.files[0] : URL.createObjectURL(content.files[0]) }
+                                        alt="preview"
+                                        className={style.imgPreview}
+                                    />
+                                }
+                                <div style={{ display: 'flex', flexDirection: 'column', width: '50%' }}>
+                                    <p style={{ fontWeight: 'bold' }}> {content.title} </p>
+                                    <p style={{ whiteSpace: 'pre-line' }} > {content.text} </p>
+                                </div>
+                                <button type="button" onClick={() => RemoveContentFromList(i)} >
+                                    Remover
+                                </button>
+                            </div>   
+                        )
+                    })}
                 </FormSection>
 
-                <ButtonToConfirm
-                type="button"
-                icon="Salvar Posts"
-                onClick={SaveAllPosts}
-                />
+                <ButtonToConfirm type="button" icon="Salvar Posts" onClick={SaveAllPosts} />
 
             </Form>
             || <LoadIndicator />

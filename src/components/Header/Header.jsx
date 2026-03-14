@@ -105,7 +105,7 @@ export function Header() {
             <div className={style.buttonsContainerDesktop}>
                 <HeaderButtons
                     label='Conta do usuário'
-                    title='Fazer login'
+                    title={ user && USER_NAME || 'Fazer login' }
                     icon={ user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
                     onClick={()=>{ !user && navigate(PagesRoutes.LoginPage) || navigate(PagesRoutes.UserPage) }}
                 />

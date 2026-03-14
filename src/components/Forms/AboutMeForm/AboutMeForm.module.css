@@ -16,16 +16,16 @@
 }
 
 .imgPreview {
-    width: 100%;
+    width: 100px;
     height: 100%;
-    object-fit: cover;
-    object-position: top;
+    object-fit: contain;
+    object-position: center;
 }
 
 .contentPreviewBox {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    height: 100px;
+    min-width: 100px;
     border: 1px solid var(--box-shadow-color);
 }

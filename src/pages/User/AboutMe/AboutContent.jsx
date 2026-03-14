@@ -7,9 +7,9 @@ export function AboutContent ({content, reverse = false}) {
 
     return (
         <section className={current_style.content}>
-            <img className={current_style.image} src={content?.image} />
+            <img className={current_style.image} src={content?.files[0]} />
             <h2 className={current_style.title}> {content?.title} </h2>
-            <p className={current_style.text}>
+            <p className={current_style.text} style={{ whiteSpace: 'pre-line' }} >
                 {content?.text}
             </p>
         </section>
