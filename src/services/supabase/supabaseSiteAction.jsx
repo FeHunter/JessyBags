@@ -48,33 +48,61 @@ export function SupabaseFavoriteItem () {
     return useMutation({
         mutationFn: async ({ item_id, isFavorite }) => {
             if (!user) return
-            if (isFavorite) { return supabase.from('storeTest_favorites').delete().eq('item_id', item_id).eq('user_uid', user.id) }
-            return supabase.from('storeTest_favorites').upsert( { item_id, user_uid: user.id }, { onConflict: 'user_uid,item_id' } )
+
+            if (isFavorite) {
+                return supabase
+                    .from('storeTest_favorites')
+                    .delete()
+                    .eq('item_id', item_id)
+                    .eq('user_uid', user.id)
+            }
+
+            return supabase
+                .from('storeTest_favorites')
+                .upsert(
+                    { item_id, user_uid: user.id },
+                    { onConflict: 'user_uid,item_id' }
+                )
         },
+
         onMutate: async ({ item_id }) => {
             if (!user) return
+
             await queryClient.cancelQueries(['get_user_product_state'])
+
             const previous = queryClient.getQueryData(['get_user_product_state'])
 
             queryClient.setQueryData(['get_user_product_state'], old => {
                 if (!old) return old
-                const newSet = new Set(old.favorites)
-                if (newSet.has(item_id)) {
-                    newSet.delete(item_id)
+
+                const newFavorites = new Set(old.favorites)
+
+                if (newFavorites.has(item_id)) {
+                    newFavorites.delete(item_id)
                 } else {
-                    newSet.add(item_id)
+                    newFavorites.add(item_id)
                 }
-                return { ...old, favorites: newSet }
+
+                return {
+                    ...old,
+                    favorites: newFavorites
+                }
             })
+
             return { previous }
         },
+
         onError: (err, variables, context) => {
             if (context?.previous) {
                 queryClient.setQueryData(
-                  ['get_user_product_state'],
-                  context.previous
+                    ['get_user_product_state'],
+                    context.previous
                 )
             }
+        },
+
+        onSettled: () => {
+            queryClient.invalidateQueries(['get_user_product_state'])
         }
     })
 }
@@ -82,52 +110,78 @@ export function SupabaseFavoriteItem () {
 /* CART ITEM */
 export function SupabaseCartItem () {
 
+    // toggleCart.isPending
+    // toggleCart.isError
+    // toggleCart.isSuccess
+
     const { data: user } = GetUser()
     const queryClient = useQueryClient()
 
     return useMutation({
         mutationFn: async ({ item_id, quantity }) => {
             if (!user) return
-            if (quantity === 0) { return supabase.from('storeTest_user_cart').delete().eq('item_id', item_id) }
-            return supabase.from('storeTest_user_cart').upsert( { item_id, user_uid: user.id, quantity }, { onConflict: 'user_uid,item_id' } )
+
+            if (quantity === 0) {
+                return supabase
+                    .from('storeTest_user_cart')
+                    .delete()
+                    .eq('item_id', item_id)
+            }
+
+            return supabase
+                .from('storeTest_user_cart')
+                .upsert(
+                    { item_id, user_uid: user.id, quantity },
+                    { onConflict: 'user_uid,item_id' }
+                )
         },
+
         onMutate: async ({ item_id, quantity }) => {
-            if (!user) return
             await queryClient.cancelQueries(['get_user_product_state'])
+
             const previous = queryClient.getQueryData(['get_user_product_state'])
 
             queryClient.setQueryData(['get_user_product_state'], old => {
                 if (!old) return old
+
                 let updatedCart = [...old.cart]
+
                 if (quantity === 0) {
                     updatedCart = updatedCart.filter(
-                      item => item.item_id !== item_id
+                        item => item.item_id !== item_id
                     )
                 } else {
                     const index = updatedCart.findIndex(
-                      item => item.item_id === item_id
+                        item => item.item_id === item_id
                     )
+
                     if (index >= 0) {
                         updatedCart[index] = {
-                          ...updatedCart[index],
-                          quantity
+                            ...updatedCart[index],
+                            quantity
                         }
                     } else {
                         updatedCart.push({ item_id, quantity })
                     }
                 }
+
                 return { ...old, cart: updatedCart }
             })
+
             return { previous }
         },
 
         onError: (err, variables, context) => {
             if (context?.previous) {
                 queryClient.setQueryData(
-                  ['get_user_product_state'],
-                  context.previous
+                    ['get_user_product_state'],
+                    context.previous
                 )
             }
+        },
+
+        onSettled: () => {
+            queryClient.invalidateQueries(['get_user_product_state'])
         }
     })
 }

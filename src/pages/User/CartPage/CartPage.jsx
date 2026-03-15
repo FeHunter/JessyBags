@@ -7,7 +7,7 @@ import { Footer } from "../../../components/Footer/Footer"
 import { toast, ToastContainer } from "react-toastify"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
-import { GetUser } from "../../../services/supabase/supabaseSiteAction"
+import { GetUser, SupabaseCartItem } from "../../../services/supabase/supabaseSiteAction"
 import { ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import PagesRoutes from "../../../assets/PagesRoutes"
@@ -21,6 +21,7 @@ export function CartPage() {
   // CACHE CONTROL
   const { data: user } = GetUser()
   const { data: loaded_itens } = useCachedResource('get_cart_products', {id: user?.id}, { enabled: !!user?.id })
+  const toggleCart = SupabaseCartItem()
 
   /* VARIABLES */
   const [loading, setLoading] = useState(false)
@@ -68,7 +69,7 @@ export function CartPage() {
   const VerifyShippingFee = async () =>{
     if (itens && itens.length > 0 && userInfoValidated){
       try {
-        const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
+        const order_products = itens.map(item => ({id: item.item_id, quantity: item.quantity}))
         const shipping_options = await VerifyShippingOptions(order_products, userInfoValidated.cep, "frenet")
         if (!shipping_options) return
         if (shipping_options) {
@@ -92,7 +93,7 @@ export function CartPage() {
   }
   const UpdateSelectedQuantity = async (id, qtd) => {
     // Update item value
-    const item_index = itens.findIndex((item) => item.id === id)
+    const item_index = itens.findIndex((item) => item.item_id === id)
     const upt_itens = itens
     upt_itens[item_index].quantity = qtd
     setItens(upt_itens)
@@ -101,11 +102,14 @@ export function CartPage() {
     GetTotalPriceUI()
     // await SupabaseCartItemQuantity(id, qtd) // Update on serve
   }
-  // const RemoveFromCart = async (item_id) => {
-  //   await SupabaseCartItem(item_id, 0)
-  //   LoadCart()
-  //   await VerifyShippingFee()
-  // }
+  const RemoveFromCart = async (id) => {
+    await toggleCart.mutate({ item_id: id, quantity: 0 })
+    const upt = [...itens]
+    const i = upt.findIndex((item) => item.item_id == id)
+    upt.splice(i, 1)
+    setItens(upt)
+    await VerifyShippingFee()
+  }
 
   const createCheckout = async () => {
     // Not the final validation, only to UI
@@ -117,7 +121,7 @@ export function CartPage() {
 
     if (itens.length > 0 && selectedShippingOption.carrier !== '' && selectedShippingOption.value >= 0){
       setLoading(true)
-      const order_products = itens.map(item => ({id: item.id, quantity: item.quantity}))
+      const order_products = itens.map(item => ({id: item.item_id, quantity: item.quantity}))
       try {
         // send the arary with products, and text with shipping informations
         const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products, shipping: selectedShippingOption, cep: userInfoValidated.address.cep})
@@ -188,9 +192,9 @@ export function CartPage() {
                     return <CardItem
                       key={`item_card_i:${index}`}
                       item={{...item.product, img: imgSrc}}
-                      onClick={()=>{ if (parseInt(item.stock) >= 1) goToDetails(item.id) }}
-                      itemRemove={()=>{ RemoveFromCart(item.id) }}
-                      readQtd={(qtd) => { UpdateSelectedQuantity(item.id, qtd) }}
+                      onClick={()=>{ if (parseInt(item.stock) >= 1) goToDetails(item.item_id) }}
+                      itemRemove={()=>{ RemoveFromCart(item.item_id) }}
+                      readQtd={(qtd) => { UpdateSelectedQuantity(item.item_id, qtd) }}
                     />
                   })
                 }

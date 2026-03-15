@@ -10,12 +10,15 @@ import { ItemForm } from "../ItemForm"
 import { DeleteImageOnStorage, InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { Loading } from "../../../assets/Loading"
 import { AdminCallEdgeFunctionActions } from "../../../services/supabase/supabaseEdgeFunctionsCall"
+import { useCachedResource } from "../../../services/reactQuery/useCachedResource"
 
 export function HomePageForm({user}) {
 
-    const [loading, setLoading] = useState(true)
+    // CACHE CONTROL
+    const { data, isLoading, error } = useCachedResource('home_config')
 
-     const [options, setOptions] = useState({
+    const [loading, setLoading] = useState(true)
+    const [options, setOptions] = useState({
         main_banner: {
             title: '',
             image: null
@@ -44,26 +47,17 @@ export function HomePageForm({user}) {
     const [inputSmallBanner, setInputSmallBanner] = useState(null)
 
     useEffect(()=>{
-        LoadDataFromDB()
         LoadProductsList()
     }, [])
-    
-    const LoadDataFromDB = async () => {
-        try {
-            const data = await SelectOnTableWhere('storeTest_site_options', 'home_page', 'config_id', 1, true)
-            if (data) {
-                const loaded_options = data.home_page
-                setOptions(loaded_options)
-                if (loaded_options.main_banner.image) setCurrentMainBanner(loaded_options.main_banner.image)
-                if (loaded_options.small_banner.image) setCurrentSmallBanner(loaded_options.small_banner.image)
-                setLoading(false)
-            }
-        }catch {
-            setLoading(false)
-        }finally {
+    useEffect(()=>{
+        if (!isLoading) {
+            setOptions(data.home_page)
+            if (data.home_page.main_banner.image) setCurrentMainBanner(data.home_page.main_banner.image)
+            if (data.home_page.small_banner.image) setCurrentSmallBanner(data.home_page.small_banner.image)
             setLoading(false)
         }
-    }
+    },[isLoading])
+
     const LoadProductsList = async () => {
         const products = await SelectOnTableWhere('storeTest_itens', 'name, id', '', '', false)
         if (products) setProductsToSelect(products)
@@ -77,6 +71,7 @@ export function HomePageForm({user}) {
             if (inputSmallBanner) images.push(inputSmallBanner)
 
             const res = await AdminCallEdgeFunctionActions('homepagesettings', user.email, values, images)
+            console.log(res)
 
         }catch (error) {
             console.log(`Erro: ${error.message}`)
