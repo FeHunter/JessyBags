@@ -8,53 +8,57 @@
 
 .userCard {
     display: grid;
-    grid-template-columns: 20% 60% 20%;
-    grid-template-rows: 100%;
-    grid-template-areas: 'img info btnSignOut';
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        'user_img user_info'
+        'user_acitons user_acitons'
+    ;
     width: 100%;
-    height: 50px;
+    gap: 5px;
+    padding: 1%;
 }
 .userProfileImg {
-    grid-area: img;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 80%;
-}
-.userProfileImg img {
-    width: 50px;
-    height: 50px;
+    grid-area: user_img;
+    width: 60px;
+    height: 60px;
     object-fit: cover;
     object-position: center;
     display: block;
     border-radius: 50%;
 }
 .userInfo {
-    grid-area: info;
+    grid-area: user_info;
     display: flex;
+    justify-content: flex-start;
     align-items: center;
 }
 .userName {
     text-align: left;
     margin: 0;
-    padding: 0;
 }
-.buttun {
-    grid-area: btnSignOut;
+.userActions {
+    grid-area: user_acitons;
+    display: flex;
+}
+.button {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 3%;
-    height: 100%;
+    gap: 5%;
+    width: 80%;
+    padding: 2%;
     border: none;
     outline: none;
     background-color: var(--background-color);
+    border-bottom: 2px solid transparent;
     transition: .1s;
 }
-.buttun:hover {
+.button:hover {
     cursor: pointer;
     font-size: 1.05em;
     transition: .3s;
+    border-bottom: 2px solid var(--button-color);
 }
 
 .optionsList {
@@ -76,15 +80,19 @@
 
 @media screen and (min-width: 900px) {
     .userCard {
-        grid-template-columns: 10% 80% 10%;
-        height: 80px;
+        grid-template-columns: 100px auto 30%;
+        grid-template-rows: auto;
+        grid-template-areas:
+            'user_img user_info user_acitons'
+        ;
     }
     .userProfileImg {
-        width: 100%;
-    }
-    .userProfileImg img {
         width: 100px;
         height: 100px;
+    }
+    .userName {
+        text-align: center;
+        padding-left: 5%;
     }
     .optionsList {
         flex-direction: row;

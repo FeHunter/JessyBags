@@ -15,7 +15,7 @@
 .centerContainer {
     width: 30%;
     flex-direction: column;
-    border-bottom: 1px solid var(--box-shadow-color);
+    /* border-bottom: 1px solid var(--box-shadow-color); */
 }
 .text {
     width: 100%;

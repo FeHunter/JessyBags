@@ -6,6 +6,7 @@ export function LoadPageIndicator ({iconType, text}){
         default: <i class="fa-solid fa-spinner fa-spin-pulse"></i>,
         product: <i class="fa-solid fa-parachute-box"></i>,
         checkout: <i class="fa-solid fa-dolly"></i>,
+        user: <i class="fa-solid fa-user"></i>,
     }
     const animation = `${iconType}Animation`
 

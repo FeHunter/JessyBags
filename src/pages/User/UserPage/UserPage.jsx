@@ -15,7 +15,7 @@ import { ToastContainer, toast } from 'react-toastify'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCachedAdminRPC } from '../../../services/reactQuery/useCachedResource'
-import { LoadIndicator } from '../../../components/LoadIndicator/LoadIndicator'
+import { LoadPageIndicator } from '../../../components/LoadIndicator/LoadPageIndicator'
 
 export function UserPage (){
 
@@ -37,7 +37,7 @@ export function UserPage (){
     })
 
     console.log(user)
-    console.log(profileData)
+
     const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
     const USER_NAME = profileData?.name || user?.user_metadata?.displayName || user?.user_metadata?.name || ''
     const USER_PROFILE_IMG = user?.user_metadata?.avatar_url || (profileData != null && profileData?.image_url) || default_img
@@ -120,17 +120,21 @@ export function UserPage (){
                         <ToastContainer />
                         <h2>Minha Conta</h2>
                         <article className={style.userCard}>
-                            <div className={style.userProfileImg}>
-                                <img src={USER_PROFILE_IMG} alt={`${USER_NAME}_profile_image`} />
-                            </div>
+                            <img className={style.userProfileImg} src={USER_PROFILE_IMG} alt={`${USER_NAME}_profile_image`} />
                             <div className={style.userInfo}>
                                 <p className={style.userName}>Bem-vindo, {USER_NAME}.</p>
-                                <button className={style.buttun} onClick={()=>{ setWindowsToggle({...windowsToggle, profile: true}) }} >Editar <i class="fa-regular fa-pen-to-square"></i> </button>
                             </div>
-                            <button className={style.buttun} title='Sair da conta' onClick={()=>{ signOut() }} >
-                                Sair
-                                <i class="fa-solid fa-right-from-bracket"></i>
-                            </button>
+                            <div className={style.userActions}>
+                                <button className={style.button} title='Editar Perfil'
+                                    onClick={()=>{ setWindowsToggle({...windowsToggle, profile: true}) }}
+                                >
+                                    Editar <i class="fa-regular fa-pen-to-square"></i>
+                                </button>
+                                <button className={style.button} title='Sair da conta' onClick={()=>{ signOut() }} >
+                                    Sair
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+                                </button>
+                            </div>
                         </article>
                         {isAdmin && <ButtonToConfirm icon={'Admin - Gerenciar produtos'} onClick={()=>{ navigate(PagesRoutes.AdmPage) }} />
                         }
@@ -177,7 +181,7 @@ export function UserPage (){
                             <UserAddressForm initialData={userAddress} readValues={(values) => { SaveOnDB(values) }} />
                         </PopUpWindow>
                     </section>
-                || <LoadIndicator msg={'carregando...'} />
+                || <LoadPageIndicator key={`user_page_loading`} iconType={'user'} text={'Carregando informações...'} />
                 }
             </>}
             footer={<Footer/>}

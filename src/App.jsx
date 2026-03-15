@@ -25,7 +25,7 @@ import { useCachedResource } from './services/reactQuery/useCachedResource'
 function App() {
 
   // CACHE CONTROL
-  const { data, isLoading, error } = useCachedResource('home_config')
+  const { data } = useCachedResource('home_config')
   useEffect(()=>{
     if (data) {
       const colors = data.color_pallet
@@ -39,17 +39,17 @@ function App() {
       document.documentElement.style.setProperty('--box-shadow-color', colors.shadow_color)
       document.documentElement.style.setProperty('--border-color', colors.borders_color)
     }
+    // --background-color       | bk_color
+    // --header-color           | hd_color
+    // --button-border          | main_color
+    // --button-color           | main_color
+    // --button-text-color      | btn_txt_color
+    // --text-color             | main_color
+    // --i-color                | main_color
+    // --box-shadow-color       | shadow_color
+    // --border-color           | borders_color
   },[data])
 
-  // --background-color       | bk_color
-  // --header-color           | hd_color
-  // --button-border          | main_color
-  // --button-color           | main_color
-  // --button-text-color      | btn_txt_color
-  // --text-color             | main_color
-  // --i-color                | main_color
-  // --box-shadow-color       | shadow_color
-  // --border-color           | borders_color
 
   return (
     <BrowserRouter>

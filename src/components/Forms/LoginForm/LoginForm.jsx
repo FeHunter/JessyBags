@@ -1,11 +1,10 @@
 import style from './LoginForm.module.css'
 import { useState } from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
-import { ButtonFormValidation, ButtonToConfirm } from '../../Buttons/Buttons'
+import { ButtonToConfirm } from '../../Buttons/Buttons'
 import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import * as yup from 'yup'
-
-// Google Login
 import PagesRoutes from '../../../assets/PagesRoutes';
 import { toast, ToastContainer } from 'react-toastify';
 import { supabase } from '../../../services/supabase/supabaseClient';
@@ -13,6 +12,7 @@ import { supabase } from '../../../services/supabase/supabaseClient';
 export function LoginForm (){
 
     const navigate = useNavigate()
+    const queryClient = useQueryClient()
     const [loading, setloading] = useState(false)
 
     const SignInWithGoogle = async () => {
@@ -20,6 +20,9 @@ export function LoginForm (){
             provider: 'google',
             options: { redirectTo: 'https://lalunejessybags.firebaseapp.com/Minha-Conta' }
         })
+        if (data){
+            GoToUserPage()
+        }
         if (error) {
             toast('Erro ao fazer login com o Google, tente novamente.')
         }
@@ -33,12 +36,17 @@ export function LoginForm (){
                 toast("Erro ao realizar cadastro, tente novamente.")
                 console.log(error)
             }else {
-                navigate(PagesRoutes.UserPage)
+                GoToUserPage()
                 setloading(false)
             }
         }catch (err){
             console.log(`Erro no login: ${err.message}`)
         }
+    }
+
+    const GoToUserPage = () => {
+        queryClient.invalidateQueries(['user'])
+        navigate(PagesRoutes.UserPage)
     }
 
     // form e-mail and password validation

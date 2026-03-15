@@ -7,12 +7,12 @@ import { toast, ToastContainer } from 'react-toastify'
 import PagesRoutes from '../../../assets/PagesRoutes'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../../services/supabase/supabaseClient'
-
-// supabase
+import { useQueryClient } from '@tanstack/react-query'
 
 export function SignInForm (){
 
     const navigate = useNavigate()
+    const queryClient = useQueryClient()
     const [loading, setloading] = useState(false)
 
     // create account with e-mail and password
@@ -26,9 +26,14 @@ export function SignInForm (){
             toast("Erro ao realizar cadastro, tente novamente.")
             console.log(error)
         }else {
-            navigate(PagesRoutes.UserPage)
+            GoToUserPage()
             setloading(false)
         }
+    }
+
+    const GoToUserPage = () => {
+        queryClient.invalidateQueries(['user'])
+        navigate(PagesRoutes.UserPage)
     }
 
     // validation
