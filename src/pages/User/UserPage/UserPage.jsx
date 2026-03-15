@@ -36,23 +36,18 @@ export function UserPage (){
         address: false,
     })
 
-    console.log(user)
+    const [USER_NAME, SET_USER_NAME] = useState(null)
+    const [USER_PROFILE_IMG, SET_USER_PROFILE_IMG] = useState(null)
 
-    const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
-    const USER_NAME = profileData?.name || user?.user_metadata?.displayName || user?.user_metadata?.name || ''
-    const USER_PROFILE_IMG = user?.user_metadata?.avatar_url || (profileData != null && profileData?.image_url) || default_img
-
-    /*
-        Google
-        user_metadata.avatar_url
-        user_metadata.name
-    */
-
+    
     // USE EFFECT
     useEffect(()=>{
+        if (user){
+            SET_USER_NAME(user.defaultUserName)
+            SET_USER_PROFILE_IMG(user.defaultUserImage)
+        }
         if (user && !profileData && !userAddress) LoadData()
     },[user])
-
 
     // FUNCTIONS
     const LoadData = async () => {

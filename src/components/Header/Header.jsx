@@ -18,10 +18,18 @@ export function Header() {
     const [mobile, setMobile] = useState(false)
     const [searchBoxSMobile, setSearchBoxSMobile] = useState(false)
     const [inputSearch, setInputSearch] = useState('')
-    const USER_NAME = (user && user.user_metadata.displayName) || 'Fazer Login'
-    const USER_IMG =  (user?.profile && `${user?.profile.profile.image_url}?width=150&height=150&resize=cover&format=webp&quality=80` || '')
 
+    const [USER_NAME, SET_USER_NAME] = useState(null)
+    const [USER_PROFILE_IMG, SET_USER_PROFILE_IMG] = useState(null)
+    
+        
     // USE EFFECTS
+    useEffect(()=>{
+        if (user){
+            SET_USER_NAME(user.defaultUserName)
+            SET_USER_PROFILE_IMG(user.defaultUserImage)
+        }
+    },[user])
     // menu fixed
     useEffect(() => {
         const handleScroll = () => {
@@ -106,7 +114,7 @@ export function Header() {
                 <HeaderButtons
                     label='Conta do usuário'
                     title={ user && USER_NAME || 'Fazer login' }
-                    icon={ user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    icon={ user && <img src={USER_PROFILE_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
                     onClick={()=>{ navigateTo(PagesRoutes.UserPage, PagesRoutes.LoginPage, true) }}
                 />
                 <HeaderButtons
@@ -138,7 +146,7 @@ export function Header() {
                 <HeaderButtons
                     label='Conta do usuário'
                     title=''
-                    icon={ user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    icon={ user && <img src={USER_PROFILE_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
                     onClick={()=>{ navigateTo(PagesRoutes.UserPage, PagesRoutes.LoginPage, true) }}
                 />
             </div>
