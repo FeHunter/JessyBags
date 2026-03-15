@@ -12,15 +12,16 @@ import { supabase } from "../../../services/supabase/supabaseClient"
 import { AdminCallEdgeFunctionActions } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import { GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { useCachedResource } from "../../../services/reactQuery/useCachedResource"
+import { PostPrevew } from "./PostPrevew"
 
 export function AboutMeForm() {
     
     // CACHE CONTROL
     const { data: posts, error: posts_error, isLoading: post_loading } = useCachedResource('get_about_me_posts')
+    console.log(posts)
     const { data: user } = GetUser()
 
     const [loading, setLoading] = useState(false)
-    const [savedPosts, setSavedPosts] = useState(posts)
     const [contents, setContents] = useState( posts || [])
     const [contentText, setContentText] = useState({
         title: '',
@@ -41,33 +42,42 @@ export function AboutMeForm() {
     // FUNCTIOSN
     const AddContentToList = (values) => {
         try {
-        setLoading(true)
-
-        const newPost = {
-            title: values.title,
-            text: values.text,
-            files: [inputImage] || null
-        }
-
-        setContents(prev => [...prev, newPost])
-
+            setLoading(true)
+            const newPost = {
+                files: [inputImage] || null,
+                ...values
+            }
+            // Verify to update content
+            if (newPost?.intern_id){
+                const index = contents.findIndex(post => post.title === newPost.title || post.intern_id === newPost?.intern_id)
+                if (index !== -1) {
+                    const updated = [...contents]
+                    updated[index] = newPost
+                    setContents(updated)
+                    return
+                }
+            }
+            setContents(prev => [...prev, newPost])
         } catch (err) {
-        console.log('Erro on add content to list: ', err.message)
+            console.log('Erro on add content to list: ', err.message)
         } finally {
-        setContentText({
-            title: '',
-            text: ''
-        })
-        setInputImage(null)
+            setContentText({ title: '', text: '' })
+            setInputImage(null)
         }
     }
 
-    const RemoveContentFromList = (index) => {
+    const RemoveContentFromList = async (index) => {
         try {
-        setLoading(true)
-        setContents(prev => prev.filter((_, i) => i !== index))
+            setLoading(true)
+            const body = {...contents[index], action: 'delete'}
+            const res = await AdminCallEdgeFunctionActions( 'about_me_posts', user.email, body, [] )
+            if (res === 'ok'){
+                setContents(prev => prev.filter((_, i) => i !== index))
+            }else {
+                toast('Erro ao deletar, tente novamente.')
+            }
         } catch (err) {
-        console.log('Erro on remove content from list: ', err.message)
+            console.log('Erro on remove content from list: ', err.message)
         }
     }
 
@@ -96,32 +106,31 @@ export function AboutMeForm() {
     const SavePost = async (post) => {
 
         if (!user) {
-        toast('Não logado')
-        return
-        }
-
-        try {
-        const { data: { session } } = await supabase.auth.getSession()
-        if (!session) {
-            toast('Usuário não autenticado')
+            toast('Não logado')
             return
         }
 
-        const post_text = {
-            title: post.title,
-            text: post.text,
-            action: 'create'
-        }
+        try {
+            const { data: { session } } = await supabase.auth.getSession()
+            if (!session) {
+                toast('Usuário não autenticado')
+                return
+            }
 
-        const post_image = post.files ? post.files : []
+            const post_body = {
+                ...post,
+                action: post.intern_id ? 'update' : 'create'
+            }
 
-        const res = await AdminCallEdgeFunctionActions( 'about_me_posts', user.email, post_text, post_image )
+            const post_image = typeof(post.files) === 'string' ? [] : post.files
 
-        if (res) {
-            toast(`Post "${post.title}" salvo com sucesso!`)
-        } else {
-            toast(`Não foi possível salvar o post "${post.title}".`)
-        }
+            const res = await AdminCallEdgeFunctionActions( 'about_me_posts', user.email, post_body, post_image )
+
+            if (res) {
+                toast(`Post "${post.title}" salvo com sucesso!`)
+            } else {
+                toast(`Não foi possível salvar o post "${post.title}".`)
+            }
 
         } catch (error) {
             console.log(error.message)
@@ -138,83 +147,68 @@ export function AboutMeForm() {
         <>
             {!loading &&
             <Form className={style.formContent}>
-
+                <span id="TOP_FORM" ></span>
                 <FormSection label={'Adicione caixas de texto'}>
+                    <ItemForm>
+                        <label htmlFor="title">Título</label>
+                        <FormInputField id="title" name="title" />
+                        <ErrorMessage name="title" component="p" className={style.errorMessage} />
+                    </ItemForm>
 
-                <ItemForm>
-                    <label htmlFor="title">Título</label>
-                    <FormInputField id="title" name="title" />
-                    <ErrorMessage name="title" component="p" className={style.errorMessage} />
-                </ItemForm>
+                    <ItemForm>
+                        <label htmlFor="text">Texto conteúdo</label>
+                        <FormInputField id="text" name="text" as="textarea" style={{ whiteSpace: 'pre-wrap' }} />
+                        <ErrorMessage name="text" component="p" className={style.errorMessage} />
+                    </ItemForm>
 
-                <ItemForm>
-                    <label htmlFor="text">Texto conteúdo</label>
-                    <FormInputField
-                    id="text"
-                    name="text"
-                    as="textarea"
-                    style={{ whiteSpace: 'pre-wrap' }}
-                    />
-                    <ErrorMessage name="text" component="p" className={style.errorMessage} />
-                </ItemForm>
+                    <ItemForm>
+                        <label htmlFor="image">Imagem Destaque</label>
 
-                <ItemForm>
-                    <label htmlFor="image">Imagem Destaque</label>
-
-                    <FormInputImage
-                    name="image"
-                    type="file"
-                    onChange={(event) => {
-                        const file = event.target.files[0]
-                        if (!file) return
-                        const extension = file.name.split('.').pop()
-                        const newFile = new File( [file], `file_${Date.now()}.${extension}`, { type: file.type } )
-                        setInputImage(newFile)
-                    }}
-                    />
-
-                    {inputImage && (
-                    <>
-                        <p>Imagem selecionada</p>
-                        <div className={style.imagesPreview}>
-                        <img
-                            className={style.imgPreview}
-                            src={URL.createObjectURL(inputImage)}
-                            alt="preview"
+                        <FormInputImage name="image" type="file"
+                            onChange={(event) => {
+                                const file = event.target.files[0]
+                                if (!file) return
+                                const extension = file.name.split('.').pop()
+                                const newFile = new File( [file], `file_${Date.now()}.${extension}`, { type: file.type } )
+                                setInputImage(newFile)
+                            }}
                         />
-                        </div>
-                    </>
-                    )}
 
-                    <ErrorMessage name="image" component="p" className={style.errorMessage} />
-                </ItemForm>
+                        {inputImage && (
+                        <>
+                            <p>Imagem selecionada</p>
+                            <div className={style.imagesPreview}>
+                                <img
+                                    className={style.imgPreview}
+                                    src={ typeof(inputImage) !== 'string' ? URL.createObjectURL(inputImage) : inputImage}
+                                    alt="preview"
+                                />
+                            </div>
+                        </>
+                        )}
 
-                <ItemForm>
-                    <ButtonToConfirm type="submit" icon="Adicionar" />
-                </ItemForm>
+                        <ErrorMessage name="image" component="p" className={style.errorMessage} />
+                    </ItemForm>
+
+                    <ItemForm>
+                        <ButtonToConfirm type="submit" icon="Adicionar" />
+                    </ItemForm>
 
                 </FormSection>
 
                 <FormSection label={'Posts'}>
                     {contents.length > 0 && contents.map((content, i) => {
-                        return (
-                            <div key={`${content.title}_${i}`} className={style.contentPreviewBox} >
-                                {content.files &&
-                                    <img
-                                        src={typeof(content.files[0]) === 'string' ? content.files[0] : URL.createObjectURL(content.files[0]) }
-                                        alt="preview"
-                                        className={style.imgPreview}
-                                    />
-                                }
-                                <div style={{ display: 'flex', flexDirection: 'column', width: '50%' }}>
-                                    <p style={{ fontWeight: 'bold' }}> {content.title} </p>
-                                    <p style={{ whiteSpace: 'pre-line' }} > {content.text} </p>
-                                </div>
-                                <button type="button" onClick={() => RemoveContentFromList(i)} >
-                                    Remover
-                                </button>
-                            </div>   
-                        )
+                        return <PostPrevew
+                            key={`post_preview_content_${i}`}
+                            content={content}
+                            onRemove={()=>{ RemoveContentFromList(i) }}
+                            onEdit={()=>{
+                                const {files, ...content_} = content
+                                setContentText(content_)
+                                setInputImage(files[0])
+                                document.getElementById('TOP_FORM')?.scrollIntoView({ behavior: 'smooth' })
+                            }}
+                        />
                     })}
                 </FormSection>
 

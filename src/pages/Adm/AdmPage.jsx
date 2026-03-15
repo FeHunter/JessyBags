@@ -46,7 +46,7 @@ export function AdmPage() {
     const verifyAdmin = async () => {
         const body = {email: user.email}
         const res = await AdminCallEdgeFunctionActions('verifypermission', user.email, body)
-        if (res.data) setIsAdmin(res.data)
+        if (res && res?.data) setIsAdmin(res.data)
     }
     
     return ( isAdmin &&

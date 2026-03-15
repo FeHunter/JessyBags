@@ -7,13 +7,12 @@ export function GetUser () {
         queryKey: ['user'],
         queryFn: async () => {
             const { data } = await supabase.auth.getSession()
-            // get complet profile
-            if (data.session){
-                const extra_data = await SelectOnTableWhere('storeTest_user', '*', 'user_uid', data.session.user.id)
-                if (data) return {...data.session.user, profile: extra_data}
-                return data.session.user
+            if (!data.session) return null
+            const extra_data = await SelectOnTableWhere('storeTest_user','*','user_uid', data.session.user.id)
+            return {
+                ...data.session.user,
+                profile: extra_data
             }
-            return null
         },
         staleTime: Infinity,
         gcTime: 1000 * 60 * 60,

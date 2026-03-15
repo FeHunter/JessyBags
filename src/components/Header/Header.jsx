@@ -107,7 +107,7 @@ export function Header() {
                     label='Conta do usuário'
                     title={ user && USER_NAME || 'Fazer login' }
                     icon={ user && <img src={USER_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
-                    onClick={()=>{ !user && navigate(PagesRoutes.LoginPage) || navigate(PagesRoutes.UserPage) }}
+                    onClick={()=>{ navigateTo(PagesRoutes.UserPage, PagesRoutes.LoginPage, true) }}
                 />
                 <HeaderButtons
                     label='Favoritos'

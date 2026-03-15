@@ -28,7 +28,7 @@ function App() {
   const { data, isLoading, error } = useCachedResource('home_config')
   useEffect(()=>{
     if (data) {
-      const colors = JSON.parse(data.color_pallet)
+      const colors = data.color_pallet
       document.documentElement.style.setProperty('--background-color', colors.bk_color)
       document.documentElement.style.setProperty('--header-color', colors.hd_color)
       document.documentElement.style.setProperty('--button-border', colors.main_color)

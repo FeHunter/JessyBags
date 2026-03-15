@@ -25,8 +25,7 @@ const allowedResources: Record<string, any> = {
   home_config: async (req: any, params: any) => {
     console.log("Loading: home_config")
     // Get site opptions on DB
-    const configRes = await fetch(
-      `${SUPABASE_URL}/rest/v1/storeTest_site_options?select=*&config_id=eq.1`,
+    const configRes = await fetch( `${SUPABASE_URL}/rest/v1/storeTest_site_options?select=*&config_id=eq.1`,
       { headers }
     )
     console.log(configRes)

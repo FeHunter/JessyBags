@@ -14,18 +14,10 @@
     width: 20%;
     height: 100px;
 }
-
 .imgPreview {
+    grid-area: image;
     width: 100px;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
-}
-
-.contentPreviewBox {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    min-width: 100px;
-    border: 1px solid var(--box-shadow-color);
 }

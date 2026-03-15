@@ -15,6 +15,7 @@ import { ToastContainer, toast } from 'react-toastify'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCachedAdminRPC } from '../../../services/reactQuery/useCachedResource'
+import { LoadIndicator } from '../../../components/LoadIndicator/LoadIndicator'
 
 export function UserPage (){
 
@@ -34,9 +35,18 @@ export function UserPage (){
         profile: false,
         address: false,
     })
+
+    console.log(user)
+    console.log(profileData)
     const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
-    const USER_NAME = (profileData && profileData.name) || (user && user.user_metadata.displayName)
-    const USER_PROFILE_IMG = user?.profile && user.profile.profile.image_url || default_img
+    const USER_NAME = profileData?.name || user?.user_metadata?.displayName || user?.user_metadata?.name || ''
+    const USER_PROFILE_IMG = user?.user_metadata?.avatar_url || (profileData != null && profileData?.image_url) || default_img
+
+    /*
+        Google
+        user_metadata.avatar_url
+        user_metadata.name
+    */
 
     // USE EFFECT
     useEffect(()=>{
@@ -104,69 +114,72 @@ export function UserPage (){
     return (
         <DefaultPageLayout
             header={<Header/>}
-            container={
-                <section className={style.container}>
-                    <ToastContainer />
-                    <h2>Minha Conta</h2>
-                    <article className={style.userCard}>
-                        <div className={style.userProfileImg}>
-                            <img src={USER_PROFILE_IMG} alt={`${USER_NAME}_profile_image`} />
-                        </div>
-                        <div className={style.userInfo}>
-                            <p className={style.userName}>Bem-vindo, {USER_NAME}.</p>
-                            <button className={style.buttun} onClick={()=>{ setWindowsToggle({...windowsToggle, profile: true}) }} >Editar <i class="fa-regular fa-pen-to-square"></i> </button>
-                        </div>
-                        <button className={style.buttun} title='Sair da conta' onClick={()=>{ signOut() }} >
-                            Sair
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                        </button>
-                    </article>
-                    {isAdmin && <ButtonToConfirm icon={'Admin - Gerenciar produtos'} onClick={()=>{ navigate(PagesRoutes.AdmPage) }} />
-                    }
-                    <article className={style.optionsList}>
-                        <UserPageOptionCard
-                            onClick={()=> { setWindowsToggle({...windowsToggle, address: true}) }}
-                            icon={ <i class="fa-solid fa-location-dot"></i> }
-                            title={'Endereço'}
-                            subTitle={`${userAddress?.street || '...'}, N° ${userAddress?.number || '...'}, ${userAddress?.city || '...'} - ${userAddress?.cep || '...'}`} 
-                        />
-                        <UserPageOptionCard
-                            onClick={()=> { navigate(PagesRoutes.Favorites) }}
-                            icon={ <i class="fa-regular fa-heart"></i> }
-                            title={'Favoritos'}
-                            subTitle={'Sua lista de produtos favoritados'}
-                        />
-                        <UserPageOptionCard
-                            onClick={()=> { navigate(PagesRoutes.Orders) }}
-                            icon={ <i class="fa-solid fa-bag-shopping"></i> }
-                            title={'Meus Pedidos'}
-                            subTitle={'Veja históricos e acompanhe suas compras'}
-                        />
-                        {/* <UserPageOptionCard
-                            onClick={()=> { }}
-                            icon={ <i class="fa-regular fa-thumbs-up"></i> }
-                            title={'Avaliações'}
-                            subTitle={'Avalie suas compras e veja suas avaliações'}
-                        /> */}
-                    </article>
+            container={ <>
+                {user &&
+                    <section className={style.container}>
+                        <ToastContainer />
+                        <h2>Minha Conta</h2>
+                        <article className={style.userCard}>
+                            <div className={style.userProfileImg}>
+                                <img src={USER_PROFILE_IMG} alt={`${USER_NAME}_profile_image`} />
+                            </div>
+                            <div className={style.userInfo}>
+                                <p className={style.userName}>Bem-vindo, {USER_NAME}.</p>
+                                <button className={style.buttun} onClick={()=>{ setWindowsToggle({...windowsToggle, profile: true}) }} >Editar <i class="fa-regular fa-pen-to-square"></i> </button>
+                            </div>
+                            <button className={style.buttun} title='Sair da conta' onClick={()=>{ signOut() }} >
+                                Sair
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                            </button>
+                        </article>
+                        {isAdmin && <ButtonToConfirm icon={'Admin - Gerenciar produtos'} onClick={()=>{ navigate(PagesRoutes.AdmPage) }} />
+                        }
+                        <article className={style.optionsList}>
+                            <UserPageOptionCard
+                                onClick={()=> { setWindowsToggle({...windowsToggle, address: true}) }}
+                                icon={ <i class="fa-solid fa-location-dot"></i> }
+                                title={'Endereço'}
+                                subTitle={`${userAddress?.street || '...'}, N° ${userAddress?.number || '...'}, ${userAddress?.city || '...'} - ${userAddress?.cep || '...'}`} 
+                            />
+                            <UserPageOptionCard
+                                onClick={()=> { navigate(PagesRoutes.Favorites) }}
+                                icon={ <i class="fa-regular fa-heart"></i> }
+                                title={'Favoritos'}
+                                subTitle={'Sua lista de produtos favoritados'}
+                            />
+                            <UserPageOptionCard
+                                onClick={()=> { navigate(PagesRoutes.Orders) }}
+                                icon={ <i class="fa-solid fa-bag-shopping"></i> }
+                                title={'Meus Pedidos'}
+                                subTitle={'Veja históricos e acompanhe suas compras'}
+                            />
+                            {/* <UserPageOptionCard
+                                onClick={()=> { }}
+                                icon={ <i class="fa-regular fa-thumbs-up"></i> }
+                                title={'Avaliações'}
+                                subTitle={'Avalie suas compras e veja suas avaliações'}
+                            /> */}
+                        </article>
 
-                    {/* Pop-UP Windows */}
-                    <PopUpWindow
-                        title={'Editar Perfil'}
-                        toggle={windowsToggle.profile} customStyle={style.formPopWindow}
-                        onClose={()=>{ setWindowsToggle({...windowsToggle, profile: false}) }}
-                    >
-                        <UserProfileForm initialData={profileData} />
-                    </PopUpWindow>
-                    <PopUpWindow
-                        title={'Editar Endereço'}
-                        toggle={windowsToggle.address} customStyle={style.formPopWindow}
-                        onClose={()=>{ setWindowsToggle({...windowsToggle, address: false}) }}
-                    >
-                        <UserAddressForm initialData={userAddress} readValues={(values) => { SaveOnDB(values) }} />
-                    </PopUpWindow>
-                </section>
-            }
+                        {/* Pop-UP Windows */}
+                        <PopUpWindow
+                            title={'Editar Perfil'}
+                            toggle={windowsToggle.profile} customStyle={style.formPopWindow}
+                            onClose={()=>{ setWindowsToggle({...windowsToggle, profile: false}) }}
+                        >
+                            <UserProfileForm initialData={profileData} />
+                        </PopUpWindow>
+                        <PopUpWindow
+                            title={'Editar Endereço'}
+                            toggle={windowsToggle.address} customStyle={style.formPopWindow}
+                            onClose={()=>{ setWindowsToggle({...windowsToggle, address: false}) }}
+                        >
+                            <UserAddressForm initialData={userAddress} readValues={(values) => { SaveOnDB(values) }} />
+                        </PopUpWindow>
+                    </section>
+                || <LoadIndicator msg={'carregando...'} />
+                }
+            </>}
             footer={<Footer/>}
         />
     )

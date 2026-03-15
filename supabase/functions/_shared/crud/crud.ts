@@ -24,6 +24,7 @@ export async function CRUD_DB (action: string, table_name: string, content: obje
         return res
     }
     if (action === 'update'){
+        console.log('UPDATE POST: ', content)
         const saved_id = content?.intern_id
         if (!saved_id){
             throw new Error('Intern ID not found')
@@ -44,6 +45,7 @@ export async function CRUD_DB (action: string, table_name: string, content: obje
         await DeleteFiles(bucket_name, files_path, content.intern_id)
         // 2 - Delete table
         await DeleteOnTable(table_name, content)
+        return true
     }
     if (action === 'read'){
         const { data, error } = await supabase.from(table_name).select('*')

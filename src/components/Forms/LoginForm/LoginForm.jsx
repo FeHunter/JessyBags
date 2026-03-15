@@ -18,7 +18,7 @@ export function LoginForm (){
     const SignInWithGoogle = async () => {
         const {data, error} = await supabase.auth.signInWithOAuth({
             provider: 'google',
-            // options: { redirectTo: '/' }
+            options: { redirectTo: 'https://lalunejessybags.firebaseapp.com/Minha-Conta' }
         })
         if (error) {
             toast('Erro ao fazer login com o Google, tente novamente.')

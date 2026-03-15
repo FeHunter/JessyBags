@@ -81,9 +81,14 @@ export function HomePage() {
                         </div>
                     </div>
                     {/* Off - sales */}
-                    <SmallBannerHomePage backgroundImage={options.small_banner.image} text={options.small_banner.title} />
+                    {   (options.small_banner.title || options.small_banner.image)
+                        && <SmallBannerHomePage backgroundImage={options.small_banner.image} text={options.small_banner.title} /> 
+                    }
                     {/* Releases */}
-                    <div className={style.releasesContent}>
+                    <div
+                        className={style.releasesContent}
+                        style={{ alignItems: `${(options.small_banner.title || options.small_banner.image) ? 'center' : 'flex-start'}` }}
+                    >
                         <ReleasesSlider />
                     </div>
                 </section>

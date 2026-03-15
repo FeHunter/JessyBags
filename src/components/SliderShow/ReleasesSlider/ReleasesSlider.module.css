@@ -4,7 +4,7 @@
     grid-template-rows: 10% 90%;
     grid-template-areas: 'header' 'body';
     width: 100%;
-    height: 100%;
+    /* height: 100%; */
 }
 
 .header {
@@ -20,7 +20,9 @@
     justify-content: space-around;
     align-items: center;
     padding: 1%;
+    gap: 30px;
     overflow-x: auto;
+    overflow-y: hidden;
 }
 .title {
     font-size: 1.2em;
