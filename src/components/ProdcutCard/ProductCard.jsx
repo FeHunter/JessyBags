@@ -82,20 +82,20 @@ export function ProductCard ({ item, card_list = false }) {
         />}
       </div>
       <div className={style.prodcutInfos}>
-        <p className={style.productName} onClick={goToDetails}>
+        <button className={style.productName} title={item?.name} onClick={goToDetails}>
           {item && GetChar(20)}
-        </p>
+        </button>
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
         <div className={style.buttons}>
-          <span className={style.button} onClick={Favorite}>
+          <button className={style.button} title={`${!favorited ? 'Favoritar' : 'Remover dos favoritos'}: ${item?.name}`} onClick={Favorite}>
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
-          </span>
-          <span className={style.button} onClick={Cart}>
-            { isOnCart !== 0
-                && <> <i title="Remover do Carrinho" class="fa-solid fa-bag-shopping"></i></>
-                || <> <i title="Adicionar ao Carrinho" class="fa-solid fa-plus"></i></>
+          </button>
+          <button className={style.button} title={`${!isOnCart !== 0 ? 'Adicionar ao Carrinho' : 'Remover do Carrinho'}: ${item?.name}`} onClick={Cart}>
+          { isOnCart !== 0              
+                && <> <i class="fa-solid fa-bag-shopping"></i></>
+                || <> <i class="fa-solid fa-plus"></i></>
             } 
-          </span>
+          </button>
         </div>
       </div>
     </div>
