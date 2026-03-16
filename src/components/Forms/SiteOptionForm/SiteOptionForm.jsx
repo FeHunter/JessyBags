@@ -8,8 +8,12 @@ import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { toast } from 'react-toastify'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 import { AdminCallEdgeFunctionActions } from '../../../services/supabase/supabaseEdgeFunctionsCall'
+import { useCachedResource } from '../../../services/reactQuery/useCachedResource'
 
 export function SiteOptionForm ({user}) {
+
+    // CACHE CONTROL
+    const { data } = useCachedResource('home_config')
 
     const [options, setOptions] = useState({
         site_name: 'Nome do site',
@@ -34,18 +38,15 @@ export function SiteOptionForm ({user}) {
     // --border-color           | borders_color
 
     useEffect(()=>{
-        LoadOptions()
-    }, [])
+        if (data?.site_name && data?.color_pallet){
+            setOptions({
+                site_name: data.site_name,
+                colors: data.color_pallet
+            })
+        }
+    }, [data])
 
     // FUNCTIONS
-    const LoadOptions = async () => {
-        const data = await SelectOnTableWhere('storeTest_site_options', '*', 'config_id', 1)
-        if (data) {
-            const loaded_options = {...data, colors: JSON.parse(data.color_pallet)}
-            setOptions(loaded_options)
-            localStorage.setItem('site_options', JSON.stringify(loaded_options))
-        }
-    }
     const AddOptions = async () => {
         try {
             toast('salvando dados')

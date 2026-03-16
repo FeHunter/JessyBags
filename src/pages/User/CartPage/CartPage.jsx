@@ -39,7 +39,7 @@ export function CartPage() {
   },[loaded_itens])
   useEffect(()=>{
     // Load user information as address and profile
-    if (user && !userInfoValidated) { setUserInfoValidated(user.profile.address) }
+    if (user && !userInfoValidated && user?.profile.address) { setUserInfoValidated(user.profile.address) }
   },[user])
   useEffect(()=>{
     // Get shipping options to first time and update first selection

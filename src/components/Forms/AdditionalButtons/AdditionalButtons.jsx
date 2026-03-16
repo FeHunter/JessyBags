@@ -10,8 +10,12 @@ import { Loading } from "../../../assets/Loading";
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions";
 import { AdminCallEdgeFunctionActions } from "../../../services/supabase/supabaseEdgeFunctionsCall";
 import { toast } from "react-toastify";
+import { useCachedResource } from "../../../services/reactQuery/useCachedResource";
 
 export function AdditionalButtons ({user}){
+
+    // CACHE CONTROL
+    const { data } = useCachedResource('home_config')
 
     const [loading, setLoading] = useState(true)
 
@@ -27,19 +31,12 @@ export function AdditionalButtons ({user}){
         }
     })
 
-    useEffect(()=>{ LoadDataOnDB() }, [])
-    const LoadDataOnDB = async () => {
-        try {
-            setLoading(true)
-            const data = await SelectOnTableWhere('storeTest_site_options', 'additional_buttons', '', '', true)
-            if (data.additional_buttons) setOptions(data.additional_buttons)
-        }catch (error) {
-            console.log(`error: ${error.message}`)
-            setLoading(false)
-        }finally {
+    useEffect(()=>{
+        if (data?.additional_buttons){
+            setOptions(data.additional_buttons)
             setLoading(false)
         }
-    }
+    }, [data])
 
     const SaveDataOnDB = async (values) => {
         try {

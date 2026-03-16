@@ -27,10 +27,10 @@ export const useCachedResource = (resource, params, options = {}) => {
   })
 }
 
-export const useCachedRPC = (resource, customTimeCache) => {
+export const useCachedRPC = (resource, customTimeCache, params = {}) => {
   return useQuery({
     queryKey: ['resource', resource],
-    queryFn: () => CallRPCFunction(resource),
+    queryFn: () => CallRPCFunction(resource, params),
     staleTime: 1000 * 60 * (customTimeCache || TIME),
     enabled: !!resource,
     ...refet_options

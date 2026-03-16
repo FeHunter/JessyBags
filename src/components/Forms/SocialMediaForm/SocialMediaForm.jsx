@@ -9,11 +9,14 @@ import { useEffect, useState } from 'react';
 import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions';
 import { Loading } from '../../../assets/Loading';
 import { AdminCallEdgeFunctionActions } from '../../../services/supabase/supabaseEdgeFunctionsCall';
+import { useCachedResource } from '../../../services/reactQuery/useCachedResource';
 
 export function SocialMediaForm ({user}){
 
-    const [loading, setLoading] = useState(true)
+    // CACHE CONTROL
+    const { data } = useCachedResource('home_config')
 
+    const [loading, setLoading] = useState(true)
     const [redes, setRedes] = useState({
         phone: {
             icon: '',
@@ -33,20 +36,12 @@ export function SocialMediaForm ({user}){
     })
     const fontAwesomeLink = <a href="https://fontawesome.com/icons" target="_blank" rel="noopener noreferrer">Font Awesome</a>
 
-    useEffect(()=>{ LoadDataFromDB() },[])
-    const LoadDataFromDB = async () => {
-        try {
-            setLoading(true)
-            const data = await SelectOnTableWhere('storeTest_site_options', 'social_networks', '', '', true)
-            if (data.social_networks) setRedes(data.social_networks)
-        }catch (error){
-            console.log(`error: ${error.message}`)
-            setLoading(false)
-        }finally {
+    useEffect(()=>{
+        if (data?.social_networks){
+            setRedes(data.social_networks)
             setLoading(false)
         }
-        
-    }
+    },[data])
 
     const SaveDataOnDB = async (values) => {
         try {

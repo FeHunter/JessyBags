@@ -18,7 +18,6 @@ export function AboutMeForm() {
     
     // CACHE CONTROL
     const { data: posts, error: posts_error, isLoading: post_loading } = useCachedResource('get_about_me_posts')
-    console.log(posts)
     const { data: user } = GetUser()
 
     const [loading, setLoading] = useState(false)
@@ -31,12 +30,17 @@ export function AboutMeForm() {
 
     useEffect(() => {
         if (loading) {
-        const timer = setTimeout(() => {
-            setLoading(false)
-        }, 500)
-        return () => clearTimeout(timer)
+            const timer = setTimeout(() => {
+                setLoading(false)
+            }, 500)
+            return () => clearTimeout(timer)
         }
-    }, [loading, post_loading]) 
+    }, [loading, post_loading])
+    useEffect(()=>{
+        if (posts){
+            setContents(posts)
+        }
+    },[posts])
 
 
     // FUNCTIOSN
