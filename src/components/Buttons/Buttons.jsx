@@ -10,8 +10,8 @@ export function ButtonToDelete ({onClick}){
     return <button className={style.buttonToDelete} onClick={onClick}><i class="fa-solid fa-trash"></i></button>
 }
 
-export function ButtonToConfirm ({icon, type, onClick}){
-    return <button className={style.buttonToConfirm} type={type} onClick={onClick}>{icon}</button>
+export function ButtonToConfirm ({icon, type, title, onClick}){
+    return <button className={style.buttonToConfirm} type={type} title={title} onClick={onClick}>{icon}</button>
 }
 
 export function ButtonToFooter ({label, navegateTo}){

@@ -20,7 +20,7 @@ export function CartPage() {
   
   // CACHE CONTROL
   const { data: user } = GetUser()
-  const { data: loaded_itens } = useCachedResource('get_cart_products', {id: user?.id}, { enabled: !!user?.id })
+  const { data: loaded_itens } = useCachedResource('get_cart_products', {id: user?.id}, { enabled: !!user?.id }, 1)
   const toggleCart = SupabaseCartItem()
 
   /* VARIABLES */
@@ -124,7 +124,7 @@ export function CartPage() {
       const order_products = itens.map(item => ({id: item.item_id, quantity: item.quantity}))
       try {
         // send the arary with products, and text with shipping informations
-        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products, shipping: selectedShippingOption, cep: userInfoValidated.address.cep})
+        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_products, shipping: selectedShippingOption, cep: userInfoValidated.cep})
         if (data.checkOutURL) {
           window.open(data.checkOutURL.url, '_self')
         }else {

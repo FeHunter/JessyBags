@@ -3,6 +3,7 @@ import { fetchResource } from './fetchResource'
 import { CallRPCFunction } from './fetchRPC'
 import { SelectOnTableWhere } from '../supabase/supabaseActions'
 import { AdminCallEdgeFunctionActions } from '../supabase/supabaseEdgeFunctionsCall'
+import { number } from 'yup'
 
 const TIME = 30 // Minutes
 
@@ -15,12 +16,12 @@ const refet_options = {
   retry: 1
 }
 
-export const useCachedResource = (resource, params, options = {}) => {
+export const useCachedResource = (resource, params, options = {}, staleTime = number) => {
   const defaultEnabled = params ? Object.values(params).every(Boolean) : true
   return useQuery({
     queryKey: ['resource', resource, params],
     queryFn: () => fetchResource(resource, params),
-    staleTime: 1000 * 60 * TIME,
+    staleTime: staleTime || (1000 * 60 * TIME),
     enabled: options.enabled ?? defaultEnabled,
     ...refet_options,
     ...options

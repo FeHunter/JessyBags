@@ -1,12 +1,12 @@
 import style from './OrderCard.module.css'
 import { ConvertCentsToReal, ConverterParaReal, GetCharOfString } from '../../utils/utils'
-import { toast, ToastContainer } from 'react-toastify'
+import { toast } from 'react-toastify'
 import { PopUpWindow } from '../Windows/PopUp/PopUpWindow'
 import { useState } from 'react'
 import { ButtonToConfirm } from '../Buttons/Buttons'
 import { SuapbaseCallEdgeFunction } from '../../services/supabase/supabaseEdgeFunctionsCall'
 
-export function OrderCard ({order}) {
+export function OrderCard ({order, onSendMessage}) {
 
     // Shipping as a product list
     const shippingProduct ={
@@ -47,12 +47,28 @@ export function OrderCard ({order}) {
         if (order.receipt_url) window.open(order.receipt_url, '_blank')
     }
 
+    const isWithinSevenDays = () => {
+        if (order){
+            const createdAt = new Date(order.created_at)
+            const now = new Date()
+            const diffInMs = now - createdAt
+            const diffInDay = diffInMs / (1000 * 60 * 60 * 24)
+            return diffInDay <= 7
+        }
+    }
+
     const productCard = (item, i) => {
+        const isShipping = item.cover_img ? false : true
         return (
-            <div className={style.productCard} key={`order_product_${item.product_name}_${i}`}>
-                {item.cover_img
+            <div
+                key={`order_product_${item.product_name}_${i}`}
+                title={ isShipping && `Transporte: ${item?.product_name}` || `Pedido: ${item?.product_name}, quantidade: ${item?.quantity}` }
+                className={style.productCard}
+            >
+                { !isShipping
                     && <img className={style.productCardImage} src={item.cover_img} />
-                    || <span className={style.ProductShippingIcon}> <i class="fa-solid fa-truck"></i> </span> }
+                    || <span className={style.ProductShippingIcon}> <i class="fa-solid fa-truck"></i> </span>
+                }
                 <div className={style.productCardText}>
                     <p>{GetCharOfString(item.product_name, 15)}</p>
                     <p>{ConverterParaReal(ConvertCentsToReal(item.unit_price))}</p>
@@ -66,7 +82,6 @@ export function OrderCard ({order}) {
         <section className={style.container}>
             {/* Header */}
             <div className={style.header}>
-            <ToastContainer/>
                 <div className={style.headerText}>
                     <p className={style.date}>{new Date(order.created_at).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }) } </p>
                     <p className={style.orderNSU}>{order.order_nsu}</p>
@@ -74,24 +89,20 @@ export function OrderCard ({order}) {
                 {/* Cancel button */}
                 {order.paymente_status !== 'paid'
                     ? <button type="button" className={style.headerButton} onClick={()=>{ setPopUp({...popUp, cancelOrder: true}) }}>Cancelar</button>
-                    : <button type="button" className={style.headerButton} onClick={viewReceipt} title='Ver Recibo' ><i class="fa-solid fa-file-invoice-dollar"></i></button>
+                    : <button type="button" className={style.headerButton} onClick={viewReceipt} title='Abrir recibo de pagamento' ><i class="fa-solid fa-file-invoice-dollar"></i></button>
                 }
             </div>
             {/* Body */}
             <div className={style.body}>
                 <div className={style.orderInfo}>
-                    <p>
-                        Pagamento <></>
+                    <p className={style.orderInfoText}>
+                        <i class="fa-solid fa-coins"></i> Pagamento: <></>
                         {order.paymente_status === 'paid'
-                        && <span style={{color: 'green'}}>
-                                <i class="fa-regular fa-circle-check"></i> Concluido no {order.capture_method}
-                            </span>
-                        || <span style={{color: 'tomato'}}>
-                                <i class="fa-solid fa-hourglass-end"></i> Pendente
-                            </span>
+                            && <span style={{color: 'green'}}> {`${order.capture_method}`.toUpperCase()} </span>
+                            || <span style={{color: 'tomato'}}> Pendente </span>
                         }
                     </p>
-                    <p>Entrega <i class="fa-solid fa-truck"></i> {order.shipping_status}</p>
+                    <p className={style.orderInfoText}> <i class="fa-solid fa-truck"></i> Entrega: {order.shipping_status}</p>
                 </div>
                 <div className={style.productList}>
                     {order.itens && [...order.itens, shippingProduct].map((item, i) => {
@@ -102,28 +113,38 @@ export function OrderCard ({order}) {
             {/* Footer */}
             <div className={style.footer}>
                 {order.paymente_status !== 'paid'
-                    ?<button type="button" className={style.button} onClick={()=>{ goToCheckOut() }}>Finalizar Compra <i class="fa-solid fa-basket-shopping"></i></button>
+                    ?<button type="button" title='Finalizar Compra' className={style.button} onClick={()=>{ goToCheckOut() }}>
+                        Finalizar Compra <i class="fa-solid fa-basket-shopping"></i>
+                    </button>
                     : (
                     buttonPanel === 'default' &&
                     <>
-                        <button type="button" className={style.button} title='Contato' onClick={()=>{ setButtonPanel('message') }} >
-                            <i class="fa-regular fa-comment-dots"></i>
+                        <button type="button" className={style.button} title='Outras opções' onClick={()=>{ setButtonPanel('message') }} >
+                            <i class="fa-solid fa-plus"></i>
                         </button>
-                        <button type="button" className={style.button} title='Rastrear Entrega'><i class="fa-solid fa-truck-fast"></i></button>
-                        {/* <button type="button" className={style.button} title='Avaliar'><i class="fa-solid fa-star-half-stroke"></i></button> */}
+                        <button type="button" className={style.button} title='Rastrear Entrega'>
+                            <i class="fa-solid fa-truck-fast"></i> Rastrear
+                        </button>
+                        <button type="button" className={style.button} title='Mensagem via WhatsApp' onClick={onSendMessage}>
+                            <i class="fa-brands fa-whatsapp"></i> Mensagem
+                        </button>
                     </>
                     || buttonPanel === 'message' && 
                     <>
-                        <button type="button" className={style.button} title='Voltar' onClick={()=>{ setButtonPanel('default') }}>
+                        <button type="button" className={style.button} title='Voltar a opções anteriores' onClick={()=>{ setButtonPanel('default') }}>
                             <i class="fa-solid fa-caret-left"></i>
                         </button>
-                        <button type="button" className={style.button} title='Mensagem'>
-                            Mensagem
-                        </button>
-                        {/* Pedido so pode ser cancelado contato da data da entrega 7 dias */}
-                        {/* <button type="button" className={style.button} title='Solicitar cancelamento da compra no prazo de sete dias.'>
-                            Cancelar Compra
-                        </button> */}
+                        { isWithinSevenDays()
+                            &&
+                                /* Pedido so pode ser cancelado contato da data da entrega 7 dias */
+                                <button type="button" className={style.button} title='Solicitar cancelamento da compra no prazo de sete dias.'>
+                                    Cancelar Compra
+                                </button>
+                            ||
+                                <button type="button" className={style.button} title='Avaliar produtos do pedido'>
+                                    <i class="fa-solid fa-star-half-stroke"></i> Avaliar
+                                </button>
+                        }
                     </>
                     )
                 }
@@ -137,8 +158,8 @@ export function OrderCard ({order}) {
                 <div className={style.cancelOrderPanel}>
                     <p>Tem certeza que deseja cancelar o pedido {order.order_nsu}?</p>
                     <p><strong>Atenção:</strong> Esta ação não poderá ser desfeita.</p>
-                    <ButtonToConfirm type={'button'} icon={"Sim, cancelar pedido"} onClick={deleteOrder} />
-                    <ButtonToConfirm type={'button'} icon={"Não, voltar"} onClick={()=>{ setPopUp({...popUp, cancelOrder: false}) }} />
+                    <ButtonToConfirm type={'button'} title={`Sim, cancelar pedido`} icon={"Sim, cancelar pedido"} onClick={deleteOrder} />
+                    <ButtonToConfirm type={'button'} title={`Não, voltar`} icon={"Não, voltar"} onClick={()=>{ setPopUp({...popUp, cancelOrder: false}) }} />
                 </div>
             </PopUpWindow>
         </section>

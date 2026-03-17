@@ -23,13 +23,15 @@
     grid-template-columns: 80% 20%;
     grid-auto-rows: 100%;
     grid-template-areas: 'header_text header_btn';
+    border-bottom: 1px solid var(--box-shadow-color);
 }
 .headerText {
     grid-area: header_text;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
+    align-items: left;
+    padding: 1% 2%;
+    justify-content: space-evenly;
 }
 .date {
     font-weight: bold;
@@ -37,7 +39,6 @@
 .orderNSU {
     font-size: .7em;
     font-style: italic;
-    border-bottom: 1px solid var(--box-shadow-color);
 }
 .headerButton {
     grid-area: header_btn;
@@ -54,8 +55,13 @@
     gap: 2px;
 }
 .orderInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 1%;
     box-shadow: 0px 2px 5px var(--box-shadow-color);
 }
+
 .productList {
     display: flex;
     flex-direction: column;
@@ -77,6 +83,9 @@
     border: 1px solid var(--box-shadow-color);
     background-color: var(--background-color);
 }
+.productCard:hover {
+    background-color: var(--box-shadow-color);
+}
 .productCardImage {
     grid-area: productImg;
     width: 100%; height: 100%;
@@ -96,6 +105,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 2%;
     width: 100%;
 }
 .productCardText p {

@@ -72,12 +72,12 @@ export function ProductCard ({ item, card_list = false }) {
   return (
     <div className={style.prodcutCard}>
       {(item.status != 'disponivel' || item.stock === 0) && <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>}
-      <div className={style.productImage} style={{backgroundImage: `URL(${image})`}} >
+      <div className={style.productImage} style={{backgroundImage: `URL(${image})`}} alt={`Imagem do produto ${item?.name}`} >
         { image2 && <img // Segund image hide on translateX(-100%)
           className={style.segundImage}
           style={{ opacity: image2 ? '1' : '0' }}
           src={image2}
-          alt={`${item.name}_image2`}
+          alt={`Segunda imagem sobre o produto ${item?.name}`}
           onClick={goToDetails}
         />}
       </div>
@@ -90,7 +90,7 @@ export function ProductCard ({ item, card_list = false }) {
           <button className={style.button} title={`${!favorited ? 'Favoritar' : 'Remover dos favoritos'}: ${item?.name}`} onClick={Favorite}>
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
           </button>
-          <button className={style.button} title={`${!isOnCart !== 0 ? 'Adicionar ao Carrinho' : 'Remover do Carrinho'}: ${item?.name}`} onClick={Cart}>
+          <button className={style.button} title={`${isOnCart === 0 ? 'Adicionar ao Carrinho' : 'Remover do Carrinho'}: ${item?.name}`} onClick={Cart}>
           { isOnCart !== 0              
                 && <> <i class="fa-solid fa-bag-shopping"></i></>
                 || <> <i class="fa-solid fa-plus"></i></>
