@@ -5,27 +5,24 @@ import { DefaultPageLayout } from '../../../components/default_page_layout/Defau
 import style from './OrdersPage.module.css'
 import { GetUser } from '../../../services/supabase/supabaseSiteAction'
 // import { PopUpWindow } from '../../../components/Windows/PopUp/PopUpWindow'
-import { useCachedAdminRPC, useCachedRPC } from '../../../services/reactQuery/useCachedResource'
 import { supabase } from '../../../services/supabase/supabaseClient'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 export function OrdersPage () {
 
     const { data: user } = GetUser()
+    const [orders, setOrders] = useState(null)
     
     useEffect(()=>{
         if (user) GetOrders()
     },[user])
     
     async function GetOrders() {
-        const { data: orders }  = await CallRPCFunction('get_user_orders', { p_user_uid: user?.id })
-        console.log(orders)
-    }
-
-    async function CallRPCFunction(function_name, params = {}) {
-        const { data, error } = await supabase.rpc(function_name, params)
+        const { data, error } = await supabase.rpc('get_user_orders', { p_user_uid: user?.id })
         if (error) throw error
-        return data
+        if (data){
+            setOrders(data)
+        }
     }
 
     return (
@@ -38,9 +35,9 @@ export function OrdersPage () {
                     </div>
                     <article className={style.section}>
                         <div className={style.orderList}>
-                            {/* {orders && orders.map((order, i) => {
+                            {orders && orders.map((order, i) => {
                                 return <OrderCard order={order} key={`order_${i}`} />
-                            })} */}
+                            })}
                         </div>
                     </article>
                 </main>
