@@ -34,9 +34,7 @@ export function OrdersPage () {
     function SendMessage (order) {
         if (site && site?.social_networks?.phone.link){
             const phoneNumber = SanitizePhoneNumber(site?.social_networks?.phone.link)
-            const msg = `
-                Olá, sou ${user?.defaultUserName}. Estou enviando esta mensagem para falar sobre o pedido *${order.order_nsu}*.
-            `
+            const msg = `Olá, sou ${user?.defaultUserName}. Estou enviando esta mensagem para falar sobre o pedido *${order.order_nsu}*.`
             const whatsapp_link = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`
             window.open(whatsapp_link, '_blank')
         }else {
