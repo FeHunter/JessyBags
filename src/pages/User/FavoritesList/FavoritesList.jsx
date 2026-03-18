@@ -43,9 +43,9 @@ export function FavoritesList (){
             container={
                 isLoading && <LoadIndicator /> ||
                 <section className={style.container}>
-                    <h2>Lista de favoritos</h2>
+                    <h2 className={style.pageTitle}>Lista de favoritos</h2>
                     <div className={style.productsList}>
-                        <ListView list={filteredProducts ? filteredProducts : itens} getSearchValue={(e)=>{ setSearchFor(e) }} />
+                        <ListView list={filteredProducts ? filteredProducts : itens} filteredList={filteredProducts} getSearchValue={(e)=>{ setSearchFor(e) }} />
                     </div>
                 </section>
             }

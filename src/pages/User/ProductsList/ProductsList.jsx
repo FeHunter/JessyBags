@@ -6,6 +6,7 @@ import { ButtonListChange } from "../../../components/Buttons/Buttons"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { ProductList } from "../../../components/ProductList/ProductList"
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { ListView } from '../../../components/ListView/ListView'
 import { useParams } from "react-router-dom"
 
 export function ProductsList() {
@@ -40,7 +41,6 @@ export function ProductsList() {
 
     
     /* FUNCTIONS */
-
     // Load Products
     const getProducts = async () => {
        try {
@@ -81,31 +81,6 @@ export function ProductsList() {
         }
     
         setFilteredProducts(toFilter)
-        updatePagination(toFilter)
-    }
-
-    const updatePagination = (productsList) => {
-        const totalPages = Math.ceil(productsList.length / MAXTOSHOW)
-        setPage(totalPages)
-        const btn = Array.from({ length: totalPages }, (_, i) => i + 1)
-        setPageBtn(btn)
-        setListPosition(0) // Reset to first page
-        showProducts(productsList, 0)
-    }
-
-    const showProducts = (productsList, position) => {
-        const toShow = productsList.slice(position, position + MAXTOSHOW)
-        setProducts(toShow)
-    }
-
-    const changePageList = (pageNumber) => {
-        const newPosition = (pageNumber - 1) * MAXTOSHOW
-        setListPosition(newPosition)
-        showProducts(filteredProducts, newPosition)
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        })
     }
 
     return (
@@ -123,36 +98,10 @@ export function ProductsList() {
                         </select>
                     </div>
                     <div className={style.sideFilters}>
-                        {/* <div className={style.sideFilterCheckField}>
-                            <label htmlFor="sales">Promoções</label>
-                            <input type="checkbox" name="sales" id="sales" />
-                        </div>
-                        <div className={style.sideFilterCheckField}>
-                            <label htmlFor="freeshipping">Frete Grátis</label>
-                            <input type="checkbox" name="freeshipping" id="freeshipping" />
-                        </div> */}
                     </div>
                     {/* Product List */}
                     <div className={style.listContent}>
-                        <ProductList list={products} searchFor={search} setFilterBySearch={(e)=>{ setFilter(e) }} />
-                    </div>
-                    {/* List Control */}
-                    <div className={style.listNavegation}>
-                        <p>Página {(listPosition / MAXTOSHOW) + 1} de {page}</p>
-                        <div className={style.listNavegationButtons}>
-                            {
-                                pageBtn.length > 0 ?
-                                    pageBtn.map((btn, index) => (
-                                        <ButtonListChange
-                                            key={`ButtonPageN_${index}`}
-                                            label={btn}
-                                            onClick={() => { changePageList(btn) }}
-                                        />
-                                    ))
-                                    :
-                                    <></>
-                            }
-                        </div>
+                        <ListView list={filteredProducts ? filteredProducts : itens} filteredList={filteredProducts} getSearchValue={(e)=>{ setFilter(e) }} />
                     </div>
                 </section>
             }

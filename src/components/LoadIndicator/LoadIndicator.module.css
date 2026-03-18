@@ -1,15 +1,13 @@
 .loadBackground {
-    display: grid;
-    grid-template-columns: 10% 90%;
-    grid-template-rows: 100%;
-    grid-template-areas: 'icon msg';
+    display: flex;
     align-items: center;
+    justify-content: center;
     width: 100%;
     height: 100%;
-    padding: 1%;
 }
 
 .loadingIcon {
+    display: block;
     grid-area: icon;
 }
 

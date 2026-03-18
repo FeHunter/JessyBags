@@ -1,24 +1,61 @@
 import { useEffect, useState } from 'react'
 import style from './ListView.module.css'
+import { ButtonListChange } from "../../components/Buttons/Buttons"
 import { ProductCard } from '../ProdcutCard/ProductCard'
 import { SearchInput } from '../Buttons/SearchInput'
 
-export function ListView({ list=[], getSearchValue }) {
+export function ListView({ list=[] , filteredList = [], getSearchValue }) {
 
   const [searchBar, setSearchBar] = useState('')
+  const [isGrade, setIsGrade] = useState(true)
+  const [toShow, setToShow] = useState( list || [])
+  const [filteredProducts, setFilteredProducts] = useState(list)
+  // Local list navigation
+  const MAXTOSHOW = 9
+  const [page, setPage] = useState(0)
+  const [pageBtn, setPageBtn] = useState([])
+  const [listPosition, setListPosition] = useState(0)
+
   useEffect(()=>{
     getSearchValue(searchBar)
   },[searchBar])
+  useEffect(()=>{
+    updatePagination(list)
+  },[list])
+  useEffect(()=>{
+    setFilteredProducts(filteredList)
+  },[filteredList])
 
-  const [isGrade, setIsGrade] = useState(true)
+  const updatePagination = (productsList) => {
+    const totalPages = Math.ceil(productsList.length / MAXTOSHOW)
+    setPage(totalPages)
+    const btn = Array.from({ length: totalPages }, (_, i) => i + 1)
+    setPageBtn(btn)
+    setListPosition(0) // Reset to first page
+    showProducts(productsList, 0)
+  }
+
+  const showProducts = (productsList, position) => {
+      const toShow = productsList.slice(position, position + MAXTOSHOW)
+      setToShow(toShow)
+  }
+
+  const changePageList = (pageNumber) => {
+    const newPosition = (pageNumber - 1) * MAXTOSHOW
+    setListPosition(newPosition)
+    showProducts(filteredProducts, newPosition)
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    })
+  }
+
 
   return (
     <section className={style.container}>
       <div className={style.headerContainer}>
         <div className={style.searchArea}>
             <SearchInput read={(value) => { setSearchBar(value) }} />
-            {/* <span className={style.searchIconOnBox}> <i class="fa-solid fa-magnifying-glass"></i> </span>
-            <input className={style.inputField} type="text" value={searchBar} onChange={(e)=>{ setSearchBar(e.target.value) }} name="searchBar" id="searchBar" placeholder='Buscar por produtos' /> */}
         </div>
         <div className={style.selectContainer}>
           <label htmlFor='listType'> {isGrade &&  <i class="fa-solid fa-table-cells-large"></i> || <i class="fa-solid fa-list"></i>} </label>
@@ -34,9 +71,26 @@ export function ListView({ list=[], getSearchValue }) {
         </div>
       </div>
       <div className={isGrade ? style.grade : style.list}>
-        {list && list.map((item, i) => {
+        {toShow && toShow.map((item, i) => {
           return <ProductCard key={`item_card_${i}`} item={item} card_list={!isGrade} />
         })}
+      </div>
+      <div className={style.footer} >
+        <p>Página {(listPosition / MAXTOSHOW) + 1} de {page}</p>
+        <div className={style.listNavegationButtons}>
+          { pageBtn.length > 0 ? pageBtn.map((btn, index) => {
+              return (
+                <ButtonListChange
+                    key={`ButtonPageN_${index}`}
+                    label={btn}
+                    onClick={() => { changePageList(btn) }}
+                />
+              )
+            })
+            :
+            <></>
+          }
+        </div>
       </div>
     </section>
   )

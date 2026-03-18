@@ -7,6 +7,7 @@
 .headerContainer {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 1%;
 }
 
@@ -16,35 +17,17 @@
     align-items: center;
     width: 70%;
 }
-.inputField {
-    padding: 1%;
-    margin: 0 1%;
-    width: 90%;
-    background-color: var(--background-color);
-    border-radius: 5px;
-    border: none;
-    outline: none;
-    border: 1px solid transparent;
-}
-.inputField:focus {
-    border: 1px solid var(--border-color);
-}
-.searchIconOnBox {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1em;
-}
-
 .selectContainer {
-    width: 30%;
-    display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 30%;
+    height: 100%;
+    display: flex;
 }
 .selectType {
     width: 90%;
     padding: .5%;
+    height: 100%;
     border: none;
     border-bottom: 1px solid transparent;
     outline: none;
@@ -52,8 +35,9 @@
 }
 .selectOption {
     padding: 1%;
+    color: var(--text-color);
 }
-.selectType:hover, .selectOption:hover {
+.selectType:hover {
     cursor: pointer;
     border-bottom: 1px solid var(--border-color);
 }
@@ -74,6 +58,19 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1%;
+}
+.listNavegationButtons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1%;
 }
 
 @media screen and (min-width: 900px) {

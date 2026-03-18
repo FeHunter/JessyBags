@@ -1,22 +1,22 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import style from "./Footer.module.css"
 import { SanitizePhoneNumber } from "../../utils/utils"
 import { useNavigate } from "react-router-dom"
 import PagesRoutes from "../../assets/PagesRoutes"
 import { FooterCard } from "./FooterCard"
 import { useCachedResource } from "../../services/reactQuery/useCachedResource"
+import { GetUser } from '../../services/supabase/supabaseSiteAction'
 
 export function Footer (){
 
     // CACHE CONTROL
     const { data, isLoading, error } = useCachedResource('home_config')
+    const { data: user } = GetUser()
 
     const navigate = useNavigate()
     const yearCopy = new Date().getFullYear()
-    const [userName, setUserName] = useState(null)
-
-    const whatsapp_msg_link = `https://wa.me/${SanitizePhoneNumber(data?.social_networks.phone.link)}?text=${encodeURIComponent( userName && `Olá, sou ${userName}. Vim pelo site ${data?.site_name || ''}.` || `Olá, vim pelo site ${data?.site_name || ''}.` )}` || ''
-
+    const [userName, setUserName] = useState(user?.defaultUserName || null)
+    const whatsapp_msg_link = `https://wa.me/${SanitizePhoneNumber(data?.social_networks.phone.link)}?text=${encodeURIComponent( userName && `Olá, sou ${user?.defaultUserName}. Vim pelo site ${data?.site_name || ''}.` || `Olá, vim pelo site ${data?.site_name || ''}.` )}` || ''
 
     return (
         <footer className={style.footerContent}>
