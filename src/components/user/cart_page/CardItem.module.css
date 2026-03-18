@@ -36,9 +36,10 @@
 
 .cardInfoArea {
     flex-direction: row;
-    justify-content: space-evenly;
+    justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
+    padding: 1% 2%;
 }
 .productName {
     text-align: left;
@@ -118,7 +119,7 @@
     }
     .cardInfoArea {
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-around;
         align-items: flex-start;
     }
     .cardTotalArea {
