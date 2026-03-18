@@ -25,6 +25,8 @@
     text-decoration: none;
     gap: 10px;
     color: var(--text-color);
+    border: none;
+    background-color: transparent;
 }
 .socialBtn i {
     font-size: 1.3em;

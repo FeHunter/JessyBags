@@ -1,0 +1,28 @@
+.container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1%;
+    gap: 3%;
+}
+
+.iconBtn {
+    border: none;
+    background-color: transparent;
+}
+.iconBtn:hover {
+    cursor: pointer;
+}
+
+.inputText {
+    padding: 2% 3%;
+    width: 100%;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    border: 1px solid transparent;
+    transition: .2s;
+}
+.inputText:focus {
+    border: 1px solid var(--box-shadow-color);
+}

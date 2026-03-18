@@ -21,7 +21,7 @@ export function LoginForm (){
             options: { redirectTo: 'https://lalunejessybags.firebaseapp.com/Minha-Conta' }
         })
         if (data){
-            GoToUserPage()
+            // GoToUserPage()
         }
         if (error) {
             toast('Erro ao fazer login com o Google, tente novamente.')

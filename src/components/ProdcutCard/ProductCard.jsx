@@ -64,7 +64,7 @@ export function ProductCard ({ item, card_list = false }) {
   const GetChar = (size) => {
     let text = []
     for (let index = 0; index <= size; index++) {
-        text.push(item.about[index])
+        text.push(item.name[index])
     }
     return [...text, '...']
   }

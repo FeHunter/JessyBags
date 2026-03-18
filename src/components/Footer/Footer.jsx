@@ -22,34 +22,35 @@ export function Footer (){
                 <FooterCard
                     title={'Nossa Empresa'}
                     contents={[
-                        <a className={style.socialBtn} onClick={()=>{ navigate( PagesRoutes.AboutMe ) }}>
-                            Quem somos
-                        </a>,
+                        <button className={style.socialBtn} title="Ir para: Quem somos?" onClick={()=>{ navigate( PagesRoutes.AboutMe ) }}>
+                            Quem somos?
+                        </button>,
                         // Phone
-                        <a className={style.socialBtn}>
+                        <button className={style.socialBtn} title="Número de telefone para contato" >
                             {data && <> <div dangerouslySetInnerHTML={{ __html: data?.social_networks.phone.icon }} /> {data?.social_networks.phone.name} </>}
-                        </a>,
+                        </button>,
                         // Social network
-                        <a className={style.socialBtn} href={data?.social_networks.social_network.link} target="_blank" >
+                        <button className={style.socialBtn} title="Ir para o Instagram da loja"  href={data?.social_networks.social_network.link} target="_blank" >
                             {data && <> <div dangerouslySetInnerHTML={{ __html: data?.social_networks.social_network.icon }} /> {data?.social_networks.social_network.name} </>}
-                        </a>,
+                        </button>,
                         // Email
-                        <a className={style.socialBtn} href={data?.social_networks?.email.link} target="_blank" >
+                        <button className={style.socialBtn} title="E-mail para contato" href={data?.social_networks?.email.link} target="_blank" >
                             {data && <> <div dangerouslySetInnerHTML={{ __html: data?.social_networks.email.icon }} /> {data?.social_networks.email.name} </>}
-                        </a>
+                        </button>
                     ]}
                 />
                 <FooterCard
                     title={'Atendimento'}
                     contents={[
-                        <a className={style.socialBtn} href={data?.social_networks.email.link} target="_blank">
+                        <button className={style.socialBtn} title="Entrar em contato via e-mail" href={data?.social_networks.email.link} target="_blank">
                             <i class="fa-solid fa-envelope"></i>
                             Envie um e-mail
-                        </a>,
-                        <a className={style.socialBtn} href={`https://wa.me/${SanitizePhoneNumber(data?.social_networks.phone.link)}?text=${encodeURIComponent( userName && `Olá, sou ${userName}. Vim pelo site ${data?.site_name || ''}.` || `Olá, vim pelo site ${data?.site_name || ''}.` )}` || ''} target="_blank">
+                        </button>,
+                        <button className={style.socialBtn} title="Entrar em contato via WhatsApp"
+                            href={`https://wa.me/${SanitizePhoneNumber(data?.social_networks.phone.link)}?text=${encodeURIComponent( userName && `Olá, sou ${userName}. Vim pelo site ${data?.site_name || ''}.` || `Olá, vim pelo site ${data?.site_name || ''}.` )}` || ''} target="_blank">
                                 <i class="fa-brands fa-whatsapp"></i>
                                 WhatsApp
-                        </a>,
+                        </button>,
                     ]}
                 />
                 <FooterCard

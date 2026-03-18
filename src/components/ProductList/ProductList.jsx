@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import style from './ProductList.module.css'
 import { ProductCard } from '../ProdcutCard/ProductCard'
+import { SearchInput } from '../Buttons/SearchInput'
 
 export function ProductList ({list, searchFor = '', setFilterBySearch}){
 
@@ -23,13 +24,7 @@ export function ProductList ({list, searchFor = '', setFilterBySearch}){
     return (
         <article className={style.container}>
             <div className={style.title}>
-                {isGrade && <p>Visualização em Grade</p> || <p>Visualização em Lista</p>}
-                <div className={style.searchInput}>
-                    <input type="text" placeholder='Pesquisar produtos...'
-                        value={search} onChange={(e)=>{ setSearch(e.target.value) }}
-                    />
-                    <span> <i className="fa-solid fa-magnifying-glass"></i> </span>
-                </div>
+                <SearchInput read={(value)=>{ setSearch(value) }} />
                 <select name="type" id="type" className={style.selectType} onChange={(type)=>{ setIsGrade(type.target.value == "list" ? false : true) }}>
                     <option value="grade" className={style.selectOption}>Grade</option>
                     <option value="list" className={style.selectOption}>Lista</option>
