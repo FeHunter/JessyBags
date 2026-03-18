@@ -15,6 +15,8 @@ export function Footer (){
     const yearCopy = new Date().getFullYear()
     const [userName, setUserName] = useState(null)
 
+    const whatsapp_msg_link = `https://wa.me/${SanitizePhoneNumber(data?.social_networks.phone.link)}?text=${encodeURIComponent( userName && `Olá, sou ${userName}. Vim pelo site ${data?.site_name || ''}.` || `Olá, vim pelo site ${data?.site_name || ''}.` )}` || ''
+
 
     return (
         <footer className={style.footerContent}>
@@ -30,11 +32,15 @@ export function Footer (){
                             {data && <> <div dangerouslySetInnerHTML={{ __html: data?.social_networks.phone.icon }} /> {data?.social_networks.phone.name} </>}
                         </button>,
                         // Social network
-                        <button className={style.socialBtn} title="Ir para o Instagram da loja"  href={data?.social_networks.social_network.link} target="_blank" >
+                        <button className={style.socialBtn} title="Ir para o Instagram da loja"
+                            onClick={()=>{ window.open( data?.social_networks.social_network.link, '_blank' ) }}
+                        >
                             {data && <> <div dangerouslySetInnerHTML={{ __html: data?.social_networks.social_network.icon }} /> {data?.social_networks.social_network.name} </>}
                         </button>,
                         // Email
-                        <button className={style.socialBtn} title="E-mail para contato" href={data?.social_networks?.email.link} target="_blank" >
+                        <button className={style.socialBtn} title="E-mail para contato"
+                            onClick={()=>{ window.open( data?.social_networks?.email.link, '_blank' ) }}
+                        >
                             {data && <> <div dangerouslySetInnerHTML={{ __html: data?.social_networks.email.icon }} /> {data?.social_networks.email.name} </>}
                         </button>
                     ]}
@@ -42,12 +48,15 @@ export function Footer (){
                 <FooterCard
                     title={'Atendimento'}
                     contents={[
-                        <button className={style.socialBtn} title="Entrar em contato via e-mail" href={data?.social_networks.email.link} target="_blank">
+                        <button className={style.socialBtn} title="Entrar em contato via e-mail"
+                            onClick={()=>{ window.open( data?.social_networks.email.link, '_blank' ) }}
+                        >
                             <i class="fa-solid fa-envelope"></i>
                             Envie um e-mail
                         </button>,
                         <button className={style.socialBtn} title="Entrar em contato via WhatsApp"
-                            href={`https://wa.me/${SanitizePhoneNumber(data?.social_networks.phone.link)}?text=${encodeURIComponent( userName && `Olá, sou ${userName}. Vim pelo site ${data?.site_name || ''}.` || `Olá, vim pelo site ${data?.site_name || ''}.` )}` || ''} target="_blank">
+                            onClick={()=>{ window.open( whatsapp_msg_link, '_blank' ) }}
+                        >
                                 <i class="fa-brands fa-whatsapp"></i>
                                 WhatsApp
                         </button>,
