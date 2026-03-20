@@ -15,7 +15,8 @@ export function OrderCard ({order, onSendMessage}) {
     }
 
     const [popUp, setPopUp] = useState({
-        cancelOrder: false
+        cancelOrder: false,
+        cancelPaidOrder: false
     })
     const [buttonPanel, setButtonPanel] = useState('default')
     // default, message
@@ -88,7 +89,7 @@ export function OrderCard ({order, onSendMessage}) {
                 </div>
                 {/* Cancel button */}
                 {order.paymente_status !== 'paid'
-                    ? <button type="button" className={style.headerButton} onClick={()=>{ setPopUp({...popUp, cancelOrder: true}) }}>Cancelar</button>
+                    ? <button type="button" className={style.headerButton} onClick={()=>{ setPopUp((prev) => ({...prev, cancelOrder: true})) }} >Cancelar</button>
                     : <button type="button" className={style.headerButton} onClick={viewReceipt} title='Abrir recibo de pagamento' ><i class="fa-solid fa-file-invoice-dollar"></i></button>
                 }
             </div>
@@ -113,53 +114,79 @@ export function OrderCard ({order, onSendMessage}) {
             {/* Footer */}
             <div className={style.footer}>
                 {order.paymente_status !== 'paid'
-                    ?<button type="button" title='Finalizar Compra' className={style.button} onClick={()=>{ goToCheckOut() }}>
-                        Finalizar Compra <i class="fa-solid fa-basket-shopping"></i>
-                    </button>
+                    ?
+                        <button type="button" title='Finalizar Compra' className={style.button} onClick={()=>{ goToCheckOut() }}>
+                            Finalizar Compra <i class="fa-solid fa-basket-shopping"></i>
+                        </button>
                     : (
-                    buttonPanel === 'default' &&
-                    <>
-                        <button type="button" className={style.button} title='Outras opções' onClick={()=>{ setButtonPanel('message') }} >
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                        <button type="button" className={style.button} title='Rastrear Entrega'>
-                            <i class="fa-solid fa-truck-fast"></i> Rastrear
-                        </button>
-                        <button type="button" className={style.button} title='Mensagem via WhatsApp' onClick={onSendMessage}>
-                            <i class="fa-brands fa-whatsapp"></i> Mensagem
-                        </button>
-                    </>
+                        buttonPanel === 'default' &&
+                        <>
+                            <button type="button" className={style.button} title='Outras opções' onClick={()=>{ setButtonPanel('message') }} >
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button type="button" className={style.button} title='Rastrear Entrega'>
+                                <i class="fa-solid fa-truck-fast"></i> Rastrear
+                            </button>
+                            <button type="button" className={style.button} title='Mensagem via WhatsApp' onClick={onSendMessage}>
+                                <i class="fa-brands fa-whatsapp"></i> Mensagem
+                            </button>
+                        </>
                     || buttonPanel === 'message' && 
-                    <>
-                        <button type="button" className={style.button} title='Voltar a opções anteriores' onClick={()=>{ setButtonPanel('default') }}>
-                            <i class="fa-solid fa-caret-left"></i>
-                        </button>
-                        { isWithinSevenDays()
-                            &&
-                                /* Pedido so pode ser cancelado contato da data da entrega 7 dias */
-                                <button type="button" className={style.button} title='Solicitar cancelamento da compra no prazo de sete dias.'>
-                                    Cancelar Compra
-                                </button>
-                            ||
-                                <button type="button" className={style.button} title='Avaliar produtos do pedido'>
-                                    <i class="fa-solid fa-star-half-stroke"></i> Avaliar
-                                </button>
-                        }
-                    </>
+                        <>
+                            <button type="button" className={style.button} title='Voltar a opções anteriores' onClick={()=>{ setButtonPanel('default') }}>
+                                <i class="fa-solid fa-caret-left"></i>
+                            </button>
+                            { isWithinSevenDays()
+                                &&
+                                    /* Pedido so pode ser cancelado contato da data da entrega 7 dias */
+                                    <button type="button" className={style.button}
+                                        title='Solicitar cancelamento da compra no prazo de sete dias.'
+                                        onClick={()=>{
+                                            setPopUp((prev) => ({...prev, cancelPaidOrder: true}))
+                                        }}
+                                    >
+                                        Cancelar Compra
+                                    </button>
+                                ||
+                                    <button type="button" className={style.button} title='Avaliar produtos do pedido'>
+                                        <i class="fa-solid fa-star-half-stroke"></i> Avaliar
+                                    </button>
+                            }
+                        </>
                     )
                 }
             </div>
+
+            {/* CANCEL ORDER - BEFORE PAYMENT */}
             <PopUpWindow
                 customStyle={style.cancelOrderPopUpWindow}
                 title={'Cancelar Pedido'}
                 toggle={popUp.cancelOrder}
-                onClose={()=>{ setPopUp({...popUp, cancelOrder: false}) }}
+                onClose={()=>{ setPopUp((prev) => ({...prev, cancelOrder: false})) }}
             >
                 <div className={style.cancelOrderPanel}>
                     <p>Tem certeza que deseja cancelar o pedido {order.order_nsu}?</p>
                     <p><strong>Atenção:</strong> Esta ação não poderá ser desfeita.</p>
                     <ButtonToConfirm type={'button'} title={`Sim, cancelar pedido`} icon={"Sim, cancelar pedido"} onClick={deleteOrder} />
-                    <ButtonToConfirm type={'button'} title={`Não, voltar`} icon={"Não, voltar"} onClick={()=>{ setPopUp({...popUp, cancelOrder: false}) }} />
+                    <ButtonToConfirm type={'button'} title={`Não, voltar`} icon={"Não, voltar"} onClick={()=>{ setPopUp((prev) => ({...prev, cancelOrder: false})) }} />
+                </div>
+            </PopUpWindow>
+            {/* CANCEL ORDER - AFTER PAYMENT */}
+            <PopUpWindow
+                customStyle={style.cancelOrderPopUpWindow}
+                title={'Cancelar Compra'}
+                toggle={popUp.cancelPaidOrder}
+                onClose={()=>{ setPopUp((prev) => ({...prev, cancelPaidOrder: false})) }}
+            >
+                <div className={style.cancelOrderPanel}>
+                    <p>Tem certeza que deseja cancelar o compra {order.order_nsu}?</p>
+                    <p><strong>Atenção:</strong> Esta ação não poderá ser desfeita.</p>
+                    <p> Você tem o direito de cancelar a compra dentro do prazo de 7 dias após ter recebido seu(s) produto(s). </p>
+                    <p>
+                        Mas, para isso, você deve realizar a postagem de volta do produto conforme acordado no momento da compra. <br/>
+                        Assim que você posta o objeto para devolução, o reembolso será efetuado.
+                    </p>
+                    <ButtonToConfirm type={'button'} title={`Sim, cancelar a compra`} icon={"Sim, cancelar a compra"} onClick={()=>{  }} />
                 </div>
             </PopUpWindow>
         </section>
