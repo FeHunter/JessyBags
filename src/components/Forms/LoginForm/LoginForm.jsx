@@ -1,6 +1,7 @@
 import style from './LoginForm.module.css'
 import { useState } from 'react'
-import { Formik, Form, Field, ErrorMessage } from 'formik'
+import { Formik, Form, ErrorMessage } from 'formik'
+import { FormInputField } from '../FormInputField'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -79,12 +80,12 @@ export function LoginForm (){
                 <div style={{width: '100%'}} onClick={()=>{setloading(false)}}>
                     <div className={style.itemForm}>
                         <label htmlFor="email">E-mail*</label>
-                        <Field id="email" type="text" name="email" placeholder="..." className={style.fieldInput} />
+                        <FormInputField  id="email" type="text" name="email" placeholder="..." />
                         <ErrorMessage name="email" component="p" className={style.errorMessage}/>
                     </div>
                     <div className={style.itemForm}>
                         <label htmlFor="password">Senha *</label>
-                        <Field id="password" type="password" name="password" placeholder="..." className={style.fieldInput} />
+                        <FormInputField  id="password" type="password" name="password" placeholder="..." className={style.fieldInput} />
                         <ErrorMessage name="password" component="p" className={style.errorMessage}/>
                     </div>
                     <div className={style.LoginOptions}>

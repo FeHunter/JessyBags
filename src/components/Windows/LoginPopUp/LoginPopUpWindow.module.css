@@ -1,0 +1,39 @@
+.container {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: 10% 90%;
+    grid-template-areas: 'title' 'content';
+    width: 100%;
+    height: 100%;
+    padding: 5% 0;
+}
+
+.textContent {
+    grid-area: title;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1%;
+    font-size: 1.2em;
+}
+
+.formContent {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    row-gap: 20px;
+    width: 90%;
+    padding: 2% 0;
+    margin: 0 auto;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.container, .textContent, .formContent {
+    /* border: 1px solid red; */
+}

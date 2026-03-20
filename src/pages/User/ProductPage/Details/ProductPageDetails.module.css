@@ -142,6 +142,10 @@
     height: auto;
     padding: 2%;
 }
+/* LOGIN WINDOW */
+.windowLoginWindow {
+    width: 95%;
+}
 
 /* DESKTOP */
 @media screen and (min-width: 900px) {
@@ -167,5 +171,9 @@
         min-height: 70%;
     }
     .shippingContentWindow {
+    }
+    /* LOGIN WINDOW */
+    .windowLoginWindow {
+        width: 30%;
     }
 }

@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../../../assets/PagesRoutes'
 import { toast, ToastContainer } from 'react-toastify'
 import { PopUpWindow } from '../../../../components/Windows/PopUp/PopUpWindow'
+import { LoginPopUpWindow } from '../../../../components/Windows/LoginPopUp/LoginPopUpWindow'
 import { VerifyShippingOptions } from '../../../../services/frenet/verifyShippingOptions/verifyShippingOptions'
 import { ShippintOptionSelector } from '../../CartPage/OptionSelector/ShippintOptionSelector'
 import { QuantitySelect } from '../../../../components/Buttons/QuantitySelect'
@@ -31,7 +32,8 @@ export function ProductPageDetails ({item}){
     const [quantity, setQuantity] = useState(1)
     const [userAddress, setUserAddress] = useState(null)
     const [windows, setWindows] = useState({
-        windowShippingOption: true
+        windowShippingOption: true,
+        login: false
     })
     const [isOnCart, setIsOnCart] = useState(false)
     const [favorited, setFavorited] = useState(false)
@@ -195,13 +197,27 @@ export function ProductPageDetails ({item}){
                 ? <>
                     <div className={style.buttonsContainer}>
                         <QuantitySelect item={item} readQtd={(value)=>{ setQuantity(value) }} />
-                        <button className={style.favoriteBtn} onClick={Favorite}>
+                        <button className={style.favoriteBtn} onClick={()=> {
+                            if (user){
+                                Favorite()
+                            }else {
+                                setWindows((prev)=> ({...prev, login: true}))
+                                setLoadingHidePanel(false)
+                            }
+                        }}>
                             { favorited
                                 && <> <i class="fa-solid fa-heart-circle-check"></i> Remover favorito </>
                                 || <> <i class="fa-regular fa-heart"></i> Favoritar </>
                             } 
                         </button>
-                        <button className={style.favoriteBtn} onClick={Cart}>
+                        <button className={style.favoriteBtn} onClick={()=>{
+                            if (user){
+                                Cart()
+                            }else {
+                                setWindows((prev)=> ({...prev, login: true}))
+                                setLoadingHidePanel(false)
+                            }
+                        }}>
                             { isOnCart !== 0
                                 && <> <i class="fa-solid fa-bag-shopping"></i> Remover do Carrinho </>
                                 || <> <i class="fa-solid fa-plus"></i> Adicionar ao Carrinho </>
@@ -232,7 +248,7 @@ export function ProductPageDetails ({item}){
                 </>
                 : <p className={style.outStock}>Sem estoque</p>
             }
-            {user &&
+            {user ?
                 <span style={ loadingHidePanel ? {
                     // style to hidden shipping options panel on loading
                     position: 'absolute',
@@ -260,6 +276,23 @@ export function ProductPageDetails ({item}){
                                 }}
                             />
                         </div>
+                    </PopUpWindow>
+                </span>
+                :
+                <span style={ loadingHidePanel ? {
+                    // style to hidden shipping options panel on loading
+                    position: 'absolute',
+                    transform: 'TranslateX(200%)',
+                    overflow: 'hidden'}
+                    : {}
+                }>
+                    <PopUpWindow
+                        customStyle={style.windowLoginWindow}
+                        title={'Acesso a conta'}
+                        toggle={windows.login}
+                        onClose={()=>{ setWindows((prev)=> ({...prev, login: false})) }}
+                    >
+                        <LoginPopUpWindow />
                     </PopUpWindow>
                 </span>
             }

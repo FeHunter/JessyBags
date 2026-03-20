@@ -1,5 +1,6 @@
 import style from './SignInForm.module.css'
-import { Formik, Form, Field, ErrorMessage } from 'formik'
+import { Formik, Form, ErrorMessage } from 'formik'
+import { FormInputField } from '../FormInputField'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 import { useState } from 'react'
 import * as yup from 'yup'
@@ -71,22 +72,22 @@ export function SignInForm (){
                 <div style={{width: '100%', marginBottom: '20px'}} onClick={()=>{setloading(false)}}>
                     <div className={style.itemForm}>
                         <label htmlFor="name">Nome*</label>
-                        <Field id="name" type="text" name="name" placeholder="Seu nome" className={style.fieldInput} />
+                        <FormInputField id="name" type="text" name="name" placeholder="Seu nome" />
                         <ErrorMessage name="name" component="p" className={style.errorMessage}/>
                     </div>
                     <div className={style.itemForm}>
                         <label htmlFor="email">E-mail*</label>
-                        <Field id="email" type="text" name="email" placeholder="..." className={style.fieldInput} />
+                        <FormInputField id="email" type="text" name="email" placeholder="..." />
                         <ErrorMessage name="email" component="p" className={style.errorMessage}/>
                     </div>
                     <div className={style.itemForm}>
                         <label htmlFor="password">Senha *</label>
-                        <Field id="password" type="password" name="password" placeholder="..." className={style.fieldInput} />
+                        <FormInputField id="password" type="password" name="password" placeholder="..." />
                         <ErrorMessage name="password" component="p" className={style.errorMessage}/>
                     </div>
                     <div className={style.itemForm}>
                         <label htmlFor="confirmPassword">Confirma Senha *</label>
-                        <Field id="confirmPassword" type="password" name="confirmPassword" placeholder="..." className={style.fieldInput} />
+                        <FormInputField id="confirmPassword" type="password" name="confirmPassword" placeholder="..." />
                         <ErrorMessage name="confirmPassword" component="p" className={style.errorMessage}/>
                     </div>
                 </div>

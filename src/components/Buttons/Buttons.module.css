@@ -12,6 +12,8 @@
 /* BUTTON LIKE A TEXT */
 .buttonText {
     background-color: transparent;
+    height: 50px;
+    width: 100%;
     padding: 1% 2%;
     margin: 1%;
     color: var(--button-text-color);
@@ -20,7 +22,11 @@
 }
 .buttonText:hover {
     cursor: pointer;
-    text-decoration: underline;
+}
+.buttonText:active {
+    cursor: pointer;
+    color: var(--background-color);
+    background-color: var(--button-color);
 }
 
 /* BUTTON BUY */
@@ -68,7 +74,7 @@
     color: var(--text-color);
     font-weight: bold;
     background-color: var(--background-color);
-    border: 1px solid var(--button-border);
+    border: 1px solid var(--box-shadow-color);
 }
 .buttonToConfirm:hover {
     cursor: pointer;

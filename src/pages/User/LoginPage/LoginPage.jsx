@@ -1,10 +1,10 @@
 import { useState } from 'react'
+import style from './LoginPage.module.css'
+import { Header } from '../../../components/Header/Header'
 import { Footer } from '../../../components/Footer/Footer'
 import { LoginForm } from '../../../components/Forms/LoginForm/LoginForm'
-import { Header } from '../../../components/Header/Header'
-import { PageTitle } from '../../../components/PageTitle/PageTitle'
-import style from './LoginPage.module.css'
 import { SignInForm } from '../../../components/Forms/SignInForm/SignInForm'
+import { PageTitle } from '../../../components/PageTitle/PageTitle'
 import { ButtonText } from '../../../components/Buttons/Buttons'
 import { DefaultPageLayout } from '../../../components/default_page_layout/DefaultPageLayout'
 
