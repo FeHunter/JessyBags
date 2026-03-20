@@ -61,10 +61,10 @@ export function ProductCard ({ item, card_list = false }) {
     const add_remove = isOnCart === 1 ? 0 : 1
     toggleCart.mutate({ item_id: item.id, quantity: add_remove })
   }
-  const GetChar = (size) => {
+  const GetChar = (stringText, size) => {
     let text = []
     for (let index = 0; index <= size; index++) {
-        text.push(item.name[index])
+        text.push(stringText[index])
     }
     return [...text, '...']
   }
@@ -72,7 +72,14 @@ export function ProductCard ({ item, card_list = false }) {
   return (
     <div className={style.prodcutCard}>
       {(item.status != 'disponivel' || item.stock === 0) && <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>}
-      <div className={style.productImage} style={{backgroundImage: `URL(${image})`}} alt={`Imagem do produto ${item?.name}`} >
+      <div
+        className={style.productImage}
+        style={{backgroundImage: `URL(${image})`}}
+        alt={`Imagem do produto ${item?.name}`}
+        onClick={()=>{
+          if (!image2) goToDetails()
+        }}
+      >
         { image2 && <img // Segund image hide on translateX(-100%)
           className={style.segundImage}
           style={{ opacity: image2 ? '1' : '0' }}
@@ -83,8 +90,9 @@ export function ProductCard ({ item, card_list = false }) {
       </div>
       <div className={style.prodcutInfos}>
         <button className={style.productName} title={item?.name} onClick={goToDetails}>
-          {item && GetChar(20)}
+          {item && GetChar(item.name, 20)}
         </button>
+        { card_list && <p className={style.aboutTextList} >{GetChar(item.about, 80)}</p> }
         <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
         <div className={style.buttons}>
           <button className={style.button} title={`${!favorited ? 'Favoritar' : 'Remover dos favoritos'}: ${item?.name}`} onClick={Favorite}>
