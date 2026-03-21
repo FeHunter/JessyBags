@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import style from './SearchInput.module.css'
 
-export function SearchInput ({ read, onClick }) {
+export function SearchInput ({ read, onClick, placeholder }) {
 
     const [text, setText] = useState('')
 
@@ -14,8 +14,9 @@ export function SearchInput ({ read, onClick }) {
             <button className={style.iconBtn} onClick={onClick} >
                 <i className="fa-solid fa-magnifying-glass"></i>
             </button>
-            <input className={style.inputText}
-                type='text' title='Barra de pesquisa' placeholder={'Pesquisar...'}
+            <input
+                className={style.inputText}
+                type='text' title='Barra de pesquisa' placeholder={placeholder || 'Pesquisar...'}
                 value={text}
                 onChange={(e)=>{ setText(e.target.value) }}
             />

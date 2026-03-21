@@ -1,30 +1,30 @@
-import { useState } from "react";
+import { useState } from "react"
 import style from './ShippingCard.module.css'
+import { ShippingProgressBar } from "./ShippingProgressBar/ShippingProgressBar"
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const SHIPPING_STEPS = [
-  { key: "CREATED",          label: "Criado",             icon: "📦", color: "#6366f1" },
-  { key: "READY_FOR_LABEL",  label: "Pronto p/ Etiqueta", icon: "🏷️", color: "#f59e0b" },
-  { key: "LABEL_GENERATED",  label: "Etiqueta Gerada",    icon: "✅", color: "#3b82f6" },
-  { key: "DELIVERED",        label: "Entregue",           icon: "🚚", color: "#10b981" },
-];
+  { key: "CREATED",          label: "Criado",             icon: <i class="fa-solid fa-boxes-packing"></i> },
+  { key: "LABEL_GENERATED",  label: "Etiqueta Gerada",    icon: <i class="fa-solid fa-tag"></i> },
+  { key: "DELIVERED",        label: "Entregue",           icon: <i class="fa-solid fa-clipboard-check"></i> },
+]
 
-const stepIndex = (key) => SHIPPING_STEPS.findIndex((s) => s.key === key);
 
 const PAYMENT_BADGE = {
   processing: { label: "Processando", color: "#f59e0b", bg: "#fef3c7" },
   paid:        { label: "Pago",        color: "#059669", bg: "#d1fae5" },
   failed:      { label: "Falhou",      color: "#dc2626", bg: "#fee2e2" },
-};
+}
 
-export function ShippingCard({ row, onOpenModal, updating }) {
-    const order        = row.storeTest_orders || {};
-    const items        = order.storeTest_order_item || [];
-    const address      = order.delivery_address || {};
-    const paymentBadge = PAYMENT_BADGE[order.paymente_status] || PAYMENT_BADGE.processing;
-    const currentStep  = SHIPPING_STEPS.find((s) => s.key === row.status);
-    const user         = row.user || null;
-    const [expanded, setExpanded] = useState(false);
+export function ShippingCard({ mainOrder, onOpenModal, updating }) {
+    
+    const order        = mainOrder.storeTest_orders || {}
+    const items        = order.storeTest_order_item || []
+    const address      = order.delivery_address || {}
+    const paymentBadge = PAYMENT_BADGE[order.paymente_status] || PAYMENT_BADGE.processing
+    const currentStep  = SHIPPING_STEPS.find((s) => s.key === mainOrder.status)
+    const user         = mainOrder.user || null
+    const [expanded, setExpanded] = useState(false)
 
     return (
     <div
@@ -57,11 +57,11 @@ export function ShippingCard({ row, onOpenModal, updating }) {
             </div>
             <div>
             <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 13, fontWeight: 700, color: "#0f172a" }}>
-                #{row.order_nsu}
+                #{mainOrder.order_nsu}
             </div>
             <div style={{ fontSize: 11, color: "#64748b", marginTop: 1 }}>
                 {user?.name && <span style={{ marginRight: 6 }}>👤 {user.name} ·</span>}
-                {new Date(row.created_at).toLocaleDateString("pt-BR")}
+                {new Date(mainOrder.created_at).toLocaleDateString("pt-BR")}
             </div>
             </div>
         </div>
@@ -86,9 +86,10 @@ export function ShippingCard({ row, onOpenModal, updating }) {
             {/* Progress bar */}
             <div>
             <div style={{ fontSize: 11, fontWeight: 600, color: "#64748b", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.5 }}>
-                Progresso do envio
+                Progresso do envio - Visão do cliente
             </div>
-            <StepBar current={row.status} />
+            <ShippingProgressBar current={mainOrder.status} />
+            {/* <StepBar current={mainOrder.status} /> */}
             </div>
 
             {/* Customer info */}
@@ -139,29 +140,29 @@ export function ShippingCard({ row, onOpenModal, updating }) {
 
             {/* Shipping detail chips */}
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            {row.carrier_name && (
+            {mainOrder.carrier_name && (
                 <div style={{ padding: "4px 10px", background: "#f1f5f9", borderRadius: 7, fontSize: 11, color: "#475569" }}>
-                🚛 {row.carrier_name}
+                🚛 {mainOrder.carrier_name}
                 </div>
             )}
-            {row.shipping_service_code && (
+            {mainOrder.shipping_service_code && (
                 <div style={{ padding: "4px 10px", background: "#f1f5f9", borderRadius: 7, fontSize: 11, color: "#475569", fontFamily: "'IBM Plex Mono', monospace" }}>
-                {row.shipping_service_code}
+                {mainOrder.shipping_service_code}
                 </div>
             )}
-            {row.estimated_delivery_days && (
+            {mainOrder.estimated_delivery_days && (
                 <div style={{ padding: "4px 10px", background: "#f1f5f9", borderRadius: 7, fontSize: 11, color: "#475569" }}>
-                ⏱️ {row.estimated_delivery_days} dias úteis
+                ⏱️ {mainOrder.estimated_delivery_days} dias úteis
                 </div>
             )}
-            {row.tracking_code && (
+            {mainOrder.tracking_code && (
                 <div style={{ padding: "4px 10px", background: "#f1f5f9", borderRadius: 7, fontSize: 11, color: "#475569", fontFamily: "'IBM Plex Mono', monospace" }}>
-                📌 {row.tracking_code}
+                📌 {mainOrder.tracking_code}
                 </div>
             )}
-            {row.label_url && (
+            {mainOrder.label_url && (
                 <a
-                href={row.label_url}
+                href={mainOrder.label_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
@@ -170,9 +171,9 @@ export function ShippingCard({ row, onOpenModal, updating }) {
                 🏷️ Ver etiqueta
                 </a>
             )}
-            {row.shipping_price && (
+            {mainOrder.shipping_price && (
                 <div style={{ padding: "4px 10px", background: "#f1f5f9", borderRadius: 7, fontSize: 11, color: "#475569" }}>
-                💰 Frete: R$ {Number(row.shipping_price).toFixed(2)}
+                💰 Frete: R$ {Number(mainOrder.shipping_price).toFixed(2)}
                 </div>
             )}
             </div>
@@ -183,64 +184,25 @@ export function ShippingCard({ row, onOpenModal, updating }) {
                 <span style={{ fontSize: 12, color: "#94a3b8" }}>⚠️ Aguardando confirmação de pagamento</span>
             ) : (
                 <button
-                disabled={updating === row.id}
-                onClick={(e) => { e.stopPropagation(); onOpenModal(row); }}
+                disabled={updating === mainOrder.id}
+                onClick={(e) => { e.stopPropagation(); onOpenModal(mainOrder) }}
                 style={{
                     padding: "9px 20px", borderRadius: 9,
                     background: "#0f172a", color: "#fff", border: "none",
                     fontWeight: 700, fontSize: 13,
-                    cursor: updating === row.id ? "not-allowed" : "pointer",
-                    opacity: updating === row.id ? 0.6 : 1,
+                    cursor: updating === mainOrder.id ? "not-allowed" : "pointer",
+                    opacity: updating === mainOrder.id ? 0.6 : 1,
                     fontFamily: "'Sora', sans-serif",
                     display: "flex", alignItems: "center", gap: 6,
                     transition: "opacity 0.2s",
                 }}
                 >
-                {updating === row.id ? "⏳ Salvando..." : "✏️ Alterar status"}
+                {updating === mainOrder.id ? "⏳ Salvando..." : "✏️ Alterar status"}
                 </button>
             )}
             </div>
         </div>
         )}
     </div>
-    );
-}
-
-function StepBar({ current }) {
-  const currentIdx = stepIndex(current);
-  console.log(currentIdx)
-  return (
-    <div style={{ display: "flex", alignItems: "flex-start", width: "100%" }}>
-      {SHIPPING_STEPS.map((step, i) => {
-        const done   = i <= currentIdx;
-        const active = i === currentIdx;
-        return (
-          <div key={step.key} style={{ display: "flex", alignItems: "center", flex: 1 }}>
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-              <div
-                style={{
-                  width: 26, height: 26, borderRadius: "50%",
-                  background: done ? step.color : "#e2e8f0",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: 11, fontWeight: 700,
-                  color: done ? "#fff" : "#94a3b8",
-                  border: active ? `2.5px solid ${step.color}` : "none",
-                  boxShadow: active ? `0 0 0 3px ${step.color}22` : "none",
-                  transition: "all 0.25s", flexShrink: 0,
-                }}
-              >
-                {done && !active ? "✓" : step.icon}
-              </div>
-              <span style={{ fontSize: 9, color: done ? "#334155" : "#94a3b8", fontWeight: active ? 700 : 500, textAlign: "center", whiteSpace: "nowrap", lineHeight: 1.2 }}>
-                {step.label}
-              </span>
-            </div>
-            {i < SHIPPING_STEPS.length - 1 && (
-              <div style={{ flex: 1, height: 2, marginBottom: 18, background: i < currentIdx ? step.color : "#e2e8f0", transition: "background 0.3s" }} />
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
+    )
 }

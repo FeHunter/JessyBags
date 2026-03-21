@@ -1,16 +1,18 @@
 import { useState, useEffect, useCallback } from "react";
+import style from './SellerDeliveryPanel.module.css'
 import { ShippingCard } from "./ShippingCard";
 import { supabase } from "../../services/supabase/supabaseClient";
 import { SelectOnTableWhere } from "../../services/supabase/supabaseActions";
 import { StatusModal } from "./ShippingModal";
+import { Button } from "../default/buttons/Buttons";
+import { SearchInput } from "../Buttons/SearchInput";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const SHIPPING_STEPS = [
-  { key: "CREATED",          label: "Criado",             icon: "📦", color: "#6366f1" },
-  { key: "READY_FOR_LABEL",  label: "Pronto p/ Etiqueta", icon: "🏷️", color: "#f59e0b" },
-  { key: "LABEL_GENERATED",  label: "Etiqueta Gerada",    icon: "✅", color: "#3b82f6" },
-  { key: "DELIVERED",        label: "Entregue",           icon: "🚚", color: "#10b981" },
-];
+  { key: "CREATED",          label: "Criado",             icon: <i class="fa-solid fa-boxes-packing"></i>, color: "#6366f1" },
+  { key: "LABEL_GENERATED",  label: "Etiqueta Gerada / Postado",    icon: <i class="fa-solid fa-tag"></i>, color: "#3b82f6" },
+  { key: "DELIVERED",        label: "Entregue",           icon: <i class="fa-solid fa-clipboard-check"></i>, color: "#10b981" },
+]
 
 // Maps storetest_shipping.status → storeTest_orders.shipping_status
 const SHIPPING_STATUS_MAP = {
@@ -23,6 +25,7 @@ const SHIPPING_STATUS_MAP = {
 const stepIndex = (key) => SHIPPING_STEPS.findIndex((s) => s.key === key);
 
 export default function SellerDeliveryPanel() {
+
   const [orders,     setOrders]    = useState([]);
   const [loading,  setLoading] = useState(true);
   const [error,    setError]   = useState(null);
@@ -30,8 +33,17 @@ export default function SellerDeliveryPanel() {
   const [filter,   setFilter]  = useState("all");
   const [search,   setSearch]  = useState("");
   const [modal,    setModal]   = useState(null); // shipping row
-  // ── Filters ──
+  const counts = {
+    all:          orders.length,
+    paid:         orders.filter((r) => r.storeTest_orders?.paymente_status === "paid").length,
+    pending_ship: orders.filter((r) => r.storeTest_orders?.paymente_status === "paid" && r.status !== "DELIVERED").length,
+    delivered:    orders.filter((r) => r.status === "DELIVERED").length,
+  };
+  
+  
+  // FUNCTIONS
   const filtered = orders.filter((row) => {
+    // Filters
     const order = row.storeTest_orders || {};
     const matchSearch =
       !search ||
@@ -44,15 +56,6 @@ export default function SellerDeliveryPanel() {
     if (filter === "delivered")    return row.status === "DELIVERED";
     return true;
   });
-  const counts = {
-    all:          orders.length,
-    paid:         orders.filter((r) => r.storeTest_orders?.paymente_status === "paid").length,
-    pending_ship: orders.filter((r) => r.storeTest_orders?.paymente_status === "paid" && r.status !== "DELIVERED").length,
-    delivered:    orders.filter((r) => r.status === "DELIVERED").length,
-  };
-
-  
-  // FUNCTIONS
   const loadOrders = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -100,7 +103,6 @@ export default function SellerDeliveryPanel() {
         setLoading(false);
       }
   }, []);
-
   const handleConfirmStatus = async ({ newStatus, trackingCode, labelUrl }) => {
     const row = modal;
     setUpdating(row.id);
@@ -115,7 +117,7 @@ export default function SellerDeliveryPanel() {
       };
       if (trackingCode.trim()) shippingUpdate.tracking_code = trackingCode.trim();
       if (labelUrl.trim())     shippingUpdate.label_url     = labelUrl.trim();
-
+      
       const { error: shErr } = await supabase.from("storetest_shipping").update(shippingUpdate).eq("id", row.id);
       if (shErr) throw shErr;
 
@@ -153,49 +155,37 @@ export default function SellerDeliveryPanel() {
         )}
 
         {/* Header */}
-        <div style={{ background: "#0f172a", padding: "28px 32px 24px", borderBottom: "1px solid #1e293b" }}>
-          <div style={{ maxWidth: 860, margin: "0 auto" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className={style.headerContainer}>
+            <div className={style.headerTop}>
               <div>
-                <h1 style={{ fontFamily: "'Sora', sans-serif", fontSize: 22, fontWeight: 800, color: "#fff", margin: 0, letterSpacing: -0.5 }}>
-                  Gestão de Entregas
-                </h1>
-                <p style={{ color: "#64748b", fontSize: 13, margin: "4px 0 0" }}>
-                  Atualize o status de envio dos pedidos pagos
-                </p>
+                <h1> Gestão de Entregas </h1>
+                <p> Atualize o status de envio dos pedidos pagos </p>
               </div>
-              <button
-                onClick={loadOrders}
-                style={{ padding: "8px 16px", borderRadius: 9, background: "#1e293b", color: "#94a3b8", border: "1px solid #334155", fontSize: 13, cursor: "pointer", fontFamily: "'Sora', sans-serif", fontWeight: 600 }}
-              >
-                ↻ Atualizar
-              </button>
+              <Button label={'↻ Atualizar'} onClick={loadOrders} />
             </div>
 
-            <div style={{ display: "flex", gap: 16, marginTop: 20, flexWrap: "wrap" }}>
-              {[
-                { label: "Total",             value: counts.all,          color: "#94a3b8" },
-                { label: "Pagos",             value: counts.paid,         color: "#34d399" },
-                { label: "Aguardando envio",  value: counts.pending_ship, color: "#fbbf24" },
-                { label: "Entregues",         value: counts.delivered,    color: "#60a5fa" },
-              ].map((s) => (
-                <div key={s.label} style={{ background: "#1e293b", borderRadius: 10, padding: "10px 16px", border: "1px solid #334155" }}>
-                  <div style={{ fontSize: 20, fontWeight: 800, color: s.color, fontFamily: "'IBM Plex Mono', monospace" }}>{s.value}</div>
-                  <div style={{ fontSize: 11, color: "#64748b", marginTop: 1 }}>{s.label}</div>
-                </div>
-              ))}
+            <div className={style.headerBottom} >
+              {
+                [ { label: "Total",             value: counts.all,          color: "#94a3b8" },
+                  { label: "Pagos",             value: counts.paid,         color: "#34d399" },
+                  { label: "Aguardando envio",  value: counts.pending_ship, color: "#fbbf24" },
+                  { label: "Entregues",         value: counts.delivered,    color: "#60a5fa" },
+                ].map((s) => (
+                  <div key={s.label} className={style.headerBottomBox} >
+                    <p style={{ color: s.color }} >{s.value}</p>
+                    <p style={{ color: s.color }} >{s.label}</p>
+                  </div>
+                ))
+              }
             </div>
-          </div>
         </div>
 
         {/* Controls */}
         <div style={{ maxWidth: 860, margin: "0 auto", padding: "20px 32px 0" }}>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-            <input
-              placeholder="Buscar por NSU ou nome..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              style={{ padding: "9px 14px", borderRadius: 9, border: "1.5px solid #e2e8f0", fontSize: 13, fontFamily: "'Sora', sans-serif", outline: "none", width: 220, background: "#fff", color: "#0f172a" }}
+            <SearchInput
+              placeholder={'Buscar por NSU ou nome...'}
+              read={(e)=>{ setSearch(e) }}
             />
             {[
               { key: "all",          label: "Todos" },
@@ -231,10 +221,10 @@ export default function SellerDeliveryPanel() {
             <div style={{ textAlign: "center", padding: 60, color: "#94a3b8", fontSize: 14 }}>Nenhum pedido encontrado.</div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {filtered.map((row) => (
+              {filtered.map((order) => (
                 <ShippingCard
-                  key={row.id}
-                  row={row}
+                  key={order.id}
+                  mainOrder={order}
                   onOpenModal={setModal}
                   updating={updating}
                 />

@@ -5,6 +5,7 @@ import { PopUpWindow } from '../Windows/PopUp/PopUpWindow'
 import { useState } from 'react'
 import { ButtonToConfirm } from '../Buttons/Buttons'
 import { SuapbaseCallEdgeFunction } from '../../services/supabase/supabaseEdgeFunctionsCall'
+import { ShippingProgressBar } from '../Shipping/ShippingProgressBar/ShippingProgressBar'
 
 export function OrderCard ({order, onSendMessage}) {
 
@@ -103,7 +104,8 @@ export function OrderCard ({order, onSendMessage}) {
                             || <span style={{color: 'tomato'}}> Pendente </span>
                         }
                     </p>
-                    <p className={style.orderInfoText}> <i class="fa-solid fa-truck"></i> Entrega: {order.shipping_status}</p>
+                    <ShippingProgressBar current={order.shipping.status} />
+                    {/* <p className={style.orderInfoText}> <i class="fa-solid fa-truck"></i> Entrega: {order.shipping_status}</p> */}
                 </div>
                 <div className={style.productList}>
                     {order.itens && [...order.itens, shippingProduct].map((item, i) => {
