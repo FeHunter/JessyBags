@@ -1,0 +1,43 @@
+.container {
+    overflow: hidden;
+    background-color: var(--header-color);
+    border: 1px solid var(--box-shadow-color);
+    border-radius: 15px;
+    box-shadow: 0px 1px 4px var(--box-shadow-color);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2%;
+}
+.header:hover {
+    cursor: pointer;
+}
+.headerInfos {
+    display: flex;
+    align-items: center;
+    gap: 2%;
+}
+.headerInfoIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 35px;
+    min-height: 35px;
+    border-radius: 10px;
+    border: 1px solid var(--box-shadow-color);
+}
+.headerInfoText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.headerInfoTextOrder {
+    font-size: .8em;
+    font-weight: bold;
+}
+.headerInfoTextUser {
+    font-size: .7em;
+}

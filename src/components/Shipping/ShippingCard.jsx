@@ -1,14 +1,9 @@
 import { useState } from "react"
 import style from './ShippingCard.module.css'
 import { ShippingProgressBar } from "./ShippingProgressBar/ShippingProgressBar"
+import { Shipping_Steps } from "./SHIPPING_STEPS_AND_MAPS"
 
-// ─── Constants ────────────────────────────────────────────────────────────────
-const SHIPPING_STEPS = [
-  { key: "CREATED",          label: "Criado",             icon: <i class="fa-solid fa-boxes-packing"></i> },
-  { key: "LABEL_GENERATED",  label: "Etiqueta Gerada",    icon: <i class="fa-solid fa-tag"></i> },
-  { key: "DELIVERED",        label: "Entregue",           icon: <i class="fa-solid fa-clipboard-check"></i> },
-]
-
+const SHIPPING_STEPS = Shipping_Steps
 
 const PAYMENT_BADGE = {
   processing: { label: "Processando", color: "#f59e0b", bg: "#fef3c7" },
@@ -27,56 +22,37 @@ export function ShippingCard({ mainOrder, onOpenModal, updating }) {
     const [expanded, setExpanded] = useState(false)
 
     return (
-    <div
-        style={{
-        background: "#fff", borderRadius: 14,
-        border: "1.5px solid #e2e8f0", overflow: "hidden",
-        boxShadow: "0 1px 4px rgba(0,0,0,0.05)",
-        }}
-    >
+    <div className={style.container} >
         {/* Header */}
-        <div
-        onClick={() => setExpanded((v) => !v)}
-        style={{
-            padding: "14px 18px", display: "flex", alignItems: "center",
-            justifyContent: "space-between", gap: 12, cursor: "pointer",
-            borderBottom: expanded ? "1.5px solid #f1f5f9" : "none",
-        }}
+        <div className={style.header}
+            onClick={() => setExpanded((v) => !v)}
+            style={{ borderBottom: expanded ? "1.5px solid #f1f5f9" : "none", }}
         >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            {/* Status icon */}
-            <div
-            style={{
-                width: 38, height: 38, borderRadius: 10,
-                background: currentStep ? `${currentStep.color}15` : "#f8fafc",
-                border: `1.5px solid ${currentStep?.color || "#e2e8f0"}`,
-                display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18,
-            }}
-            >
-            {currentStep?.icon || "📦"}
+            <div className={style.headerInfos} >
+                {/* Status icon */}
+                <div className={style.headerInfoIcon} >
+                    {currentStep?.icon || "📦"}
+                </div>
+                <div className={style.headerInfoText} >
+                    <p className={style.headerInfoTextOrder} > {mainOrder.order_nsu}</p>
+                    <p className={style.headerInfoTextUser} >
+                        {user?.name && <span style={{ marginRight: 6 }}> <i class="fa-solid fa-user"></i> {user.name}</span>}
+                        {new Date(mainOrder.created_at).toLocaleDateString("pt-BR")}
+                    </p>
+                </div>
             </div>
-            <div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 13, fontWeight: 700, color: "#0f172a" }}>
-                #{mainOrder.order_nsu}
-            </div>
-            <div style={{ fontSize: 11, color: "#64748b", marginTop: 1 }}>
-                {user?.name && <span style={{ marginRight: 6 }}>👤 {user.name} ·</span>}
-                {new Date(mainOrder.created_at).toLocaleDateString("pt-BR")}
-            </div>
-            </div>
-        </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
-            <span style={{ padding: "3px 10px", borderRadius: 99, fontSize: 11, fontWeight: 700, color: paymentBadge.color, background: paymentBadge.bg }}>
-            {paymentBadge.label}
-            </span>
-            {currentStep && (
-            <span style={{ padding: "3px 10px", borderRadius: 99, fontSize: 11, fontWeight: 700, color: currentStep.color, background: `${currentStep.color}15` }}>
-                {currentStep.label}
-            </span>
-            )}
-            <span style={{ color: "#94a3b8", fontSize: 13, display: "inline-block", transform: expanded ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>▾</span>
-        </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                <span style={{ padding: "3px 10px", borderRadius: 99, fontSize: 11, fontWeight: 700, color: paymentBadge.color, background: paymentBadge.bg }}>
+                {paymentBadge.label}
+                </span>
+                {currentStep && (
+                <span style={{ padding: "3px 10px", borderRadius: 99, fontSize: 11, fontWeight: 700, color: currentStep.color, background: `${currentStep.color}15` }}>
+                    {currentStep.label}
+                </span>
+                )}
+                <span style={{ color: "#94a3b8", fontSize: 13, display: "inline-block", transform: expanded ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>▾</span>
+            </div>
         </div>
 
         {/* Expanded body */}

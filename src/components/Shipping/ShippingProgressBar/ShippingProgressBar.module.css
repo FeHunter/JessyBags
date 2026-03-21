@@ -9,7 +9,7 @@
 
 .progressBar {
     position: absolute;
-    top: 30%;
+    top: 20%;
     border-radius: 10px;
     background-color: var(--box-shadow-color);
     width: 100%;
@@ -35,7 +35,7 @@
     width: 25px;
     height: 25px;
     padding: 2%;
-    border: 1px solid var(--background-color);
+    border: 3px solid var(--box-shadow-color);
     border-radius: 50%;
     background-color: var(--box-shadow-color);
 }
@@ -43,7 +43,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 5%;
+    padding: 10% 0 0 0;
     width: 100%;
     height: 100%;
     font-size: .8em;
@@ -53,9 +53,16 @@
 .cardIconDone {
     background-color: var(--button-color);
 }
-.cardLabel {
+.cardLabel, .cardLabelDone {
     font-size: .8em;
-    text-align: center;
+    text-align: center !important;
+}
+.cardLabel {
+    color: var(--box-shadow-color);
+}
+
+.cardActived {
+    animation: activedCard 2s infinite;
 }
 
 @media screen and (min-width: 900px) {
@@ -64,5 +71,17 @@
     }
     .progressBar {
         top: 33%;
+    }
+}
+
+@keyframes activedCard {
+    0% {
+        transform: translateY(0) scale(1.3);
+    }
+    50% {
+        transform: translateY(-10%) scale(1.3);
+    }
+    100% {
+        transform: translateY(0) scale(1.3);
     }
 }

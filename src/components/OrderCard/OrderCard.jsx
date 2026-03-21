@@ -9,6 +9,8 @@ import { ShippingProgressBar } from '../Shipping/ShippingProgressBar/ShippingPro
 
 export function OrderCard ({order, onSendMessage}) {
 
+    console.log(order)
+
     // Shipping as a product list
     const shippingProduct ={
         product_name: order.shipping.carrier_name,
@@ -122,17 +124,34 @@ export function OrderCard ({order, onSendMessage}) {
                         </button>
                     : (
                         buttonPanel === 'default' &&
-                        <>
-                            <button type="button" className={style.button} title='Outras opções' onClick={()=>{ setButtonPanel('message') }} >
-                                <i class="fa-solid fa-plus"></i>
-                            </button>
-                            <button type="button" className={style.button} title='Rastrear Entrega'>
-                                <i class="fa-solid fa-truck-fast"></i> Rastrear
-                            </button>
-                            <button type="button" className={style.button} title='Mensagem via WhatsApp' onClick={onSendMessage}>
-                                <i class="fa-brands fa-whatsapp"></i> Mensagem
-                            </button>
-                        </>
+                        <>{
+                            order.shipping.status !== 'DELIVERED'
+                            && <>
+                                { order.shipping.status !== "SHIPPED" &&  // Hide the option to cancel while in transit
+                                    <button type="button" className={style.button} title='Outras opções' onClick={()=>{ setButtonPanel('message') }} >
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                }
+                                {   order.shipping.status !== 'CREATED' && // Hide button to track on first created orde
+                                    <button type="button" className={style.button} title='Rastrear Entrega'>
+                                        <i class="fa-solid fa-truck-fast"></i> Rastrear
+                                    </button>
+                                }
+                                <button type="button" className={style.button} title='Mensagem via WhatsApp' onClick={onSendMessage}>
+                                    <i class="fa-brands fa-whatsapp"></i> Mensagem
+                                </button>
+                            </>
+                            ||<>
+                                { isWithinSevenDays() && // Allow to client to cancel order within 7 days
+                                    <button type="button" className={style.button} title='Outras opções' onClick={()=>{ setButtonPanel('message') }} >
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                }
+                                <button type="button" className={style.button} title='Avaliar produtos do pedido'>
+                                    <i class="fa-solid fa-star-half-stroke"></i> Avaliar
+                                </button>
+                            </>
+                        }</>
                     || buttonPanel === 'message' && 
                         <>
                             <button type="button" className={style.button} title='Voltar a opções anteriores' onClick={()=>{ setButtonPanel('default') }}>
@@ -148,10 +167,6 @@ export function OrderCard ({order, onSendMessage}) {
                                         }}
                                     >
                                         Cancelar Compra
-                                    </button>
-                                ||
-                                    <button type="button" className={style.button} title='Avaliar produtos do pedido'>
-                                        <i class="fa-solid fa-star-half-stroke"></i> Avaliar
                                     </button>
                             }
                         </>
@@ -189,6 +204,7 @@ export function OrderCard ({order, onSendMessage}) {
                         Assim que você posta o objeto para devolução, o reembolso será efetuado.
                     </p>
                     <ButtonToConfirm type={'button'} title={`Sim, cancelar a compra`} icon={"Sim, cancelar a compra"} onClick={()=>{  }} />
+                    <ButtonToConfirm type={'button'} title={`Não cancelar`} icon={"Não cancelar"} onClick={()=>{ setPopUp((prev) => ({...prev, cancelPaidOrder: false})) }} />
                 </div>
             </PopUpWindow>
         </section>
