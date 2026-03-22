@@ -20,7 +20,7 @@ export function CartPage() {
   
   // CACHE CONTROL
   const { data: user } = GetUser()
-  const { data: loaded_itens } = useCachedResource('get_cart_products', {id: user?.id}, { enabled: !!user?.id }, 1)
+  const { data: loaded_itens } = useCachedResource('get_cart_products', {id: user?.id}, { enabled: !!user?.id }, .1)
   const toggleCart = SupabaseCartItem()
 
   /* VARIABLES */
@@ -35,11 +35,13 @@ export function CartPage() {
 
   /* USE EFFECTS */
   useEffect(()=>{
-    if (!itens) setItens(loaded_itens)
+    if (!itens) {
+      setItens(loaded_itens)
+    }
   },[loaded_itens])
   useEffect(()=>{
     // Load user information as address and profile
-    if (user && !userInfoValidated && user?.profile?.address) { setUserInfoValidated(user.profile.address) }
+    if (user && !userInfoValidated && user?.profile?.address && user?.profile?.profile?.phone) { setUserInfoValidated(user.profile.address) }
   },[user])
   useEffect(()=>{
     // Get shipping options to first time and update first selection
@@ -64,7 +66,6 @@ export function CartPage() {
 
 
   /* FUNCTIONS */
-
   // Verify shipping fee
   const VerifyShippingFee = async () =>{
     if (itens && itens.length > 0 && userInfoValidated){
@@ -242,7 +243,7 @@ export function CartPage() {
                 </tbody>
               </table>
               {/* Shipping options */}
-              {(itens && itens.length > 0)
+              {(userInfoValidated && itens && itens.length > 0)
                 && <ShippintOptionSelector
                     customStyle={style.shippingSelector}
                     options={ shippingSevices }
@@ -255,8 +256,8 @@ export function CartPage() {
               {!userInfoValidated ?
                 <div className={style.validateInfoContainer}>
                   <p className={style.validateInfoText}>Complete suas informações para seguir com suas compras.</p>
-                  <p> <i class="fa-solid fa-id-badge"></i> Informações de contato </p>
-                  <p> <i class="fa-solid fa-location-dot"></i> Endereço para entrega </p>
+                  { !user?.profile?.profile?.phone && <p> <i class="fa-solid fa-id-badge"></i> Informações de contato, na edição do perfil. </p>}
+                  { !user?.profile?.address && <p> <i class="fa-solid fa-location-dot"></i> Endereço para entrega </p> }
                   <ButtonToConfirm icon={'Preencher dados'} onClick={()=>{ navigate(PagesRoutes.UserPage) }} />
                 </div>
                 :

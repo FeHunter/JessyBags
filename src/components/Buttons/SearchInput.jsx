@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import style from './SearchInput.module.css'
 
-export function SearchInput ({ read, onClick, placeholder }) {
+export function SearchInput ({ initialValue = '', read, onClick, placeholder }) {
 
-    const [text, setText] = useState('')
+    const initialParams = (initialValue !== 'none' || !initialValue) && initialValue
+
+    const [text, setText] = useState(initialParams || '')
 
     useEffect(()=>{
         read(text)

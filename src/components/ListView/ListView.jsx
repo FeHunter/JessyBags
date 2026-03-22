@@ -4,7 +4,7 @@ import { ButtonListChange } from "../../components/Buttons/Buttons"
 import { ProductCard } from '../ProdcutCard/ProductCard'
 import { SearchInput } from '../Buttons/SearchInput'
 
-export function ListView({ list=[] , filteredList = [], getSearchValue }) {
+export function ListView({ list=[] , filteredList = [], getSearchValue, searchParams = '' }) {
 
   const [searchBar, setSearchBar] = useState('')
   const [isGrade, setIsGrade] = useState(true)
@@ -55,7 +55,7 @@ export function ListView({ list=[] , filteredList = [], getSearchValue }) {
     <section className={style.container}>
       <div className={style.headerContainer}>
         <div className={style.searchArea}>
-            <SearchInput read={(value) => { setSearchBar(value) }} />
+            <SearchInput initialValue={searchParams} read={(value) => { setSearchBar(value) }} />
         </div>
         <div className={style.selectContainer}>
           <label htmlFor='listType'> {isGrade &&  <i class="fa-solid fa-table-cells-large"></i> || <i class="fa-solid fa-list"></i>} </label>

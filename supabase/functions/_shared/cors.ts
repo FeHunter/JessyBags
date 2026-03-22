@@ -25,15 +25,3 @@ export async function buildCorsHeader(req: Request) {
     }
   };
 }
-
-// CORS - PUBLIC ENDPOINTS (cache friendly)
-export function buildPublicCorsHeader(req: Request) {
-  const headers = {
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
-    "Access-Control-Allow-Headers": "content-type",
-  }
-  return {
-    headers
-  }
-}

@@ -338,12 +338,11 @@ async function callInfinitePay (payload: { items: any; handle: string; order_nsu
 
 // Auxiliar Functions
 const GenerateOrderNSU = (user: any) => {
-    const user_name = user
-    && user.user_metadata.displayName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').toUpperCase()
-    || ''
-    const timestamp = Date.now().toString(36)
-    const random = Math.random().toString(36).substring(2, 10)
-    return `${user_name}-${timestamp}${random}`.toUpperCase()
+  const string_name = user && user.user_metadata.name || user.user_metadata.displayName || ''
+  const user_name = `${string_name}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').toUpperCase() || ''
+  const timestamp = Date.now().toString(36)
+  const random = Math.random().toString(36).substring(2, 10)
+  return `${user_name}-${timestamp}${random}`.toUpperCase()
 }
 
 const GetTotalPriceProducts = async (products: any[]) => {

@@ -2,9 +2,7 @@ import { useEffect, useState } from "react"
 import { Footer } from "../../../components/Footer/Footer"
 import { Header } from "../../../components/Header/Header"
 import style from "./ProductsList.module.css"
-import { ButtonListChange } from "../../../components/Buttons/Buttons"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
-import { ProductList } from "../../../components/ProductList/ProductList"
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { ListView } from '../../../components/ListView/ListView'
 import { useParams } from "react-router-dom"
@@ -14,12 +12,6 @@ export function ProductsList() {
     /* VARIABLES */
     const { search } = useParams()
     
-    // Local list navigation
-    const MAXTOSHOW = 9
-    const [page, setPage] = useState(0)
-    const [pageBtn, setPageBtn] = useState([])
-    const [listPosition, setListPosition] = useState(0)
-
     // Products
     const [loadedList, setLoadedList] = useState([])
     const [filteredProducts, setFilteredProducts] = useState([])
@@ -101,7 +93,7 @@ export function ProductsList() {
                     </div>
                     {/* Product List */}
                     <div className={style.listContent}>
-                        <ListView list={filteredProducts ? filteredProducts : itens} filteredList={filteredProducts} getSearchValue={(e)=>{ setFilter(e) }} />
+                        <ListView list={filteredProducts ? filteredProducts : itens} filteredList={filteredProducts} getSearchValue={(e)=>{ setFilter(e) }} searchParams={search} />
                     </div>
                 </section>
             }
