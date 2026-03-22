@@ -1,6 +1,13 @@
 .container {
     position: relative;
     display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 1% 0;
+}
+
+.statusContainer {
+    display: flex;
     justify-content: space-between;
     align-items: stretch;
     width: 100%;
@@ -9,7 +16,7 @@
 
 .progressBar {
     position: absolute;
-    top: 20%;
+    top: 17%;
     border-radius: 10px;
     background-color: var(--box-shadow-color);
     width: 100%;
@@ -65,12 +72,21 @@
     animation: activedCard 2s infinite;
 }
 
+.estimatedDelivery {
+    font-size: .85em;
+    padding: 2px 0 5px 2px;
+}
+.estimatedDeliveryDate {
+    font-style: italic;
+    text-decoration: underline;
+}
+
 @media screen and (min-width: 900px) {
     .container {
         min-height: 50px;
     }
     .progressBar {
-        top: 33%;
+        top: 25%;
     }
 }
 

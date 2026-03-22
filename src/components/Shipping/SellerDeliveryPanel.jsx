@@ -90,7 +90,7 @@ export default function SellerDeliveryPanel() {
         setLoading(false)
       }
   }, [])
-  const handleConfirmStatus = async ({ newStatus, trackingCode, labelUrl }) => {
+  const handleConfirmStatus = async ({ newStatus, trackingCode, labelUrl, trackUrl, estimatedDeliveryDate }) => {
     const row = modal
     setUpdating(row.id)
     try {
@@ -101,9 +101,11 @@ export default function SellerDeliveryPanel() {
         ready_for_label: newIdx >= stepIndex("READY_FOR_LABEL"),
         label_generated: newIdx >= stepIndex("LABEL_GENERATED"),
         updated_at:      new Date().toISOString(),
+        estimated_delivery_date: estimatedDeliveryDate
       }
       if (trackingCode.trim()) shippingUpdate.tracking_code = trackingCode.trim()
-      if (labelUrl.trim())     shippingUpdate.label_url     = labelUrl.trim()
+      if (labelUrl.trim()) shippingUpdate.label_url = labelUrl.trim()
+      shippingUpdate.tracking_url = trackUrl.trim() && trackUrl.trim() || '' // Save or reset url
       
       const { error: shErr } = await supabase.from("storetest_shipping").update(shippingUpdate).eq("id", row.id)
       if (shErr) throw shErr

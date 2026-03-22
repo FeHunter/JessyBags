@@ -1,10 +1,19 @@
 import { useState } from "react";
 
+const formatDateToInput = (date) => {
+  // Converte date to input valid date
+    if (!date) return ""
+    const d = new Date(date)
+    return d.toISOString().split("T")[0]
+  }
+
 export function StatusModal({ row, stepIndex, SHIPPING_STEPS, onConfirm, onClose, saving }) {
   const currentIdx   = stepIndex(row.status);
   const [selectedKey, setSelectedKey] = useState(row.status);
   const [trackingCode, setTrackingCode] = useState(row.tracking_code || "");
-  const [labelUrl, setLabelUrl]         = useState(row.label_url     || "");
+  const [labelUrl, setLabelUrl] = useState(row.label_url || "");
+  const [trackUrl, setTrackUrl] = useState(row.tracking_url || "");
+  const [estimatedDeliveryDate, setEstimatedDeliveryDate] = useState( formatDateToInput(row.estimated_delivery_date) || "");
 
   const selectedIdx  = stepIndex(selectedKey);
   const isRevert     = selectedIdx < currentIdx;
@@ -132,6 +141,32 @@ export function StatusModal({ row, stepIndex, SHIPPING_STEPS, onConfirm, onClose
                 onBlur={(e)  => (e.target.style.borderColor = "#e2e8f0")}
               />
             </div>
+            <div>
+              <label style={{ fontSize: 12, fontWeight: 600, color: "#475569", display: "block", marginBottom: 5 }}>
+                URL de Rastreio
+              </label>
+              <input
+                value={trackUrl}
+                onChange={(e) => setTrackUrl(e.target.value)}
+                placeholder="https://..."
+                style={inputStyle}
+                onFocus={(e) => (e.target.style.borderColor = "#6366f1")}
+                onBlur={(e)  => (e.target.style.borderColor = "#e2e8f0")}
+              />
+            </div>
+            <div>
+              <label style={{ fontSize: 12, fontWeight: 600, color: "#475569", display: "block", marginBottom: 5 }}>
+                Data Estimada para entrega
+              </label>
+              <input
+                value={estimatedDeliveryDate}
+                onChange={(e) => setEstimatedDeliveryDate(e.target.value)}
+                type="date"
+                style={inputStyle}
+                onFocus={(e) => (e.target.style.borderColor = "#6366f1")}
+                onBlur={(e)  => (e.target.style.borderColor = "#e2e8f0")}
+              />
+            </div>
           </div>
         )}
 
@@ -152,7 +187,7 @@ export function StatusModal({ row, stepIndex, SHIPPING_STEPS, onConfirm, onClose
           </button>
           <button
             disabled={saving || unchanged}
-            onClick={() => onConfirm({ newStatus: selectedKey, trackingCode, labelUrl })}
+            onClick={() => onConfirm({ newStatus: selectedKey, trackingCode, labelUrl, trackUrl, estimatedDeliveryDate })}
             style={{
               flex: 2, padding: "12px", borderRadius: 11, border: "none",
               background: unchanged ? "#e2e8f0" : isRevert ? "#f59e0b" : selectedStep.color,

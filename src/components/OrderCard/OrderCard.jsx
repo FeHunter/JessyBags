@@ -9,20 +9,16 @@ import { ShippingProgressBar } from '../Shipping/ShippingProgressBar/ShippingPro
 
 export function OrderCard ({order, onSendMessage}) {
 
-    console.log(order)
-
     // Shipping as a product list
     const shippingProduct ={
         product_name: order.shipping.carrier_name,
         unit_price: order.shipping.shipping_price * 100,
     }
-
     const [popUp, setPopUp] = useState({
         cancelOrder: false,
         cancelPaidOrder: false
     })
-    const [buttonPanel, setButtonPanel] = useState('default')
-    // default, message
+    const [buttonPanel, setButtonPanel] = useState('default') // default, message
 
     const deleteOrder = async () => {
         try {
@@ -52,12 +48,15 @@ export function OrderCard ({order, onSendMessage}) {
     }
 
     const isWithinSevenDays = () => {
-        if (order){
-            const createdAt = new Date(order.created_at)
+        if (order.shipping?.estimated_delivery_date){
+            const createdAt = new Date(order.shipping?.estimated_delivery_date)
             const now = new Date()
             const diffInMs = now - createdAt
             const diffInDay = diffInMs / (1000 * 60 * 60 * 24)
             return diffInDay <= 7
+        }else {
+            // If the delivery date is not found, return true
+            return true
         }
     }
 
@@ -106,8 +105,9 @@ export function OrderCard ({order, onSendMessage}) {
                             || <span style={{color: 'tomato'}}> Pendente </span>
                         }
                     </p>
-                    <ShippingProgressBar current={order.shipping.status} />
-                    {/* <p className={style.orderInfoText}> <i class="fa-solid fa-truck"></i> Entrega: {order.shipping_status}</p> */}
+                    { order.paymente_status === 'paid'
+                        && <ShippingProgressBar current={order.shipping.status} estimated_delivery_date={order.shipping?.estimated_delivery_date} />
+                    }
                 </div>
                 <div className={style.productList}>
                     {order.itens && [...order.itens, shippingProduct].map((item, i) => {
@@ -132,9 +132,13 @@ export function OrderCard ({order, onSendMessage}) {
                                         <i class="fa-solid fa-plus"></i>
                                     </button>
                                 }
-                                {   order.shipping.status !== 'CREATED' && // Hide button to track on first created orde
-                                    <button type="button" className={style.button} title='Rastrear Entrega'>
-                                        <i class="fa-solid fa-truck-fast"></i> Rastrear
+                                { (order.shipping.status !== 'CREATED' && order.shipping?.tracking_url) && // Hide button to track on first created orde
+                                    <button type="button" className={style.button} title='Rastrear Entrega'
+                                        onClick={()=>{
+                                            if (order.shipping?.tracking_url) window.open(order.shipping?.tracking_url, '_blank')
+                                        }}
+                                    >
+                                        <i class="fa-solid fa-truck-fast"></i> Transportadora
                                     </button>
                                 }
                                 <button type="button" className={style.button} title='Mensagem via WhatsApp' onClick={onSendMessage}>

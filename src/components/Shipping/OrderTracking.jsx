@@ -1,39 +1,42 @@
 import { useState } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { supabase } from "../../services/supabase/supabaseClient";
 
-const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY
-);
 
 // ─── Status config ────────────────────────────────────────────────────────────
+export const Shipping_Steps = [
+  { key: "CREATED",             label: "Criado",               icon: <i class="fa-solid fa-boxes-packing"></i> },
+  { key: "LABEL_GENERATED",     label: "Etiqueta Gerada",      icon: <i class="fa-solid fa-tag"></i> },
+  { key: "SHIPPED",             label: "Em trânsito",          icon: <i class="fa-solid fa-truck-fast"></i> },
+  { key: "DELIVERED",           label: "Entregue",             icon: <i class="fa-solid fa-clipboard-check"></i> },
+]
+
 const SHIPPING_STEPS = [
   {
     key: "CREATED",
     label: "Pedido Criado",
     desc: "Seu pedido foi registrado no sistema.",
-    icon: "📦",
+    icon: <i class="fa-solid fa-boxes-packing"></i>,
     color: "#6366f1",
   },
   {
     key: "READY_FOR_LABEL",
     label: "Preparando Envio",
     desc: "Estamos preparando seu produto para despacho.",
-    icon: "🏷️",
+    icon: <i class="fa-solid fa-tag"></i>,
     color: "#f59e0b",
   },
   {
-    key: "LABEL_GENERATED",
+    key: "SHIPPED",
     label: "Despachado",
     desc: "Seu pedido saiu para entrega.",
-    icon: "🚚",
+    icon: <i class="fa-solid fa-truck-fast"></i>,
     color: "#3b82f6",
   },
   {
     key: "DELIVERED",
     label: "Entregue",
     desc: "Pedido entregue com sucesso. Obrigado!",
-    icon: "✅",
+    icon: <i class="fa-solid fa-clipboard-check"></i>,
     color: "#10b981",
   },
 ];
@@ -334,8 +337,8 @@ function TrackingResult({ result }) {
 }
 
 // ─── Main component ───────────────────────────────────────────────────────────
-export default function OrderTracking() {
-  const [nsu, setNsu] = useState("");
+export default function OrderTracking({order_nsu}) {
+  const [nsu, setNsu] = useState(order_nsu);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);

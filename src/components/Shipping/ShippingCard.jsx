@@ -64,7 +64,7 @@ export function ShippingCard({ mainOrder, onOpenModal, updating }) {
             <div style={{ fontSize: 11, fontWeight: 600, color: "#64748b", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.5 }}>
                 Progresso do envio - Visão do cliente
             </div>
-            <ShippingProgressBar current={mainOrder.status} />
+            <ShippingProgressBar current={mainOrder.status} estimated_delivery_date={mainOrder?.estimated_delivery_date} />
             {/* <StepBar current={mainOrder.status} /> */}
             </div>
 
