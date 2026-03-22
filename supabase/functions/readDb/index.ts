@@ -40,7 +40,7 @@ const allowedResources: Record<string, any> = {
     }
 
     // Extract IDS of highlights products to use to get products on data base
-    const highlightIds = Object.values(configData.home_page?.Highlights ?? {})
+    const highlightIds = Object.values(configData.home_page?.Highlights ?? {}).map(value => Number(value)).filter(value => !isNaN(value))
     if (!Array.isArray(highlightIds) || highlightIds.length === 0) {
       return {
         data: { ...configData, highlights_products: [] },

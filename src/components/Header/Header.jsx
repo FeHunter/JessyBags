@@ -6,6 +6,7 @@ import { HeaderButtons } from './HeaderButtons.jsx'
 import { useNavigate } from "react-router-dom"
 import { GetUser } from "../../services/supabase/supabaseSiteAction"
 import { useCachedResource } from "../../services/reactQuery/useCachedResource"
+import { HeaderSearchInput } from "./HeaderSearchInput.jsx"
 
 export function Header() {
 
@@ -71,24 +72,26 @@ export function Header() {
                     SearchFor()
                 }}>
                     {(mobile && searchBoxSMobile) &&
-                        <input // Mobile
-                            className={style.inputFieldMobile}
+                        <span className={style.inputFieldMobile}>
+                            <HeaderSearchInput
+                                type="text" name="Barra_De_Pesquisa" id="Barra_De_Pesquisa" title="Barra de Pesquisa"
+                                value={inputSearch}
+                                onChange={(e)=>{ setInputSearch(e.target.value) }}
+                                onSubmit={() => SearchFor()}
+                                onBlur={() => SearchFor()}
+                                placeholder="O que você está buscando hoje?"
+                            />
+                        </span>
+                    }
+                    <span className={style.inputField} >
+                        <HeaderSearchInput
                             type="text" name="Barra_De_Pesquisa" id="Barra_De_Pesquisa" title="Barra de Pesquisa"
                             value={inputSearch}
                             onChange={(e)=>{ setInputSearch(e.target.value) }}
-                            onSubmit={() => SearchFor()}
-                            onBlur={() => SearchFor()}
                             placeholder="O que você está buscando hoje?"
+                            onSubmit={() => SearchFor()}
                         />
-                    }
-                    <input
-                        className={style.inputField}
-                        type="text" name="Barra_De_Pesquisa" id="Barra_De_Pesquisa" title="Barra de Pesquisa"
-                        value={inputSearch}
-                        onChange={(e)=>{ setInputSearch(e.target.value) }}
-                        placeholder="O que você está buscando hoje?"
-                        onSubmit={() => SearchFor()}
-                    />
+                    </span>
                 </form>
                 <HeaderButtons
                     label='Botão de lupa para pesquisa'

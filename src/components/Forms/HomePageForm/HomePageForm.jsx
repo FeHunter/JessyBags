@@ -29,8 +29,10 @@ export function HomePageForm({user}) {
             service3: 'info... 3',
         },
         Highlights: {
+            title: '',
             product1: null,
             product2: null,
+            product3: null,
         },
         small_banner: {
             title: '',
@@ -64,6 +66,7 @@ export function HomePageForm({user}) {
     }
     const UploadDataOnDB = async (values) => {
         try {
+            console.log('Saving: ', values)
             setLoading(true)
             // Save images
             let images = []
@@ -100,6 +103,7 @@ export function HomePageForm({user}) {
                 onSubmit={async (values) => {
                     values.Highlights.product1 = options.Highlights.product1
                     values.Highlights.product2 = options.Highlights.product2
+                    values.Highlights.product3 = options.Highlights.product3
                     UploadDataOnDB(values)
                 }}
             >
@@ -165,7 +169,12 @@ export function HomePageForm({user}) {
                     </FormSection>
                     {/* Highlights Products */}
                     <FormSection label={'Produtos em Destaque'}>
-                        <p>Selecione dois produtos para destaque na página inícial</p>
+                        <p>Selecione três produtos para destaque na página inícial</p>
+                        <ItemForm>
+                            <label htmlFor="Highlights.title">Título para os produtos</label>
+                            <FormInputField id="Highlights.title" type="text" name="Highlights.title" placeholder="Título para o Produtos" />
+                            <ErrorMessage name="Highlights.title" component="p" className={style.errorMessage} />
+                        </ItemForm>
                         <ItemForm>
                             <label htmlFor="Highlights.product1">Selecionar produto 1</label>
                             <select name="Highlights.product1" id="Highlights.product1"
@@ -185,6 +194,17 @@ export function HomePageForm({user}) {
                             >
                                 {productsToSelect && productsToSelect.map((p, i) => {
                                     return <option key={`op_highligt_${i}_p2`} value={p.id} >{p.name}</option>
+                                })}
+                            </select>
+                        </ItemForm>
+                        <ItemForm>
+                            <label htmlFor="Highlights.product3">Selecionar produto 3</label>
+                            <select name="Highlights.product3" id="Highlights.product3"
+                                value={options.Highlights.product3}
+                                onChange={ (e) => { setOptions({ ...options, Highlights: {...options.Highlights, product3: e.target.value} }) } }
+                            >
+                                {productsToSelect && productsToSelect.map((p, i) => {
+                                    return <option key={`op_highligt_${i}_p3`} value={p.id} >{p.name}</option>
                                 })}
                             </select>
                         </ItemForm>

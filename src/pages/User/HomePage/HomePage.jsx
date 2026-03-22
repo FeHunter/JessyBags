@@ -8,6 +8,7 @@ import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/Re
 import { HighlightProducts } from "../../../components/HighlightProducts/HighlightProducts"
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator"
 import { SmallBannerHomePage } from "../../../components/Banners/Small_Banner_Home_Page/SmallBannerHomePage"
+import { HighlightsGrade } from "../../../components/HighlightProducts/HighlightsGrade"
 
 export function HomePage() {
     
@@ -27,8 +28,10 @@ export function HomePage() {
             service3: '',
         },
         Highlights: {
+            title: '',
             product1: null,
             product2: null,
+            product3: null,
         },
         small_banner: {
             title: '',
@@ -52,7 +55,7 @@ export function HomePage() {
             }
             container={
                 <section className={style.homePage}>
-                {isLoading && <LoadPageIndicator/>}
+                    {isLoading && <LoadPageIndicator/>}
                     {/* Main - Banner */}
                     <div
                         className={style.BannerContent}
@@ -73,16 +76,17 @@ export function HomePage() {
                     </div>
                     {/* Highlights */}
                     <div className={style.highlightsContent}>
-                        <h2>Em Destaque</h2>
+                        { options.Highlights.title &&  <h2>{options.Highlights.title}</h2> }
                         <div className={style.highlightsList}>
-                            {highlightsProducts && highlightsProducts.map((p, i) => {
+                            {/* {highlightsProducts && highlightsProducts.map((p, i) => {
                                 return <HighlightProducts item={p} key={`highlight_p_${i}`} />
-                            })}
+                            })} */}
+                            {highlightsProducts &&  <HighlightsGrade itens={highlightsProducts} /> }
                         </div>
                     </div>
                     {/* Off - sales */}
                     {   (options.small_banner.title || options.small_banner.image)
-                        && <SmallBannerHomePage backgroundImage={options.small_banner.image} text={options.small_banner.title} /> 
+                        && <span className={style.smallBannerContent}> <SmallBannerHomePage backgroundImage={options.small_banner.image} text={options.small_banner.title} />  </span>
                     }
                     {/* Releases */}
                     <div

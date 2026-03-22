@@ -1,0 +1,119 @@
+.container {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-template-rows: 50% 50%;
+    grid-template-areas:
+        'item1 item2'
+        'item1 item3'
+    ;
+    width: 100%;
+    max-height: 500px;
+}
+
+.item1 {
+    grid-area: item1;
+}
+.item2 {
+    grid-area: item2;
+}
+.item3 {
+    grid-area: item3;
+}
+
+.item1, .item2, .item3 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    transition: .5s;
+    overflow: hidden;
+    border: 1px solid var(--background-color);
+}
+
+.item1:hover , .item2:hover, .item3:hover  {
+    transition: .2s ease;
+    border: 1px solid var(--box-shadow-color);
+    box-shadow: 2px 2px 10px var(--box-shadow-color);
+}
+/* HOVER on Images */
+.item1:hover > .image, .item2:hover > .image, .item3:hover > .image {
+    transition: .5s ease;
+    transform: scale(1.1) translateY(-5%);
+}
+/* HOVER on Buttons */
+.item1:hover > .buttons, .item2:hover > .buttons, .item3:hover > .buttons {
+    transition: .5s ease;
+    transform: translateY(0);
+}
+
+
+.image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: .5s ease;
+    will-change: transform;
+}
+
+
+.buttons {
+    transform: translateY(100%);
+    position: absolute;
+    display: grid;
+    grid-template-columns: 60% 20% 20%;
+    grid-template-rows: 100%;
+    grid-template-areas: 'name btn1 btn2';
+    bottom: 0;
+    min-height: 10%;
+    width: 100%;
+    padding: 2%;
+    background-color: var(--background-color);
+    transition: 1s;    
+}
+.name {
+    grid-area: name;
+    padding: 2% 5%;
+    text-align: left;
+}
+.button1 {
+    grid-area: btn1;
+}
+.button2 {
+    grid-area: btn2;
+}
+.name, .button1, .button2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    border: none;
+    color: var(--text-color);
+    transition: .3s;
+    border-bottom: 1px solid transparent;
+}
+.name:hover, .button1:hover , .button2:hover {
+    cursor: pointer;
+    transform: translateY(-10%);
+    transition: .1s;
+    border-bottom: 1px solid var(--border-color);
+}
+
+@media screen and (min-width: 900px) {
+    .container {
+        grid-template-columns: 60% 40%;
+        min-height: 850px;
+        padding: 0 2%;
+    }
+    .name {
+        font-size: 1.1em;
+        text-align: center;
+    }
+    .buttons {
+        grid-template-columns: 80% 10% 10%;
+        grid-template-rows: 100%;
+        grid-template-areas: 'name btn1 btn2';
+    }
+}
