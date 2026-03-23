@@ -11,7 +11,7 @@
     ;
     width: 100dvw;
     height: 150vh;
-    gap: 10px;
+    gap: 20px;
     align-items: center;
     justify-content: center;
     background-color: var(--background-color);
@@ -122,8 +122,7 @@
     .homePage {
         grid-template-rows: 30fr 5fr 35fr 5fr 30fr;
         height: auto;
-        /* height: 3000px; */
-        gap: 20px;
+        gap: 30px;
     }
     .servicesContent p {
         font-size: 1.05em;
