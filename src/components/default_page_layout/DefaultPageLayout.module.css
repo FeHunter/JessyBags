@@ -35,7 +35,7 @@
 
 @media screen and (min-width: 900px) {
     .page {
-        grid-template-rows: 80px auto auto;
+        grid-template-rows: 60px auto auto;
     }
     .pageContainer {
         width: 100dvw;

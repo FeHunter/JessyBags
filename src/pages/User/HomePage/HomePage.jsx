@@ -78,9 +78,6 @@ export function HomePage() {
                     <div className={style.highlightsContent}>
                         { options.Highlights.title &&  <h2>{options.Highlights.title}</h2> }
                         <div className={style.highlightsList}>
-                            {/* {highlightsProducts && highlightsProducts.map((p, i) => {
-                                return <HighlightProducts item={p} key={`highlight_p_${i}`} />
-                            })} */}
                             {highlightsProducts &&  <HighlightsGrade itens={highlightsProducts} /> }
                         </div>
                     </div>

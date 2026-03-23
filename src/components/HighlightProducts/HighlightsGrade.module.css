@@ -8,6 +8,7 @@
     ;
     width: 100%;
     max-height: 500px;
+    box-sizing: border-box;
 }
 
 .item1 {
@@ -69,13 +70,11 @@
     bottom: 0;
     min-height: 10%;
     width: 100%;
-    padding: 2%;
     background-color: var(--background-color);
     transition: 1s;    
 }
 .name {
     grid-area: name;
-    padding: 2% 5%;
     text-align: left;
 }
 .button1 {
@@ -92,11 +91,11 @@
     border: none;
     color: var(--text-color);
     transition: .3s;
+    padding: 2%;
     border-bottom: 1px solid transparent;
 }
 .name:hover, .button1:hover , .button2:hover {
     cursor: pointer;
-    transform: translateY(-10%);
     transition: .1s;
     border-bottom: 1px solid var(--border-color);
 }
@@ -104,8 +103,19 @@
 @media screen and (min-width: 900px) {
     .container {
         grid-template-columns: 60% 40%;
-        min-height: 850px;
-        padding: 0 2%;
+        width: 100%;
+        min-height: 800px;
+    }
+    .item1, .item2, .item3 {
+        border: 10px solid var(--background-color);
+    }
+    .item2, .item3 {
+        width: 80%;
+        margin: auto;
+    }
+    .item1:hover , .item2:hover, .item3:hover  {
+        border: 10px solid var(--background-color);
+        box-shadow: 10px 0px 10px var(--box-shadow-color);
     }
     .name {
         font-size: 1.1em;
@@ -115,5 +125,6 @@
         grid-template-columns: 80% 10% 10%;
         grid-template-rows: 100%;
         grid-template-areas: 'name btn1 btn2';
+        min-height: 80px;
     }
 }
