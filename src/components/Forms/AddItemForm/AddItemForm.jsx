@@ -8,12 +8,11 @@ import { ItemForm } from "../ItemForm"
 import { FormSection } from "../FormSection"
 import { FormInputField } from "../FormInputField"
 import { FormInputImage } from "../FormInputImage"
-import { DeleteImageOnStorage, GetImagesOnStorage, InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { DeleteImageOnStorage } from "../../../services/supabase/supabaseActions"
 import { FormAddTag } from "../FormAddTag"
 import { AttributesForm } from "../AttributesForm/AttributesForm"
 import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
 import { GetProductImages } from "../../../services/supabase/supabaseSiteAction"
-import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import { supabase } from "../../../services/supabase/supabaseClient"
 
 export function AddItemForm ({toEdit}){
@@ -48,7 +47,6 @@ export function AddItemForm ({toEdit}){
         if (images.cover_img) setCoverImg(images.cover_img)
         if (images.segund_img) setSegundImg(images.segund_img)
         if (images.images) setImages(images.images)
-        console.log('Images: ', images)
     }
 
     // tags
@@ -318,7 +316,7 @@ export function AddItemForm ({toEdit}){
                         <ErrorMessage name="status" component="p" className={style.errorMessage}/>
                     </ItemForm>
                 </FormSection>
-                <ButtonToConfirm type="submit" icon={"Adicionar"} />
+                <ButtonToConfirm type="submit" icon={ toEdit && "Atualizar" || "Adicionar"} />
             </Form>
         )}
         </Formik>

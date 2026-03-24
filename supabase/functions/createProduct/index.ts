@@ -20,6 +20,7 @@ type payload_values = {
   stock: number,
   shipping_height: number,
   shipping_width: number,
+  shipping_weight: number,
   shipping_length: number,
   shipping_isFragile: boolean
 }
