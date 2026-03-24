@@ -1,7 +1,7 @@
 .homePage {
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 30fr 5fr 30fr 5fr 30fr;
+    grid-template-rows: 50fr 5fr 30fr 10fr 30fr;
     grid-template-areas:
         'banner'
         'service'
@@ -36,21 +36,43 @@
 }
 .bannerInformations {
     position: absolute;
-    width: 100%;
-    height: 30%;
+    width: 90%;
+    left: 5%;
+    height: 40%;
     bottom: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
     backdrop-filter: blur(1px);
+    /* border: 1px solid red; */
 }
 .bannerTitle {
+    position: absolute;
+    top: 0;
     color: var(--background-color);
-    text-align: center;
+    text-align: left;
     font-weight: bold;
-    /* text-shadow: 1px 1px 2px var(--text-color); */
-    font-size: 1em;
-    width: 90%;
+    font-size: 1.2em;
+    width: 100%;
+    /* border-bottom: 2px dashed var(--box-shadow-color); */
+}
+.bannerButton {
+    position: absolute;
+    bottom: 2%;
+    width: 100%;
+    padding: 2%;
+    text-align: left;
+    font-size: 1.1em;
+    color: var(--background-color);
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid var(--box-shadow-color);
+    transition: .1s;
+}
+.bannerButton:hover {
+    cursor: pointer;
+    padding-left: 5%;
+    transition: .3s;
 }
 
 /* Services */
@@ -120,22 +142,28 @@
 
 @media screen and (min-width: 900px) {
     .homePage {
-        grid-template-rows: 30fr 5fr 35fr 5fr 30fr;
+        grid-template-rows: 35fr 5fr 35fr 5fr 30fr;
         height: auto;
         gap: 30px;
     }
+    
     .servicesContent p {
         font-size: 1.05em;
     }
     .bannerInformations {
-        position: absolute;
-        height: 30%;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-evenly;
+        /* border: 1px solid red; */
     }
     .bannerTitle {
         font-size: 3em;
+    }
+    .bannerButton {
+        padding: 1%;
+        margin: 1%;
+        width: 30%;
+        font-size: 1.3em;
+    }
+    .bannerButton:hover {
+        padding-left: 3%;
     }
     .smallBannerTitle {
         font-size: 2.5em;

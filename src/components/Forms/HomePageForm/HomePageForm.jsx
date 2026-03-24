@@ -112,7 +112,7 @@ export function HomePageForm({user}) {
                     <FormSection label={'Banner Principal'}>
                         <ItemForm>
                             <label htmlFor="main_banner.title">Título para o banner *</label>
-                            <FormInputField id="main_banner.title" type="text" name="main_banner.title" placeholder="Título para o banner" />
+                            <FormInputField id="main_banner.title" type="text" as="textarea" name="main_banner.title" placeholder="Título para o banner" />
                             <ErrorMessage name="main_banner.title" component="p" className={style.errorMessage} />
                         </ItemForm>
                         <ItemForm>

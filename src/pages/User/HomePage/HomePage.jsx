@@ -59,12 +59,13 @@ export function HomePage() {
                     <div
                         className={style.BannerContent}
                         style={{ backgroundImage: `URL("${options.main_banner.image || bannerImg}")` }}
-                        title={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
+                        // title={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
                         alt={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
                     >
                         <div className={style.bannerBlackBK}></div>
                         <div className={style.bannerInformations}>
-                            <p className={style.bannerTitle}>{options.main_banner.title}</p>
+                            <p className={style.bannerTitle} style={{ whiteSpace: 'pre-line' }} >{options.main_banner.title}</p>
+                            <button className={style.bannerButton}>Ver mais...</button>
                         </div>
                     </div>
                     {/* Services */}
