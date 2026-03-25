@@ -1,7 +1,7 @@
 .homePage {
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 50fr 5fr 30fr 10fr 30fr;
+    grid-template-rows: 25fr 5fr 35fr 5fr 30fr;
     grid-template-areas:
         'banner'
         'service'
@@ -10,7 +10,8 @@
         'releases'
     ;
     width: 100dvw;
-    height: 150vh;
+    height: auto;
+    /* height: 150vh; */
     gap: 20px;
     align-items: center;
     justify-content: center;
@@ -38,7 +39,7 @@
     position: absolute;
     width: 90%;
     left: 5%;
-    height: 40%;
+    height: 50%;
     bottom: 0;
     display: flex;
     flex-direction: column;
@@ -142,7 +143,7 @@
 
 @media screen and (min-width: 900px) {
     .homePage {
-        grid-template-rows: 35fr 5fr 35fr 5fr 30fr;
+        grid-template-rows: 35fr 5fr 30fr 5fr 25fr;
         height: auto;
         gap: 30px;
     }
