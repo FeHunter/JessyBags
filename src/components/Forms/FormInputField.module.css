@@ -1,11 +1,18 @@
 .input {
-    padding: 2% 1%;
+    padding: 2% 4%;
     margin: 1% 0;
-    border-radius: 5px;
-    border: 1px solid var(--box-shadow-color);
+    min-height: 50px;
+    border-radius: 10px;
+    border: 2px solid var(--box-shadow-color);
     background-color: var(--background-color);
+    box-shadow: 2px 0px 4px var(--box-shadow-color);
     outline: none;
+    transition: .1s;
+}
+.input:hover {
+    box-shadow: 5px 5px 10px var(--box-shadow-color);
+    transition: .2s;
 }
 .input:focus {
-    border: 1px solid transparent;
+    border: 2px solid var(--button-color);
 }

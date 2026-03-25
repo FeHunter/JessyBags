@@ -22,6 +22,10 @@
     grid-template-columns: 100%;
     grid-auto-rows: 500px 50%;
     grid-template-areas: 'images' 'details';
+    padding: .5%;
+    border-bottom: 1px solid var(--box-shadow-color);
+    background: linear-gradient(320deg, var(--button-color) 8%, rgba(0, 0, 0, 0) 8%);
+    /* background: linear-gradient(320deg, var(--box-shadow-color) 20%, rgba(0, 0, 0, 0) 60%); */
 }
 .imageContent {
     grid-area: images;
@@ -84,6 +88,7 @@
         grid-template-columns: 60% 40%;
         grid-auto-rows: 100%;
         grid-template-areas: 'images details';
+        background: linear-gradient(-45deg, var(--button-color) 5%, var(--background-color) 5%);
     }
     .similarProducts {
         justify-content: space-evenly;

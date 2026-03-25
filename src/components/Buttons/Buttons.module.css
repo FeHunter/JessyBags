@@ -7,6 +7,7 @@
 
 .buttonToBuy:hover, .buttonToConfirm:hover, .buttonAdmHeader:hover, .ButtonFormValidation:hover {
     background-color: var(--button-border);
+    box-shadow: 5px 5px 10px var(--box-shadow-color);
 }
 
 /* BUTTON LIKE A TEXT */
@@ -74,13 +75,12 @@
     color: var(--text-color);
     font-weight: bold;
     background-color: var(--background-color);
-    border: 1px solid var(--box-shadow-color);
+    border: 2px solid var(--box-shadow-color);
 }
 .buttonToConfirm:hover {
     cursor: pointer;
     color: var(--background-color);
     background-color: var(--button-color);
-    border: 1px solid var(--button-border);
 }
 .buttonToConfirm:active {
     background-color: var(--background-color);

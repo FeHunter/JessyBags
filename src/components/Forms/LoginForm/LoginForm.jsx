@@ -85,7 +85,7 @@ export function LoginForm (){
                     </div>
                     <div className={style.itemForm}>
                         <label htmlFor="password">Senha *</label>
-                        <FormInputField  id="password" type="password" name="password" placeholder="..." className={style.fieldInput} />
+                        <FormInputField  id="password" type="password" name="password" placeholder="..." />
                         <ErrorMessage name="password" component="p" className={style.errorMessage}/>
                     </div>
                     <div className={style.LoginOptions}>

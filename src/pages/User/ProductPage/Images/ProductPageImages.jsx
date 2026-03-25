@@ -14,7 +14,7 @@ export function ProductPageImages ({ images, name }) {
     const img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     return (
-        <div className={style.images}>
+        <div className={style.images} >
             <img src={viewImg || img} alt={`product_${name}_img`} className={style.mainImage} />
             <div className={style.imagesSliderBtn}>
                 {images && images.map((img, i) => {

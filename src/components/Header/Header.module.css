@@ -91,7 +91,7 @@
 @media screen and (min-width: 900px) {
     .header {
         grid-template-columns: 33% 34% 33%;
-        height: 60px;
+        height: 70px;
     }
     
     /* SEARCH BAR */
