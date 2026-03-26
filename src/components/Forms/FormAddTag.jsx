@@ -7,7 +7,7 @@ import { ItemForm } from './ItemForm'
 import { Button } from '../default/buttons/Buttons'
 import { toast } from 'react-toastify'
 
-export function FormAddTag ({getTags, toEdit}) {
+export function FormAddTag ({getTags, toEdit, salesTag = false}) {
 
     const [tags, setTags] = useState([])
 
@@ -22,15 +22,19 @@ export function FormAddTag ({getTags, toEdit}) {
     const LoadTagsDB = async () => {
         // get already selected tags for the product
         if (toEdit){
-            const data_selected = toEdit && await SelectOnTableWhere('storeTest_itens_tags', '*, storeTest_tags(name)', 'item_id', toEdit.id, false)
+            const data_selected = salesTag
+                && await SelectOnTableWhere('storetest_sales_and_tags', '*, storetest_sales_tags(tag_name)', 'item_id', toEdit.id, false)
+                || await SelectOnTableWhere('storeTest_itens_tags', '*, storeTest_tags(name)', 'item_id', toEdit.id, false)
             let upt_selected = []
             for (const tag of data_selected){
-                upt_selected.push(tag.storeTest_tags.name)
+                upt_selected.push( salesTag && tag.storetest_sales_tags.tag_name ||  tag.storeTest_tags.name)
             }
             setTags(upt_selected)
         }
         // get all saved tags 
-        const data_all_tags = await SelectOnTableWhere('storeTest_tags', '*', '', '', false)
+        const data_all_tags = salesTag
+            && await SelectOnTableWhere('storetest_sales_tags', '*', '', '', false)
+            || await SelectOnTableWhere('storeTest_tags', '*', '', '', false)
         if (data_all_tags){
             let upt_all_tags = []
             for (const tag of data_all_tags){
@@ -84,12 +88,14 @@ export function FormAddTag ({getTags, toEdit}) {
     return (
         <FormSection>
             <ItemForm>
-                <label htmlFor="add_tag">Adicionar nova Tag</label>
-                <FormInputField id="add_tag" name="add_tag" value={typeTag} onChange={(e)=> { setTypeTag(e.target.value) }} placeholder="tag para o produto: prata, ouro, amarelo..." />
-                <Button type='button' label={'Adicionar Tag'} onClick={()=>{ AddTag() }} />
+                <label htmlFor="add_tag">Adicionar nova Tag {salesTag && 'Promocional'} </label>
+                <FormInputField id="add_tag" name="add_tag" value={typeTag} onChange={(e)=> { setTypeTag(e.target.value) }}
+                    placeholder={ salesTag && "tag promocional para o produto" || "tag para o produto: prata, ouro, amarelo..." }
+                />
+                <Button type='button' label={ salesTag && 'Adicionar Tag de Promoção' || 'Adicionar Tag' } onClick={()=>{ AddTag() }} />
             </ItemForm>
             <ItemForm>
-                <label htmlFor="select_tag">Selecionar Tags salvas anteriormente</label>
+                <label htmlFor="select_tag">Selecionar Tags {salesTag && 'promocionais'} já salvas</label>
                 <select name="select_tag" id="select_tag" value={'Selecionar tags'} onChange={(e) => { AddTagBySelecter(e.target.value) }} >
                     <option value="Selecionar tags">Selecionar tags</option>
                     {loadedTags.length > 0 && loadedTags.map((t, i) => {
@@ -98,13 +104,20 @@ export function FormAddTag ({getTags, toEdit}) {
                 </select>
             </ItemForm>
             <ItemForm>
-                <p>Tags do Produto</p>
+                <p>Tags {salesTag && 'promocionais'} do Produto</p>
                 <ul className={style.myTagContainer} >
                     {tags.length > 0 && tags.map((t, i) => {
-                        return <li className={style.liItem} key={`selected_tag_${i}`}>
-                            <p>{t}</p>
-                            <button type='button' className={style.removeBtn} onClick={()=>{ RemoveTag(t) }}><i class="fa-solid fa-trash"></i></button>
-                        </li>
+                        return (
+                            <li className={style.listItem} key={`selected_tag_${i}`}>
+                                <p>{t}</p>
+                                <button type='button' className={style.removeBtn}
+                                    title={`Remover tag ${salesTag && 'de promoção' || ''}: ${t}`}
+                                    onClick={()=>{ RemoveTag(t) }}
+                                >
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </li>
+                        )
                     })}
                 </ul>
             </ItemForm>

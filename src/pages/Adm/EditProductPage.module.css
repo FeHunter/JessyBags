@@ -2,6 +2,8 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    padding: 2% 0;
+    gap: 50px;
 }
 
 .editContent {
@@ -11,31 +13,64 @@
     padding: 1%;
 }
 
-.myAlbunsContent, .editContent {
-    width: 100%;
-    border: 1px solid black;
-    margin: 1% 0;
-}
-.myAlbunsContent thead tr th:nth-child(3) {
-    text-align: center;
-    width: 10%;
-}
-.myAlbunsContent thead tr th:nth-child(4) {
-    text-align: center;
-    width: 5%;
+.productListContainer {
+    display: flex;
+    flex-direction: column;
+    padding: 1%;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    background-color: var(--box-shadow-color);
+    box-shadow: 2px 2px 5px var(--box-shadow-color);
+    border-radius: 5px;
 }
 
-.myAlbunsContent tr {
-    text-align: left;
+/* Table Product Card */
+.tableProductCard {
+    display: grid;
+    grid-template-columns: 70% 10% 20%;
+    grid-template-areas: 'table_card_title table_card_price table_card_buttons';
+    min-height: 70px;
+    margin: 1%;
+    padding: 1%;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
 }
-.myAlbunsContent tbody tr:hover {
-    background-color: var(--header-color);
+.tableProductCardName {
+    grid-area: table_card_title;
 }
-.myAlbunsContent tr button {
+.tableProductCardPrice {
+    grid-area: table_card_price;
+    justify-content: center;
+    border-left: 1px solid var(--border-color);
+}
+.tableProductCardButtons {
+    grid-area: table_card_buttons;
+    display: flex;
+    justify-content: space-between;
+}
+.tableProductCardButtons button {
     width: 100%;
+    height: 100%;
     border: none;
     background-color: transparent;
+    border-left: 1px solid var(--border-color);
 }
-.myAlbunsContent tr button:hover {
+.tableProductCardButtons button:hover {
     cursor: pointer;
+}
+
+.tableProductCardName, .tableProductCardPrice, .tableProductCardButtons {
+    display: flex;
+    align-items: center;
+    /* border: 1px solid red; */
+}
+
+
+
+@media screen and (min-width: 900px) {
+    .productListContainer {
+        max-height: 500px;
+    }
 }

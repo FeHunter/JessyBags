@@ -185,6 +185,10 @@ export function AddItemForm ({toEdit}){
                     <ItemForm>
                         <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} />
                     </ItemForm>
+                    {/* Sales Tags */}
+                    <ItemForm>
+                        <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} salesTag={true} />
+                    </ItemForm>
                     {/* Cover Image */}
                     <ItemForm>
                         <label htmlFor="cover_img">Imagem capa do produto *</label>

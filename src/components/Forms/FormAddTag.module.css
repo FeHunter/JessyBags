@@ -6,12 +6,26 @@
     gap: 10px;
 }
 
-.liItem {
+.listItem {
     display: flex;
     justify-content: space-between;
-    padding: 1%;
-    border-bottom: 1px solid var(--border-color);
-    width: 45%;
+    align-items: center;
+    min-height: 40px;
+    padding: 1% 2%;
+    margin: 1% 0;
+    border: 1px solid var(--border-color);
+    background-color: var(--button-color);
+    border-radius: 5px;
+    width: 48%;
+    color: white;
+}
+.listItem i {
+    color: white;
+    transition: .1s;
+}
+.listItem i:hover {
+    transform: scale(1.2) rotate(10deg);
+    transition: .2s;
 }
 
 .removeBtn {
@@ -26,7 +40,7 @@
 }
 
 @media screen and (min-width: 900px) {
-    .liItem {
+    .listItem {
         width: 49%;
     }
 }
