@@ -38,7 +38,7 @@ export function FormAddTag ({getTags, toEdit, salesTag = false}) {
         if (data_all_tags){
             let upt_all_tags = []
             for (const tag of data_all_tags){
-                upt_all_tags.push(tag.name)
+                upt_all_tags.push( salesTag && tag.tag_name || tag.name )
             }
             setLoadedTags(upt_all_tags)
         }

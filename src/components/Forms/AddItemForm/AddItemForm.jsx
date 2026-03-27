@@ -51,6 +51,7 @@ export function AddItemForm ({toEdit}){
 
     // tags
     const [tags, setTags] = useState(null)
+    const [sales_tags, setSales_tags] = useState(null)
 
     // Attributes
     const [attributes, setAttributes] = useState(null)
@@ -99,6 +100,7 @@ export function AddItemForm ({toEdit}){
             formData.append('data', JSON.stringify({
                 values,
                 tags,
+                sales_tags,
                 attributes
             }))
 
@@ -187,7 +189,7 @@ export function AddItemForm ({toEdit}){
                     </ItemForm>
                     {/* Sales Tags */}
                     <ItemForm>
-                        <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} salesTag={true} />
+                        <FormAddTag getTags={(t) => setSales_tags(t)} toEdit={toEdit} salesTag={true} />
                     </ItemForm>
                     {/* Cover Image */}
                     <ItemForm>

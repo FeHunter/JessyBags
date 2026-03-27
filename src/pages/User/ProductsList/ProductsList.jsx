@@ -14,14 +14,15 @@ export function ProductsList() {
     
     // Products
     const [loadedList, setLoadedList] = useState([])
+    const [salesTags, setSalesTags] = useState(null)
     const [filteredProducts, setFilteredProducts] = useState([])
     const [products, setProducts] = useState([])
-
     const [filter, setFilter] = useState("default")
 
     /* USE EFFECT */
     useEffect(() => {
         getProducts()
+        LoadSalesTags()
     }, [])
 
     useEffect(() => {
@@ -41,6 +42,11 @@ export function ProductsList() {
        }catch (error){
         console.log(`error msg: ${error.message}`)
        }
+    }
+    // Load Sides filters - Promos
+    const LoadSalesTags = async () => {
+        const data = await SelectOnTableWhere('storetest_sales_tags', '*', '', '', false)
+        if (data) setSalesTags(data)
     }
 
     const applyFilter = (term) => {
@@ -90,6 +96,9 @@ export function ProductsList() {
                         </select>
                     </div>
                     <div className={style.sideFilters}>
+                        { salesTags && salesTags.map((tag, i) => {
+                            return <button className={style.salesTagBtn} key={`sales_tags_btn:${i}`} onClick={()=>{ setFilter(tag.tag_name) }} > {tag.tag_name} </button>
+                        }) }
                     </div>
                     {/* Product List */}
                     <div className={style.listContent}>
