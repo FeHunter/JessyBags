@@ -63,6 +63,17 @@
     transition: .2s;
     box-shadow: 2px 2px 5px var(--box-shadow-color);
 }
+.clearSalesFilterBtn {
+    padding: 3% 4%;
+    border-radius: 50%;
+    border: 1px solid var(--box-shadow-color);
+    background-color: var(--background-color);
+    box-shadow: 2px 2px 5px var(--box-shadow-color);
+}
+.clearSalesFilterBtn:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+}
 
 .listContent {
     grid-area: list;
@@ -102,7 +113,17 @@
         margin-bottom: 2%;
     } 
     .sideFilters{
+        position: fixed;
+        top: 114px;
+        height: 50%;
+        width: 11%;
         flex-direction: column;
         border: none;
+        overflow-x: hidden;
+        overflow-y: auto;
+        /* border: 1px solid red; */
+    }
+    .clearSalesFilterBtn {
+        padding: 5% 7.5%;
     }
 }

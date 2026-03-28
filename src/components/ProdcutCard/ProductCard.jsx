@@ -20,7 +20,6 @@ export function ProductCard ({ item, card_list = false }) {
   const [image2, setImage2] = useState(item.segund_img)
   const [favorited, setFavorited] = useState(false)
   const [isOnCart, setIsOnCart] = useState(false)
-  const [salesTag, setSalesTag] = useState(null)
 
   useEffect(()=>{
     // Verify if it's favorited or on cart
@@ -45,17 +44,6 @@ export function ProductCard ({ item, card_list = false }) {
   useEffect(()=>{
     setStyle(card_list && styleList ||  styleCard)
   },[card_list])
-  useEffect(()=>{
-    // Get Sales tags
-    if (item.storetest_sales_and_tags){
-      let tags = []
-      for (const tag of item.storetest_sales_and_tags){
-        tags.push( tag.storetest_sales_tags.tag_name )
-      }
-      if (tags.length > 0) setSalesTag(tags)
-    }
-  },[])
-
   
   /* FUNCTIONS */
   const goToDetails = () => {
@@ -85,7 +73,7 @@ export function ProductCard ({ item, card_list = false }) {
       { (item.status != 'disponivel' || item.stock === 0) &&
         <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>
       }
-      { salesTag && <ProductCardSalesTags salesTags={salesTag} customStyle={style?.tagsContainer} /> }
+      { item?.salesTags && <ProductCardSalesTags salesTags={item?.salesTags} customStyle={style?.tagsContainer} /> }
       <div
         className={style.productImage}
         style={{backgroundImage: `URL(${image})`}}

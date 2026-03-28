@@ -9,7 +9,6 @@ const PagesRoutes =  {
     PaymentConfirmed: '/Pagamento-Confirmado',
     Favorites: '/Favoritos',
     ProductsList: '/Lista-De-Produtos',
-    Contacts: '/Contatos',
     Orders: '/Minhas-Compras',
     // Adm Pages
     AdmPage: '/Admin',

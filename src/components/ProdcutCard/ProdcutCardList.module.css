@@ -53,7 +53,6 @@
 }
 .productImage:hover > .segundImage {
     cursor: pointer;
-    z-index: 100;
     transform: translateX(0) scale(1.05);
     opacity: 1;
     transition: .3s;
@@ -209,14 +208,12 @@
 
     /* Custom style for tags */
     .tagsContainer {
-        position: absolute;
         flex-direction: row !important;
         align-items: center;
         justify-content: flex-end;
-        right: 0;
-        left: auto;
+        right: 0px !important;
+        left: auto !important;
         width: 50% !important;
         height: 28% !important;
-        /* border: 1px solid red; */
     }
 }

@@ -1,0 +1,85 @@
+.card {
+  height: 250px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--background-color);
+  box-shadow: 0 4px 12px var(--box-shadow-color);
+  display: flex;
+  flex-direction: column;
+}
+
+/* animação shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -450px 0;
+  }
+  100% {
+    background-position: 450px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #eeeeee 25%,
+    #dddddd 37%,
+    #eeeeee 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 8px;
+}
+
+/* partes do card */
+
+.image {
+  height: 50%;
+  width: 100%;
+  composes: skeleton;
+}
+
+.content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.title {
+  height: 24px;
+  width: 70%;
+  composes: skeleton;
+}
+
+.text {
+  height: 16px;
+  width: 100%;
+  composes: skeleton;
+}
+
+.textShort {
+  height: 16px;
+  width: 60%;
+  composes: skeleton;
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  gap: 12px;
+}
+
+.button {
+  height: 40px;
+  flex: 1;
+  composes: skeleton;
+  border-radius: 999px;
+}
+
+@media screen and (min-width: 900px) {
+  .card {
+    width: 24%;
+    height: 500px !important;
+  }
+}

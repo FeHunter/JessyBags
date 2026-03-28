@@ -12,7 +12,6 @@ import { ProductPage } from './pages/User/ProductPage/ProductPage'
 import { CartPage } from './pages/User/CartPage/CartPage'
 import { ProductsList } from './pages/User/ProductsList/ProductsList'
 import { AboutMe } from './pages/User/AboutMe/AboutMe'
-import { ContactsPage } from './pages/User/ContactsPage/ContactsPage'
 import { LoginPage } from './pages/User/LoginPage/LoginPage'
 import { FavoritesList } from './pages/User/FavoritesList/FavoritesList'
 import { UserPage } from './pages/User/UserPage/UserPage'
@@ -65,7 +64,6 @@ function App() {
         {/* <Route path={PagesRoutes.ProductsList} element={<ProductsList/>} /> */}
         <Route path={"/Lista De Produtos/:search"} element={<ProductsList/>} />
         <Route path={PagesRoutes.AboutMe} element={<AboutMe/>} />
-        <Route path={PagesRoutes.Contacts} element={<ContactsPage/>} />
         <Route path={PagesRoutes.LoginPage} element={<LoginPage/>} />
         {/* ADM PAGES */}
         <Route path={PagesRoutes.AdmPage} element={<AdmPage/>} />

@@ -1,4 +1,6 @@
 .container {
+    inset: 0;
+    pointer-events: none;
     position: absolute;
     display: flex;
     flex-direction: column;
@@ -22,11 +24,6 @@
     transition: .1s;
     user-select: none;
 }
-.tagContainer:hover {
-    padding-left: 3%;
-    transition: .3s;
-}
-
 .tagText {
     font-size: .5em;
     color: var(--text-color);

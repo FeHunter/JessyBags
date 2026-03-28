@@ -3,9 +3,11 @@ import style from './ListView.module.css'
 import { ButtonListChange } from "../../components/Buttons/Buttons"
 import { ProductCard } from '../ProdcutCard/ProductCard'
 import { SearchInput } from '../Buttons/SearchInput'
+import { LoadingProductCard } from '../LoadIndicator/LoadingProductCard'
 
 export function ListView({ list=[] , filteredList = [], getSearchValue, searchParams = '' }) {
 
+  const [loading, setLoading] = useState(false)
   const [searchBar, setSearchBar] = useState('')
   const [isGrade, setIsGrade] = useState(true)
   const [toShow, setToShow] = useState( list || [])
@@ -23,8 +25,18 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
     updatePagination(list)
   },[list])
   useEffect(()=>{
-    setFilteredProducts(filteredList)
+    setToShow(filteredList)
+    setLoading(true)
+    // setFilteredProducts(filteredList)
   },[filteredList])
+  useEffect(()=>{
+    // End loading
+    if (loading){
+      setTimeout(() => {
+        setLoading(false)
+      }, 1);
+    }
+  },[loading])
 
   const updatePagination = (productsList) => {
     const totalPages = Math.ceil(productsList.length / MAXTOSHOW)
@@ -72,7 +84,7 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
       </div>
       <div className={isGrade ? style.grade : style.list}>
         {toShow && toShow.map((item, i) => {
-          return <ProductCard key={`item_card_${i}`} item={item} card_list={!isGrade} />
+          return !loading && <ProductCard key={`item_card_${i}`} item={item} card_list={!isGrade} /> || <LoadingProductCard isList={isGrade}  />
         })}
       </div>
       <div className={style.footer} >
