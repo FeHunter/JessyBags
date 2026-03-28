@@ -89,7 +89,7 @@ export function FormAddTag ({getTags, toEdit, salesTag = false}) {
         <FormSection>
             <ItemForm>
                 <label htmlFor="add_tag">Adicionar nova Tag {salesTag && 'Promocional'} </label>
-                <FormInputField id="add_tag" name="add_tag" value={typeTag} onChange={(e)=> { setTypeTag(e.target.value) }}
+                <FormInputField id="add_tag" name="add_tag" value={typeTag} onChange={(e)=> { setTypeTag(`${e.target.value}`.toLocaleLowerCase()) }}
                     placeholder={ salesTag && "tag promocional para o produto" || "tag para o produto: prata, ouro, amarelo..." }
                 />
                 <Button type='button' label={ salesTag && 'Adicionar Tag de Promoção' || 'Adicionar Tag' } onClick={()=>{ AddTag() }} />

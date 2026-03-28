@@ -158,6 +158,14 @@
     font-size: 1.2em;
 }
 
+/* Custom style for tags */
+.tagsContainer {
+    position: absolute;
+    left: 0;
+    align-items: center;
+    width: 30% !important;
+}
+
 /* Animaitons */
 @keyframes cardIdle {
     0% {
@@ -197,5 +205,18 @@
     }
     .button i {
         font-size: 1.5em;
+    }
+
+    /* Custom style for tags */
+    .tagsContainer {
+        position: absolute;
+        flex-direction: row !important;
+        align-items: center;
+        justify-content: flex-end;
+        right: 0;
+        left: auto;
+        width: 50% !important;
+        height: 28% !important;
+        /* border: 1px solid red; */
     }
 }

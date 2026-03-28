@@ -37,7 +37,7 @@ export function ProductsList() {
     // Load Products
     const getProducts = async () => {
        try {
-        const data = await SelectOnTableWhere('storeTest_itens', '*', '', '', false)
+        const data = await SelectOnTableWhere('storeTest_itens', '*, storetest_sales_and_tags(storetest_sales_tags(tag_name))', '', '', false)
         if (data) setLoadedList(data)
        }catch (error){
         console.log(`error msg: ${error.message}`)

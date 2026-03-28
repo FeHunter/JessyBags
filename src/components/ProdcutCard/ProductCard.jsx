@@ -5,6 +5,7 @@ import { ConverterParaReal } from "../../utils/utils";
 import { useEffect, useState } from "react";
 import { SupabaseCartItem, SupabaseFavoriteItem } from "../../services/supabase/supabaseSiteAction";
 import { useCachedRPC } from "../../services/reactQuery/useCachedResource";
+import { ProductCardSalesTags } from "./SalesTags/ProductCardSalesTags";
 
 export function ProductCard ({ item, card_list = false }) {
 
@@ -19,7 +20,7 @@ export function ProductCard ({ item, card_list = false }) {
   const [image2, setImage2] = useState(item.segund_img)
   const [favorited, setFavorited] = useState(false)
   const [isOnCart, setIsOnCart] = useState(false)
-
+  const [salesTag, setSalesTag] = useState(null)
 
   useEffect(()=>{
     // Verify if it's favorited or on cart
@@ -44,6 +45,16 @@ export function ProductCard ({ item, card_list = false }) {
   useEffect(()=>{
     setStyle(card_list && styleList ||  styleCard)
   },[card_list])
+  useEffect(()=>{
+    // Get Sales tags
+    if (item.storetest_sales_and_tags){
+      let tags = []
+      for (const tag of item.storetest_sales_and_tags){
+        tags.push( tag.storetest_sales_tags.tag_name )
+      }
+      if (tags.length > 0) setSalesTag(tags)
+    }
+  },[])
 
   
   /* FUNCTIONS */
@@ -71,7 +82,10 @@ export function ProductCard ({ item, card_list = false }) {
 
   return (
     <div className={style.prodcutCard}>
-      {(item.status != 'disponivel' || item.stock === 0) && <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>}
+      { (item.status != 'disponivel' || item.stock === 0) &&
+        <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>
+      }
+      { salesTag && <ProductCardSalesTags salesTags={salesTag} customStyle={style?.tagsContainer} /> }
       <div
         className={style.productImage}
         style={{backgroundImage: `URL(${image})`}}
