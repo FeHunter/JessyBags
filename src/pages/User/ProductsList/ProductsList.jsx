@@ -17,6 +17,7 @@ export function ProductsList() {
     const [loadedList, setLoadedList] = useState([])
     const [salesTags, setSalesTags] = useState(null)
     const [filteredProducts, setFilteredProducts] = useState([])
+    const [searchParam, setSearchParam] = useState(null)
     const [searchTerm, setSearchTerm] = useState('')
     const [sortBy, setSortBy] = useState('default')
 
@@ -25,6 +26,15 @@ export function ProductsList() {
         getProducts()
         LoadSalesTags()
     }, [])
+    useEffect(()=>{
+        // Verify search param
+        if (search.includes('promo:')){
+            const sales_tag = search.split(':')[1]
+            setSearchTerm(sales_tag)
+        }else{
+            setSearchParam(search)
+        }
+    },[search])
 
     useEffect(() => {
         if (loadedList && loadedList.length > 0) {
@@ -118,7 +128,7 @@ export function ProductsList() {
                     </div>
                     {/* Product List */}
                     <div className={style.listContent}>
-                        <ListView list={filteredProducts ? filteredProducts : itens} filteredList={filteredProducts} getSearchValue={(e)=>{ setSearchTerm(e) }} searchParams={search} />
+                        <ListView list={filteredProducts ? filteredProducts : itens} filteredList={filteredProducts} getSearchValue={(e)=>{ setSearchTerm(e) }} searchParams={searchParam} />
                     </div>
                 </section>
             }

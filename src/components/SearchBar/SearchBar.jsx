@@ -7,10 +7,6 @@ export function SearchBar (){
     const [openTab, setOpenTab] = useState(false)
     const [value, setValue] = useState('')
 
-    const goToProducts = () => {
-        
-    }
-
     return (
         <div className={style.searchContainer}>
             <span className={style.searchIcon} onClick={()=>{setOpenTab(true)}}> <i class="fa-solid fa-magnifying-glass"></i> </span>

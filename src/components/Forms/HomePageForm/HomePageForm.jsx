@@ -3,11 +3,10 @@ import style from "./HomePageForm.module.css"
 import * as yup from 'yup'
 import { ButtonToConfirm } from "../../Buttons/Buttons"
 import { useEffect, useState } from "react"
-import { toast } from "react-toastify"
 import { FormInputField } from "../FormInputField"
 import { FormSection } from "../FormSection"
 import { ItemForm } from "../ItemForm"
-import { DeleteImageOnStorage, InsertImageOnStorage, InsertOnTable, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
+import { DeleteImageOnStorage, SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { Loading } from "../../../assets/Loading"
 import { AdminCallEdgeFunctionActions } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import { useCachedResource } from "../../../services/reactQuery/useCachedResource"
@@ -21,6 +20,7 @@ export function HomePageForm({user}) {
     const [options, setOptions] = useState({
         main_banner: {
             title: '',
+            promo_action: '',
             image: null
         },
         services: {
@@ -44,12 +44,14 @@ export function HomePageForm({user}) {
     // Main banner
     const [currentMainBanner, setCurrentMainBanner] = useState(null)
     const [inputMainBanner, setInputMainBanner] = useState(null)
+    const [salesTags, setSalesTags] = useState(null)
     // Small Banner
     const [currentSmallBanner, setCurrentSmallBanner] = useState(null)
     const [inputSmallBanner, setInputSmallBanner] = useState(null)
 
     useEffect(()=>{
         LoadProductsList()
+        LoadSalesTags()
     }, [])
     useEffect(()=>{
         if (!isLoading) {
@@ -63,6 +65,11 @@ export function HomePageForm({user}) {
     const LoadProductsList = async () => {
         const products = await SelectOnTableWhere('storeTest_itens', 'name, id', '', '', false)
         if (products) setProductsToSelect(products)
+    }
+    // Load Sides filters - Promos
+    const LoadSalesTags = async () => {
+        const data = await SelectOnTableWhere('storetest_sales_tags', '*', '', '', false)
+        if (data) setSalesTags(data)
     }
     const UploadDataOnDB = async (values) => {
         try {
@@ -104,6 +111,7 @@ export function HomePageForm({user}) {
                     values.Highlights.product1 = options.Highlights.product1
                     values.Highlights.product2 = options.Highlights.product2
                     values.Highlights.product3 = options.Highlights.product3
+                    values.main_banner.promo_action = options.main_banner.promo_action
                     UploadDataOnDB(values)
                 }}
             >
@@ -114,6 +122,17 @@ export function HomePageForm({user}) {
                             <label htmlFor="main_banner.title">Título para o banner *</label>
                             <FormInputField id="main_banner.title" type="text" as="textarea" name="main_banner.title" placeholder="Título para o banner" />
                             <ErrorMessage name="main_banner.title" component="p" className={style.errorMessage} />
+                        </ItemForm>
+                        <ItemForm>
+                            <label htmlFor="main_banner.promo_action">Escolha a tag para a promoção, o botão irá exibir produtos atrelados. </label>
+                            <select name="main_banner.promo_action" id="main_banner.promo_action"
+                                value={options.main_banner.promo_action}
+                                onChange={ (e) => { setOptions({ ...options, main_banner: {...options.main_banner, promo_action: e.target.value} }) } }
+                            >
+                                {salesTags && salesTags.map((tag, i) => {
+                                    return <option key={`op_sales_tags_${i}`} value={tag.tag_name}> {tag.tag_name}</option>
+                                })}
+                            </select>
                         </ItemForm>
                         <ItemForm>
                             <label >Imagem do Banner * 'Resolução 1920 x 600' </label>

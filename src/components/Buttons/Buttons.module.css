@@ -112,6 +112,8 @@
     cursor: pointer;
     background-color: var(--button-color);
     transition: .2s;
+    transform: scale(1.1);
+    font-size: 1.1em;
     color: var(--button-text-color);
 }
 

@@ -8,11 +8,14 @@ import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/Re
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator"
 import { SmallBannerHomePage } from "../../../components/Banners/Small_Banner_Home_Page/SmallBannerHomePage"
 import { HighlightsGrade } from "../../../components/HighlightProducts/HighlightsGrade"
+import { useNavigate } from "react-router-dom"
 
 export function HomePage() {
     
     // CACHE CONTROL
     const { data, isLoading, error } = useCachedResource('home_config', {})
+
+    const navigate = useNavigate()
 
     // VARIABLES
     const [highlightsProducts, setHighlightsProducts] = useState(null)
@@ -45,6 +48,10 @@ export function HomePage() {
         }
     }, [data])
 
+    const NavigateTo = (param) => {
+        navigate(`/Lista De Produtos/promo:${param}`)
+    }
+
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     return (
@@ -65,7 +72,7 @@ export function HomePage() {
                         <div className={style.bannerBlackBK}></div>
                         <div className={style.bannerInformations}>
                             <p className={style.bannerTitle} style={{ whiteSpace: 'pre-line' }} >{options.main_banner.title}</p>
-                            <button className={style.bannerButton}>Ver mais...</button>
+                            <button className={style.bannerButton} onClick={()=>{ NavigateTo(options.main_banner?.promo_action) }} >Ver mais...</button>
                         </div>
                     </div>
                     {/* Services */}

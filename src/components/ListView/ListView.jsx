@@ -11,7 +11,6 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
   const [searchBar, setSearchBar] = useState('')
   const [isGrade, setIsGrade] = useState(true)
   const [toShow, setToShow] = useState( list || [])
-  const [filteredProducts, setFilteredProducts] = useState(list)
   // Local list navigation
   const MAXTOSHOW = 9
   const [page, setPage] = useState(0)
@@ -25,9 +24,8 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
     updatePagination(list)
   },[list])
   useEffect(()=>{
-    setToShow(filteredList)
+    updatePagination(filteredList)
     setLoading(true)
-    // setFilteredProducts(filteredList)
   },[filteredList])
   useEffect(()=>{
     // End loading
@@ -55,7 +53,7 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
   const changePageList = (pageNumber) => {
     const newPosition = (pageNumber - 1) * MAXTOSHOW
     setListPosition(newPosition)
-    showProducts(filteredProducts, newPosition)
+    showProducts( list || filteredList, newPosition)
     window.scrollTo({
         top: 0,
         behavior: 'smooth'
