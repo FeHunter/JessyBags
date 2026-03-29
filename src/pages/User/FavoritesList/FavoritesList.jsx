@@ -10,14 +10,19 @@ import { LoadIndicator } from '../../../components/LoadIndicator/LoadIndicator'
 
 export function FavoritesList (){
 
+    // CACHE CONTROL
     const {data: user} = GetUser()
     const { data: itens, isLoading } = useCachedResource('get_favorites_products', { id: user?.id }, { enabled: !!user?.id })
-
+    
     const [searchFor, setSearchFor] = useState('')
     const [filteredProducts, setFilteredProducts] = useState(itens)
+    
+    
     useEffect(() => {
         if (!isLoading && itens) applyFilter(searchFor)
     }, [isLoading, searchFor, itens])
+
+
     const applyFilter = (term) => {
         let toFilter = [...itens] // Clone the list of products
         const lowerTerm = term.toLowerCase().trim()
