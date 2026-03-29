@@ -89,8 +89,14 @@ export function HomePage() {
                         </div>
                     </div>
                     {/* Off - sales */}
-                    {   (options.small_banner.title || options.small_banner.image)
-                        && <span className={style.smallBannerContent}> <SmallBannerHomePage backgroundImage={options.small_banner.image} text={options.small_banner.title} />  </span>
+                    {   (options.small_banner.title || options.small_banner.image) && 
+                        <span className={style.smallBannerContent}>
+                            <SmallBannerHomePage
+                                onClick={ ()=>{  options?.small_banner.promo_action && NavigateTo(options.small_banner?.promo_action) } }
+                                backgroundImage={options.small_banner.image}
+                                text={options.small_banner.title}
+                            />
+                        </span>
                     }
                     {/* Releases */}
                     <div

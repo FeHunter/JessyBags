@@ -36,6 +36,7 @@ export function HomePageForm({user}) {
         },
         small_banner: {
             title: '',
+            promo_action: '',
             image: null
         }
     })
@@ -112,6 +113,7 @@ export function HomePageForm({user}) {
                     values.Highlights.product2 = options.Highlights.product2
                     values.Highlights.product3 = options.Highlights.product3
                     values.main_banner.promo_action = options.main_banner.promo_action
+                    values.small_banner.promo_action = options.small_banner.promo_action
                     UploadDataOnDB(values)
                 }}
             >
@@ -228,12 +230,23 @@ export function HomePageForm({user}) {
                             </select>
                         </ItemForm>
                     </FormSection>
-                    {/* Action with Button */}
+                    {/* Small Banner - segund banner */}
                     <FormSection label={'Segundo Banner'}>
                         <ItemForm>
                             <label htmlFor="small_banner.title">Título</label>
                             <FormInputField id="small_banner.title" type="text" name="small_banner.title" placeholder="Título para o banner" />
                             <ErrorMessage name="small_banner.title" component="p" className={style.errorMessage} />
+                        </ItemForm>
+                        <ItemForm>
+                            <label htmlFor="small_banner.promo_action">Escolha a tag para a promoção, o botão irá exibir produtos atrelados. </label>
+                            <select name="small_banner.promo_action" id="small_banner.promo_action"
+                                value={options.small_banner.promo_action}
+                                onChange={ (e) => { setOptions({ ...options, small_banner: {...options.small_banner, promo_action: e.target.value} }) } }
+                            >
+                                {salesTags && salesTags.map((tag, i) => {
+                                    return <option key={`small_banner_op_sales_tags_${i}`} value={tag.tag_name}> {tag.tag_name}</option>
+                                })}
+                            </select>
                         </ItemForm>
                         <ItemForm>
                             <label >Imagem do Banner * 'Resolução 728x90' </label>

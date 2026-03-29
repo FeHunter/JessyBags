@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import style from './SmallBannerHomePage.module.css'
 
-export function SmallBannerHomePage ({backgroundImage, text}) {
+export function SmallBannerHomePage ({backgroundImage, text, onClick}) {
     
     const alt_text = `Imagem do banner promocional: ${text}.`
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
@@ -24,7 +24,7 @@ export function SmallBannerHomePage ({backgroundImage, text}) {
 
 
     return (
-        <button className={style.smallBannerWrapper} title={alt_text}>
+        <button className={style.smallBannerWrapper} title={alt_text} onClick={onClick} >
             <div
                 ref={bgRef}
                 className={style.smallBannerBg}

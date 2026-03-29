@@ -235,13 +235,18 @@ export function ProductPageDetails ({item}){
                         }
 
                         {/* Shipping */}
-                        { user &&
+                        { user?.profile?.address &&
                             <button className={style.shippingTaxBtn} onClick={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: true})) }} >
                                 <i class="fa-solid fa-truck-fast"></i>
                                 {selectedShippingOption
                                     && `${selectedShippingOption.carrier} | ${ConverterParaReal(selectedShippingOption.value)}`
                                     || 'Calcular Frete'
                                 }
+                            </button>
+                            ||
+                            <button className={style.shippingAddressBtn} onClick={()=>{ navigate(PagesRoutes.UserPage) }} >
+                                <i class="fa-solid fa-location-dot"></i>
+                                <p> Preencha seu endereço para calcular o frete </p>
                             </button>
                         }
                     </div>
