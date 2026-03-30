@@ -4,11 +4,14 @@ import { AddItemForm } from '../../components/Forms/AddItemForm/AddItemForm'
 import { Loading } from '../../assets/Loading'
 import { toast } from 'react-toastify'
 import { SelectOnTableWhere } from '../../services/supabase/supabaseActions'
+import { SearchInput } from '../../components/Buttons/SearchInput'
 
 export function EditProductPage (){
 
     const [itens, setItens] = useState([])
     const [toEdit, setToEdit] = useState(null)
+    const [searchFor, setSearchFor] = useState('')
+    const [filteredProducts, setFilteredProducts] = useState(itens)
 
     // loading 
     const [loading, setLoading] = useState(false)
@@ -24,9 +27,33 @@ export function EditProductPage (){
     useEffect(() => {
         LoadProducts()
     }, [])
+    useEffect(() => {
+        if (itens) applyFilter(searchFor)
+    }, [itens, searchFor])
+
+
     const LoadProducts = async () => {
         const data = await SelectOnTableWhere('storeTest_itens', '*', '', '', false)
         if (data) setItens(data)
+    }
+
+    const applyFilter = (term) => {
+        let toFilter = [...itens] // Clone the list of products
+        const lowerTerm = term.toLowerCase().trim()
+        toFilter = toFilter.filter(item => {
+            const searchableText = [
+                item.name,
+                item.description,
+                item.category
+            ]
+            .filter(Boolean) // remove undefined ou null
+            .join(" ")
+            .toLowerCase()
+
+            // Verifica se o termo está contido em qualquer parte do texto
+            return searchableText.includes(lowerTerm)
+        })
+        setFilteredProducts(toFilter)
     }
 
     // set item do edit
@@ -53,10 +80,16 @@ export function EditProductPage (){
     return (
         <section className={style.editProductPage}>
             {/* CHOOSE ALBUM TO EDIT */}
+            <div className={style.searchField} >
+                <p>Buscar produto:</p>
+                <SearchInput read={(e)=>{ setSearchFor(e) }} />
+            </div>
             <div className={style.productListContainer} >
-                { itens && itens.map((item, i) => {
+                { filteredProducts && filteredProducts.map((item, i) => {
                         return <TableProductCard item={item} />
                     })
+                    ||
+                    <p>Carregando...</p>
                 }
             </div>
             <div className={style.editContent}>
