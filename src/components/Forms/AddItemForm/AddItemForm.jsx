@@ -74,13 +74,12 @@ export function AddItemForm ({toEdit}){
 
     // Add to DB
     const UploadProduct = async (values) => {
-        // console.log(values)
-        if (!values || !tags || !attributes){
+        if (!values || !tags || !attributes) {
             toast("Preencha todos os campos para seguir com o cadastro.")
+            return
         }
+        setSaving(true)
         try {
-            setSaving(true)
-
             const { data: { session } } = await supabase.auth.getSession()
             if (!session) {
                 toast('Usuário não autenticado')
@@ -91,7 +90,7 @@ export function AddItemForm ({toEdit}){
             // cover image
             inputCoverImg && formData.append('cover_img', inputCoverImg)
             // Segund image
-            inputSegundImg && formData.append('segund_img', inputSegundImg); console.log(inputSegundImg)
+            inputSegundImg && formData.append('segund_img', inputSegundImg)
             // images
             inputImages && inputImages.forEach((img) => {
                 formData.append('images', img)
@@ -104,7 +103,11 @@ export function AddItemForm ({toEdit}){
                 attributes
             }))
 
-            const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
+            // Adicione isso temporariamente antes do fetch
+            // for (const [key, value] of formData.entries()) {
+            //     console.log(key, value)
+            // }
+            const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL
             const res = await fetch(`${SUPABASE_URL}/functions/v1/createProduct`, {
                 method: 'POST',
                 headers: {
@@ -113,19 +116,20 @@ export function AddItemForm ({toEdit}){
                 body: formData
             })
 
-            if (res) {
+            if (res.ok) {
                 toast('Salvo com sucesso!')
-            }else {
-                toast('Não foi possível salvar o produto, tente novamente!')
+            } else {
+                const err = await res.json()
+                console.log(err)
+                toast(`Erro: ${err?.message ?? 'Tente novamente'}`)
             }
         }catch (error){
             console.log(error.message)
             setSaving(false)
             toast(`Algo deu errado, tente novamente.`)
         }finally {
-            setSaving(false)
+           setSaving(false)
             setSavingStatus('')
-            toast('Item salvo com sucesso!')
         }
     }
 

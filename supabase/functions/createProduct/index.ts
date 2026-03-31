@@ -25,9 +25,8 @@ type payload_values = {
   shipping_isFragile: boolean
 }
 
-type payload_tags = {
-  p_tags: []
-}
+type payload_tags = string[]
+type payload_sales_tags = string[]
 
 type payload_attributes = {
   p_attributes: {
@@ -37,7 +36,7 @@ type payload_attributes = {
   }
 }
 
-async function CreateProdut (values: payload_values, tags: payload_tags, attributes: payload_attributes) {
+async function CreateProdut (values: payload_values, tags: payload_tags, sales_tags: payload_sales_tags, attributes: payload_attributes) {
   try {
     const rpcResp = await fetch(`${URL_SUPABASE}/rest/v1/rpc/create_product`,
       {
@@ -50,6 +49,7 @@ async function CreateProdut (values: payload_values, tags: payload_tags, attribu
         body: JSON.stringify({
           p_item: values,
           p_tags: tags ?? null,
+          p_sales_tags: sales_tags ?? null,
           p_attributes: attributes ?? null
         })
       }
@@ -96,8 +96,9 @@ Deno.serve(async (req: Request) => {
     const permission = await AdminVerifiyUserPermission(user.email)
     console.log('User Permission: ', permission)
     if (!permission) {
-      return new Response(JSON.stringify('User not allowed'),
-      { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } })
+      return new Response( JSON.stringify({ error: 'User not allowed' }),
+        { status: 403, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      )
     }
 
     // Read body as formData
@@ -109,11 +110,12 @@ Deno.serve(async (req: Request) => {
     const images = rawBody.getAll('images') as File[]
 
     if (!body.values || !body.tags || !body.attributes) {
-      return new Response (JSON.stringify(`Invalid body, must by (values, tags and attributes)`),
-      { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } })
+      return new Response( JSON.stringify({ error: 'Invalid body: values, tags and attributes are required' }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      )
     }
 
-    const item_saved = await CreateProdut(body.values, body.tags, body.attributes)
+    const item_saved = await CreateProdut(body.values, body.tags, body.sales_tags, body.attributes)
     console.log(item_saved)
     
     if (!item_saved){
@@ -122,12 +124,10 @@ Deno.serve(async (req: Request) => {
     }
 
     // Save images
-    if ( images ){
+    if (images.length > 0) {
       const saveImages = await SaveImages(images, item_saved.id)
-      if (saveImages) {
-        console.log(saveImages)
-      }else {
-        console.log('Error to save cover image')
+      if (!saveImages) {
+        console.error('Error saving images for item:', item_saved.id)
       }
     }
     // Save Cover Image

@@ -13,7 +13,7 @@ export function AttributesForm ({ getAttributes, item_id }) {
     const [attributes, setAttributes] = useState({
         colors: [],
         size: [],
-        item_id: '',
+        item_id: item_id || '',
     })
 
     const [size, setSize] = useState('')
@@ -40,7 +40,7 @@ export function AttributesForm ({ getAttributes, item_id }) {
         if (size.length > 0){
             let upt = attributes.size
             upt.push(size)
-            setAttributes({...attributes, size: upt})
+            setAttributes({...attributes, size: upt, item_id: item_id || ''})
             setSize('')
         }else {
             toast('Valor do tamanho inválido')
@@ -51,7 +51,7 @@ export function AttributesForm ({ getAttributes, item_id }) {
         if (colors.color != '' && colors.color_name.length > 0){
             let upt = attributes.colors
             upt.push(colors)
-            setAttributes({...attributes, colors: upt})
+            setAttributes({...attributes, colors: upt, item_id: item_id || '' })
             setColors({ color: '', color_name: '' })
         }else {
             toast('Valores de cores inválidos')

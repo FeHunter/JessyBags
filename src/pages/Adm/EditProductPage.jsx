@@ -66,7 +66,7 @@ export function EditProductPage (){
     // Table card
     const TableProductCard = ({item}) => {
         return (
-            <div className={style.tableProductCard} >
+            <div className={style.tableProductCard}  >
                 <p className={style.tableProductCardName} >{item.name}</p>
                 <p className={style.tableProductCardPrice} >{item.price}</p>
                 <div className={style.tableProductCardButtons} >
@@ -86,7 +86,7 @@ export function EditProductPage (){
             </div>
             <div className={style.productListContainer} >
                 { filteredProducts && filteredProducts.map((item, i) => {
-                        return <TableProductCard item={item} />
+                        return <TableProductCard item={item} key={`table_product_${item.name}_${i}`} />
                     })
                     ||
                     <p>Carregando...</p>
