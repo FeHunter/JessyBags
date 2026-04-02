@@ -50,11 +50,12 @@ export function ProductsList() {
        const loaded_list = await LoadProductList()
        if (loadedList){
         setLoadedList(loaded_list)
+        // console.log(loaded_list)
        }
     }
-    // Load Sides filters - Promos
+    // Load Sides filters - Promos  
     const LoadSalesTags = async () => {
-        const data = await SelectOnTableWhere('storetest_sales_tags', '*', '', '', false)
+        const data = await SelectOnTableWhere('storetest_sales_tags', '*', 'active', true, false)
         if (data) setSalesTags(data)
     }
 
@@ -68,8 +69,8 @@ export function ProductsList() {
         // Filter - search term
         if (lowerTerm && lowerTerm !== "default") {
             result = result.filter(item => {
-                const salesTagsText = Array.isArray(item.salesTags)
-                    ? item.salesTags.map(tag => tag.name ?? tag).join(" ")
+                const salesTagsText = Array.isArray(item.sales_tags)
+                    ? item.sales_tags.map(tag => tag.tag_name ?? tag).join(" ")
                     : ""
 
                 const searchableText = [
@@ -128,7 +129,7 @@ export function ProductsList() {
                     </div>
                     {/* Product List */}
                     <div className={style.listContent}>
-                        <ListView list={filteredProducts ? filteredProducts : itens} filteredList={filteredProducts} getSearchValue={(e)=>{ setSearchTerm(e) }} searchParams={searchParam} />
+                        <ListView list={filteredProducts ? filteredProducts : loadedList} filteredList={filteredProducts} getSearchValue={(e)=>{ setSearchTerm(e) }} searchParams={searchParam} />
                     </div>
                 </section>
             }

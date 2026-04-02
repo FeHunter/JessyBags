@@ -66,8 +66,8 @@ export function CartPage() {
 
 
   /* FUNCTIONS */
-  // Verify shipping fee
   const VerifyShippingFee = async () =>{
+    // Verify shipping fee
     if (itens && itens.length > 0 && userInfoValidated){
       try {
         const order_products = itens.map(item => ({id: item.item_id, quantity: item.quantity}))
@@ -111,7 +111,6 @@ export function CartPage() {
     setItens(upt)
     await VerifyShippingFee()
   }
-
   const createCheckout = async () => {
     // Not the final validation, only to UI
     const stock_validation = ValidateStockQuantity(itens)
@@ -142,7 +141,6 @@ export function CartPage() {
       toast("Adicione produtos ao carrinho para continuar ou verifique o frete.")
     }
   }
-
   const ValidateStockQuantity = (products = []) => {
     // Not the final validation, only to UI
     for (const p of products){
@@ -150,7 +148,6 @@ export function CartPage() {
     }
     return true
   }
-
   const GetTotalPriceUI = () => {
     if (itens && itens.length > 0){
       let value = 0
@@ -164,7 +161,6 @@ export function CartPage() {
       setTotalPriceUI(0)
     }
   }
-
   const goToDetails = (item_id) => {
     navigate(`/ProductPage/${item_id}`)
     // Recarregar somente na página do produto

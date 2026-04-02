@@ -215,22 +215,12 @@ export function SupabaseCartItem () {
 /* LOAD PRODUCTS LIST */
 export async function LoadProductList () {
     try {
-        const data = await SelectOnTableWhere('storeTest_itens', '*, storetest_sales_and_tags(storetest_sales_tags(tag_name))', '', '', false)
-        if (data) {
-            // Format data
-            let items = []
-            for (const item of data){
-                let tags = []
-                for (const tag of item.storetest_sales_and_tags){
-                    tags.push( tag.storetest_sales_tags.tag_name )
-                }
-                // changing tags att
-                const {storetest_sales_and_tags, ...new_item} = item
-                new_item.salesTags = tags
-                
-                items.push(new_item)
-            }
-            return items
+        const { data, error } = await supabase.rpc('get_all_products')
+        if (data){
+            return data
+        }else if (error){
+            console.log('Erro to load all products list: ', error.message)
+            return []
         }
     }catch (error){
         console.log(`error msg: ${error.message}`)

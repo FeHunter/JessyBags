@@ -82,7 +82,7 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
       </div>
       <div className={isGrade ? style.grade : style.list}>
         {toShow && toShow.map((item, i) => {
-          return !loading && <ProductCard key={`item_card_${i}`} item={item} card_list={!isGrade} /> || <LoadingProductCard isList={isGrade}  />
+          return !loading && <ProductCard key={`item_card_${i}`} item={item} card_list={!isGrade} /> || <LoadingProductCard key={`product_item_card_${i}`} isList={isGrade}  />
         })}
       </div>
       <div className={style.footer} >

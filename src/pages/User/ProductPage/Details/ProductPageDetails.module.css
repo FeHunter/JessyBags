@@ -23,6 +23,17 @@
 .price {
     font-size: 1.2em;
 }
+.promo_tag {
+    padding: 1% 2%;
+    width: 50%;
+    color: var(--background-color);
+    text-wrap: wrap;
+    background-color: var(--button-color);
+    border-radius: 20px;
+}
+.promo_tag i {
+    color: var(--background-color);
+}
 .installments {
     color: var(--text-color);
 }

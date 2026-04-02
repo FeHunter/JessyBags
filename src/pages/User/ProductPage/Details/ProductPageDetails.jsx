@@ -22,6 +22,7 @@ export function ProductPageDetails ({item}){
     const { data: product_status, isLoading: product_status_loading } = useCachedRPC('get_user_product_state')
     const toggleFavorite = SupabaseFavoriteItem()
     const toggleCart = SupabaseCartItem()
+    const [salesTags, setSalesTags] = useState(null)
 
     // navigate
     const navigate = useNavigate()
@@ -96,9 +97,8 @@ export function ProductPageDetails ({item}){
         const add_remove = isOnCart === 1 ? 0 : 1
         toggleCart.mutate({ item_id: item.id, quantity: add_remove })
     }
-
-    // Get Shipping option
     const GetShippingOptions = async () => {
+        // Get Shipping option
         if (user && userAddress && item){
             const order_item = [{id: item.id, quantity: quantity}]
             const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep, 'frenet')
@@ -119,9 +119,8 @@ export function ProductPageDetails ({item}){
             setShippingOption(shipping_options)
         }
     }
-
-    // Create a Checkout
     const createCheckout = async () => {
+        // Create a Checkout
         if (user){
             //validate shipping option
             if (!shippingOption) {
@@ -149,15 +148,14 @@ export function ProductPageDetails ({item}){
             navigate(PagesRoutes.LoginPage)
         }
     }
-
-    // Redirect to WhatsApp
     const GoToWhatsApp = () => {
+        // Redirect to WhatsApp
         const whats_msg = `Olá, sou ${user.user_metadata.displayName}! Gostaria de saber mais sobre *${item?.name}*`
         const url = ` https://wa.me/${SanitizePhoneNumber(sellerPhone)}?text=${encodeURIComponent(whats_msg)} `
         window.open(url, '_blank')
     }
-    // Redirect to Instagram
     const GoToInstagram = () => {
+        // Redirect to Instagram
         const url = `https://ig.me/m/${extraButtons.instagram_button.handle}`
         window.open(url, '_blank')
     }
@@ -168,7 +166,17 @@ export function ProductPageDetails ({item}){
             <ToastContainer/>
             <h2 className={style.title}>{item && item.name || 'Nome do produto'}</h2>
             <div className={style.priceDetails}>
-                <p className={style.price}>{ConverterParaReal(item && item.price || 0)}</p>
+                {/* Price */}
+                <p className={style.price}> {ConverterParaReal(item && item.price || 0)} </p>
+                {/* Sale Off */}
+                { item?.sales_tags && item?.sales_tags.map((sale, i) => {
+                    return (
+                        <p key={`sale_${sale.tag_name}_${i}`} className={style.promo_tag} >
+                            <i class="fa-solid fa-tag"></i> &nbsp;
+                            {sale.tag_name}, {sale.sales_off}% OFF
+                        </p>
+                    )
+                })}
                 <p className={style.installments}> <i class="fa-solid fa-credit-card"></i> Parcele no cartão </p>
             </div>
             {item && <>

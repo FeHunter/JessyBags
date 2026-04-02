@@ -4,16 +4,20 @@ import styleList from "./ProdcutCardList.module.css";
 import { ConverterParaReal } from "../../utils/utils";
 import { useEffect, useState } from "react";
 import { SupabaseCartItem, SupabaseFavoriteItem } from "../../services/supabase/supabaseSiteAction";
-import { useCachedRPC } from "../../services/reactQuery/useCachedResource";
+import { useCachedRPC, useCachedResource } from "../../services/reactQuery/useCachedResource";
 import { ProductCardSalesTags } from "./SalesTags/ProductCardSalesTags";
+import { supabase } from "../../services/supabase/supabaseClient"
 
 export function ProductCard ({ item, card_list = false }) {
 
   // CACHE-CONTROL - favorites and cart
   const { data, isLoading, error } = useCachedRPC('get_user_product_state')
+  // const { data: sales_tags, error: salesTagsError } = useCachedResource('get_product_active_sales_tags', { p_item_id: item.id } )
+  // console.log(salesTags)
   const toggleFavorite = SupabaseFavoriteItem()
   const toggleCart = SupabaseCartItem()
 
+  const [salesTags, setSalesTags] = useState(null)
   const [style, setStyle] = useState( card_list && styleList ||  styleCard )
   const navigate = useNavigate()
   const [image, setImage] = useState(item.cover_img)
@@ -44,8 +48,16 @@ export function ProductCard ({ item, card_list = false }) {
   useEffect(()=>{
     setStyle(card_list && styleList ||  styleCard)
   },[card_list])
+  useEffect(()=>{
+    LoadSalesTags()
+  },[])
   
   /* FUNCTIONS */
+  const LoadSalesTags = async () => {
+    const { data, error } = await supabase.rpc('get_product_active_sales_tags', { p_item_id: item.id })
+    if (error) console.log(error)
+    if (data) setSalesTags(data)
+  }
   const goToDetails = () => {
     navigate(`/ProductPage/${item.id}`)
     // Recarregar somente na página do produto
@@ -73,7 +85,7 @@ export function ProductCard ({ item, card_list = false }) {
       { (item.status != 'disponivel' || item.stock === 0) &&
         <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>
       }
-      { item?.salesTags && <ProductCardSalesTags salesTags={item?.salesTags} customStyle={style?.tagsContainer} /> }
+      { salesTags && <ProductCardSalesTags salesTags={salesTags} customStyle={style?.tagsContainer} /> }
       <div
         className={style.productImage}
         style={{backgroundImage: `URL(${image})`}}
@@ -101,7 +113,7 @@ export function ProductCard ({ item, card_list = false }) {
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
           </button>
           <button className={style.button} title={`${isOnCart === 0 ? 'Adicionar ao Carrinho' : 'Remover do Carrinho'}: ${item?.name}`} onClick={Cart}>
-          { isOnCart !== 0              
+            { isOnCart !== 0              
                 && <> <i class="fa-solid fa-bag-shopping"></i></>
                 || <> <i class="fa-solid fa-plus"></i></>
             } 
