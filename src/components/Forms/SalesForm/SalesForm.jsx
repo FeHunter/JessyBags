@@ -2,32 +2,26 @@ import { useEffect, useState } from 'react'
 import style from './SalesForm.module.css'
 import { SalesCardForm } from './SalesCardForm'
 import { InsertOnTable, SelectOnTableWhere, RemoveFromTableWhere } from '../../../services/supabase/supabaseActions'
+import { toast, ToastContainer } from 'react-toastify'
+import { AddSaleForm } from './AddSaleForm'
+import { LoadIndicator } from '../../LoadIndicator/LoadIndicator'
 
 export function SalesForm () {
 
     const [loading, setLoading] = useState(false)
     const [sales, setSales] = useState(null)
-    const [saleObj, setSaleObj] = useState({
-        tag_name: '',
-        active: false,
-        sales_off: 0,
-    })
 
     useEffect(()=>{
         LoadSalesTags()
     },[loading])
 
-    async function LoadSalesTags (params) {
+    async function LoadSalesTags () {
         try {
             const data = await SelectOnTableWhere('storetest_sales_tags', '*, storeTest_user(profile)', '', '', false)
             setSales(data)
         }catch(error){
             console.log(`Erro to load sales tags: `, error)
         }
-    }
-
-    function AddSale () {
-
     }
 
     async function UpdateSale (sale) {
@@ -37,6 +31,7 @@ export function SalesForm () {
             const now = new Date()
             sale_upt.updated_at = now.toISOString()
             const res = await InsertOnTable('storetest_sales_tags', sale_upt, ['id'])
+            (res !== null && res !== undefined) && toast('Promoção salva com sucesso!') || toast('Algo deu errado, tente novamente.')
         }catch( err ){
             console.log(`Erro: ${err.message}`)
         }finally {
@@ -48,7 +43,7 @@ export function SalesForm () {
         try {
             setLoading(true)
             const data = await RemoveFromTableWhere('storetest_sales_tags', 'id', sale_id)
-            console.log(data)
+            data && toast('Promoção removida com sucesso!') || toast('Algo deu errado, tente novamente.')
         }catch (err){
             console.log(`Erro: ${err.message}`)
         }finally {
@@ -59,12 +54,9 @@ export function SalesForm () {
     return (<>
         {!loading &&
             <section className={style.container} >
+                <ToastContainer />
                 <div style={{ padding: '2%', border: '1px solid gray' }} >
-                    <input type="text" id="add_sale" placeholder='Promoção...' />
-                    <input type="number" id="add_off" placeholder='%' />
-                    <label htmlFor="add_active">Ativa</label>
-                    <input type="checkbox" id="add_active" placeholder='Promoção...' />
-                    <button>Adicionar</button>
+                    <AddSaleForm handleRefresh={()=>{ LoadSalesTags() }} />
                 </div>
                 <div className={style.salesTagList} >
                     { sales && sales.map((sale, i) => {
@@ -79,6 +71,8 @@ export function SalesForm () {
                     }) }
                 </div>
             </section>
+            ||
+            <LoadIndicator />
         }
     </>)
 }
