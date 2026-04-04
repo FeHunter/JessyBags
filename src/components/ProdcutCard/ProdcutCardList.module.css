@@ -107,13 +107,16 @@
 .productName {
     text-align: left;
     font-size: 1.1em;
-    color: black;
+    color: var(--text-color);
     border: none;
     border-bottom: 1px solid var(--box-shadow-color);
     background-color: transparent;
+    transition: .1s;
 }
 .productName:hover {
+    padding-left: 2%;
     cursor: pointer;
+    transition: .3s;
 }
 .aboutTextList {
     text-align: left;

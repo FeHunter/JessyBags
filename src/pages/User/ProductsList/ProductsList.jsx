@@ -3,16 +3,17 @@ import { Footer } from "../../../components/Footer/Footer"
 import { Header } from "../../../components/Header/Header"
 import style from "./ProductsList.module.css"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
-import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { ListView } from '../../../components/ListView/ListView'
 import { useParams } from "react-router-dom"
-import { useCachedResourceFrontTableSelect, useCachedRPC } from "../../../services/reactQuery/useCachedResource"
+import { useCachedResource, useCachedResourceFrontTableSelect } from "../../../services/reactQuery/useCachedResource"
 
 export function ProductsList() {
 
     // CACHE CONTROL
-    const { data: loadedList, isLoading, error } = useCachedRPC('get_all_products', {})
-    const { data: sales_tags } = useCachedResourceFrontTableSelect('storetest_sales_tags', 20, 'storetest_sales_tags', '*', 'active', true, false)
+    const { data: loadedList, isLoading } = useCachedResource('get_all_products_list', {})
+    const { data: sales_tags } = useCachedResource('get_all_actived_sales_tags', {})
+    console.log(sales_tags)
+    // const { data: sales_tags } = useCachedResourceFrontTableSelect('storetest_sales_tags', 30, 'storetest_sales_tags', '*', 'active', true, false)
     /* VARIABLES */
     const { search } = useParams()
     

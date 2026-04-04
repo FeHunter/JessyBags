@@ -99,13 +99,14 @@
     grid-area: info;
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
+    justify-content: space-evenly;
     width: 100%;
     height: 100%;
-    padding: 1%;
+    padding: 1% 5%;
     text-align: center;
 }
 .productName {
+    color: var(--text-color);
     text-align: left;
     font-size: 1em;
     border: none;

@@ -105,6 +105,30 @@ const allowedResources: Record<string, any> = {
     }
     return { data, error: null }
   },
+  get_all_products_list: async (req: any, params: any) => {
+    console.log("Loading: all products list")
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_all_products`, {
+      method: 'GET',
+      headers
+    })
+    const data = await response.json()
+    if (!response.ok) {
+      return { data: null, error: data }
+    }
+    return { data, error: null }
+  },
+  get_all_actived_sales_tags: async (req: any, params: any) => {
+    console.log("Loading: get all actived sales tags")
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_all_actived_sales_tags`, {
+      method: 'GET',
+      headers
+    })
+    const data = await response.json()
+    if (!response.ok) {
+      return { data: null, error: data }
+    }
+    return { data, error: null }
+  },
   get_cart_products: async (req: any, params: any) => {
     console.log("Loading: products_on_cart")
     const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_user_cart_products`, {

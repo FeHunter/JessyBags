@@ -124,6 +124,10 @@
         overflow-y: auto;
         /* border: 1px solid red; */
     }
+    .salesTagBtn {
+        min-width: auto;
+        max-width: auto;
+    }
     .clearSalesFilterBtn {
         padding: 5% 7.5%;
     }

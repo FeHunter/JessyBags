@@ -25,3 +25,20 @@ export async function buildCorsHeader(req: Request) {
     }
   };
 }
+
+export function buildPublicCorsHeader() {
+  return {
+    allowOrigin: '*',
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": [
+        "authorization",
+        "content-type",
+        "apikey",
+        "x-client-info",
+        "x-supabase-authorization"
+      ].join(", "),
+    }
+  };
+}

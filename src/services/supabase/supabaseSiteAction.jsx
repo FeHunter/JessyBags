@@ -211,18 +211,3 @@ export function SupabaseCartItem () {
         }
     })
 }
-
-/* LOAD PRODUCTS LIST */
-export async function LoadProductList () {
-    try {
-        const { data, error } = await supabase.rpc('get_all_products')
-        if (data){
-            return data
-        }else if (error){
-            console.log('Erro to load all products list: ', error.message)
-            return []
-        }
-    }catch (error){
-        console.log(`error msg: ${error.message}`)
-    }
-}
