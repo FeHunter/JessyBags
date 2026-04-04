@@ -2,6 +2,7 @@ import { useState } from "react"
 import style from './ShippingCard.module.css'
 import { ShippingProgressBar } from "./ShippingProgressBar/ShippingProgressBar"
 import { Shipping_Steps } from "./SHIPPING_STEPS_AND_MAPS"
+import { ConvertCentsToReal, ConverterParaReal } from "../../utils/utils"
 
 const SHIPPING_STEPS = Shipping_Steps
 
@@ -70,36 +71,35 @@ export function ShippingCard({ mainOrder, onOpenModal, updating }) {
 
             {/* Customer info */}
             {user && (
-            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: "#f8fafc", borderRadius: 10, border: "1px solid #f1f5f9" }}>
-                {user.image_url ? (
-                <img src={user.image_url} alt={user.name} style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }} />
-                ) : (
-                <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#e2e8f0", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>👤</div>
-                )}
-                <div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: "#0f172a" }}>{user.name}</div>
-                {user.phone && <div style={{ fontSize: 11, color: "#64748b", marginTop: 1 }}>📱 {user.phone}</div>}
+                <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: "#f8fafc", borderRadius: 10, border: "1px solid #f1f5f9" }}>
+                    {user.image_url
+                        ? <img src={user.image_url} alt={user.name} style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }} />
+                        : <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#e2e8f0", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>👤</div> 
+                    }
+                    <div>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: "#0f172a" }}>{user.name}</div>
+                        {user.phone && <div style={{ fontSize: 11, color: "#64748b", marginTop: 1 }}>📱 {user.phone}</div>}
+                    </div>
                 </div>
-            </div>
             )}
 
             {/* Products */}
             {items.length > 0 && (
-            <div>
-                <div style={{ fontSize: 11, fontWeight: 600, color: "#64748b", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 }}>
-                Produtos
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                {items.map((item) => (
-                    <div key={item.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#334155", padding: "5px 10px", background: "#f8fafc", borderRadius: 7 }}>
-                    <span>{item.product_name} × {item.quantity}</span>
-                    <span style={{ fontWeight: 600, fontFamily: "'IBM Plex Mono', monospace" }}>
-                        R$ {(item.unit_price * item.quantity).toFixed(2)}
-                    </span>
+                <div>
+                    <div style={{ fontSize: 11, fontWeight: 600, color: "#64748b", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 }}>
+                        Produtos
                     </div>
-                ))}
+                    <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                        {items.map((item) => (
+                            <div key={item.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#334155", padding: "5px 10px", background: "#f8fafc", borderRadius: 7 }}>
+                                <span>{item.product_name} × {item.quantity}</span>
+                                <span style={{ fontWeight: 600, fontFamily: "'IBM Plex Mono', monospace" }}>
+                                    {ConverterParaReal((ConvertCentsToReal(item.unit_price) * item.quantity).toFixed(2))}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
-            </div>
             )}
 
             {/* Address */}

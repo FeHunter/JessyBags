@@ -49,7 +49,7 @@ export default function SellerDeliveryPanel() {
     setError(null)
 
     // Load data
-    const data = await SelectOnTableWhere('storetest_shipping', '*, storeTest_orders(*)', '', '', false)
+    const data = await SelectOnTableWhere('storetest_shipping', '*, storeTest_orders(*, storeTest_order_item(*))', '', '', false)
     if (data) {
         let loaded_orders = []
         let counter_status = {

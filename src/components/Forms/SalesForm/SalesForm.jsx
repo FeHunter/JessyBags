@@ -55,7 +55,7 @@ export function SalesForm () {
         {!loading &&
             <section className={style.container} >
                 <ToastContainer />
-                <div style={{ padding: '2%', border: '1px solid gray' }} >
+                <div className={style.formContainer} >
                     <AddSaleForm handleRefresh={()=>{ LoadSalesTags() }} />
                 </div>
                 <div className={style.salesTagList} >
