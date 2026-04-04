@@ -19,7 +19,6 @@ export function AddItemForm ({toEdit}){
 
     const [saving, setSaving] = useState(false)
     const [savingStatus, setSavingStatus] = useState('')
-
     const product = (toEdit && toEdit ||
     {
         name : '',
@@ -31,7 +30,6 @@ export function AddItemForm ({toEdit}){
         shipping_isFragile: false,
         status: 'disponivel'
     })
-
     // images
     const [inputCoverImg, setInputCoverImg] = useState(null)
     const [inputImages, setInputImages] = useState(null)
@@ -39,23 +37,11 @@ export function AddItemForm ({toEdit}){
     const [coverImg, setCoverImg] = useState(null)
     const [images, setImages] = useState(null)
     const [segundImg, setSegundImg] = useState(null)
-    useEffect(()=>{
-        if (toEdit) GetImages()
-    },[toEdit])
-    const GetImages = async () => {
-        const images = await GetProductImages('storeTest_Images', `produtos/${toEdit.id}/`)
-        if (images.cover_img) setCoverImg(images.cover_img)
-        if (images.segund_img) setSegundImg(images.segund_img)
-        if (images.images) setImages(images.images)
-    }
-
     // tags
     const [tags, setTags] = useState(null)
     const [sales_tags, setSales_tags] = useState(null)
-
     // Attributes
     const [attributes, setAttributes] = useState(null)
-
     // Validation
     const statusVerify = ['disponivel', 'sem estoque'] // Just like on the DB on supabase verify with constraint
     let schemaValidation = yup.object().shape({
@@ -72,14 +58,26 @@ export function AddItemForm ({toEdit}){
         stock: yup.number().min(0, 'Valor inválido').nullable(),
     })
 
-    // Add to DB
+    useEffect(()=>{
+        if (toEdit) GetImages()
+    },[toEdit])
+
+
+    const GetImages = async () => {
+        const images = await GetProductImages('storeTest_Images', `produtos/${toEdit.id}/`)
+        if (images.cover_img) setCoverImg(images.cover_img)
+        if (images.segund_img) setSegundImg(images.segund_img)
+        if (images.images) setImages(images.images)
+    }
     const UploadProduct = async (values) => {
+        // Add to DB
         if (!values || !tags || !attributes) {
             toast("Preencha todos os campos para seguir com o cadastro.")
             return
         }
         setSaving(true)
         try {
+
             const { data: { session } } = await supabase.auth.getSession()
             if (!session) {
                 toast('Usuário não autenticado')
@@ -132,9 +130,8 @@ export function AddItemForm ({toEdit}){
             setSavingStatus('')
         }
     }
-
-    // Delete images from DB
     const DeleteImage = async (index) => {
+        // Delete images from DB
         setSaving(true)
         const img_name = `image_${index}`
         try {

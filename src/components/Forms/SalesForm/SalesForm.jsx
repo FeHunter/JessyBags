@@ -31,7 +31,11 @@ export function SalesForm () {
             const now = new Date()
             sale_upt.updated_at = now.toISOString()
             const res = await InsertOnTable('storetest_sales_tags', sale_upt, ['id'])
-            (res !== null && res !== undefined) && toast('Promoção salva com sucesso!') || toast('Algo deu errado, tente novamente.')
+            if (!res) {
+                toast('Promoção salva com sucesso!')
+            }else {
+                toast('Algo deu errado, tente novamente.')
+            }
         }catch( err ){
             console.log(`Erro: ${err.message}`)
         }finally {

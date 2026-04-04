@@ -9,6 +9,7 @@ import { InsertOnTable } from '../../../services/supabase/supabaseActions'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
 import * as yup from 'yup'
 import { LoadIndicator } from '../../LoadIndicator/LoadIndicator'
+import { NormalizeText } from '../../../utils/utils'
 
 export function AddSaleForm ({ handleRefresh }) {
 
@@ -63,7 +64,10 @@ export function AddSaleForm ({ handleRefresh }) {
                     initialValues={saleObj}
                     validationSchema={validateSchema}
                     onSubmit={(values)=> {
-                        AddSale(values)
+                        AddSale({
+                            ...values,
+                            tag_name: NormalizeText(values.tag_name)
+                        })
                     }}
                 >
                     <Form className={style.form} >

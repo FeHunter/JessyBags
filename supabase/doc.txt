@@ -18,3 +18,6 @@ supabase functions deploy nome_da_funcao --no-verify-jwt
 Call the function on the production:
 https://<project-ref>.supabase.co/functions/v1/createCheckout
 
+Main functions:
+* supabaseActions -> CRUD with RLS from frontend
+* supabaseSiteActions -> Using RLS to perform actions on the site like: favorite, add to cart...

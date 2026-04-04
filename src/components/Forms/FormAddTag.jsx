@@ -10,15 +10,17 @@ import { toast } from 'react-toastify'
 export function FormAddTag ({getTags, toEdit, salesTag = false}) {
 
     const [tags, setTags] = useState([])
-
-    // type tag
     const [typeTag, setTypeTag] = useState('')
-
-    // Load tags
     const [loadedTags, setLoadedTags] = useState([])
+
     useEffect(()=>{
         LoadTagsDB()
     },[])
+    useEffect(()=>{
+        // return selecteds tags
+        getTags(tags)
+    }, [tags])
+
     const LoadTagsDB = async () => {
         // get already selected tags for the product
         if (toEdit){
@@ -43,7 +45,6 @@ export function FormAddTag ({getTags, toEdit, salesTag = false}) {
             setLoadedTags(upt_all_tags)
         }
     }
-
     const AddTag = () => {
         const isOnTags = loadedTags.find((item) => item.toLocaleLowerCase() == typeTag.toLocaleLowerCase() )
         const isOnTagList = tags.find((item) => item == typeTag.toLocaleLowerCase())
@@ -54,7 +55,6 @@ export function FormAddTag ({getTags, toEdit, salesTag = false}) {
             toast("Tag já adicionada ou inválida")
         }
     }
-
     const AddTagBySelecter = (value) => {
         const isOnTagList = tags.find((item) => item == value.toLocaleLowerCase())
         if (!isOnTagList && value != '' && value != 'Selecionar tags'){
@@ -64,7 +64,6 @@ export function FormAddTag ({getTags, toEdit, salesTag = false}) {
             toast("Tag já adicionada ou inválida")
         }
     }
-
     const RemoveTag = (tag) => {
         const i = tags.findIndex((item) => item == tag.toLocaleLowerCase())
         if (i != -1){
@@ -80,20 +79,17 @@ export function FormAddTag ({getTags, toEdit, salesTag = false}) {
         }
     }
 
-    // return selecteds tags
-    useEffect(()=>{
-        getTags(tags)
-    }, [tags])
-
     return (
         <FormSection>
-            <ItemForm>
-                <label htmlFor="add_tag">Adicionar nova Tag {salesTag && 'Promocional'} </label>
-                <FormInputField id="add_tag" name="add_tag" value={typeTag} onChange={(e)=> { setTypeTag(`${e.target.value}`.toLocaleLowerCase()) }}
-                    placeholder={ salesTag && "tag promocional para o produto" || "tag para o produto: prata, ouro, amarelo..." }
-                />
-                <Button type='button' label={ salesTag && 'Adicionar Tag de Promoção' || 'Adicionar Tag' } onClick={()=>{ AddTag() }} />
-            </ItemForm>
+            { !salesTag &&
+                <ItemForm>
+                    <label htmlFor="add_tag">Adicionar nova Tag {salesTag && 'Promocional'} </label>
+                    <FormInputField id="add_tag" name="add_tag" value={typeTag} onChange={(e)=> { setTypeTag(`${e.target.value}`.toLocaleLowerCase()) }}
+                        placeholder={ salesTag && "tag promocional para o produto" || "tag para o produto: prata, ouro, amarelo..." }
+                    />
+                    <Button type='button' label={ salesTag && 'Adicionar Tag de Promoção' || 'Adicionar Tag' } onClick={()=>{ AddTag() }} />
+                </ItemForm>
+            }
             <ItemForm>
                 <label htmlFor="select_tag">Selecionar Tags {salesTag && 'promocionais'} já salvas</label>
                 <select name="select_tag" id="select_tag" value={'Selecionar tags'} onChange={(e) => { AddTagBySelecter(e.target.value) }} >

@@ -37,6 +37,13 @@ type payload_attributes = {
 }
 
 async function CreateProdut (values: payload_values, tags: payload_tags, sales_tags: payload_sales_tags, attributes: payload_attributes) {
+  const product_obj = {
+    p_item: values,
+    p_tags: tags ?? null,
+    p_sales_tags: sales_tags ?? null,
+    p_attributes: attributes ?? null
+  }
+  console.log('Creating Product: ', product_obj)
   try {
     const rpcResp = await fetch(`${URL_SUPABASE}/rest/v1/rpc/create_product`,
       {
@@ -46,12 +53,7 @@ async function CreateProdut (values: payload_values, tags: payload_tags, sales_t
           Authorization: `Bearer ${SERVICE_ROLE_KEY_SUPABASE}`,
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({
-          p_item: values,
-          p_tags: tags ?? null,
-          p_sales_tags: sales_tags ?? null,
-          p_attributes: attributes ?? null
-        })
+        body: JSON.stringify(product_obj)
       }
     )
     if (!rpcResp.ok) {
@@ -73,9 +75,11 @@ Deno.serve(async (req: Request) => {
 
   try {
     if (!allowOrigin) {
-      return new Response(JSON.stringify({error: 'Origin não permitida'}),
-      {status: 403, headers: { "Content-Type": "application/json", ...corsHeaders }}
-    )}
+      return new Response(
+        JSON.stringify({error: 'Origin não permitida'}),
+        {status: 403, headers: { "Content-Type": "application/json", ...corsHeaders }}
+      )
+    }
     // Preflight
     if (req.method === 'OPTIONS') {
       return new Response(null, {
