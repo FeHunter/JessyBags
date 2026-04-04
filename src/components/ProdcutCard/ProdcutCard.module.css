@@ -13,8 +13,8 @@
     width: 40%;
     height: 100%;
     min-width: 150px;
-    min-height: 250px;
-    max-height: 250px;
+    min-height: 300px;
+    max-height: 300px;
     box-shadow: 0px 0px 5px var(--box-shadow-color);
     transition-delay: 1s;
     transition: var(--transition-time);

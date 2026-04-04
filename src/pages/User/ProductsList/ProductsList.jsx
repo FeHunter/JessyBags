@@ -6,26 +6,23 @@ import { DefaultPageLayout } from "../../../components/default_page_layout/Defau
 import { SelectOnTableWhere } from "../../../services/supabase/supabaseActions"
 import { ListView } from '../../../components/ListView/ListView'
 import { useParams } from "react-router-dom"
-import { LoadProductList } from "../../../services/supabase/supabaseSiteAction"
+import { useCachedResourceFrontTableSelect, useCachedRPC } from "../../../services/reactQuery/useCachedResource"
 
 export function ProductsList() {
 
+    // CACHE CONTROL
+    const { data: loadedList, isLoading, error } = useCachedRPC('get_all_products', {})
+    const { data: sales_tags } = useCachedResourceFrontTableSelect('storetest_sales_tags', 20, 'storetest_sales_tags', '*', 'active', true, false)
     /* VARIABLES */
     const { search } = useParams()
     
     // Products
-    const [loadedList, setLoadedList] = useState([])
-    const [salesTags, setSalesTags] = useState(null)
     const [filteredProducts, setFilteredProducts] = useState([])
     const [searchParam, setSearchParam] = useState(null)
     const [searchTerm, setSearchTerm] = useState('')
     const [sortBy, setSortBy] = useState('default')
 
     /* USE EFFECT */
-    useEffect(() => {
-        getProducts()
-        LoadSalesTags()
-    }, [])
     useEffect(()=>{
         // Verify search param
         if (search.includes('promo:')){
@@ -35,7 +32,6 @@ export function ProductsList() {
             setSearchParam(search)
         }
     },[search])
-
     useEffect(() => {
         if (loadedList && loadedList.length > 0) {
             applyFilter()
@@ -45,20 +41,6 @@ export function ProductsList() {
 
     
     /* FUNCTIONS */
-    const getProducts = async () => {
-        // Load Products
-       const loaded_list = await LoadProductList()
-       if (loadedList){
-        setLoadedList(loaded_list)
-        // console.log(loaded_list)
-       }
-    }
-    // Load Sides filters - Promos  
-    const LoadSalesTags = async () => {
-        const data = await SelectOnTableWhere('storetest_sales_tags', '*', 'active', true, false)
-        if (data) setSalesTags(data)
-    }
-
     const applyFilter = () => {
         let result = loadedList.filter((item) => {
             return item.status === 'disponivel' && parseInt(item.stock) >= 1
@@ -69,7 +51,7 @@ export function ProductsList() {
         // Filter - search term
         if (lowerTerm && lowerTerm !== "default") {
             result = result.filter(item => {
-                const salesTagsText = Array.isArray(item.sales_tags)
+                const sales_tagsText = Array.isArray(item.sales_tags)
                     ? item.sales_tags.map(tag => tag.tag_name ?? tag).join(" ")
                     : ""
 
@@ -77,7 +59,7 @@ export function ProductsList() {
                     item.name,
                     item.description,
                     item.category,
-                    salesTagsText
+                    sales_tagsText
                 ]
                 .filter(Boolean)
                 .join(" ")
@@ -115,14 +97,14 @@ export function ProductsList() {
                     </div>
                     <div className={style.sideFilters}>
                         {/* Clear sales filter */}
-                        { salesTags && !salesTags.map(tag => tag.name ?? tag).join(" ").includes(searchTerm) &&
+                        { sales_tags && !sales_tags.map(tag => tag.name ?? tag).join(" ").includes(searchTerm) &&
                             <button className={style.clearSalesFilterBtn} onClick={()=>{setSearchTerm('') }} title="Limpar filtros de promoções" >
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         }
                         {/* Sales tags buttons */}
-                        { salesTags &&
-                            salesTags.map((tag, i) => {
+                        { sales_tags &&
+                            sales_tags.map((tag, i) => {
                                 return <button className={style.salesTagBtn} key={`sales_tags_btn:${i}`} onClick={()=>{ setSearchTerm(tag.tag_name) }} > {tag.tag_name} </button>
                             })
                         }

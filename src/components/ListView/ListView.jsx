@@ -10,7 +10,8 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
   const [loading, setLoading] = useState(false)
   const [searchBar, setSearchBar] = useState('')
   const [isGrade, setIsGrade] = useState(true)
-  const [toShow, setToShow] = useState( list || [])
+  const [currentList, setCurrentList] = useState(filteredList || list)
+  const [toShow, setToShow] = useState( filteredList || list )
   // Local list navigation
   const MAXTOSHOW = 9
   const [page, setPage] = useState(0)
@@ -21,12 +22,10 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
     getSearchValue(searchBar)
   },[searchBar])
   useEffect(()=>{
-    updatePagination(list)
-  },[list])
-  useEffect(()=>{
-    updatePagination(filteredList)
+    setCurrentList(filteredList || list)
+    updatePagination(filteredList || list)
     setLoading(true)
-  },[filteredList])
+  },[list, filteredList])
   useEffect(()=>{
     // End loading
     if (loading){
@@ -36,31 +35,29 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
     }
   },[loading])
 
-  const updatePagination = (productsList) => {
-    const totalPages = Math.ceil(productsList.length / MAXTOSHOW)
+  const updatePagination = (list) => {
+    const totalPages = Math.ceil(list.length / MAXTOSHOW)
     setPage(totalPages)
     const btn = Array.from({ length: totalPages }, (_, i) => i + 1)
     setPageBtn(btn)
     setListPosition(0) // Reset to first page
-    showProducts(productsList, 0)
+    showProducts(list, 0)
   }
-
-  const showProducts = (productsList, position) => {
-      const toShow = productsList.slice(position, position + MAXTOSHOW)
-      setToShow(toShow)
-  }
-
   const changePageList = (pageNumber) => {
     const newPosition = (pageNumber - 1) * MAXTOSHOW
     setListPosition(newPosition)
-    showProducts( list || filteredList, newPosition)
+    showProducts( currentList, newPosition)
     window.scrollTo({
         top: 0,
         behavior: 'smooth'
     })
   }
+  const showProducts = (list, position) => {
+    const toShow = list.slice(position, position + MAXTOSHOW)
+    setToShow(toShow)
+  }
 
-
+  
   return (
     <section className={style.container}>
       <div className={style.headerContainer}>

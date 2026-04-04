@@ -20,7 +20,7 @@ export function FavoritesList (){
     
     useEffect(() => {
         if (!isLoading && itens) applyFilter(searchFor)
-    }, [isLoading, searchFor, itens])
+    }, [searchFor, itens])
 
 
     const applyFilter = (term) => {
