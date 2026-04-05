@@ -22,10 +22,14 @@ export function Footer (){
         <footer className={style.footerContent}>
             <div className={style.cardsContainer}>
                 <FooterCard
-                    title={'Nossa Empresa'}
+                    title={'Atendimento'}
                     contents={[
-                        <button className={style.socialBtn} title="Ir para: Quem somos?" onClick={()=>{ navigate( PagesRoutes.AboutMe ) }}>
-                            Quem somos?
+                        // Whatsapp
+                        <button className={style.socialBtn} title="Entrar em contato via WhatsApp"
+                            onClick={()=>{ window.open( whatsapp_msg_link, '_blank' ) }}
+                        >
+                                <i class="fa-brands fa-whatsapp"></i>
+                                WhatsApp
                         </button>,
                         // Phone
                         <button className={style.socialBtn} title="Número de telefone para contato" >
@@ -46,20 +50,18 @@ export function Footer (){
                     ]}
                 />
                 <FooterCard
-                    title={'Atendimento'}
+                    title={'Nossa Empresa'}
                     contents={[
-                        <button className={style.socialBtn} title="Entrar em contato via e-mail"
-                            onClick={()=>{ window.open( data?.social_networks.email.link, '_blank' ) }}
-                        >
-                            <i class="fa-solid fa-envelope"></i>
-                            Envie um e-mail
+                        // About
+                        <button className={style.socialBtn} title="Ir para: Quem somos?" onClick={()=>{ navigate( PagesRoutes.AboutMe ) }}>
+                            Quem somos?
                         </button>,
-                        <button className={style.socialBtn} title="Entrar em contato via WhatsApp"
-                            onClick={()=>{ window.open( whatsapp_msg_link, '_blank' ) }}
-                        >
-                                <i class="fa-brands fa-whatsapp"></i>
-                                WhatsApp
+                        
+                        // Terms
+                        <button className={style.socialBtn} title="Ir para: Termos de uso da plataforma?" onClick={()=>{ navigate( PagesRoutes.TermsOfUse ) }}>
+                            Termos de uso
                         </button>,
+                        
                     ]}
                 />
                 <FooterCard

@@ -10,6 +10,7 @@ const PagesRoutes =  {
     Favorites: '/Favoritos',
     ProductsList: '/Lista-De-Produtos',
     Orders: '/Minhas-Compras',
+    TermsOfUse: '/Termos-de-uso',
     // Adm Pages
     AdmPage: '/Admin',
     RegisterProduct: '/AdicionarNovoProduto',

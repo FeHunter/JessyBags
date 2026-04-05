@@ -87,23 +87,21 @@ export function AboutMeForm() {
 
     const SaveAllPosts = async () => {
         if (contents.length === 0) {
-        toast("Adicione ao menos um Post.")
-        return
+            toast("Adicione ao menos um Post.")
+            return
         }
-
         setLoading(true)
-
         try {
-        for (const post of contents) {
-            await SavePost(post)
-        }
-        toast('Todos os posts foram enviados!')
-        setContents([])
+            for (const post of contents) {
+                await SavePost(post)
+            }
+            toast('Todos os posts foram enviados!')
+            setContents([])
         } catch (err) {
-        console.log(err.message)
-        toast('Erro ao salvar posts')
+            console.log(err.message)
+            toast('Erro ao salvar posts')
         } finally {
-        setLoading(false)
+            setLoading(false)
         }
     }
 

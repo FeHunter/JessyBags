@@ -1,7 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 // import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
 import { getAuthenticatedUser } from '../_shared/getAuthUser.ts'
-import { buildPublicCorsHeader } from '../_shared/cors.ts'
 
 // Do deploy without JWT: --no-verify-jwt
 
@@ -18,6 +17,22 @@ const headers = {
   apikey: SUPABASE_SERVICE_ROLE_KEY,
   Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
   "Content-Type": "application/json"
+}
+
+async function buildPublicCorsHeader() {
+  return {
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": [
+        "authorization",
+        "content-type",
+        "apikey",
+        "x-client-info",
+        "x-supabase-authorization"
+      ].join(", "),
+    }
+  };
 }
 
 // whitelist
@@ -167,12 +182,25 @@ const allowedResources: Record<string, any> = {
       return { data: null, error: data }
     }
     return { data, error: null }
+  },
+  get_terms_of_use: async (req: any, params: any) => {
+    console.log("Loading: Terms of Use: ")
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/storeTest_terms?select=*`, {
+      method: 'GET',
+      headers
+    })
+    const data = await response.json()
+    if (!response.ok) {
+      console.log('Erro to read table Posts: ', data)
+      return { data: null, error: data }
+    }
+    return { data, error: null }
   }
 }
 
 Deno.serve(async (req) => {
 
-  const { headers: corsHeaders } = await buildPublicCorsHeader(req)
+  const { headers: corsHeaders } = await buildPublicCorsHeader()
 
   try {
 

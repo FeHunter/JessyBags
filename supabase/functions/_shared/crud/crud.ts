@@ -30,7 +30,10 @@ export async function CRUD_DB (action: string, table_name: string, content: obje
             throw new Error('Intern ID not found')
         }
         // 1 - Saves files, and get url
-        const files_urls = await SaveFiles(bucket_name, files_path, files, saved_id)
+        let files_urls:any
+        if (bucket_name) {
+            files_urls = await SaveFiles(bucket_name, files_path, files, saved_id)
+        }
         // 2 - Save content with url files
         const updated_content = {...content, files: files_urls, intern_id: saved_id}
         const res = await UpsertOnTable(table_name, updated_content)
@@ -42,7 +45,9 @@ export async function CRUD_DB (action: string, table_name: string, content: obje
             throw new Error('Intern ID not found')
         }
         // 1 - Delete Files
-        await DeleteFiles(bucket_name, files_path, content.intern_id)
+        if (bucket_name){
+            await DeleteFiles(bucket_name, files_path, content.intern_id)
+        }
         // 2 - Delete table
         await DeleteOnTable(table_name, content)
         return true

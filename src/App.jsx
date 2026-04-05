@@ -20,6 +20,7 @@ import { PaymentConfirmed } from './pages/User/PaymentConfirmed/PaymentConfirmed
 import { Shipping } from './pages/Adm/Shipping'
 import { ScrollToTop } from './utils/IphoneBlankScreenFix'
 import { useCachedResource } from './services/reactQuery/useCachedResource'
+import { TermsOfUse } from './pages/User/TermsOfUse/TermsOfUse'
 
 function App() {
 
@@ -61,9 +62,9 @@ function App() {
         <Route path={PagesRoutes.PaymentConfirmed} element={<PaymentConfirmed/> } />
         <Route path={PagesRoutes.Orders} element={<OrdersPage/>} />
         <Route path={PagesRoutes.Favorites} element={<FavoritesList/>} />
-        {/* <Route path={PagesRoutes.ProductsList} element={<ProductsList/>} /> */}
         <Route path={"/Lista De Produtos/:search"} element={<ProductsList/>} />
         <Route path={PagesRoutes.AboutMe} element={<AboutMe/>} />
+        <Route path={PagesRoutes.TermsOfUse} element={<TermsOfUse/>} />
         <Route path={PagesRoutes.LoginPage} element={<LoginPage/>} />
         {/* ADM PAGES */}
         <Route path={PagesRoutes.AdmPage} element={<AdmPage/>} />

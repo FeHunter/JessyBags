@@ -9,6 +9,7 @@ import { HomePageSettings } from './homePageSettings.ts'
 import { ContactsAndSocialMedia } from './contactsAndSocial.ts'
 import { AdditionalButtons } from './additionalButtons.ts'
 import { SaveAboutMePost } from "./aboutMe.ts";
+import { TermsOfUse } from "./termsOfUse.ts";
 
 const ACTIONS = [
   'verifypermission',
@@ -16,7 +17,8 @@ const ACTIONS = [
   'homepagesettings',
   'contactsandsocialmedia',
   'additional_buttons',
-  'about_me_posts'
+  'about_me_posts',
+  'terms_of_use'
 ]
 
 Deno.serve(async (req) => {
@@ -92,6 +94,11 @@ Deno.serve(async (req) => {
       const file = files[0]
       const res = await SaveAboutMePost(body, file)
       console.log('Saved Post About Me: ', res)
+    }
+
+    if (action === 'terms_of_use'){
+      const res = await TermsOfUse(body)
+      console.log('Saved Terms of Use: ', res)
     }
 
     return new Response(JSON.stringify('ok'),
