@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { QtdControl } from '../../default/qtd_control/QtdControl'
 import style from './CardItem.module.css'
-import { ConverterParaReal } from '../../../utils/utils'
+import { CalculateDiscountWithSalesTags, ConverterParaReal } from '../../../utils/utils'
 
 export function CardItem ({item, onClick, readQtd, itemRemove}){
 
+    const { total_off, discount, price_discount } = CalculateDiscountWithSalesTags(item?.sales_tags, item.price)
     const [qtd, setQtd] = useState(item && item.quantity || 1)
 
     useEffect(()=>{
@@ -26,8 +26,16 @@ export function CardItem ({item, onClick, readQtd, itemRemove}){
                 <img src={item.cover_img} alt={`${item.name}_cover_image`} />
             </div>
             <div className={style.cardInfoArea} onClick={onClick} >
-                <p className={style.productName}>{item.name}</p>
-                <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
+                <p className={style.productName}>
+                    {item.name}
+                    &nbsp; { discount !== 0 && <span className={style.offSaleTag} > {total_off}% OFF </span> }
+                </p>
+                <p className={style.productPrice}>
+                    {/* Show old price before discount */}
+                    { price_discount !== 0 && <span style={{ textDecoration: 'line-through'  }} > {ConverterParaReal(item.price)} </span> }
+                    &nbsp;
+                    {ConverterParaReal( price_discount || item.price )}
+                </p>
             </div>
             <div className={style.buttonsArea}>
                 <span className={style.removeButton} onClick={removeItem}>

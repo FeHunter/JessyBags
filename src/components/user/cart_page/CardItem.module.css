@@ -42,6 +42,7 @@
     padding: 1% 2%;
 }
 .productName {
+    width: 100%;
     text-align: left;
     font-weight: bold;
 }
@@ -52,6 +53,14 @@
     color: var(--i-color);
     font-weight: bold;
     font-size: 1.1em;
+}
+.offSaleTag {
+    padding: 1%;
+    font-size: .8em;
+    font-weight: bold;
+    color: var(--background-color);
+    background-color: var(--button-color);
+    border-radius: 20px;
 }
 
 .cardImageArea img {

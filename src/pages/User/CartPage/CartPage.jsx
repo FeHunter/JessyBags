@@ -8,7 +8,7 @@ import { toast, ToastContainer } from "react-toastify"
 import { DefaultPageLayout } from "../../../components/default_page_layout/DefaultPageLayout"
 import { CardItem } from "../../../components/user/cart_page/CardItem"
 import { GetUser, SupabaseCartItem } from "../../../services/supabase/supabaseSiteAction"
-import { ConverterParaReal } from "../../../utils/utils"
+import { CalculateDiscountWithSalesTags, ConverterParaReal } from "../../../utils/utils"
 import { SuapbaseCallEdgeFunction } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import PagesRoutes from "../../../assets/PagesRoutes"
 import { ShippintOptionSelector } from "./OptionSelector/ShippintOptionSelector"
@@ -152,7 +152,8 @@ export function CartPage() {
     if (itens && itens.length > 0){
       let value = 0
       for (const item of itens){
-        value += ( parseFloat(item.product.price) * parseInt(item.quantity))
+        const { total_off, discount, price_discount } = CalculateDiscountWithSalesTags(item.product?.sales_tags, item.product.price)
+        value += ( parseFloat( price_discount || item.product.price ) * parseInt(item.quantity))
       }
       // calculete shipping
       if (selectedShippingOption?.value) value += parseFloat(selectedShippingOption?.value || 0)
@@ -208,21 +209,25 @@ export function CartPage() {
                 </thead>
                 <tbody>
                   {itens && itens.length > 0 ? (
-                    itens.map((item, index) => (
-                      <tr key={`table_row_${index}`}>
-                        <td style={{ borderBottom: "1px dashed gray" }}>
-                          {item.product.name} x {item.quantity}
-                        </td>
-                        <td
-                          style={{
-                            textAlign: "center",
-                            borderBottom: "1px dashed gray",
-                          }}
-                        >
-                          {ConverterParaReal(item.product.price * item.quantity)}
-                        </td>
-                      </tr>
-                    ))
+                    itens.map((item, index) => {
+                      const { total_off, discount, price_discount } = CalculateDiscountWithSalesTags(item.product?.sales_tags, item.product.price)
+                      return (
+                        <tr key={`table_row_${index}`}>
+                          <td style={{ borderBottom: "1px dashed gray" }}>
+                            {item.product.name} x {item.quantity}
+                          </td>
+                          <td
+                            style={{
+                              textAlign: "center",
+                              borderBottom: "1px dashed gray",
+                            }}
+                          >
+                            {ConverterParaReal(( price_discount || item.product.price) * item.quantity)}
+                          </td>
+                        </tr>
+                      )
+                    }
+                  )
                   ) : (
                     <></>
                   )}
