@@ -25,6 +25,7 @@ export default function SellerDeliveryPanel() {
     paid:         orders.filter((r) => r.storeTest_orders?.paymente_status === "paid").length,
     pending_ship: orders.filter((r) => r.storeTest_orders?.paymente_status === "paid" && r.status !== "DELIVERED").length,
     delivered:    orders.filter((r) => r.status === "DELIVERED").length,
+    canceled: orders.filter((r) => r.status === "CANCELED").length,
   }
   
   
@@ -42,6 +43,7 @@ export default function SellerDeliveryPanel() {
     if (filter === "paid")         return order.paymente_status === "paid"
     if (filter === "pending_ship") return order.paymente_status === "paid" && row.status !== "DELIVERED"
     if (filter === "delivered")    return row.status === "DELIVERED"
+    if (filter === "canceled")    return row.status === "CANCELED"
     return true
   })
   const loadOrders = useCallback(async () => {
@@ -153,10 +155,11 @@ export default function SellerDeliveryPanel() {
 
             <div className={style.headerBottom} >
               {
-                [ { label: "Total",             value: counts.all,          color: "#94a3b8" },
-                  { label: "Pagos",             value: counts.paid,         color: "#34d399" },
-                  { label: "Aguardando envio",  value: counts.pending_ship, color: "#fbbf24" },
-                  { label: "Entregues",         value: counts.delivered,    color: "#60a5fa" },
+                [ { label: "Total", value: counts.all, color: "#94a3b8" },
+                  { label: "Pagos", value: counts.paid, color: "#34d399" },
+                  { label: "Aguardando envio", value: counts.pending_ship, color: "#fbbf24" },
+                  { label: "Entregues", value: counts.delivered, color: "#60a5fa" },
+                  { label: "Cancelados", value: counts.canceled, color: "#ff6347" },
                 ].map((s) => (
                   <div key={s.label} className={style.headerBottomBox} >
                     <p style={{ color: s.color }} >{s.value}</p>
@@ -175,10 +178,11 @@ export default function SellerDeliveryPanel() {
               read={(e)=>{ setSearch(e) }}
             />
             {[
-              { key: "all",          label: "Todos" },
-              { key: "paid",         label: "Pagos" },
+              { key: "all", label: "Todos" },
+              { key: "paid", label: "Pagos" },
               { key: "pending_ship", label: "Para enviar" },
-              { key: "delivered",    label: "Entregues" },
+              { key: "delivered", label: "Entregues" },
+              { key: "canceled", label: "Cancelados" },
             ].map((tab) => (
               <button
                 key={tab.key}
@@ -200,24 +204,23 @@ export default function SellerDeliveryPanel() {
 
         {/* List */}
         <div style={{ maxWidth: 860, margin: "0 auto", padding: "16px 32px 0" }}>
-          {loading ? (
-            <div style={{ textAlign: "center", padding: 60, color: "#94a3b8", fontSize: 14 }}>Carregando...</div>
-          ) : error ? (
-            <div style={{ textAlign: "center", padding: 40, color: "#dc2626", fontSize: 14 }}>{error}</div>
-          ) : filtered.length === 0 ? (
-            <div style={{ textAlign: "center", padding: 60, color: "#94a3b8", fontSize: 14 }}>Nenhum pedido encontrado.</div>
-          ) : (
-            <div className={style.ordersList}>
-              {filtered.map((order) => (
-                <ShippingCard
-                  key={order.id}
-                  mainOrder={order}
-                  onOpenModal={setModal}
-                  updating={updating}
-                />
-              ))}
-            </div>
-          )}
+          {loading
+            ? <div style={{ textAlign: "center", padding: 60, color: "#94a3b8", fontSize: 14 }}>Carregando...</div>
+            : error
+            ? <div style={{ textAlign: "center", padding: 40, color: "#dc2626", fontSize: 14 }}>{error}</div>
+            : filtered.length === 0
+            ? <div style={{ textAlign: "center", padding: 60, color: "#94a3b8", fontSize: 14 }}>Nenhum pedido encontrado.</div>
+            : <div className={style.ordersList}>
+                {filtered.map((order) => (
+                  <ShippingCard
+                    key={order.id}
+                    mainOrder={order}
+                    onOpenModal={setModal}
+                    updating={updating}
+                  />
+                ))}
+              </div>
+          }
         </div>
       </div>
 

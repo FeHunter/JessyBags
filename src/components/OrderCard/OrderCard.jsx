@@ -20,6 +20,19 @@ export function OrderCard ({order, onSendMessage}) {
     })
     const [buttonPanel, setButtonPanel] = useState('default') // default, message
 
+    const CancelPaidOrder = async () => {
+        try {
+            const obj = {
+                order_nsu: order.order_nsu,
+            }
+            const resp = await SuapbaseCallEdgeFunction ('cancelPaidOrder', JSON.stringify(obj))
+            console.log('cancel paid order: ', resp)
+        }catch (err) {
+            toast('Erro ao cancelar pedido. Tente novamente mais tarde.')
+        }finally {
+            window.location.reload()
+        }
+    }
     const deleteOrder = async () => {
         try {
             const obj = {
@@ -27,14 +40,12 @@ export function OrderCard ({order, onSendMessage}) {
                 products: order.itens.map((item) => { return { item_id: item.product_id, quantity: item.quantity } } )
             }
             const resp = await SuapbaseCallEdgeFunction ('deleteOrde', JSON.stringify(obj))
-            console.log('Resposta delete order:', resp)
         }catch (err) {
             toast('Erro ao cancelar pedido. Tente novamente mais tarde.')
         }finally {
             window.location.reload()
         }
     }
-
     const goToCheckOut = () => {
         if (order.payment_url) {
             window.open(order.payment_url, '_self')
@@ -42,11 +53,9 @@ export function OrderCard ({order, onSendMessage}) {
             toast('URL de pagamento não encontrada. Delete pedido e tente novamente.')
         }
     }
-
     const viewReceipt = () => {
         if (order.receipt_url) window.open(order.receipt_url, '_blank')
     }
-
     const isWithinSevenDays = () => {
         if (order.shipping?.estimated_delivery_date){
             const createdAt = new Date(order.shipping?.estimated_delivery_date)
@@ -59,7 +68,6 @@ export function OrderCard ({order, onSendMessage}) {
             return true
         }
     }
-
     const productCard = (item, i) => {
         const isShipping = item.cover_img ? false : true
         return (
@@ -119,6 +127,7 @@ export function OrderCard ({order, onSendMessage}) {
             <div className={style.footer}>
                 {order.paymente_status !== 'paid'
                     ?
+                    // Button to finish checkout
                         <button type="button" title='Finalizar Compra' className={style.button} onClick={()=>{ goToCheckOut() }}>
                             Finalizar Compra <i class="fa-solid fa-basket-shopping"></i>
                         </button>
@@ -127,11 +136,13 @@ export function OrderCard ({order, onSendMessage}) {
                         <>{
                             order.shipping.status !== 'DELIVERED'
                             && <>
-                                { order.shipping.status !== "SHIPPED" &&  // Hide the option to cancel while in transit
+                                {/* Plus + More options */}
+                                { (order.shipping.status !== "SHIPPED"  && order.shipping.status !== "CANCELED" && isWithinSevenDays() )  &&  // Hide the option to cancel while in transit
                                     <button type="button" className={style.button} title='Outras opções' onClick={()=>{ setButtonPanel('message') }} >
                                         <i class="fa-solid fa-plus"></i>
                                     </button>
                                 }
+                                {/* Shipping track */}
                                 { (order.shipping.status !== 'CREATED' && order.shipping?.tracking_url) && // Hide button to track on first created orde
                                     <button type="button" className={style.button} title='Rastrear Entrega'
                                         onClick={()=>{
@@ -141,16 +152,19 @@ export function OrderCard ({order, onSendMessage}) {
                                         <i class="fa-solid fa-truck-fast"></i> Transportadora
                                     </button>
                                 }
+                                {/* Message */}
                                 <button type="button" className={style.button} title='Mensagem via WhatsApp' onClick={onSendMessage}>
                                     <i class="fa-brands fa-whatsapp"></i> Mensagem
                                 </button>
                             </>
                             ||<>
+                                {/* Button to more options, show cancel option */}
                                 { isWithinSevenDays() && // Allow to client to cancel order within 7 days
                                     <button type="button" className={style.button} title='Outras opções' onClick={()=>{ setButtonPanel('message') }} >
                                         <i class="fa-solid fa-plus"></i>
                                     </button>
                                 }
+                                {/* Rate */}
                                 <button type="button" className={style.button} title='Avaliar produtos do pedido'>
                                     <i class="fa-solid fa-star-half-stroke"></i> Avaliar
                                 </button>
@@ -158,20 +172,21 @@ export function OrderCard ({order, onSendMessage}) {
                         }</>
                     || buttonPanel === 'message' && 
                         <>
+                            {/* Return options */}
                             <button type="button" className={style.button} title='Voltar a opções anteriores' onClick={()=>{ setButtonPanel('default') }}>
                                 <i class="fa-solid fa-caret-left"></i>
                             </button>
-                            { isWithinSevenDays()
-                                &&
-                                    /* Pedido so pode ser cancelado contato da data da entrega 7 dias */
-                                    <button type="button" className={style.button}
-                                        title='Solicitar cancelamento da compra no prazo de sete dias.'
-                                        onClick={()=>{
-                                            setPopUp((prev) => ({...prev, cancelPaidOrder: true}))
-                                        }}
-                                    >
-                                        Cancelar Compra
-                                    </button>
+                            {/* Show button to cancel */}
+                            { (isWithinSevenDays() && order.shipping.status !== 'CANCELED' ) &&
+                                /* Pedido so pode ser cancelado contato da data da entrega 7 dias */
+                                <button type="button" className={style.button}
+                                    title='Solicitar cancelamento da compra no prazo de sete dias.'
+                                    onClick={()=>{
+                                        setPopUp((prev) => ({...prev, cancelPaidOrder: true}))
+                                    }}
+                                >
+                                    Cancelar Compra
+                                </button>
                             }
                         </>
                     )
@@ -207,7 +222,7 @@ export function OrderCard ({order, onSendMessage}) {
                         Mas, para isso, você deve realizar a postagem de volta do produto conforme acordado no momento da compra. <br/>
                         Assim que você posta o objeto para devolução, o reembolso será efetuado.
                     </p>
-                    <ButtonToConfirm type={'button'} title={`Sim, cancelar a compra`} icon={"Sim, cancelar a compra"} onClick={()=>{  }} />
+                    <ButtonToConfirm type={'button'} title={`Sim, cancelar a compra`} icon={"Sim, cancelar a compra"} onClick={CancelPaidOrder} />
                     <ButtonToConfirm type={'button'} title={`Não cancelar`} icon={"Não cancelar"} onClick={()=>{ setPopUp((prev) => ({...prev, cancelPaidOrder: false})) }} />
                 </div>
             </PopUpWindow>

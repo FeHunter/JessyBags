@@ -30,7 +30,6 @@ export function OrdersPage () {
             setOrders(data)
         }
     }
-
     function SendMessage (order) {
         if (site && site?.social_networks?.phone.link){
             const phoneNumber = SanitizePhoneNumber(site?.social_networks?.phone.link)
@@ -54,7 +53,13 @@ export function OrdersPage () {
                     <article className={style.section}>
                         <div className={style.orderList}>
                             {orders && orders.map((order, i) => {
-                                return <OrderCard key={`order_${i}`} order={order} onSendMessage={()=>{ SendMessage(order) }} />
+                                return (
+                                    <OrderCard
+                                        key={`order_${i}`}
+                                        order={order}
+                                        onSendMessage={()=>{ SendMessage(order) }}
+                                    />
+                                )
                             })}
                         </div>
                     </article>
