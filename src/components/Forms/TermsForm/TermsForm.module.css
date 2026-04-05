@@ -1,0 +1,24 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px;
+    padding: 1%;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--background-color);
+    background-color: var(--button-color);
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    row-gap: 50px;
+}

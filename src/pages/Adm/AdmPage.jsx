@@ -19,6 +19,7 @@ import { SiteOptionForm } from "../../components/Forms/SiteOptionForm/SiteOption
 import { Shipping } from "./Shipping";
 import { AdminCallEdgeFunctionActions } from "../../services/supabase/supabaseEdgeFunctionsCall";
 import { SalesForm } from "../../components/Forms/SalesForm/SalesForm";
+import { TermsForm } from "../../components/Forms/TermsForm/TermsForm";
 
 export function AdmPage() {
 
@@ -66,6 +67,7 @@ export function AdmPage() {
                             <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-circle-check"></i>Botões extras</>} />
                             <ButtonAdmHeader onClick={() => setVisible(7)} label={<><i class="fa-solid fa-tag"></i>Gestão de Promoções</>} />
                             <ButtonAdmHeader onClick={() => setVisible(8)} label={<><i class="fa-solid fa-dolly"></i>Gestão de Entregas</>} />
+                            <ButtonAdmHeader onClick={() => setVisible(9)} label={<><i class="fa-regular fa-handshake"></i>Termos para uso</>} />
                         </div>
                         <div className={style.formsArea}>
                             {visible === 0 && (
@@ -94,6 +96,9 @@ export function AdmPage() {
                             )}
                             {visible === 8 && (
                                 <Shipping />
+                            )}
+                            {visible === 9 && (
+                                <TermsForm />
                             )}
                         </div>
                     </section>
