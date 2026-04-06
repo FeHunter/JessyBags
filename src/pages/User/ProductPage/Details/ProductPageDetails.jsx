@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
 import { GetUser, SupabaseCartItem, SupabaseFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
-import { ConverterParaReal, SanitizePhoneNumber } from '../../../../utils/utils'
+import { CalculateDiscountWithSalesTags, ConverterParaReal, SanitizePhoneNumber } from '../../../../utils/utils'
 import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
 import { useNavigate } from 'react-router-dom'
 import PagesRoutes from '../../../../assets/PagesRoutes'
@@ -22,12 +22,13 @@ export function ProductPageDetails ({item}){
     const { data: product_status, isLoading: product_status_loading } = useCachedRPC('get_user_product_state')
     const toggleFavorite = SupabaseFavoriteItem()
     const toggleCart = SupabaseCartItem()
-    const [salesTags, setSalesTags] = useState(null)
 
     // navigate
     const navigate = useNavigate()
 
     // Variables
+    const { price_discount } = CalculateDiscountWithSalesTags(item?.sales_tags, item?.price)
+    const [productPrice, setProductPrice] = useState(null) // DEFAULT PRODUCT PRICE
     const [sellerPhone, setSellerPhone] = useState(null)
     const [loading, setLoading] = useState(false)
     const [quantity, setQuantity] = useState(1)
@@ -45,6 +46,11 @@ export function ProductPageDetails ({item}){
     const [extraButtons, setExtraButtons] = useState(null)
 
     /* Use Effects */
+    useEffect(()=>{
+        if (!productPrice) {
+            setProductPrice( price_discount || item?.price )
+        }
+    },[item])
     useEffect(()=>{
         // Verify if it's favorited or on cart
         if (item && product_status){
@@ -167,7 +173,12 @@ export function ProductPageDetails ({item}){
             <h2 className={style.title}>{item && item.name || 'Nome do produto'}</h2>
             <div className={style.priceDetails}>
                 {/* Price */}
-                <p className={style.price}> {ConverterParaReal(item && item.price || 0)} </p>
+                <p className={style.price}>
+                    {/* Show old price before discount */}
+                    { price_discount !== 0 && <span style={{ textDecoration: 'line-through'  }} > {ConverterParaReal(item?.price)} </span> }
+                    &nbsp;
+                    {ConverterParaReal( productPrice )}
+                </p>
                 {/* Sale Off */}
                 { item?.sales_tags && item?.sales_tags.map((sale, i) => {
                     return (
