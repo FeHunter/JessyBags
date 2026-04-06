@@ -49,7 +49,7 @@ export function Header() {
     const SearchFor = () => {
         // redirect to product page with search
         if (inputSearch.length > 0 && inputSearch != ''){
-            navigate(`/Lista De Produtos/${inputSearch}`)
+            navigate(`/Lista-De-Produtos/${inputSearch}`)
         }
     }
     const navigateTo = (route, alternativeRoute, checkLogin) => {

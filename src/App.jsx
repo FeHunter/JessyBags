@@ -46,7 +46,7 @@ function AppRoutes() {
         <Route path={PagesRoutes.PaymentConfirmed} element={<PaymentConfirmed />} />
         <Route path={PagesRoutes.Orders} element={<OrdersPage />} />
         <Route path={PagesRoutes.Favorites} element={<FavoritesList />} />
-        <Route path={"/Lista De Produtos/:search"} element={<ProductsList />} />
+        <Route path={"/Lista-De-Produtos/:search"} element={<ProductsList />} />
         <Route path={PagesRoutes.AboutMe} element={<AboutMe />} />
         <Route path={PagesRoutes.TermsOfUse} element={<TermsOfUse />} />
         <Route path={PagesRoutes.LoginPage} element={<LoginPage />} />

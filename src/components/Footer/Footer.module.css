@@ -6,7 +6,7 @@
     grid-template-areas: 'cards' 'info';
     background-color: var(--background-color);
     background: linear-gradient(220deg, var(--button-color) 10%, rgba(0, 0, 0, 0) 10%);
-    border-top: 1px solid var(--button-color);
+    border-top: 1px solid var(--box-shadow-color);
     padding: 50px 0 20px 0;
 }
 

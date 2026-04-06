@@ -49,7 +49,10 @@ export function HomePage() {
     }, [data])
 
     const NavigateTo = (param) => {
-        navigate(`/Lista De Produtos/promo:${param}`)
+        navigate(`/Lista-De-Produtos/promo:${param}`)
+    }
+    const NavigateToProductList = () => {
+        navigate('/Lista-De-Produtos/promo:')
     }
 
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
@@ -83,7 +86,12 @@ export function HomePage() {
                     </div>
                     {/* Highlights */}
                     <div className={style.highlightsContent}>
-                        { options.Highlights.title &&  <h2>{options.Highlights.title}</h2> }
+                        { options.Highlights.title && 
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }} >
+                                <span className={style.highlightIcon}> <i class="fa-solid fa-star"></i> </span>
+                                <button className={style.highlightsContentTitleBtn} onClick={()=>{NavigateToProductList()}} >{options.Highlights.title}</button>
+                            </div>
+                        }
                         <div className={style.highlightsList}>
                             {highlightsProducts &&  <HighlightsGrade itens={highlightsProducts} /> }
                         </div>

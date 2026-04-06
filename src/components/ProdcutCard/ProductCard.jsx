@@ -75,7 +75,14 @@ export function ProductCard ({ item, card_list = false }) {
   return (
     <div className={style.prodcutCard}>
       { (item.status != 'disponivel' || item.stock === 0) &&
-        <div className={style.statusContainer}> <p className={style.statusContainerLabel}> Produto Indisponível </p> </div>
+        <div className={style.statusContainer}>
+          <p className={style.statusContainerLabel}>
+            Produto Indisponível
+            <button className={style.button} title={`${!favorited ? 'Favoritar' : 'Remover dos favoritos'}: ${item?.name}`} onClick={Favorite}>
+              { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
+            </button>
+          </p>
+        </div>
       }
       { item.sales_tags && <ProductCardSalesTags salesTags={item.sales_tags} customStyle={style?.tagsContainer} /> }
       <div
