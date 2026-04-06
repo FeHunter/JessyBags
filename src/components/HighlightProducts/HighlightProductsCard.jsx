@@ -43,10 +43,6 @@ export function HighlightProductsCard ({item, index}) {
     }
     const goToDetails = () => {
         navigate(`/ProductPage/${item.id}`)
-        // Recarregar somente na página do produto
-        if (window.location.pathname.includes("/ProductPage/")) {
-            location.reload()
-        }
     }
 
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"

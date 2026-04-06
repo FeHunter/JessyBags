@@ -1,9 +1,8 @@
-import { BrowserRouter , Route, Routes } from 'react-router-dom'
-// import { history } from './history'
-
-import { useEffect } from 'react'
-
 import './App.css'
+import { useEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { history } from './history'
+// Pages
 import PagesRoutes from './assets/PagesRoutes'
 import { AdmPage } from './pages/Adm/AdmPage'
 import { RegisterProductPage } from './pages/Adm/RegisterProductPage'
@@ -22,11 +21,48 @@ import { ScrollToTop } from './utils/IphoneBlankScreenFix'
 import { useCachedResource } from './services/reactQuery/useCachedResource'
 import { TermsOfUse } from './pages/User/TermsOfUse/TermsOfUse'
 
+function AppRoutes() {
+  const location = useLocation()
+
+  // IOS Iphone - blank screen bug fix
+  useEffect(() => {
+    const handlePageShow = (event) => {
+      if (event.persisted) {
+        window.location.reload()
+      }
+    }
+    window.addEventListener('pageshow', handlePageShow)
+    return () => window.removeEventListener('pageshow', handlePageShow)
+  }, [])
+
+  return (
+    <>
+      <ScrollToTop />
+      <Routes location={location} key={location.pathname}>
+        <Route path={PagesRoutes.HomePage} element={<HomePage />} />
+        <Route path={PagesRoutes.UserPage} element={<UserPage />} />
+        <Route path={"/ProductPage/:id"} element={<ProductPage />} />
+        <Route path={PagesRoutes.Cart} element={<CartPage />} />
+        <Route path={PagesRoutes.PaymentConfirmed} element={<PaymentConfirmed />} />
+        <Route path={PagesRoutes.Orders} element={<OrdersPage />} />
+        <Route path={PagesRoutes.Favorites} element={<FavoritesList />} />
+        <Route path={"/Lista De Produtos/:search"} element={<ProductsList />} />
+        <Route path={PagesRoutes.AboutMe} element={<AboutMe />} />
+        <Route path={PagesRoutes.TermsOfUse} element={<TermsOfUse />} />
+        <Route path={PagesRoutes.LoginPage} element={<LoginPage />} />
+        {/* ADM PAGES */}
+        <Route path={PagesRoutes.AdmPage} element={<AdmPage />} />
+        <Route path={PagesRoutes.RegisterProduct} element={<RegisterProductPage />} />
+        <Route path={PagesRoutes.ShippingManager} element={<Shipping />} />
+      </Routes>
+    </>
+  )
+}
+
 function App() {
 
-  // CACHE CONTROL
   const { data } = useCachedResource('home_config')
-  useEffect(()=>{
+  useEffect(() => {
     if (data) {
       const colors = data.color_pallet
       document.documentElement.style.setProperty('--background-color', colors.bk_color)
@@ -39,44 +75,16 @@ function App() {
       document.documentElement.style.setProperty('--box-shadow-color', colors.shadow_color)
       document.documentElement.style.setProperty('--border-color', colors.borders_color)
     }
-    // --background-color       | bk_color
-    // --header-color           | hd_color
-    // --button-border          | main_color
-    // --button-color           | main_color
-    // --button-text-color      | btn_txt_color
-    // --text-color             | main_color
-    // --i-color                | main_color
-    // --box-shadow-color       | shadow_color
-    // --border-color           | borders_color
-  },[data])
-
+  }, [data])
 
   return (
     <BrowserRouter
-      future={{
-        v7_startTransition: true,
-      }}
+      history={history}
+      future={{ v7_startTransition: true }}
     >
-      <ScrollToTop />
-      <Routes>
-        <Route path={PagesRoutes.HomePage} element={<HomePage />} />
-        <Route path={PagesRoutes.UserPage} element={<UserPage/>} />
-        <Route path={"/ProductPage/:id"} element={<ProductPage/>} />
-        <Route path={PagesRoutes.Cart} element={<CartPage/>} />
-        <Route path={PagesRoutes.PaymentConfirmed} element={<PaymentConfirmed/> } />
-        <Route path={PagesRoutes.Orders} element={<OrdersPage/>} />
-        <Route path={PagesRoutes.Favorites} element={<FavoritesList/>} />
-        <Route path={"/Lista De Produtos/:search"} element={<ProductsList/>} />
-        <Route path={PagesRoutes.AboutMe} element={<AboutMe/>} />
-        <Route path={PagesRoutes.TermsOfUse} element={<TermsOfUse/>} />
-        <Route path={PagesRoutes.LoginPage} element={<LoginPage/>} />
-        {/* ADM PAGES */}
-        <Route path={PagesRoutes.AdmPage} element={<AdmPage/>} />
-        <Route path={PagesRoutes.RegisterProduct} element={<RegisterProductPage/>} />
-        <Route path={PagesRoutes.ShippingManager} element={<Shipping/>} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   )
 }
 
-export default App;
+export default App

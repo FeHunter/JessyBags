@@ -56,10 +56,6 @@ export function ProductCard ({ item, card_list = false }) {
   /* FUNCTIONS */
   const goToDetails = () => {
     navigate(`/ProductPage/${item.id}`)
-    // Recarregar somente na página do produto
-    if (window.location.pathname.includes("/ProductPage/")) {
-      location.reload()
-    }
   }
   const Favorite = () => {
     toggleFavorite.mutate({ item_id: item.id, isFavorite: favorited })
