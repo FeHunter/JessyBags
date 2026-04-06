@@ -47,8 +47,8 @@ export function ProductPageDetails ({item}){
 
     /* Use Effects */
     useEffect(()=>{
-        if (!productPrice) {
-            setProductPrice( price_discount || item?.price )
+        if (!productPrice && item) {
+            setProductPrice( price_discount || item.price )
         }
     },[item])
     useEffect(()=>{

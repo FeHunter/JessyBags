@@ -43,8 +43,6 @@ const allowedResources: Record<string, any> = {
     const configRes = await fetch( `${SUPABASE_URL}/rest/v1/storeTest_site_options?select=*&config_id=eq.1`,
       { headers }
     )
-    console.log(configRes)
-    console.log('Erro on home config')
     if (!configRes.ok) {
       return { data: null, error: await configRes.json() }
     }
@@ -66,17 +64,22 @@ const allowedResources: Record<string, any> = {
     // Search for hightlights products on DB
     const idsFilter = highlightIds.join(",")
     const productsRes = await fetch(
-      `${SUPABASE_URL}/rest/v1/storeTest_itens?select=*&id=in.(${idsFilter})`,
-      { headers }
+        `${SUPABASE_URL}/rest/v1/storeTest_itens?select=*,storetest_sales_and_tags(sales_tag_id,storetest_sales_tags(id,tag_name,active,sales_off))&id=in.(${idsFilter})`,
+        { headers }
     )
     if (!productsRes.ok) {
-      return { data: null, error: await productsRes.json() }
+        return { data: null, error: await productsRes.json() }
     }
-    const products = await productsRes.json()
+    const rawProducts = await productsRes.json()
+
+    // Mapeia sales_tags ativas
+    const products = rawProducts.map((item: any) => ({ ...item,
+      sales_tags: item.storetest_sales_and_tags?.map((sat: any) => sat.storetest_sales_tags).filter((tag: any) => tag?.active === true) ?? []
+    }))
 
     return {
-      data: { ...configData, highlights_products: products },
-      error: null
+        data: { ...configData, highlights_products: products },
+        error: null
     }
   },
   get_latest_products: async (req: any, params: any) => {

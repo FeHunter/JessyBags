@@ -34,7 +34,10 @@ export function CalculateDiscountWithSalesTags (sales_tags = [], item_price = 0)
         discount -> calculate total of the discount to apply
         price_discount -> final price with discount
     */
-    if (sales_tags) {
+   if (!sales_tags) {
+    return { total_off: 0, discount: 0, price_discount: 0 }
+   }
+    if (sales_tags.length > 0) {
         let total_off = 0
         // calculate total off by sales tags
         for (const off of sales_tags){

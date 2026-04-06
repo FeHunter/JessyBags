@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import styleCard from "./ProdcutCard.module.css";
 import styleList from "./ProdcutCardList.module.css";
-import { ConverterParaReal } from "../../utils/utils";
+import { CalculateDiscountWithSalesTags, ConverterParaReal } from "../../utils/utils";
 import { useEffect, useState } from "react";
 import { SupabaseCartItem, SupabaseFavoriteItem } from "../../services/supabase/supabaseSiteAction";
 import { useCachedRPC } from "../../services/reactQuery/useCachedResource";
@@ -16,11 +16,19 @@ export function ProductCard ({ item, card_list = false }) {
 
   const [style, setStyle] = useState( card_list && styleList ||  styleCard )
   const navigate = useNavigate()
+  const { price_discount } = CalculateDiscountWithSalesTags(item?.sales_tags, item?.price)
+  const [productPrice, setProductPrice] = useState(null) // DEFAULT PRODUCT PRICE
   const [image, setImage] = useState(item.cover_img)
   const [image2, setImage2] = useState(item.segund_img)
   const [favorited, setFavorited] = useState(false)
   const [isOnCart, setIsOnCart] = useState(false)
 
+
+  useEffect(()=>{
+      if (!productPrice && item) {
+          setProductPrice( price_discount || item.price )
+      }
+  },[item])
   useEffect(()=>{
     // Verify if it's favorited or on cart
     if (!isLoading && data){
@@ -95,7 +103,11 @@ export function ProductCard ({ item, card_list = false }) {
           {item && GetChar(item.name, 20)}
         </button>
         { card_list && <p className={style.aboutTextList} >{GetChar(item.about, 80)}</p> }
-        <p className={style.productPrice}>{ConverterParaReal(item.price)}</p>
+        <p className={style.productPrice}>
+          { price_discount !== 0 && <span style={{ textDecoration: 'line-through'  }} > {ConverterParaReal(item?.price)} </span> }
+            &nbsp;
+            {ConverterParaReal( productPrice )}
+        </p>
         <div className={style.buttons}>
           <button className={style.button} title={`${!favorited ? 'Favoritar' : 'Remover dos favoritos'}: ${item?.name}`} onClick={Favorite}>
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }
