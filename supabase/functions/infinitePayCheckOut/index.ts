@@ -11,7 +11,12 @@ async function LoadProducts(order_products: any[]) {
   // monta ids para buscar os produtos
   const ids = order_products.map(item => item.id)
   const query = ids.join(',')
-  const url = `${URL_SUPABASE}/rest/v1/storeTest_itens?id=in.(${query})&select=id,name,price,stock`
+  // Chamada API REST
+  const params = new URLSearchParams({
+      select: 'id,name,price,stock,storetest_sales_and_tags(sales_tag_id,storetest_sales_tags(id,tag_name,active,sales_off))',
+      id: `in.(${query})`
+  })
+  const url = `${URL_SUPABASE}/rest/v1/storeTest_itens?${params}`
   const resp = await fetch(url, {
     headers: {
       apikey: SERVICE_ROLE_KEY_SUPABASE
@@ -62,23 +67,45 @@ async function LoadProducts(order_products: any[]) {
     produtos[i].quantity = selected?.quantity ?? 1
   }
 
-  // Formata (InfinitePay)
-  const formated_products = produtos.map((p: any) => {
-    const quantity = Math.max(1, Number(p.quantity) || 1)
-    const priceCents = Math.round(
-      parseFloat(String(p.price).replace(',', '.')) * 100
-    )
-
-    return {
-      id: String(p.id),
-      quantity,
-      stock: p.stock, // repasse ao infinitePay (já está reservado na tabela)
-      price: priceCents,
-      description: p.name || ''
-    }
-  })
+  // Formata (InfinitePay) * Aqui onde é definido o preço
+  const formated_products_from_table = produtos.map(item => ({ ...item,
+    sales_tags: item.storetest_sales_and_tags?.map((sat: any) => sat.storetest_sales_tags).filter((tag: any) => tag?.active === true) ?? []
+  }))
+  const formated_products = await formatProductsForPayment(formated_products_from_table)
 
   return formated_products
+}
+export async function formatProductsForPayment(produtos: any[]) {
+  /* Esta função calcular o preço do produto aplicando os descontos e retorno o obj final esperado pela infinitePay */
+  return produtos.map((p) => {
+      const quantity  = Math.max(1, Number(p.quantity) || 1)
+      const basePrice = parseFloat(String(p.price).replace(',', '.'))
+
+      // Filtra somente sales_tags ativas e com sales_off válido
+      const activeTags = (p.sales_tags ?? []).filter((tag: any) =>
+          tag?.active === true &&
+          tag?.sales_off != null &&
+          !isNaN(parseFloat(tag.sales_off))
+      )
+
+      // Soma total de desconto em %
+      const total_off = activeTags.reduce((acc: number, tag: any) => {
+          return acc + parseFloat(tag.sales_off)
+      }, 0)
+
+      // Aplica desconto e converte para centavos
+      const discount = (basePrice / 100) * total_off
+      const priceWithDiscount = parseFloat((basePrice - discount).toFixed(2))
+      const priceCents = Math.round(priceWithDiscount * 100)
+
+      return {
+        id: p.id,
+        quantity,
+        stock: p.stock,
+        price: priceCents,
+        description: p.name || '',
+      }
+  })
 }
 
 async function SaveOrderOnDB (user_id: string, order: {order_nsu: string}, products: any[], shippingOption: any, checkOutURL: string) {

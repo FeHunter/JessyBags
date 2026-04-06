@@ -15,18 +15,19 @@ import { ShippintOptionSelector } from "./OptionSelector/ShippintOptionSelector"
 import { VerifyShippingOptions } from "../../../services/frenet/verifyShippingOptions/verifyShippingOptions"
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator"
 import { useCachedResource } from "../../../services/reactQuery/useCachedResource"
+import { CallRPCFunction } from "../../../services/reactQuery/fetchRPC"
 
 export function CartPage() {
   
   // CACHE CONTROL
   const { data: user } = GetUser()
-  const { data: loaded_itens } = useCachedResource('get_cart_products', {id: user?.id}, { enabled: !!user?.id }, .1)
+  // const { data: loaded_itens } = useCachedResource('get_cart_products', {id: user?.id}, { enabled: !!user?.id }, .1)
   const toggleCart = SupabaseCartItem()
 
   /* VARIABLES */
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
-  const [itens, setItens] = useState(loaded_itens)
+  const [itens, setItens] = useState(null)
   const [totalPriceUI, setTotalPriceUI] = useState(0)
   const [selectedShippingOption, setSelectedShippingOption] = useState(null)
   const [shippingSevices, setShippingSevices] = useState(null)
@@ -35,10 +36,10 @@ export function CartPage() {
 
   /* USE EFFECTS */
   useEffect(()=>{
-    if (!itens) {
-      setItens(loaded_itens)
+    if (!itens && user) {
+      LoadCartItens()
     }
-  },[loaded_itens])
+  },[user])
   useEffect(()=>{
     // Load user information as address and profile
     if (user && !userInfoValidated && user?.profile?.address && user?.profile?.profile?.phone) { setUserInfoValidated(user.profile.address) }
@@ -66,6 +67,14 @@ export function CartPage() {
 
 
   /* FUNCTIONS */
+  const LoadCartItens = async () => {
+    if (user){
+      const data = await CallRPCFunction('get_user_cart_products', { p_user_uid: user.id })
+      setItens(data)
+    }else {
+      return
+    }
+  }
   const VerifyShippingFee = async () =>{
     // Verify shipping fee
     if (itens && itens.length > 0 && userInfoValidated){
