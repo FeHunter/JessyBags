@@ -26,6 +26,7 @@
     flex-direction: column;
     align-items: center;
     min-height: 100fr;
+    box-sizing: border-box;
 }
 .pageFooter {
     grid-area: footer;

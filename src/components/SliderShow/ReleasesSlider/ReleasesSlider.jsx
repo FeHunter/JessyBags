@@ -21,7 +21,7 @@ export function ReleasesSlider (){
             <div className={style.header}>
                 <button
                     className={style.AllProductsBTN}
-                    onClick={()=>{ navigate('/Lista De Produtos/none') }}
+                    onClick={()=>{ navigate('/Lista-De-Produtos/none') }}
                     title='Ver todos os produtos.'
                 >
                     <h2 className={style.title}>Lançamentos</h2>

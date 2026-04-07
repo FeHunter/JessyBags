@@ -5,6 +5,7 @@
     width: 100%;
     height: auto;
     gap: 5px;
+    padding: 2% 0;
     background-color: var(--background-color);
 }
 
