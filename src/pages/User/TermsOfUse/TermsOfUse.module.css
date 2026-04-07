@@ -28,34 +28,10 @@
     padding: 20px 0;
 }
 
-/* CARD */
-.termCard {
-    display: flex;
-    flex-direction: column;
-    row-gap: 10px;
-    width: 95%;
-    min-height: 200px;
-    padding: 1%;
-}
-.termCardTitle {
-    font-size: 1.2em;
-    text-indent: 10px;
-    padding: .5%;
-}
-.termCardText {
-    text-align: justify;
-}
-
 @media screen and (min-width: 900px) {
-
     /* TERMS CARDS LIST */
     .termsList {
         row-gap: 5px;
         padding: 5px 0;
-    }
-
-    /* CARD */
-    .termCard {
-        min-height: 150px;
     }
 }
