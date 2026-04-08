@@ -22,7 +22,10 @@
     outline: none;
     border: 1px solid transparent;
     transition: .2s;
+    border-bottom: 1px solid var(--box-shadow-color);
+    background-color: var(--background-color);
 }
 .inputText:focus {
     border: 1px solid var(--box-shadow-color);
+    background-color: var(--box-shadow-color);
 }

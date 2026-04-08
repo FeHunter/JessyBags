@@ -54,15 +54,15 @@
     border-top-left-radius: 3px;
     border-bottom-left-radius: 3px;
     box-shadow: 2px 2px 5px var(--box-shadow-color);
-    background: linear-gradient(315deg, var(--button-color) 10%, rgba(255, 255, 255, 1) 10%);
+    background: linear-gradient(315deg, var(--button-color) 10%, var(--background-color) 10%);
     border-radius: 3px;
     transition: .1s;
 }
 .salesTagBtn:hover {
     cursor: pointer;
     padding-left: 3%;
-    transition: .2s;
     box-shadow: 2px 2px 5px var(--box-shadow-color);
+    transition: .2s;
 }
 .clearSalesFilterBtn {
     padding: 3% 4%;

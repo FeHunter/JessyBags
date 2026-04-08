@@ -32,6 +32,8 @@
     border-bottom: 1px solid transparent;
     outline: none;
     color: var(--text-color);
+    border-bottom: 1px solid var(--box-shadow-color);
+    background-color: var(--background-color);
 }
 .selectOption {
     padding: 1%;
@@ -86,19 +88,5 @@
 
     .list {
         gap: 50px;
-    }
-
-    .inputField {
-        padding: 10px;
-        width: 200px;
-        transition: .5s;
-    }
-    .inputField:focus {
-        border: none;
-    }
-    .inputField:hover {
-        width: 500px;
-        margin-left: 3%;
-        transition: .5s;
     }
 }
