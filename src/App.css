@@ -13,10 +13,26 @@ Cores
 #5B4B3A
 #D6B1A0
 
+La Lune colors
+#583365
+#ffffff
+#ffffff
+#d1bdd6
+#ededed
+#7b5093
+
 */
 
 @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
 
+/* Cooper font */
+@font-face {
+  font-family: 'cooperlune';
+  src: url('../src/assets/Font/Cooper_B/Cooper-Black.ttf');
+  font-weight: bold;
+  font-style: normal;
+}
 
 :root {
   --background-color: #ffffff;       /* Fundo principal branco, clean e elegante */
@@ -25,6 +41,7 @@ Cores
   --button-color: #7f5946;           /* Marrom médio elegante para o botão */
   --button-text-color: #ffffff;      /* Dourado rosado para o texto do botão */
   --text-color: #5B4B3A;             /* Marrom suave e sofisticado para o texto */
+  --text-background-color: #3f220a;
   --i-color: #6E4B3A;
   --box-shadow-color: #a5a1a56e;
   --border-color: #a5a1a5;
@@ -38,7 +55,10 @@ Cores
   box-sizing: border-box;
   font-size: 1em;
   scroll-behavior: smooth;
-  font-family: "Libre Baskerville", serif;
+  font-weight: 450;
+  /* font-family: 'cooper'; */
+  font-family: "Cinzel", serif;
+  /* font-family: "Libre Baskerville", serif; */
 }
 
 
