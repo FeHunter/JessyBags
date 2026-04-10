@@ -16,6 +16,7 @@ import { GetUser } from '../../../services/supabase/supabaseSiteAction'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCachedAdminRPC } from '../../../services/reactQuery/useCachedResource'
 import { LoadPageIndicator } from '../../../components/LoadIndicator/LoadPageIndicator'
+import { SupabaseGetImage } from '../../../services/supabase/supabaseGetImage'
 
 export function UserPage (){
 
@@ -44,7 +45,7 @@ export function UserPage (){
     useEffect(()=>{
         if (user){
             SET_USER_NAME(user.defaultUserName)
-            SET_USER_PROFILE_IMG(user.defaultUserImage)
+            SET_USER_PROFILE_IMG( SupabaseGetImage(user.defaultUserImage, 'superLow') )
         }
         if (user && !profileData && !userAddress) LoadData()
     },[user])

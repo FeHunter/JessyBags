@@ -1,9 +1,10 @@
+import style from './HighlightsGrade.module.css'
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from "react";
 import { SupabaseCartItem, SupabaseFavoriteItem } from "../../services/supabase/supabaseSiteAction";
 import { GetCharOfString } from '../../utils/utils'
 import { useCachedRPC } from "../../services/reactQuery/useCachedResource";
-import style from './HighlightsGrade.module.css'
+import { SupabaseGetImage } from '../../services/supabase/supabaseGetImage'
 
 export function HighlightProductsCard ({item, index}) {
 
@@ -16,6 +17,8 @@ export function HighlightProductsCard ({item, index}) {
     const [isOnCart, setIsOnCart] = useState(false)
     const styleByCard = [style.item1, style.item2, style.item3]
     const navigate = useNavigate()
+    // IMAGES
+    const formated_cover_img = SupabaseGetImage(item.cover_img, 'low')
     
     // USE EFFECT
     useEffect(()=>{
@@ -49,7 +52,7 @@ export function HighlightProductsCard ({item, index}) {
 
     return (
         <div className={styleByCard[index]} >
-            <img className={style.image} src={item.cover_img || bannerImg} alt="" />
+            <img className={style.image} src={formated_cover_img || bannerImg} alt="" />
             <div className={style.buttons}>
                 <button className={style.name} onClick={()=>{ goToDetails() }} >{ GetCharOfString(item.name, 15) }</button>
                 <button className={style.button1} onClick={Favorite} >

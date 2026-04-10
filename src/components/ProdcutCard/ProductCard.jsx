@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { SupabaseCartItem, SupabaseFavoriteItem } from "../../services/supabase/supabaseSiteAction";
 import { useCachedRPC } from "../../services/reactQuery/useCachedResource";
 import { ProductCardSalesTags } from "./SalesTags/ProductCardSalesTags";
+import { SupabaseGetImage } from '../../services/supabase/supabaseGetImage'
 
 export function ProductCard ({ item, card_list = false }) {
 
@@ -18,10 +19,11 @@ export function ProductCard ({ item, card_list = false }) {
   const navigate = useNavigate()
   const { price_discount } = CalculateDiscountWithSalesTags(item?.sales_tags, item?.price)
   const [productPrice, setProductPrice] = useState(null) // DEFAULT PRODUCT PRICE
-  const [image, setImage] = useState(item.cover_img)
-  const [image2, setImage2] = useState(item.segund_img)
   const [favorited, setFavorited] = useState(false)
   const [isOnCart, setIsOnCart] = useState(false)
+  // IMAGES
+  const [image, setImage] = useState('')
+  const [image2, setImage2] = useState(null)
 
 
   useEffect(()=>{
@@ -45,8 +47,12 @@ export function ProductCard ({ item, card_list = false }) {
   },[data, isLoading])
   useEffect(()=>{
     if (item) {
-      setImage2(item.segund_img)
-      setImage(item.cover_img)
+      const formated_cover_img = SupabaseGetImage(item.cover_img, 'low')
+      setImage(formated_cover_img)
+      if (item?.segund_img){
+        const formated_segund_img = SupabaseGetImage(item.segund_img, 'low')
+        setImage2(formated_segund_img)
+      }
     }
   }, [item])
   useEffect(()=>{
@@ -74,6 +80,7 @@ export function ProductCard ({ item, card_list = false }) {
 
   return (
     <div className={style.prodcutCard}>
+      {/* DISPONIBILITY CHECK */}
       { (item.status != 'disponivel' || item.stock === 0) &&
         <div className={style.statusContainer}>
           <p className={style.statusContainerLabel}>
@@ -84,6 +91,7 @@ export function ProductCard ({ item, card_list = false }) {
           </p>
         </div>
       }
+      {/* TAGS */}
       { item.sales_tags && <ProductCardSalesTags salesTags={item.sales_tags} customStyle={style?.tagsContainer} /> }
       <div
         className={style.productImage}

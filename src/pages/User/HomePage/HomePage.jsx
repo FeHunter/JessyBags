@@ -8,6 +8,7 @@ import { ReleasesSlider } from "../../../components/SliderShow/ReleasesSlider/Re
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator"
 import { SmallBannerHomePage } from "../../../components/Banners/Small_Banner_Home_Page/SmallBannerHomePage"
 import { HighlightsGrade } from "../../../components/HighlightProducts/HighlightsGrade"
+import { SupabaseGetImage } from '../../../services/supabase/supabaseGetImage'
 import { useNavigate } from "react-router-dom"
 
 export function HomePage() {
@@ -40,6 +41,9 @@ export function HomePage() {
             image: null
         }
     })
+    // IMAGES
+    const formated_banner_img = SupabaseGetImage(options.main_banner.image, 'low')
+    const formated_small_banner_img = SupabaseGetImage(options.small_banner.image, 'low')
 
     useEffect(()=>{
         if (data && data.home_page) {
@@ -68,7 +72,7 @@ export function HomePage() {
                     {/* Main - Banner */}
                     <div
                         className={style.BannerContent}
-                        style={{ backgroundImage: `URL("${options.main_banner.image || bannerImg}")` }}
+                        style={{ backgroundImage: `URL("${formated_banner_img || bannerImg}")` }}
                         // title={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
                         alt={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
                     >
@@ -101,7 +105,7 @@ export function HomePage() {
                         <span className={style.smallBannerContent}>
                             <SmallBannerHomePage
                                 onClick={ ()=>{  options?.small_banner.promo_action && NavigateTo(options.small_banner?.promo_action) } }
-                                backgroundImage={options.small_banner.image}
+                                backgroundImage={options.small_banner.image && formated_small_banner_img}
                                 text={options.small_banner.title}
                             />
                         </span>

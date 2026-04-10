@@ -1,14 +1,27 @@
-import { useEffect, useState } from 'react'
 import style from './ProductPageImages.module.css'
+import { useEffect, useState } from 'react'
+import { SupabaseGetImage } from '../../../../services/supabase/supabaseGetImage'
 
 export function ProductPageImages ({ images, name }) {
-    const [viewImg, setViewImg] = useState(images[0])
+
+    const [allImages, setAllImages] = useState(null)
+    const [viewImg, setViewImg] = useState(null)
+
     useEffect(()=>{
-        setViewImg(images[0])
+        ConvertImages()
     }, [images])
 
     const selectImg = (img) => {
         setViewImg(img)
+    }
+
+    function ConvertImages () {
+        let imgs = []
+        for (const img of images){
+            imgs.push( SupabaseGetImage(img) )
+        }
+        setAllImages(imgs)
+        setViewImg([imgs[0]])
     }
 
     const img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
@@ -17,7 +30,7 @@ export function ProductPageImages ({ images, name }) {
         <div className={style.images} >
             <img src={viewImg || img} alt={`product_${name}_img`} className={style.mainImage} />
             <div className={style.imagesSliderBtn}>
-                {images && images.map((img, i) => {
+                {allImages && allImages.map((img, i) => {
                     return <img key={`img_product_${i}`}
                         className={style.sliderImage}
                         alt={`img_${name}_${img}`}
