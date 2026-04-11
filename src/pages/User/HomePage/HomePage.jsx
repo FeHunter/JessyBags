@@ -42,8 +42,8 @@ export function HomePage() {
         }
     })
     // IMAGES
-    const formated_banner_img = SupabaseGetImage(options.main_banner.image, 'low')
-    const formated_small_banner_img = SupabaseGetImage(options.small_banner.image, 'low')
+    // const formated_banner_img = SupabaseGetImage(options.main_banner.image, 'low')
+    // const formated_small_banner_img = SupabaseGetImage(options.small_banner.image, 'low')
 
     useEffect(()=>{
         if (data && data.home_page) {
@@ -72,7 +72,7 @@ export function HomePage() {
                     {/* Main - Banner */}
                     <div
                         className={style.BannerContent}
-                        style={{ backgroundImage: `URL("${formated_banner_img || bannerImg}")` }}
+                        style={{ backgroundImage: `URL("${options.main_banner.image || bannerImg}")` }}
                         // title={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
                         alt={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
                     >
@@ -105,7 +105,7 @@ export function HomePage() {
                         <span className={style.smallBannerContent}>
                             <SmallBannerHomePage
                                 onClick={ ()=>{  options?.small_banner.promo_action && NavigateTo(options.small_banner?.promo_action) } }
-                                backgroundImage={options.small_banner.image && formated_small_banner_img}
+                                backgroundImage={options.small_banner.image && options.small_banner.image}
                                 text={options.small_banner.title}
                             />
                         </span>

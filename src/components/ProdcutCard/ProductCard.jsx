@@ -47,12 +47,13 @@ export function ProductCard ({ item, card_list = false }) {
   },[data, isLoading])
   useEffect(()=>{
     if (item) {
-      const formated_cover_img = SupabaseGetImage(item.cover_img, 'low')
+      const formated_cover_img = SupabaseGetImage(`/produtos/${item.id}/cover_image`, 'low')
+      console.log(formated_cover_img)
       setImage(formated_cover_img)
-      if (item?.segund_img){
-        const formated_segund_img = SupabaseGetImage(item.segund_img, 'low')
-        setImage2(formated_segund_img)
-      }
+      // if (item?.segund_img){
+      //   const formated_segund_img = SupabaseGetImage(item.segund_img, 'low')
+      //   setImage2(formated_segund_img)
+      // }
     }
   }, [item])
   useEffect(()=>{
