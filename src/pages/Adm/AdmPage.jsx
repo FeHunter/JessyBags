@@ -80,7 +80,7 @@ export function AdmPage() {
                                 <AddItemForm />
                             )}
                             {visible === 3 && (
-                                <EditProductPage />
+                                <EditProductPage user={user} />
                             )}
                             {visible === 4 && (
                                 <SocialMediaForm user={user} />

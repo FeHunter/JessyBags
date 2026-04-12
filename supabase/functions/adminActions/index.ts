@@ -10,6 +10,7 @@ import { ContactsAndSocialMedia } from './contactsAndSocial.ts'
 import { AdditionalButtons } from './additionalButtons.ts'
 import { SaveAboutMePost } from "./aboutMe.ts";
 import { TermsOfUse } from "./termsOfUse.ts";
+import { DeleteProductById } from "./deleteProduct.ts";
 
 const ACTIONS = [
   'verifypermission',
@@ -18,7 +19,8 @@ const ACTIONS = [
   'contactsandsocialmedia',
   'additional_buttons',
   'about_me_posts',
-  'terms_of_use'
+  'terms_of_use',
+  'delete_product_id'
 ]
 
 Deno.serve(async (req) => {
@@ -99,6 +101,11 @@ Deno.serve(async (req) => {
     if (action === 'terms_of_use'){
       const res = await TermsOfUse(body)
       console.log('Saved Terms of Use: ', res)
+    }
+
+    if (action === 'delete_product_id'){
+      const res = await DeleteProductById(body)
+      console.log(`Item ID (${body.id}) was deleted`, res)
     }
 
     return new Response(JSON.stringify('ok'),

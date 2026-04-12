@@ -2,16 +2,20 @@ import { useEffect, useState } from 'react'
 import style from './EditProductPage.module.css'
 import { AddItemForm } from '../../components/Forms/AddItemForm/AddItemForm'
 import { Loading } from '../../assets/Loading'
-import { toast } from 'react-toastify'
 import { SelectOnTableWhere } from '../../services/supabase/supabaseActions'
 import { SearchInput } from '../../components/Buttons/SearchInput'
+import { PopUpWindow } from '../../components/Windows/PopUp/PopUpWindow'
+import { ButtonToConfirm } from '../../components/Buttons/Buttons'
+import { AdminCallEdgeFunctionActions } from '../../services/supabase/supabaseEdgeFunctionsCall'
+import { toast } from 'react-toastify'
 
-export function EditProductPage (){
+export function EditProductPage ({ user }){
 
     const [itens, setItens] = useState([])
     const [toEdit, setToEdit] = useState(null)
     const [searchFor, setSearchFor] = useState('')
     const [filteredProducts, setFilteredProducts] = useState(itens)
+    const [itemToDelete, setItemToDelete] = useState(null)
 
     // loading 
     const [loading, setLoading] = useState(false)
@@ -63,15 +67,28 @@ export function EditProductPage (){
         if (item) setToEdit({...item})
     }
 
+    const DeleteProduct = async (item) => {
+        if (user){
+            console.log('Deleting product: ', item.id)
+            const res = await AdminCallEdgeFunctionActions('delete_product_id', user.email, { id: item.id })
+            if (res === 'ok'){
+                setItemToDelete(null)
+            }
+        }else {
+            toast("Usuário não identificado, tente novamente.")
+        }
+    }
+
     // Table card
     const TableProductCard = ({item}) => {
+        let expandDelete = false
         return (
             <div className={style.tableProductCard}  >
                 <p className={style.tableProductCardName} >{item.name}</p>
                 <p className={style.tableProductCardPrice} >{item.price}</p>
                 <div className={style.tableProductCardButtons} >
                     <button onClick={()=>{ setProductToEdit(item.id) }}><i class="fa-solid fa-pen-to-square"></i></button>
-                    <button onClick={()=>{ }}><i class="fa-solid fa-trash"></i></button>
+                    <button onClick={()=>{ setItemToDelete(item) }}><i class="fa-solid fa-trash"></i></button>
                 </div>
             </div>
         )
@@ -99,6 +116,21 @@ export function EditProductPage (){
                     <p>Selecione um produto para edição</p>
                 }
             </div>
+
+            { itemToDelete &&
+                <PopUpWindow
+                    title={`Deletar: ${itemToDelete.name}`}
+                    toggle={ itemToDelete ? true : false }
+                    onClose={()=>{ setItemToDelete(null) }}
+                >
+                    <div className={style.deleteItemWindow} >
+                        <p>Deseja deletar o produto <b>{itemToDelete.name}</b>, esta ação não poderá ser desfeita. </p>
+                        <ButtonToConfirm icon={'Deletar Item'} onClick={()=>{ DeleteProduct(itemToDelete)  }} />
+                        <ButtonToConfirm icon={'Cancelar'} onClick={()=>{ setItemToDelete(null) }} />
+                    </div>
+                </PopUpWindow>
+            }
+
         </section>
     )
 }
