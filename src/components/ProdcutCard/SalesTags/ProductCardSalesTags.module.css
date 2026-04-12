@@ -18,8 +18,7 @@
     width: 100%;
     padding: 1% 2%;
     border-radius: 10px;
-    /* background-color: rgba(255, 255, 255, .8); */
-    background: linear-gradient(315deg, var(--button-color) 10%, rgba(255, 255, 255, .9) 10%);
+    background: linear-gradient(315deg, var(--button-color) 10%, var(--background-color) 10%);
     backdrop-filter: blur(2px);
     transition: .1s;
     user-select: none;

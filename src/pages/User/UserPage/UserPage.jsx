@@ -171,7 +171,7 @@ export function UserPage (){
                         </PopUpWindow>
                         <PopUpWindow
                             title={'Editar Endereço'}
-                            toggle={windowsToggle.address} customStyle={style.formPopWindow}
+                            toggle={windowsToggle.address} customStyle={style.adresFormPopWindow}
                             onClose={()=>{ setWindowsToggle({...windowsToggle, address: false}) }}
                         >
                             <UserAddressForm initialData={userAddress} readValues={(values) => { SaveOnDB(values) }} />

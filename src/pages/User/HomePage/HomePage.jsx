@@ -84,9 +84,9 @@ export function HomePage() {
                     </div>
                     {/* Services */}
                     <div className={style.servicesContent}>
-                        <p>{options.services.service1}</p>
-                        <p>{options.services.service2}</p>
-                        <p>{options.services.service3}</p>
+                        <p className={style.serviceText1} >{options.services.service1}</p>
+                        <p className={style.serviceText2} >{options.services.service2}</p>
+                        <p className={style.serviceText3} >{options.services.service3}</p>
                     </div>
                     {/* Highlights */}
                     <div className={style.highlightsContent}>

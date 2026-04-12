@@ -6,8 +6,6 @@ import { ItemForm } from '../ItemForm'
 import { FormInputField } from '../FormInputField'
 import * as yup from 'yup'
 import { ButtonToConfirm } from '../../Buttons/Buttons'
-import { toast, ToastContainer } from 'react-toastify'
-import { supabase } from '../../../services/supabase/supabaseClient'
 import { LoadIndicator } from '../../LoadIndicator/LoadIndicator'
 
 export function UserAddressForm ({initialData, readValues}){
@@ -90,39 +88,6 @@ export function UserAddressForm ({initialData, readValues}){
         .min(2, 'Cidade muito curta.'),
     })
 
-    const SaveOnDB = async (values) => {
-        try {
-            toast('Salvando endereço...')
-            setIsSending(true)
-
-            const { data: { session } } = await supabase.auth.getSession()
-            if (!session) {
-                toast('Usuário não autenticado')
-                return
-            }
-
-            const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
-            const resp = await fetch(`${SUPABASE_URL}/functions/v1/userAddressForm`, {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${session.access_token}`, },
-                body: JSON.stringify(values)
-            })
-
-            if (!resp.ok){
-                console.log(resp.json().then((res)=>{console.log(res)}))
-                toast("Algo deu errado, tente novamente.")
-                setIsSending(false)
-            }
-
-        }catch (err) {
-            console.log('Erro ao salvar endereço:', err?.message)
-            toast('Erro ao salvar endereço.')
-        }finally {
-            setIsSending(false)
-            window.location.reload()
-        }
-    }
-
     const ReturnValues = (values) => {
         readValues(values)
     }
@@ -135,7 +100,6 @@ export function UserAddressForm ({initialData, readValues}){
                 enableReinitialize
                 onSubmit={(values)=>{
                     ReturnValues(values)
-                    // if (!isSending) SaveOnDB(values)
                 }}
             >
             {(formik) => { return <Form className={style.formContainer}>

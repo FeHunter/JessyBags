@@ -77,6 +77,10 @@
     border-radius: 5px;
     background-color: var(--background-color);
 }
+.adresFormPopWindow {
+    width: 100%;
+    height: 100%;
+}
 
 @media screen and (min-width: 900px) {
     .userCard {
@@ -102,5 +106,9 @@
     }
     .formPopWindow {
         width: 40%;
+    }
+    .adresFormPopWindow {
+        width: 50%;
+        height: 95%;
     }
 }

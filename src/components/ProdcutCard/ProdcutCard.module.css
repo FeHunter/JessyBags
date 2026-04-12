@@ -20,6 +20,7 @@
     transition: var(--transition-time);
     margin: 0.1%;
     background-color: var(--background-color);
+    border-radius: 5px;
 }
 .prodcutCard:hover {
     box-shadow: 5px 5px 10px var(--box-shadow-color);
@@ -60,6 +61,8 @@
     overflow: hidden;
     background-position: center;
     background-size: cover;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
 }
 .defaultImage, .segundImage {
     width: 100%;
