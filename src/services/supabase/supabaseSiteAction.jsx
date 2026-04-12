@@ -52,8 +52,11 @@ export async function GetProductImages (bucketName = '', pathName = '') {
         images: null
     }
     // Cover Image
-    const get_cover = await GetImagesOnStorage(bucketName, pathName, 'cover')
+    const get_cover = await GetImagesOnStorage(bucketName, pathName, 'cover_')
     if (get_cover) obj.cover_img = get_cover[0]
+    // Cover Segung Image
+    const get_segund_image = await GetImagesOnStorage(bucketName, pathName, 'segund_')
+    if (get_segund_image) obj.segund_image = get_segund_image[0]
     // Images
     const get_images = await GetImagesOnStorage(bucketName, pathName, 'image_')
     if (get_images) obj.images = get_images

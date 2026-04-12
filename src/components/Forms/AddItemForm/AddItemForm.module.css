@@ -6,6 +6,36 @@
     gap: 50px;
 }
 
+.imageSelector {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-auto-rows: auto auto;
+    grid-template-areas:
+        'image_selector_input image_selector_input'
+        'image_selector_current image_selector_saved'
+    ;
+}
+.imageSelectorInput, .imageSelectorInputImage, .imageSelectorSavedImage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.imageSelectorInput {
+    grid-area: image_selector_input;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    border-bottom: 2px dashed var(--box-shadow-color);
+}
+.imageSelectorInputImage {
+    grid-area: image_selector_current;
+}
+.imageSelectorSavedImage {
+    grid-area: image_selector_saved;
+}
+.imageSelectorInputImage, .imageSelectorSavedImage {
+    flex-direction: column;
+}
 .imagesPreview {
     display: flex;
     flex-wrap: wrap;
@@ -21,7 +51,8 @@
     object-fit: contain;
     object-position: center;
     width: 100%;
-    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px var(--box-shadow-color);
 }
 .deleteImgBtn {
     padding: 2% 0;

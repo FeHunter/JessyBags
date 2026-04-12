@@ -80,7 +80,7 @@ export function FormAddTag ({getTags, toEdit, salesTag = false}) {
     }
 
     return (
-        <FormSection>
+        <FormSection label={ salesTag ? 'Promoções do Produto' : 'Tags do Produto' } startHidden={true} >
             { !salesTag &&
                 <ItemForm>
                     <label htmlFor="add_tag">Adicionar nova Tag {salesTag && 'Promocional'} </label>

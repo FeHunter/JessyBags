@@ -19,16 +19,21 @@ export function AddItemForm ({toEdit}){
 
     const [saving, setSaving] = useState(false)
     const [savingStatus, setSavingStatus] = useState('')
-    const product = (toEdit && toEdit ||
+    const product = (toEdit ||
     {
-        name : '',
-        about : '',
-        price : '',
-        cover_img: '',
-        segund_img: '',
+        name: "",
+        about: "",
+        price: 0,
+        cover_img: "",
+        segund_img: "",
+        images: [],
         stock: 1,
+        shipping_height: 2,
+        shipping_width: 11,
+        shipping_length: 16,
+        shipping_weight: 0.1,
         shipping_isFragile: false,
-        status: 'disponivel'
+        status: 'disponivel',
     })
     // images
     const [inputCoverImg, setInputCoverImg] = useState(null)
@@ -66,7 +71,7 @@ export function AddItemForm ({toEdit}){
     const GetImages = async () => {
         const images = await GetProductImages('storeTest_Images', `produtos/${toEdit.id}/`)
         if (images.cover_img) setCoverImg(images.cover_img)
-        if (images.segund_img) setSegundImg(images.segund_img)
+        if (images.segund_image) setSegundImg(images.segund_image)
         if (images.images) setImages(images.images)
     }
     const UploadProduct = async (values) => {
@@ -144,18 +149,41 @@ export function AddItemForm ({toEdit}){
         }
     }
 
+    function ConvertShippingValeus (shipping_length, shipping_width, shipping_height, shipping_weight ) {
+        let length = parseFloat(`${shipping_length}`.replace(',', '.'))
+        let width = parseFloat(`${shipping_width}`.replace(',', '.'))
+        let height = parseFloat(`${shipping_height}`.replace(',', '.'))
+        let weight = parseFloat(`${shipping_weight}`.replace(',', '.'))
+
+        // Min values
+        length = Math.max(length, 16)
+        width = Math.max(width, 11)
+        height = Math.max(height, 2)
+        weight = Math.max(weight, 0.1)
+
+        return { length, width, height,  weight }
+    }
+
+    const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
+
     return (<>{ !saving &&
         <Formik
             initialValues={product}
             validationSchema={schemaValidation}
             onSubmit={(values) => {
                 values.insertion_date = new Date().toISOString()
+                // Validate shipping values
+                const shipping_values = ConvertShippingValeus (values.shipping_length, values.shipping_weight, values.shipping_height, values.shipping_weight)
+                values.shipping_length = shipping_values.length
+                values.shipping_width = shipping_values.width
+                values.shipping_height = shipping_values.height
+                values.shipping_weight = shipping_values.weight
                 UploadProduct(values)
             }}
         >
         {formik => (
             <Form className={style.formContent}>
-                <FormSection label={'Adicionar Produto'}>
+                <div style={{ width: '100%' }} >
                     {/* Name */}
                     <ItemForm>
                         <label htmlFor="name">Nome do Produto *</label>
@@ -181,148 +209,163 @@ export function AddItemForm ({toEdit}){
                         <ErrorMessage name="stock" component="p" className={style.errorMessage}/>
                     </ItemForm>
                     {/* Attibutes of the ITEM */}
-                    <ItemForm>
-                        <AttributesForm getAttributes={(values)=>{ setAttributes(values) }} item_id={toEdit && toEdit.id || null} />
-                    </ItemForm>
+                    <AttributesForm getAttributes={(values)=>{ setAttributes(values) }} item_id={toEdit && toEdit.id || null} />
                     {/* Tags */}
-                    <ItemForm>
-                        <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} />
-                    </ItemForm>
+                    <FormAddTag getTags={(t) => setTags(t)} toEdit={toEdit} />
                     {/* Sales Tags */}
-                    <ItemForm>
-                        <FormAddTag getTags={(t) => setSales_tags(t)} toEdit={toEdit} salesTag={true} />
-                    </ItemForm>
-                    {/* Cover Image */}
-                    <ItemForm>
-                        <label htmlFor="cover_img">Imagem capa do produto *</label>
-                        <FormInputImage
-                            name="cover_img"
-                            type="file"
-                            onChange={(event) => {
-                                setInputCoverImg(event.target.files[0])
-                            }}
-                        />
-                        {inputCoverImg && <>
-                            <p>Nova imagem de capa</p>
-                            <div className={style.imagesPreview}>
-                                <div className={style.imagePreviewContent}>
-                                    <img className={style.imgPreview} src={URL.createObjectURL(inputCoverImg)} alt={`new_img_cover_preview`} />
-                                </div>
-                            </div>
-                        </>}
-                        {coverImg && <>
-                            <p>Imagem de capa atual</p>
-                            <div className={style.imagesPreview}>
-                                <div className={style.imagePreviewContent}>
-                                    <img className={style.imgPreview} src={coverImg} alt={`img_cover_${toEdit.name}_preview`} />
-                                </div>
-                            </div>
-                        </>}
-                        <ErrorMessage name="cover_img" component="p" className={style.errorMessage}/>
-                    </ItemForm>
-                    {/* Cover Image */}
-                    <ItemForm>
-                        <label htmlFor="segund_img">Segunda Imagem em destaque para o cartão *</label>
-                        <FormInputImage
-                            name="segund_img"
-                            type="file"
-                            onChange={(event) => {
-                                setInputSegundImg(event.target.files[0])
-                            }}
-                        />
-                        {inputSegundImg && <>
-                            <p>Segunda imagem selecionada</p>
-                            <div className={style.imagesPreview}>
-                                <div className={style.imagePreviewContent}>
-                                    <img className={style.imgPreview} src={URL.createObjectURL(inputSegundImg)} alt={`new_segund_img_preview`} />
-                                </div>
-                            </div>
-                        </>}
-                        {segundImg && <>
-                            <p>Segunda imagem atual</p>
-                            <div className={style.imagesPreview}>
-                                <div className={style.imagePreviewContent}>
-                                    <img className={style.imgPreview} src={segundImg} alt={`segund_img${toEdit.name}_preview`} />
-                                </div>
-                            </div>
-                        </>}
-                        <ErrorMessage name="segund_img" component="p" className={style.errorMessage}/>
-                    </ItemForm>
+                    <FormAddTag getTags={(t) => setSales_tags(t)} toEdit={toEdit} salesTag={true} />
                     {/* Images */}
-                    <ItemForm >
-                        <label htmlFor="images">Imagens do produto</label>
-                        <FormInputImage
-                            name="images"
-                            type="file"
-                            multiple="multiple"
-                            onChange={(event)=>{
-                                setInputImages(Array.from(event.target.files));
-                            }}
-                        />
-                        {inputImages && <>
-                            <p>Novas Imanges</p>
-                            <div className={style.imagesPreview}>
-                                {inputImages.map((img, i) => {
-                                    return (
+                    <FormSection label="Imagens do Produto" startHidden={true} >
+                        {/* Cover Image */}
+                        <ItemForm>
+                            <div className={style.imageSelector} >
+                                <div className={style.imageSelectorInput} >
+                                    <label htmlFor="cover_img">Imagem capa do produto *</label>
+                                    <FormInputImage
+                                        name="cover_img"
+                                        type="file"
+                                        onChange={(event) => {
+                                            setInputCoverImg(event.target.files[0])
+                                        }}
+                                    />
+                                </div>
+                                <div className={style.imageSelectorInputImage} >
+                                    <p>Nova imagem de capa</p>
+                                    <div className={style.imagesPreview}>
                                         <div className={style.imagePreviewContent}>
-                                            <img className={style.imgPreview} key={`img_${i}_preview`} src={URL.createObjectURL(img)} alt={`preview_selected`} />
+                                            <img className={style.imgPreview} alt={`new_img_cover_preview`}
+                                                src={ inputCoverImg  ? URL.createObjectURL(inputCoverImg) : default_img}
+                                            />
                                         </div>
-                                    )
-                                })}
+                                    </div>
+                                </div>
+                                <div className={style.imageSelectorSavedImage} >
+                                    {coverImg && <>
+                                        <p>Imagem de capa atual</p>
+                                        <div className={style.imagesPreview}>
+                                            <div className={style.imagePreviewContent}>
+                                                <img className={style.imgPreview} src={coverImg} alt={`img_cover_${toEdit.name}_preview`} />
+                                            </div>
+                                        </div>
+                                    </>}
+                                </div>
+                                <ErrorMessage name="cover_img" component="p" className={style.errorMessage}/>
                             </div>
-                        </>}
-                        {images && <>
-                            <p>Images salvas</p>
-                            <div className={style.imagesPreview}>
-                                {images.map((img, i) => {
-                                    return (<div className={style.imagePreviewContent}>
-                                        <img className={style.imgPreview} key={`img_${i}_preview`} src={img} alt={`image_saved_${img}`} />
-                                        <button className={style.deleteImgBtn} type="button" onClick={()=>{ DeleteImage(i) }} >Apagar</button>
-                                    </div>)
-                                })}
+                        </ItemForm>
+                        {/* Cover Image */}
+                        <ItemForm>
+                            <div className={style.imageSelector} >
+                                <div className={style.imageSelectorInput} >
+                                    <label htmlFor="segund_img">Segunda Imagem em destaque para o cartão *</label>
+                                    <FormInputImage
+                                        name="segund_img"
+                                        type="file"
+                                        onChange={(event) => {
+                                            setInputSegundImg(event.target.files[0])
+                                        }}
+                                    />
+                                </div>
+                                <div className={style.imageSelectorInputImage} >
+                                    <p>Segunda imagem selecionada</p>
+                                    <div className={style.imagesPreview}>
+                                        <div className={style.imagePreviewContent}>
+                                            <img className={style.imgPreview} alt={`new_segund_img_preview`}
+                                                src={ inputSegundImg ? URL.createObjectURL(inputSegundImg) : default_img }
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className={style.imageSelectorSavedImage} >
+                                {segundImg && <>
+                                    <p>Segunda imagem atual</p>
+                                    <div className={style.imagesPreview}>
+                                        <div className={style.imagePreviewContent}>
+                                            <img className={style.imgPreview} src={segundImg} alt={`segund_img${toEdit.name}_preview`} />
+                                        </div>
+                                    </div>
+                                </>}
+                                </div>
+                                <ErrorMessage name="segund_img" component="p" className={style.errorMessage}/>
                             </div>
-                        </>}
-                        <ErrorMessage name="images" component="p" className={style.errorMessage}/>
-                    </ItemForm>
+                        </ItemForm>
+                        {/* Images */}
+                        <ItemForm >
+                            <label htmlFor="images">Imagens do produto</label>
+                            <FormInputImage
+                                name="images"
+                                type="file"
+                                multiple="multiple"
+                                onChange={(event)=>{
+                                    setInputImages(Array.from(event.target.files));
+                                }}
+                            />
+                            {inputImages && <>
+                                <p>Novas Imanges</p>
+                                <div className={style.imagesPreview}>
+                                    {inputImages.map((img, i) => {
+                                        return (
+                                            <div className={style.imagePreviewContent}>
+                                                <img className={style.imgPreview} key={`img_${i}_preview`} src={URL.createObjectURL(img)} alt={`preview_selected`} />
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                            </>}
+                            {images && <>
+                                <p>Images salvas</p>
+                                <div className={style.imagesPreview}>
+                                    {images.map((img, i) => {
+                                        return (<div className={style.imagePreviewContent}>
+                                            <img className={style.imgPreview} key={`img_${i}_preview`} src={img} alt={`image_saved_${img}`} />
+                                            {/* <button className={style.deleteImgBtn} type="button" onClick={()=>{ DeleteImage(i) }} >Apagar</button> */}
+                                        </div>)
+                                    })}
+                                </div>
+                            </>}
+                            <ErrorMessage name="images" component="p" className={style.errorMessage}/>
+                        </ItemForm>
+                    </FormSection>
                     {/* Shipping Infos */}
-                    <ItemForm>
-                        <p>Informações do produto para o envio</p>
-                        {/* Informações para o envio, frete. */}
+                    <FormSection label="Informações para o Envio" startHidden={true} >
+                        <ItemForm>
+                            <p>Informações do produto para o envio</p>
+                            {/* Informações para o envio, frete. */}
 
-                        <label htmlFor="shipping_height">Altura (em centímetros)</label> 
-                        <FormInputField id="shipping_height" type="number" min='0' step="0.01" name="shipping_height" placeholder="Altura do produto (em cm)" />
-                        <ErrorMessage name="shipping_height" component="p" className={style.errorMessage}/>
+                            <label htmlFor="shipping_height">Altura (em centímetros) - 2cm</label> 
+                            <FormInputField id="shipping_height" type="number" min='0' step="0.01" name="shipping_height" placeholder="Altura do produto (em cm) - 2cm"/>
+                            <ErrorMessage name="shipping_height" component="p" className={style.errorMessage}/>
 
-                        <label htmlFor="shipping_width">Largura (em centímetros)</label> 
-                        <FormInputField id="shipping_width" type="number" min='0' step="0.01" name="shipping_width" placeholder="Largura do produto (em cm)" />
-                        <ErrorMessage name="shipping_width" component="p" className={style.errorMessage}/>
+                            <label htmlFor="shipping_width">Largura (em centímetros) - 11cm</label> 
+                            <FormInputField id="shipping_width" type="number" min='0' step="0.01" name="shipping_width" placeholder="Largura do produto (em cm) - 11cm" />
+                            <ErrorMessage name="shipping_width" component="p" className={style.errorMessage}/>
 
-                        <label htmlFor="shipping_length">Comprimento (em centímetros)</label> 
-                        <FormInputField id="shipping_length" type="number" min='0' step="0.01" name="shipping_length" placeholder="Comprimento do produto (em cm)" />
-                        <ErrorMessage name="shipping_length" component="p" className={style.errorMessage}/>
+                            <label htmlFor="shipping_length">Comprimento (em centímetros) - 16cm </label> 
+                            <FormInputField id="shipping_length" type="number" min='0' step="0.01" name="shipping_length" placeholder="Comprimento do produto (em cm) - 16cm" />
+                            <ErrorMessage name="shipping_length" component="p" className={style.errorMessage}/>
 
-                        <label htmlFor="shipping_weight">Peso (em kg)</label> 
-                        <FormInputField id="shipping_weight" type="number" min='0' step="0.01" name="shipping_weight" placeholder="Peso do produto em kg" />
-                        <ErrorMessage name="shipping_weight" component="p" className={style.errorMessage}/>
+                            <label htmlFor="shipping_weight">Peso (em kg) - 0.1 (100g) </label> 
+                            <FormInputField id="shipping_weight" type="number" min='0' step="0.01" name="shipping_weight" placeholder="Peso do produto (em kg) - 0.1 (100g)" />
+                            <ErrorMessage name="shipping_weight" component="p" className={style.errorMessage}/>
 
-                        <label htmlFor="shipping_isFragile">Produto frágil?</label>
-                        <Field as="select" name="shipping_isFragile" id="shipping_isFragile">
-                            <option value={false}>Não</option>
-                            <option value={true}>Sim</option>
-                        </Field>
+                            <label htmlFor="shipping_isFragile">Produto frágil?</label>
+                            <Field as="select" name="shipping_isFragile" id="shipping_isFragile">
+                                <option value={false}>Não</option>
+                                <option value={true}>Sim</option>
+                            </Field>
 
-                    </ItemForm>
-                    {/* Status */}
-                    <ItemForm >
-                        <label htmlFor="status">Status inicial do produto</label>
-                        <Field as="select" name="status" id="status">
-                            {statusVerify.map((option, i) => (
-                                <option key={`status_op_${i}`} value={option}>{option}</option>
-                            ))}
-                        </Field>
-                        <ErrorMessage name="status" component="p" className={style.errorMessage}/>
-                    </ItemForm>
-                </FormSection>
+                        </ItemForm>
+                        {/* Status */}
+                        <ItemForm >
+                            <label htmlFor="status">Status inicial do produto</label>
+                            <Field as="select" name="status" id="status">
+                                {statusVerify.map((option, i) => (
+                                    <option key={`status_op_${i}`} value={option}>{option}</option>
+                                ))}
+                            </Field>
+                            <ErrorMessage name="status" component="p" className={style.errorMessage}/>
+                        </ItemForm>
+                    </FormSection>
+                </div>
                 <ButtonToConfirm type="submit" icon={ toEdit && "Atualizar" || "Adicionar"} />
             </Form>
         )}

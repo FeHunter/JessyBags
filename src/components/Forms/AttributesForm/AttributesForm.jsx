@@ -115,7 +115,7 @@ export function AttributesForm ({ getAttributes, item_id }) {
     }
 
     return (
-        <FormSection>
+        <FormSection label='Tamanhos & Cores' startHidden={true} >
             <ItemForm>
                 <label htmlFor="size">Tamanho</label>
                 <FormInputField id="size" name="size" placeholder='32, 38... P, M, G...' value={size} onChange={(e)=>{setSize(e.target.value)}} />
