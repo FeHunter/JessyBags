@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import style from "./ProductPage.module.css";
 import { Header } from "../../../components/Header/Header";
 import { Footer } from "../../../components/Footer/Footer";
@@ -17,8 +17,19 @@ export function ProductPage (){
 
     // CACHE - CONTROL
     const { data: item, isLoading } = useCachedResource('get_product_full', {id})
-
+    const [images, setImages] = useState(null)
     const [isEvaluation, setIsEvaluation] = useState(false)
+
+    useEffect(()=>{
+        if (item){
+            // [...item.images, item.cover_img, item.segund_img]
+            let all_images = []
+            if (item.images) all_images = [...item.images]
+            if (item.cover_img) all_images.push(item.cover_img)
+            if (item.segund_img) all_images.push(item.segund_img)
+            setImages(all_images)
+        }
+    },[item])
 
     return (
         <DefaultPageLayout
@@ -28,7 +39,7 @@ export function ProductPage (){
                     {isLoading && <LoadPageIndicator iconType={'product'} text={'Preparando...'} />}
                     <article className={style.productDetails}>
                         <div className={style.imageContent}>
-                            <ProductPageImages images={item?.images && [...item.images, item.cover_img] || [item?.cover_img] } name={item?.name} />
+                            <ProductPageImages images={ images || [item?.cover_img] } name={item?.name} />
                         </div>
                         <div className={style.detailsContent}>
                             <ProductPageDetails item={item} />
