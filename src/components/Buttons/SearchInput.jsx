@@ -3,9 +3,7 @@ import style from './SearchInput.module.css'
 
 export function SearchInput ({ initialValue = '', read, onClick, placeholder }) {
 
-    const initialParams = (initialValue !== 'none' || !initialValue) && initialValue
-
-    const [text, setText] = useState(initialParams || '')
+    const [text, setText] = useState(initialValue || '')
 
     useEffect(()=>{
         read(text)

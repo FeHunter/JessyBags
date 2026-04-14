@@ -25,16 +25,21 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
     setCurrentList(filteredList || list)
     updatePagination(filteredList || list)
     setLoading(true)
+    endLoading()
   },[list, filteredList])
   useEffect(()=>{
+    endLoading()
+  },[loading, searchParams])
+
+  
+  const endLoading = () => {
     // End loading
     if (loading){
       setTimeout(() => {
         setLoading(false)
-      }, 1);
+      }, 100);
     }
-  },[loading])
-
+  }
   const updatePagination = (list) => {
     const totalPages = Math.ceil(list.length / MAXTOSHOW)
     setPage(totalPages)
