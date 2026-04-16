@@ -1,8 +1,8 @@
 .header {
     display: grid;
-    grid-template-columns: 50% 15% 35%;
+    grid-template-columns: 35% 30% 35%;
     grid-template-rows: 100%;
-    grid-template-areas: 'title search buttons';
+    grid-template-areas: 'search title buttons';
     width: 100dvw;
     height: 50px;
     background-color: var(--header-color);
@@ -31,7 +31,8 @@
 /* SEARCH BAR */
 .searchContainer {
     grid-area: search;
-    justify-content: flex-end;
+    justify-content: space-evenly;
+    gap: 2%;
 }
 .inputField {
     display: none;
@@ -39,7 +40,7 @@
 .inputFieldMobile {
     position: absolute;
     top: 95%;
-    right: -235%;
+    right: -186%;
     width: 100dvw;
     min-height: 50px;
     padding: 1%;
@@ -53,6 +54,18 @@
 }
 .searchIcon:hover {
     cursor: pointer;
+}
+.btnModalList {
+    height: 100%;
+    padding: 1% 5%;
+    color: var(--button-color);
+    background-color: var(--background-color);
+    border: 1px solid var(--button-color);
+    border-radius: 5px;
+}
+.btnModalList:hover {
+    cursor: pointer;
+    
 }
 
 /* TITLE */

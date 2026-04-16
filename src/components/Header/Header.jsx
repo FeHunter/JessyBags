@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom"
 import { GetUser } from "../../services/supabase/supabaseSiteAction"
 import { useCachedResource } from "../../services/reactQuery/useCachedResource"
 import { HeaderSearchInput } from "./HeaderSearchInput.jsx"
+import { ExploreProductsHeader } from './explore_modal/ExploreProductsHeader' 
 
 export function Header() {
 
@@ -19,6 +20,7 @@ export function Header() {
     const [mobile, setMobile] = useState(false)
     const [searchBoxSMobile, setSearchBoxSMobile] = useState(false)
     const [inputSearch, setInputSearch] = useState('')
+    const [exploreModal, setExploreModal] = useState(false)
 
     const [USER_NAME, SET_USER_NAME] = useState(null)
     const [USER_PROFILE_IMG, SET_USER_PROFILE_IMG] = useState(null)
@@ -66,7 +68,12 @@ export function Header() {
 
     return (
         <header className={style.header} style={isFixed ? { position: "fixed" } : {}} >
+
             <div className={style.searchContainer}>
+                <div>
+                    <button className={style.btnModalList} onClick={()=>{ setExploreModal(!exploreModal); setSearchBoxSMobile(false)  }} > Explorar </button>
+                    <ExploreProductsHeader open={exploreModal} />
+                </div>
                 <form onSubmit={(e) => {
                     e.preventDefault()
                     SearchFor()
@@ -99,7 +106,10 @@ export function Header() {
                     icon={ <i className="fa-solid fa-magnifying-glass"></i> }
                     onClick={()=>{
                         if (mobile) {
-                            if (inputSearch.length < 1) setSearchBoxSMobile(!searchBoxSMobile)
+                            if (inputSearch.length < 1) {
+                                setSearchBoxSMobile(!searchBoxSMobile)
+                                setExploreModal(false)
+                            }
                             else SearchFor()
                         }
                         else SearchFor()
