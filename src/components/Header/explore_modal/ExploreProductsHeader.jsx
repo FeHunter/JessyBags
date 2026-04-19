@@ -1,26 +1,54 @@
+import { ContentBox } from './ContentBox'
 import style from './ExploreProductsHeader.module.css'
 import { useEffect, useState } from "react"
 
 export function ExploreProductsHeader ({ open = false }){
 
-    const [styleStatus, setStyleStatus] = useState(style.close)
+    const [canPress, setCanPress] = useState(false)
+    const [styleStatus, setStyleStatus] = useState(null)
 
     useEffect(()=>{
-        setStyleStatus(open ? style.open : style.close)
+        setTimeout(() => {
+            setCanPress(true)
+        }, 500);
+    },[])
+    useEffect(()=>{
+        if (canPress){
+            setStyleStatus(open ? style.open : style.close)
+        }
     },[open])
 
-    const ItemList = ({item}) => { return <button className={style.itemListBtn} >{item}</button> }
+
+    const mock_data = [
+        {
+            label: 'Produtos',
+            options: ['óculos', 'camisas', 'croppeds', 'saias', 'calças', 'blusas', 'tenis', 'sapatilhas']
+        },
+        {
+            label: 'Marcas',
+            options: ['Oakley', 'Nike', 'All-Stars', 'C&A']
+        },
+        {
+            label: 'Marcas',
+            options: ['Oakley', 'Nike', 'All-Stars', 'C&A']
+        },
+        {
+            label: 'Marcas',
+            options: ['Oakley', 'Nike', 'All-Stars', 'C&A']
+        },
+        {
+            label: 'Produtos',
+            options: ['óculos', 'camisas', 'croppeds', 'saias', 'calças', 'blusas', 'tenis', 'sapatilhas']
+        }
+    ]
 
     return (
         <section className={`${style.container} ${ styleStatus }`}  >
-            <ItemList item='todos' />
-            <ItemList item='óculos' />
-            <ItemList item='camisas' />
-            <ItemList item='saias' />
-            <ItemList item='bolsas' />
-            <ItemList item='camisas' />
-            <ItemList item='saias' />
-            <ItemList item='bolsas' />
+            <div className={style.contentList} >
+                { mock_data.map((item, i) => {
+                    return <ContentBox label={item.label} options={item.options} key={`box_${item.label}_${i}`} />
+                }) }
+            </div>
         </section>
     )
 }

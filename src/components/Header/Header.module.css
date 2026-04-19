@@ -111,8 +111,8 @@
     /* SEARCH BAR */
     .searchContainer {
         grid-area: search;
-        justify-content: center;
-        padding-left: auto;
+        justify-content: flex-start;
+        padding-left: 2%;
     }
     .inputField {
         display: block;
