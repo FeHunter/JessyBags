@@ -54,18 +54,14 @@ export async function CalculateShippingWithFrenet (products: any, total_price: n
     }
 }
 
-export async function ShippingLoadProductsDetails(products: any) {
+export async function ShippingLoadProductsDetails (products: any) {
     const ids = products.map(item => item.id)
     const query = ids.join(',')
+    const url = `${URL_SUPABASE}/rest/v1/storeTest_itens?id=in.(${query})&select=id,name,price,shipping_height,shipping_length,shipping_weight,shipping_width`
 
-    const params = new URLSearchParams({
-        select: 'id,name,price,shipping_height,shipping_length,shipping_weight,shipping_width,storetest_sales_and_tags(sales_tag_id,storetest_sales_tags(active,sales_off))',
-        id: `in.(${query})`
-    })
-
-    const resp = await fetch(`${URL_SUPABASE}/rest/v1/storeTest_itens?${params}`, {
+    const resp = await fetch(url, {
         headers: {
-            apikey: SERVICE_ROLE_KEY_SUPABASE
+        apikey: SERVICE_ROLE_KEY_SUPABASE
         }
     })
 
@@ -73,44 +69,24 @@ export async function ShippingLoadProductsDetails(products: any) {
         const txt = await resp.text()
         throw new Error(txt)
     }
-
     const produtos = await resp.json()
-
-    const formated_products = produtos.map((p: any) => {
-        // recupera quantity do input original pelo id
-        const original = products.find((item: any) => item.id === p.id)
-        const quantity = Math.max(1, Number(original?.quantity) || 1)
-
-        const basePrice = parseFloat(String(p.price).replace(',', '.'))
-
-        // filtra sales_tags ativas com sales_off válido
-        const activeTags = (p.storetest_sales_and_tags ?? [])
-            .map((sat: any) => sat.storetest_sales_tags)
-            .filter((tag: any) =>
-                tag?.active === true &&
-                tag?.sales_off != null &&
-                !isNaN(parseFloat(tag.sales_off))
-            )
-
-        // calcula desconto
-        const total_off = activeTags.reduce((acc: number, tag: any) => {
-            return acc + parseFloat(tag.sales_off)
-        }, 0)
-
-        const discount = (basePrice / 100) * total_off
-        const finalPrice = parseFloat((basePrice - discount).toFixed(2))
-
+    // get quantity select by the user for te product
+    for (let i:number = 0; i < products.length; i++){
+        produtos[i].quantity = products[i].quantity;
+    }
+    // put products on format expected for inifite apy
+    const formated_products = produtos.map((p: any)=>{
         return {
-            id:       String(p.id),
-            name:     p.name,
-            price:    finalPrice,  // sem conversão para centavos
-            quantity,
-            height:   p.shipping_height,
-            length:   p.shipping_length,
-            weight:   p.shipping_weight,
-            width:    p.shipping_width,
-        }
-    })
+            id: String(p.id),
+            name: p.name,
+            price: p.price,
+            quantity: p.quantity,
+            height: p.shipping_height,
+            length: p.shipping_length,
+            weight: p.shipping_weight,
+            width: p.shipping_width,
+        };
+    });
 
     return formated_products
 }
