@@ -1,6 +1,6 @@
 .header {
     display: grid;
-    grid-template-columns: 35% 30% 35%;
+    grid-template-columns: 20% 40% 40%;
     grid-template-rows: 100%;
     grid-template-areas: 'search title buttons';
     width: 100dvw;
@@ -31,7 +31,7 @@
 /* SEARCH BAR */
 .searchContainer {
     grid-area: search;
-    justify-content: space-evenly;
+    justify-content: center;
     gap: 2%;
 }
 .inputField {
@@ -40,7 +40,7 @@
 .inputFieldMobile {
     position: absolute;
     top: 95%;
-    right: -186%;
+    right: -400%;
     width: 100dvw;
     min-height: 50px;
     padding: 1%;
@@ -135,7 +135,7 @@
     .buttonsContainerDesktop {
         display: flex;
         grid-area: buttons;
-        gap: 20px;
-        
+        flex-direction: row-reverse;
+        gap: 10%;
     }
 }

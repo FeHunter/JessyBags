@@ -70,10 +70,10 @@ export function Header() {
         <header className={style.header} style={isFixed ? { position: "fixed" } : {}} >
 
             <div className={style.searchContainer}>
-                <span>
+                {/* <span>
                     <button className={style.btnModalList} onClick={()=>{ setExploreModal(!exploreModal); setSearchBoxSMobile(false)  }} > Explorar </button>
                     <ExploreProductsHeader open={exploreModal} />
-                </span>
+                </span> */}
                 <form onSubmit={(e) => {
                     e.preventDefault()
                     SearchFor()
