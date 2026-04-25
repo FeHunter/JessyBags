@@ -1,0 +1,145 @@
+
+.container {
+    user-select: none;
+    z-index: 10;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    bottom: -200%;
+    right: 5%;
+    padding: 5%;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: rgba(255, 255, 255, .1);
+    animation: anim_move_mobile 160s infinite;
+    transition: .2s;
+}
+
+.container:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 1s;
+}
+
+.avatarImg {
+    width: 100px;
+    object-fit: contain;
+    object-position: center;
+    animation: anim_floating 2s infinite;
+}
+
+@media screen and (min-width: 900px) {
+    .container {
+        width: 50px;
+        height: 50px;
+        bottom: -220%;
+        padding: 4%;
+        animation: anim_move_desktop 160s infinite;
+    }
+    .avatarImg {
+        width: 120px;
+    }
+}
+
+@keyframes anim_floating {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(5%) scale(1.01);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes anim_move_mobile {
+    /* Move default */
+    0% {
+        bottom: -220%;
+        right: 3%;
+    }
+    /* Move 1 */
+    15% {
+        bottom: -250%;
+        right: 3%;
+    }
+    20% {
+        bottom: -1550%;
+        right: 10%;
+    }
+    /* Move 2 */
+    45% {
+        bottom: -1550%;
+        right: 10%;
+    }
+    50% {
+        bottom: -300%;
+        right: 80%;
+    }
+    /* Move 3 */
+    65% {
+        bottom: -300%;
+        right: 80%;
+    }
+    70% {
+        bottom: -1500%;
+        right: 45%;
+    }
+    /* Move 4 */
+    95% {
+        bottom: -1500%;
+        right: 45%;
+    }
+    100% {
+        bottom: -200%;
+        right: 5%;
+    }
+}
+
+@keyframes anim_move_desktop {
+    /* Move default */
+    0% {
+        bottom: -150%;
+        right: 2%;
+    }
+    /* Move 1 */
+    15% {
+        bottom: -150%;
+        right: 2%;
+    }
+    20% {
+        bottom: -900%;
+        right: 10%;
+    }
+    /* Move 2 */
+    45% {
+        bottom: -900%;
+        right: 10%;
+    }
+    50% {
+        bottom: -300%;
+        right: 80%;
+    }
+    /* Move 3 */
+    65% {
+        bottom: -300%;
+        right: 80%;
+    }
+    70% {
+        bottom: -800%;
+        right: 70%;
+    }
+    /* Move 4 */
+    95% {
+        bottom: -800%;
+        right: 70%;
+    }
+    100% {
+        bottom: -200%;
+        right: 5%;
+    }
+}

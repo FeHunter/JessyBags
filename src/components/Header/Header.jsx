@@ -1,4 +1,6 @@
 import style from "./Header.module.css"
+import bag_img from '../../assets/img/icons/bag_icon_small.png'
+import fav_img from '../../assets/img/icons/favorite_icon.png'
 import PagesRoutes from "../../assets/PagesRoutes"
 import { useEffect, useState } from "react"
 import { PageTitle } from "../PageTitle/PageTitle"
@@ -8,6 +10,7 @@ import { GetUser } from "../../services/supabase/supabaseSiteAction"
 import { useCachedResource } from "../../services/reactQuery/useCachedResource"
 import { HeaderSearchInput } from "./HeaderSearchInput.jsx"
 import { ExploreProductsHeader } from './explore_modal/ExploreProductsHeader' 
+import { FloatingButton } from "./FloatingButton.jsx"
 
 export function Header() {
 
@@ -24,6 +27,9 @@ export function Header() {
 
     const [USER_NAME, SET_USER_NAME] = useState(null)
     const [USER_PROFILE_IMG, SET_USER_PROFILE_IMG] = useState(null)
+
+    const BAG_ICON = <img className={style.iconImg} src={bag_img} />
+    const FAV_ICON = <img className={style.iconImg} src={fav_img} />
     
         
     // USE EFFECTS
@@ -68,6 +74,8 @@ export function Header() {
 
     return (
         <header className={style.header} style={isFixed ? { position: "fixed" } : {}} >
+
+            <FloatingButton />
 
             <div className={style.searchContainer}>
                 {/* <span>
@@ -118,7 +126,7 @@ export function Header() {
             </div>
 
             <div className={style.titleContainer}>
-                <button className={style.title} title={'Retornar à página principal'} onClick={()=>{ navigate(PagesRoutes.HomePage) }}>
+                <button className={style.titleBtn} title={'Retornar à página principal'} onClick={()=>{ navigate(PagesRoutes.HomePage) }}>
                     <PageTitle title={data?.site_name} />
                 </button>
             </div>
@@ -133,13 +141,14 @@ export function Header() {
                 <HeaderButtons
                     label='Favoritos'
                     title=''
-                    icon={ <i class="fa-regular fa-heart"></i> }
+                    icon={ FAV_ICON }
+                    // icon={ <i class="fa-regular fa-heart"></i> }
                     onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }}
                 />
                 <HeaderButtons
                     label='Carrinho'
                     title=''
-                    icon={ <i class="fa-solid fa-bag-shopping"></i> }
+                    icon={ BAG_ICON }
                     onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }}
                 />
             </div>
@@ -147,13 +156,14 @@ export function Header() {
                 <HeaderButtons
                     label='Favoritos'
                     title=''
-                    icon={ <i class="fa-regular fa-heart"></i> }
+                    icon={ FAV_ICON }
+                    // icon={ <i class="fa-regular fa-heart"></i> }
                     onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }}
                 />
                 <HeaderButtons
                     label='Carrinho'
                     title=''
-                    icon={ <i class="fa-solid fa-bag-shopping"></i> }
+                    icon={ BAG_ICON }
                     onClick={()=>{ navigateTo(PagesRoutes.Cart, PagesRoutes.LoginPage, true) }}
                 />
                 <HeaderButtons

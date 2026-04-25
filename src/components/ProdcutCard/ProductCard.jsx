@@ -1,6 +1,6 @@
-import { useNavigate } from "react-router-dom";
 import styleCard from "./ProdcutCard.module.css";
 import styleList from "./ProdcutCardList.module.css";
+import { useNavigate } from "react-router-dom";
 import { CalculateDiscountWithSalesTags, ConverterParaReal } from "../../utils/utils";
 import { useEffect, useState } from "react";
 import { SupabaseCartItem, SupabaseFavoriteItem } from "../../services/supabase/supabaseSiteAction";
@@ -24,7 +24,6 @@ export function ProductCard ({ item, card_list = false }) {
   // IMAGES
   const [image, setImage] = useState('')
   const [image2, setImage2] = useState(null)
-
 
   useEffect(()=>{
       if (!productPrice && item) {
