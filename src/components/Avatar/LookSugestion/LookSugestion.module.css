@@ -1,0 +1,198 @@
+.container {
+    display: grid;
+    grid-template-columns: 75% 25%;
+    grid-template-rows: 80% 20%;
+    grid-template-areas:
+        'look side'
+        'alternative side'
+    ;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    /* border: 1px solid red; */
+}
+
+.lookView, .sideContent, .alternativeList {
+    border: 1px solid var(--box-shadow-color);
+}
+
+/* LOOK VIEW */
+.lookView {
+    grid-area: look;
+    overflow: hidden;
+    border-radius: 5px;
+}
+.lookImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: .5s;
+}
+.lookImage:hover {
+    transform: scale(1.3);
+    transition: 1s;
+}
+
+/* ASIDE CONTENT */
+.sideContent {
+    grid-area: side;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: 80% 20%;
+    grid-template-areas:
+        'side_products'
+        'side_total'
+    ;
+    row-gap: 10px;
+    padding: 1%;
+}
+.sideContentList {
+    grid-area: side_products;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 10px;
+    padding: 1% 0;
+    overflow-y: auto;
+    border-bottom: 2px solid var(--box-shadow-color);
+    box-shadow: inset 0 -10px 20px -10px rgba(0, 0, 0, 0.2);
+}
+/* ASIDE CARD */
+.asideCard {
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-template-rows: 50% auto;
+    grid-template-areas:
+        'aside_card_img'
+        'aside_card_name'
+    ;
+    width: 95%;
+    height: 120px;
+    max-height: 120px;
+    border: 2px solid var(--box-shadow-color);
+    border-radius: 5px;
+    transition: .5s;
+}
+.asideCardImage {
+    grid-area: aside_card_img;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+.asideCardName {
+    grid-area: aside_card_name;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .7em;
+    text-align: center;
+}
+/* TOTAL - CHECKOUT */
+.asideTotal {
+    grid-area: side_total;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 5px;
+}
+.asideTotalPrice {
+    text-align: center;
+    font-size: .9em;
+    border-bottom: 1px dashed var(--border-color);
+}
+.asideTotalBtn {
+    height: 50px;
+    text-align: center;
+    text-wrap: wrap;
+    font-weight: bold;
+    font-size: .8em;
+    border: none;
+    padding: 1%;
+    border: 2px dashed var(--box-shadow-color);
+    border-radius: 2px;
+    transition: .5s;
+}
+.asideTotalBtn:hover {
+    cursor: pointer;
+    color: var(--background-color);
+    background-color: var(--border-color);
+    border: 1px dashed var(--background-color);
+    border-radius: 5px;
+    transition: .2s;
+}
+.asideTotalBtn:hover > i {
+    color: var(--background-color);
+}
+
+
+/* ALTERNATIVE PRODUCTS */
+.alternativeCardList {
+    grid-area: alternative;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 3%;
+    padding: 1% 2%;
+}
+/* CARD ALTERNATIVE SELECTION */
+.alternativeCard {
+    position: relative;
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-template-rows: 70% 30%;
+    grid-template-areas:
+        'alternative_card_img'
+        'alternative_card_price'
+    ;
+    /* width: 80px;
+    height: 90px; */
+    width: 30%;
+    height: 80%;
+    border: 2px solid var(--box-shadow-color);
+    border-radius: 10px;
+    transition: .5s;
+}
+.alternativeCard:hover {
+    cursor: pointer;
+    transform: translateY(-5%);
+    border: 3px solid var(--box-shadow-color);
+    transition: .2s;
+}
+.alternativeCardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+.alternativeCardPrice {
+    grid-area: alternative_card_price;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.alternativeCardChecked {
+    position: absolute;
+    top: -15px; right: -5px;
+}
+
+
+@media screen and (min-width: 900px) {
+    .container {
+        display: grid;
+        grid-template-columns: 80% 20%;
+        grid-template-rows: 80% 20%;
+    }
+    .alternativeCard {
+        width: 50%;
+        height: 90%;
+    }
+    .asideCard {
+        grid-template-rows: 50% 50%;
+        width: 90%;
+        height: 120px;
+    }
+}

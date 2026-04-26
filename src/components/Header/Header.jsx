@@ -11,7 +11,6 @@ import { useCachedResource } from "../../services/reactQuery/useCachedResource"
 import { HeaderSearchInput } from "./HeaderSearchInput.jsx"
 import { ExploreProductsHeader } from './explore_modal/ExploreProductsHeader' 
 import { LookSugestProvider } from "../../contexts/LookSugestContext.jsx"
-import { Avatar } from "./Avatar/Avatar.jsx"
 
 export function Header() {
 
@@ -73,9 +72,6 @@ export function Header() {
 
     return (
         <header className={style.header} style={isFixed ? { position: "fixed" } : {}} >
-
-            {/* Floating Button - Avatar "IA" */}
-            {/* <Avatar /> */}
 
             <div className={style.searchContainer}>
                 {/* <span>

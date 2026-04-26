@@ -34,7 +34,8 @@ export function FormAddSimilarLook ({ currentItem, allProducts, getSelections })
             name: product.name,
             id: product.id,
             price: product.price,
-            cover_img: product.cover_img
+            cover_img: product.cover_img,
+            actived: true
         })
         setSimilarLook(upt)
     }

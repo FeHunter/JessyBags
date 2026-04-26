@@ -34,7 +34,7 @@ export function ProductPage (){
             setImages(all_images)
 
             if (item.similar_to_look){
-                setSugestion(item.similar_to_look)
+                setSugestion({main_item: item, looks: item.similar_to_look})
             }else {
                 setSugestion(null)
             }

@@ -1,11 +1,11 @@
 import style from './Avatar.module.css'
-import avatar from '../../../assets/img/Avatar.png'
-import { uselookSugestContenxt } from '../../../contexts/LookSugestContext'
+import avatar from '../../assets/img/Avatar.png'
+import { uselookSugestContenxt } from '../../contexts/LookSugestContext'
 import { AvatarWindow } from './AvatarWindow'
-import { ConverterParaReal } from '../../../utils/utils'
 import { useEffect, useState } from 'react'
-import { PopUpWindow } from '../../Windows/PopUp/PopUpWindow'
+import { PopUpWindow } from '../Windows/PopUp/PopUpWindow'
 import { useLocation } from 'react-router-dom'
+import { LookSugestion } from './LookSugestion/LookSugestion'
 
 export function Avatar () {
 
@@ -18,7 +18,7 @@ export function Avatar () {
     const [loading, setLoading] = useState(false)
     const [currentSugestion, setCurrentSugestion] = useState(null)
     const [windows, setWindows] = useState({
-        sugestion: true
+        sugestion: false
     })
     const [currentTalk, setCurrentTalk] = useState('')
     const [talks, setTalks] = useState({
@@ -87,18 +87,9 @@ export function Avatar () {
                     onClose={()=>{
                         setWindows((prev)=> ({...prev, sugestion: false}) )
                     }}
+                    customStyle={style.popWindow}
                 >
-                    <div className={style.sugestionList} >
-                        { currentSugestion.map((item, i) => {
-                            return (
-                                <div className={style.sugestCard} key={`sugestCard_${i}`} >
-                                    <img className={style.sugestCardImage} src={item.cover_img} alt={`img_${item.name}_${i}`} />
-                                    <p className={style.sugestCardName} >{item.name}</p>
-                                    <p>{ConverterParaReal(item.price)}</p>
-                                </div>
-                            )
-                        }) }
-                    </div>
+                    <LookSugestion currentSugestion={currentSugestion} />
                 </PopUpWindow>
             }
         </>

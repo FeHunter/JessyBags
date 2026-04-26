@@ -49,28 +49,9 @@
     animation: anim_bubbleText 4s infinite;
 }
 
-.sugestionList {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 1%;
-}
-.sugestCard {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-radius: 5px;
-    border: 1px solid var(--border-color);
-}
-.sugestCardName {
-    text-align: left;
-    width: 100%;
-}
-.sugestCardImage {
-    width: 13%;
-    object-fit: cover;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
+.popWindow {
+    width: 100dvw;
+    height: 100dvh;
 }
 
 @media screen and (min-width: 900px) {
@@ -82,6 +63,11 @@
     .avatarImg {
         width: 120px;
     }
+    .popWindow {
+        width: 35dvw;
+        height: 100dvh;
+    }
+
 }
 
 @keyframes anim_floating {

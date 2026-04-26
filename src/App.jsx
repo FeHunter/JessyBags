@@ -21,7 +21,7 @@ import { ScrollToTop } from './utils/IphoneBlankScreenFix'
 import { useCachedResource } from './services/reactQuery/useCachedResource'
 import { TermsOfUse } from './pages/User/TermsOfUse/TermsOfUse'
 import { LookSugestProvider } from './contexts/LookSugestContext'
-import { Avatar } from './components/Header/Avatar/Avatar'
+import { Avatar } from './components/Avatar/Avatar'
 
 function AppRoutes() {
   const location = useLocation()
