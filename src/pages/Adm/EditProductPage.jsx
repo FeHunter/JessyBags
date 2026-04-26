@@ -11,6 +11,7 @@ import { toast } from 'react-toastify'
 
 export function EditProductPage ({ user }){
 
+    const [reload, setReload] = useState(false)
     const [itens, setItens] = useState([])
     const [toEdit, setToEdit] = useState(null)
     const [searchFor, setSearchFor] = useState('')
@@ -31,6 +32,17 @@ export function EditProductPage ({ user }){
     useEffect(() => {
         LoadProducts()
     }, [])
+    useEffect(() => {
+        if (reload){
+            setLoading(true)
+            setItens([])
+            setTimeout(() => {
+                LoadProducts()
+                setReload(false)
+                setToEdit(null)
+            }, 100);
+        }
+    }, [reload])
     useEffect(() => {
         if (itens) applyFilter(searchFor)
     }, [itens, searchFor])
@@ -111,7 +123,7 @@ export function EditProductPage ({ user }){
             </div>
             <div className={style.editContent}>
                 { loading ? <Loading/> : toEdit && !loading ?
-                    <AddItemForm toEdit={toEdit} />
+                    <AddItemForm toEdit={toEdit} allProducts={itens} setReload={(r)=>{ setReload(r) }} />
                     :
                     <p>Selecione um produto para edição</p>
                 }

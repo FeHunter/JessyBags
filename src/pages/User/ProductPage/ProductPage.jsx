@@ -10,6 +10,7 @@ import { EvaluationComments } from "./EvaluationComments/EvaluationComments";
 import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageIndicator";
 import { ProductCard } from "../../../components/ProdcutCard/ProductCard";
 import { useCachedResource } from "../../../services/reactQuery/useCachedResource";
+import { uselookSugestContenxt } from "../../../contexts/LookSugestContext";
 
 export function ProductPage (){
 
@@ -20,6 +21,9 @@ export function ProductPage (){
     const [images, setImages] = useState(null)
     const [isEvaluation, setIsEvaluation] = useState(false)
 
+    // Context
+    const { setSugestion } = uselookSugestContenxt()
+
     useEffect(()=>{
         if (item){
             // [...item.images, item.cover_img, item.segund_img]
@@ -28,6 +32,12 @@ export function ProductPage (){
             if (item.cover_img) all_images.push(item.cover_img)
             if (item.segund_img) all_images.push(item.segund_img)
             setImages(all_images)
+
+            if (item.similar_to_look){
+                setSugestion(item.similar_to_look)
+            }else {
+                setSugestion(null)
+            }
         }
     },[item])
 

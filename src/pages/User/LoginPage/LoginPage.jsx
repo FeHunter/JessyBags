@@ -25,14 +25,13 @@ export function LoginPage (){
             container={
                 <section className={style.container}>
                     <div className={style.textContent}>
-                        <PageTitle/>
-                        { loginForm ? <h2>Fazer Login</h2> : <h2>Criar Conta</h2> }
+                        <PageTitle title={ loginForm ? <h2>Fazer Login</h2> : <h2>Criar Conta</h2> } />
                     </div>
                     <div className={style.formContent}>
                         { loginForm ? <LoginForm/> : <SignInForm/> }
                         { loginForm
                             ? <ButtonText label="Criar conta" onClick={()=>{setLoginForm(false); scrollToTop()}} />
-                            : <ButtonText label="Login" onClick={()=>{setLoginForm(true); scrollToTop()}} />
+                            : <ButtonText label="Fazer Login" onClick={()=>{setLoginForm(true); scrollToTop()}} />
                         }
                     </div>
                 </section>

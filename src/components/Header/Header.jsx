@@ -10,7 +10,8 @@ import { GetUser } from "../../services/supabase/supabaseSiteAction"
 import { useCachedResource } from "../../services/reactQuery/useCachedResource"
 import { HeaderSearchInput } from "./HeaderSearchInput.jsx"
 import { ExploreProductsHeader } from './explore_modal/ExploreProductsHeader' 
-import { FloatingButton } from "./FloatingButton.jsx"
+import { LookSugestProvider } from "../../contexts/LookSugestContext.jsx"
+import { Avatar } from "./Avatar/Avatar.jsx"
 
 export function Header() {
 
@@ -27,10 +28,8 @@ export function Header() {
 
     const [USER_NAME, SET_USER_NAME] = useState(null)
     const [USER_PROFILE_IMG, SET_USER_PROFILE_IMG] = useState(null)
-
     const BAG_ICON = <img className={style.iconImg} src={bag_img} />
     const FAV_ICON = <img className={style.iconImg} src={fav_img} />
-    
         
     // USE EFFECTS
     useEffect(()=>{
@@ -75,7 +74,8 @@ export function Header() {
     return (
         <header className={style.header} style={isFixed ? { position: "fixed" } : {}} >
 
-            <FloatingButton />
+            {/* Floating Button - Avatar "IA" */}
+            {/* <Avatar /> */}
 
             <div className={style.searchContainer}>
                 {/* <span>

@@ -1,14 +1,14 @@
 
 .container {
     user-select: none;
-    z-index: 10;
-    position: absolute;
+    z-index: 100;
+    position: fixed;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 70px;
     height: 70px;
-    bottom: -200%;
+    top: 10%;
     right: 5%;
     padding: 5%;
     border-radius: 50%;
@@ -21,6 +21,7 @@
 .container:hover {
     cursor: pointer;
     transform: scale(1.1);
+    opacity: .2;
     transition: 1s;
 }
 
@@ -31,13 +32,52 @@
     animation: anim_floating 2s infinite;
 }
 
+.bubbleText {
+    position: absolute;
+    bottom: -120px; right: 0;
+    width: 250px;
+    height: 100px;
+    padding: 5px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: .9em;
+    background-color: var(--background-color);
+    border: 1px dotted var(--border-color);
+    border-radius: 20px;
+    border-bottom-right-radius: 100px;
+    animation: anim_bubbleText 4s infinite;
+}
+
+.sugestionList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 1%;
+}
+.sugestCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+.sugestCardName {
+    text-align: left;
+    width: 100%;
+}
+.sugestCardImage {
+    width: 13%;
+    object-fit: cover;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
 @media screen and (min-width: 900px) {
     .container {
         width: 50px;
         height: 50px;
-        bottom: -220%;
-        padding: 4%;
-        animation: anim_move_desktop 160s infinite;
+        padding: 3.5%;
     }
     .avatarImg {
         width: 120px;
@@ -56,46 +96,58 @@
     }
 }
 
+@keyframes anim_bubbleText {
+    0% {
+        transform: rotateZ(0deg);
+    }
+    50% {
+        transform: rotateZ(-2deg);
+    }
+    100% {
+        transform: rotateZ(0deg);
+    }
+}
+
 @keyframes anim_move_mobile {
     /* Move default */
     0% {
-        bottom: -220%;
-        right: 3%;
+        top: 10%;
+        right: 5%;
     }
     /* Move 1 */
     15% {
-        bottom: -250%;
-        right: 3%;
+        top: 10%;
+        right: 5%;
     }
     20% {
-        bottom: -1550%;
+        top: 50%;
         right: 10%;
     }
     /* Move 2 */
     45% {
-        bottom: -1550%;
+        top: 50%;
         right: 10%;
     }
     50% {
-        bottom: -300%;
-        right: 80%;
+        top: 70%;
+        right: 20%;
     }
     /* Move 3 */
     65% {
-        bottom: -300%;
-        right: 80%;
+        top: 70%;
+        right: 20%;
     }
     70% {
-        bottom: -1500%;
-        right: 45%;
+        top: 40%;
+        right: 2%;
     }
     /* Move 4 */
     95% {
-        bottom: -1500%;
-        right: 45%;
+        top: 40%;
+        right: 2%;
     }
     100% {
-        bottom: -200%;
+        top: 10%;
         right: 5%;
     }
 }

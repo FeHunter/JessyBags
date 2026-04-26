@@ -1,0 +1,29 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.selectionList {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.selectedOptionContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1%;
+    border: 1px dashed var(--border-color);
+    border-radius: 5px;
+}
+.selectedBtnRemove {
+    border: none;
+    background-color: transparent;
+    transition: .1s;
+}
+.selectedBtnRemove:hover {
+    cursor: pointer;
+    padding-right: 1%;
+    transition: .2s;
+}

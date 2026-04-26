@@ -22,7 +22,6 @@ export function DefaultPageLayout ({header, container, footer}) {
 
     return (
         <>
-        {/* {loading && <LoadIndicator/>} */}
             <section className={style.page}>
                 <div className={style.pageHeader}>{header}</div>
                 <div className={style.pageContainer}>{container}</div>

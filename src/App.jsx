@@ -20,6 +20,8 @@ import { Shipping } from './pages/Adm/Shipping'
 import { ScrollToTop } from './utils/IphoneBlankScreenFix'
 import { useCachedResource } from './services/reactQuery/useCachedResource'
 import { TermsOfUse } from './pages/User/TermsOfUse/TermsOfUse'
+import { LookSugestProvider } from './contexts/LookSugestContext'
+import { Avatar } from './components/Header/Avatar/Avatar'
 
 function AppRoutes() {
   const location = useLocation()
@@ -41,7 +43,7 @@ function AppRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path={PagesRoutes.HomePage} element={<HomePage />} />
         <Route path={PagesRoutes.UserPage} element={<UserPage />} />
-        <Route path={"/ProductPage/:id"} element={<ProductPage />} />
+        <Route path={"/ProductPage/:id"} element={ <ProductPage /> } /> 
         <Route path={PagesRoutes.Cart} element={<CartPage />} />
         <Route path={PagesRoutes.PaymentConfirmed} element={<PaymentConfirmed />} />
         <Route path={PagesRoutes.Orders} element={<OrdersPage />} />
@@ -82,7 +84,10 @@ function App() {
       history={history}
       future={{ v7_startTransition: true }}
     >
-      <AppRoutes />
+      <LookSugestProvider>
+        <AppRoutes />
+        <Avatar />
+      </LookSugestProvider>
     </BrowserRouter>
   )
 }

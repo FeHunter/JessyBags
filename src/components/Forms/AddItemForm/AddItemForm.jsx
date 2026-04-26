@@ -9,13 +9,14 @@ import { FormSection } from "../FormSection"
 import { FormInputField } from "../FormInputField"
 import { FormInputImage } from "../FormInputImage"
 import { DeleteImageOnStorage } from "../../../services/supabase/supabaseActions"
-import { FormAddTag } from "../FormAddTag"
+import { FormAddTag } from "./AddTags/FormAddTag"
 import { AttributesForm } from "../AttributesForm/AttributesForm"
 import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
 import { GetProductImages } from "../../../services/supabase/supabaseSiteAction"
 import { supabase } from "../../../services/supabase/supabaseClient"
+import { FormAddSimilarLook } from "./AddSimilarLook/FormAddSimilarLook"
 
-export function AddItemForm ({toEdit}){
+export function AddItemForm ({toEdit, allProducts, setReload}){
 
     const [saving, setSaving] = useState(false)
     const [savingStatus, setSavingStatus] = useState('')
@@ -47,6 +48,8 @@ export function AddItemForm ({toEdit}){
     const [sales_tags, setSales_tags] = useState(null)
     // Attributes
     const [attributes, setAttributes] = useState(null)
+    // Similar To Look
+    const [similarToLook, setSimilarToLook] = useState(toEdit.similar_to_look || [])
     // Validation
     const statusVerify = ['disponivel', 'sem estoque'] // Just like on the DB on supabase verify with constraint
     let schemaValidation = yup.object().shape({
@@ -126,12 +129,16 @@ export function AddItemForm ({toEdit}){
                 console.log(err)
                 toast(`Erro: ${err?.message ?? 'Tente novamente'}`)
             }
+
+            // Set Reload to father component reload itens
+            setReload(true)
+
         }catch (error){
             console.log(error.message)
             setSaving(false)
             toast(`Algo deu errado, tente novamente.`)
         }finally {
-           setSaving(false)
+            setSaving(false)
             setSavingStatus('')
         }
     }
@@ -148,7 +155,6 @@ export function AddItemForm ({toEdit}){
             GetImages()
         }
     }
-
     function ConvertShippingValeus (shipping_length, shipping_width, shipping_height, shipping_weight ) {
         let length = parseFloat(`${shipping_length}`.replace(',', '.'))
         let width = parseFloat(`${shipping_width}`.replace(',', '.'))
@@ -170,6 +176,7 @@ export function AddItemForm ({toEdit}){
         <Formik
             initialValues={product}
             validationSchema={schemaValidation}
+            enableReinitialize={true}
             onSubmit={(values) => {
                 values.insertion_date = new Date().toISOString()
                 // Validate shipping values
@@ -178,6 +185,9 @@ export function AddItemForm ({toEdit}){
                 values.shipping_width = shipping_values.width
                 values.shipping_height = shipping_values.height
                 values.shipping_weight = shipping_values.weight
+                // Similar to look
+                values.similar_to_look = similarToLook
+
                 UploadProduct(values)
             }}
         >
@@ -364,6 +374,10 @@ export function AddItemForm ({toEdit}){
                             </Field>
                             <ErrorMessage name="status" component="p" className={style.errorMessage}/>
                         </ItemForm>
+                    </FormSection>
+                    {/* Recomended products */}
+                    <FormSection label="Produtos recomendados" startHidden={true} >
+                        <FormAddSimilarLook currentItem={toEdit} allProducts={allProducts} getSelections={(s) => { setSimilarToLook(s) }} />
                     </FormSection>
                 </div>
                 <ButtonToConfirm type="submit" icon={ toEdit && "Atualizar" || "Adicionar"} />

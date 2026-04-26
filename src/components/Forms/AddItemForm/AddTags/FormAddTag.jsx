@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import style from './FormAddTag.module.css'
-import { FormInputField } from './FormInputField'
-import { FormSection } from './FormSection'
-import { SelectOnTableWhere } from '../../services/supabase/supabaseActions'
-import { ItemForm } from './ItemForm'
-import { Button } from '../default/buttons/Buttons'
+import { FormInputField } from '../../FormInputField'
+import { FormSection } from '../../FormSection'
+import { SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
+import { ItemForm } from '../../ItemForm'
+import { Button } from '../../../default/buttons/Buttons'
 import { toast } from 'react-toastify'
 
 export function FormAddTag ({getTags, toEdit, salesTag = false}) {
