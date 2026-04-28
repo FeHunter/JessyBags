@@ -18,7 +18,7 @@ export function Avatar () {
     const [loading, setLoading] = useState(false)
     const [currentSugestion, setCurrentSugestion] = useState(null)
     const [windows, setWindows] = useState({
-        sugestion: false
+        sugestion: true
     })
     const [currentTalk, setCurrentTalk] = useState('')
     const [talks, setTalks] = useState({

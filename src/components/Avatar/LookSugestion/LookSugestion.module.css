@@ -183,16 +183,33 @@
 @media screen and (min-width: 900px) {
     .container {
         display: grid;
-        grid-template-columns: 80% 20%;
-        grid-template-rows: 80% 20%;
+        grid-template-columns: 60% 20% 20%;
+        grid-template-rows: 100%;
+        grid-template-areas:
+            'look alternative side'
+        ;
+    }
+    /* LOOK VIEW */
+    .lookView {
+        height: 100%;
+    }
+    /* CARD ALTERNATIVE SELECTION */
+    .alternativeCardList {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 10%;
     }
     .alternativeCard {
-        width: 50%;
-        height: 90%;
+        width: 80%;
+        height: 150px;
+    }
+    /* TOTAL - CHECKOUT */
+    .asideTotal {
+        grid-area: side_total;
     }
     .asideCard {
         grid-template-rows: 50% 50%;
-        width: 90%;
+        width: 70%;
         height: 120px;
     }
 }
