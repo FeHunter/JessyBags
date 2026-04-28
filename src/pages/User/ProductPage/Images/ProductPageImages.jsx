@@ -28,7 +28,13 @@ export function ProductPageImages ({ images, name }) {
 
     return (
         <div className={style.images} >
-            <img src={viewImg || img} alt={`product_${name}_img`} className={style.mainImage} />
+            <div className={style.mainImageContent} >
+                <img
+                    className={style.mainImage}
+                    src={viewImg || img}
+                    alt={`product_${name}_img`}
+                />
+            </div>
             <div className={style.imagesSliderBtn}>
                 {allImages && allImages.map((img, i) => {
                     return <img key={`img_product_${i}`}

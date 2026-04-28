@@ -6,13 +6,24 @@
     grid-template-areas: 'main_image' 'btn_images';
     height: 100%;
 }
-.mainImage {
+.mainImageContent {
     grid-area: main_image;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+}
+.mainImage {
     object-fit: cover;
     object-position: center;
-    width: 100%;
+    width: 95%;
     height: 100%;
-    border-radius: 10px;
+    border-radius: 50px;
+    border: 3px solid var(--box-shadow-color);
+}
+.mainImage:hover {
+    cursor: crosshair;
 }
 .imagesSliderBtn {
     grid-area: btn_images;
@@ -46,10 +57,15 @@
         grid-template-columns: 15% 85%;
         grid-template-rows: 100%;
         grid-template-areas: 'btn_images main_image';
-        height: 700px;
+        /* height: 700px; */
+        height: 80vh;
+    }
+    .mainImageContent {
+        width: 100%;
     }
     .mainImage {
-        object-fit: contain;
+        object-fit: cover;
+        width: 70%;
     }
     .imagesSliderBtn {
         flex-direction: column;
