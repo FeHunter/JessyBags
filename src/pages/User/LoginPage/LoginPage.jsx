@@ -24,9 +24,9 @@ export function LoginPage (){
             header={<Header/>}
             container={
                 <section className={style.container}>
-                    <div className={style.textContent}>
+                    {/* <div className={style.textContent}>
                         <PageTitle title={ loginForm ? <h2>Fazer Login</h2> : <h2>Criar Conta</h2> } />
-                    </div>
+                    </div> */}
                     <div className={style.formContent}>
                         { loginForm ? <LoginForm/> : <SignInForm/> }
                         { loginForm
