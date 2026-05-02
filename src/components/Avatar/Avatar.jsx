@@ -89,9 +89,13 @@ export function Avatar () {
                     }}
                     customStyle={style.popWindow}
                 >
-                    <LookSugestion currentSugestion={currentSugestion} />
+                    <LookSugestion currentSugestion={currentSugestion} onCloseWindow={()=>{ setWindows((prev)=> ({...prev, sugestion: false}) ) }} />
                 </PopUpWindow>
             }
         </>
     )
 }
+
+/*
+This component received the Context defined by the opened page, and give the pre settled options to the users .
+*/ 

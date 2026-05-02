@@ -20,7 +20,8 @@
     grid-area: product_details;
     display: grid;
     grid-template-columns: 100%;
-    grid-auto-rows: 500px 50%;
+    grid-auto-rows: 80vh 50%;
+    /* grid-auto-rows: 500px 50%; */
     grid-template-areas: 'images' 'details';
     padding: .5%;
     border-bottom: 1px solid var(--box-shadow-color);
@@ -100,6 +101,7 @@
         display: flex;
     }
 }
+
 
 /* ANIMAÇÕES */
 @keyframes imageChange {

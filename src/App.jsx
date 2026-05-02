@@ -84,7 +84,7 @@ function App() {
       history={history}
       future={{ v7_startTransition: true }}
     >
-      <LookSugestProvider>
+      <LookSugestProvider> {/* Outfit Sugesttion */}
         <AppRoutes />
         <Avatar />
       </LookSugestProvider>

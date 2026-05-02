@@ -13,6 +13,8 @@ import { ShippintOptionSelector } from '../../CartPage/OptionSelector/ShippintOp
 import { QuantitySelect } from '../../../../components/Buttons/QuantitySelect'
 import { LoadPageIndicator } from '../../../../components/LoadIndicator/LoadPageIndicator'
 import { useCachedResource, useCachedRPC } from '../../../../services/reactQuery/useCachedResource'
+import { SelectOnTableWhere } from '../../../../services/supabase/supabaseActions'
+import { supabase } from '../../../../services/supabase/supabaseClient'
 
 export function ProductPageDetails ({item}){
 
@@ -44,6 +46,8 @@ export function ProductPageDetails ({item}){
     const [loadingHidePanel, setLoadingHidePanel] = useState(true)
     // Additional buttons
     const [extraButtons, setExtraButtons] = useState(null)
+    // Outfit/Look bag
+    const [outfit, setOutfit] = useState(null)
 
     /* Use Effects */
     useEffect(()=>{
@@ -51,6 +55,11 @@ export function ProductPageDetails ({item}){
             setProductPrice( price_discount || item.price )
         }
     },[item])
+    useEffect(()=>{
+        if (item && user) {
+            LoadUserOutfitBagLook()
+        }
+    },[item, user])
     useEffect(()=>{
         // Verify if it's favorited or on cart
         if (item && product_status){
@@ -86,7 +95,7 @@ export function ProductPageDetails ({item}){
     useEffect(()=>{
         // Shipping fee
         GetShippingOptions()
-    }, [userAddress, item, quantity])
+    }, [userAddress, item, quantity, outfit])
     useEffect(()=>{
         // Close shipping window
         if (userAddress && selectedShippingOption){
@@ -106,7 +115,7 @@ export function ProductPageDetails ({item}){
     const GetShippingOptions = async () => {
         // Get Shipping option
         if (user && userAddress && item){
-            const order_item = [{id: item.id, quantity: quantity}]
+            const order_item = outfit ? [...outfit, {id: item.id, quantity: quantity}] : [{id: item.id, quantity: quantity}]
             const shipping_options = await VerifyShippingOptions(order_item, userAddress.cep, 'frenet')
             if (!shipping_options){
                 return
@@ -125,6 +134,33 @@ export function ProductPageDetails ({item}){
             setShippingOption(shipping_options)
         }
     }
+    const LoadUserOutfitBagLook = async () => {
+        if (item && user){
+            try {
+                const res = await supabase.from('storeTest_outfit_bag').select('*, storeTest_itens(id, name, price, stock, cover_img)').eq('main_item_id', item.id).eq('user_uid', user.id)
+                if (res.data) {
+                    // format obj
+                    const objs = []
+                    for (const item of res.data){
+                        const { storeTest_itens } = item
+                        storeTest_itens.quantity = 1
+                        objs.push(storeTest_itens)
+                    }
+                    // Get total price with outfti bag
+                    let total = 0
+                    for (const item of objs){
+                        total += parseFloat(item.price) 
+                    }
+                    const final_price = (price_discount + total) || (parseFloat(item.price) + total)
+                    setProductPrice( final_price )
+                    setOutfit(objs)
+                }
+            }catch (error){
+                console.log('Erro to load outfit bag: ', error.message)
+
+            }
+        }
+    }
     const createCheckout = async () => {
         // Create a Checkout
         if (user){
@@ -141,7 +177,7 @@ export function ProductPageDetails ({item}){
             setLoading(true)
             try {
                 // body to send: order_products, shipping, cep
-                const order_item = [{id: item.id, quantity: quantity}]
+                const order_item = outfit ? [...outfit, {id: item.id, quantity: quantity}] : [{id: item.id, quantity: quantity}]
                 const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_item, shipping: selectedShippingOption, cep: userAddress.cep})
                 if (data) window.open(data.checkOutURL.url, '_self')
             }catch (error) {
@@ -170,12 +206,19 @@ export function ProductPageDetails ({item}){
         <div className={style.details}>
             { loading && <LoadPageIndicator iconType={'checkout'} text={'Preparando seu pedido...'} /> }
             <ToastContainer/>
-            <h2 className={style.title}>{item && item.name || 'Nome do produto'}</h2>
+            {/* Name */}
+            <h2 className={style.title}>
+                {item && item.name || 'Nome do produto'}
+                { outfit && <p> + Sacolinha</p> }
+            </h2>
             <div className={style.priceDetails}>
                 {/* Price */}
                 <p className={style.price}>
                     {/* Show old price before discount */}
-                    { price_discount !== 0 && <span style={{ textDecoration: 'line-through'  }} > {ConverterParaReal(item?.price)} </span> }
+                    { price_discount !== 0 && <span style={{ textDecoration: 'line-through', fontStyle: 'italic'  }} > {ConverterParaReal(item?.price)} </span> }
+                    &nbsp;
+                    {/* Show unit price without outfit bag */}
+                    { outfit  && <span style={{ textDecoration: 'line-through', fontStyle: 'italic', fontSize: '.7em'  }} > {ConverterParaReal(item?.price)} </span> }
                     &nbsp;
                     {ConverterParaReal( productPrice )}
                 </p>
@@ -242,7 +285,12 @@ export function ProductPageDetails ({item}){
                                 || <> <i class="fa-solid fa-plus"></i> Adicionar ao Carrinho </>
                             } 
                         </button>
-                        <button className={style.buyBtn} onClick={createCheckout} >Comprar</button>
+                        <button className={style.buyBtn} onClick={createCheckout} >
+                            { outfit
+                                && <p> Comprar Sacolinha </p>
+                                || <p> Comprar </p>
+                            }
+                        </button>
                         
                         {/* Additional btn 1 */}
                         {   user && extraButtons && extraButtons.whatsapp_button.enable === true
