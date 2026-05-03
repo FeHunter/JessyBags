@@ -8,10 +8,6 @@
     border-radius: 5px;
     border: 2px solid var(--box-shadow-color);
 }
-.container p {
-    text-align: left;
-    text-indent: 0;
-}
 .container:hover {
     box-shadow: 5px -5px 50px var(--box-shadow-color);
 }
@@ -19,9 +15,11 @@
 .header {
     grid-area: header;
     display: grid;
-    grid-template-columns: 80% 20%;
+    grid-template-columns: 70% 30%;
     grid-auto-rows: 100%;
-    grid-template-areas: 'header_text header_btn';
+    grid-template-areas:
+        'header_text header_btn'
+    ;
     border-bottom: 1px solid var(--box-shadow-color);
 }
 .headerText {
@@ -45,6 +43,11 @@
     color: var(--border-color);
     background-color: transparent;
     border: none;
+}
+.cacenlOrderTimer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .body {

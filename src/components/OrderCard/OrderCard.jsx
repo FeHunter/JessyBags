@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { ButtonToConfirm } from '../Buttons/Buttons'
 import { SuapbaseCallEdgeFunction } from '../../services/supabase/supabaseEdgeFunctionsCall'
 import { ShippingProgressBar } from '../Shipping/ShippingProgressBar/ShippingProgressBar'
+import CancelOrderCountdown from './CancelOrderCountdown'
 
 export function OrderCard ({order, onSendMessage}) {
 
@@ -88,15 +89,26 @@ export function OrderCard ({order, onSendMessage}) {
             </div>
         )
     }
+    function isExpired() {
+        const now = Date.now()
+        const target = new Date(order.expires_at).getTime()
+        return now >= target
+    }
 
     return (
         <section className={style.container}>
             {/* Header */}
             <div className={style.header}>
-                <div className={style.headerText}>
-                    <p className={style.date}>{new Date(order.created_at).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }) } </p>
-                    <p className={style.orderNSU}>{order.order_nsu}</p>
-                </div>
+                { isExpired() ?
+                    <div className={style.headerText}>
+                        <p className={style.date}>{new Date(order.created_at).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }) } </p>
+                        <p className={style.orderNSU}>{order.order_nsu}</p>
+                    </div>
+                    :
+                    <p className={style.cacenlOrderTimer} >
+                        Pedido expira em: &nbsp; <CancelOrderCountdown expires_at={order.expires_at} />
+                    </p>
+                }
                 {/* Cancel button */}
                 {order.paymente_status !== 'paid'
                     ? <button type="button" className={style.headerButton} onClick={()=>{ setPopUp((prev) => ({...prev, cancelOrder: true})) }} >Cancelar</button>

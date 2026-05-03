@@ -1,6 +1,6 @@
 import style from './LookSugestion.module.css'
 import { useEffect, useState } from 'react'
-import { InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
+import { SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { ConverterParaReal, GetCharOfString } from '../../../utils/utils'
 import { CreateCheckout, GetUser } from '../../../services/supabase/supabaseSiteAction'
 import { supabase } from '../../../services/supabase/supabaseClient'

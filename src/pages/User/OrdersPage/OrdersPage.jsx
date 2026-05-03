@@ -27,7 +27,10 @@ export function OrdersPage () {
         const { data, error } = await supabase.rpc('get_user_orders', { p_user_uid: user?.id })
         if (error) throw error
         if (data){
-            setOrders(data)
+            const sortedOrders = [...data].sort(
+            (a, b) => new Date(b.created_at) - new Date(a.created_at)
+            )
+            setOrders(sortedOrders)
         }
     }
     function SendMessage (order) {
