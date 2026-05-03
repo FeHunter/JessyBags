@@ -2,16 +2,19 @@ import style from './LookSugestion.module.css'
 import { useEffect, useState } from 'react'
 import { InsertOnTable, RemoveFromTableWhere, SelectOnTableWhere } from '../../../services/supabase/supabaseActions'
 import { ConverterParaReal, GetCharOfString } from '../../../utils/utils'
+import { CreateCheckout, GetUser } from '../../../services/supabase/supabaseSiteAction'
+import { supabase } from '../../../services/supabase/supabaseClient'
+import { toast, ToastContainer } from 'react-toastify'
 
 // mock look test
 import look_img from '../../../assets/img/model_look_reference_compressed.png'
-import { GetUser } from '../../../services/supabase/supabaseSiteAction'
-import { supabase } from '../../../services/supabase/supabaseClient'
 
 export function LookSugestion ({ currentSugestion, onCloseWindow }) {
+    /* Expected on currentSugestion: { main_item: {…}, looks: Array(…), shippingOp: {…} }  */
 
     const { data: user } = GetUser()
 
+    const SHIPPING_OP = currentSugestion.shippingOp
     const [finalLook, setFinalLook] = useState(currentSugestion.looks || [])
     const [totalPrice, setTotalPrice] = useState(0)
 
@@ -56,8 +59,10 @@ export function LookSugestion ({ currentSugestion, onCloseWindow }) {
         return parseInt(loaded_stock.stock) || 0
     }
     function CalculateTotalPriceUI () {
-        let total = parseFloat(currentSugestion.main_item.price)
-        for (const item of currentSugestion.looks){
+        let total = 0
+        total += parseFloat(currentSugestion.main_item.price)
+        total += SHIPPING_OP.value
+        for (const item of finalLook){
             if (item.actived){
                 total += parseFloat(item.price)
             }
@@ -72,30 +77,36 @@ export function LookSugestion ({ currentSugestion, onCloseWindow }) {
             setFinalLook(upt)
         }
     }
-    async function SaveSelection () {
-        try {
-            for (const item of finalLook){
-                if (item.id != currentSugestion.main_item.id){
-                    if (item.actived){
-                        const obj = {
-                            user_uid: user.id,
-                            main_item_id: currentSugestion.main_item.id,
-                            item_id: item.id
-                        }
-                        const data = await InsertOnTable('storeTest_outfit_bag', obj, ['user_uid', 'main_item_id', 'item_id'])
-                    }else {
-                        const data = await RemoveFromTableWhere('storeTest_outfit_bag', 'item_id', item.id)
-                    }
-                }
+    async function Checkout () {
+        const FIXED_QUANTITY_OUTFIT = 1 // fixed to one for the look
+        // shipping
+        if (!SHIPPING_OP) {
+            toast('Escolha uma opção de frete')
+            return
+        }
+        // order
+        const formated_orders = []
+        formated_orders.push({ id: currentSugestion.main_item.id, quantity: FIXED_QUANTITY_OUTFIT })
+        for (const item of finalLook){
+            if (item.actived && item.stock >= 1){
+                formated_orders.push({ id: item.id, quantity: FIXED_QUANTITY_OUTFIT }) 
             }
-            onCloseWindow()
-        }catch (error) {
-            console.log('Error to save bag selection: ', error.message)
+        }
+        // at least one piece of the outfit selected
+        if (formated_orders.length <= 1){
+            toast('Selecione ao menos uma peça do look.')
+            return
+        }
+        // checkout
+        const res = await CreateCheckout(user, SHIPPING_OP, formated_orders)
+        if (!res) {
+            toast(res.msg)
         }
     }
 
     return (
         <section className={style.container} >
+            <ToastContainer />
             {/* LOOK VIEW */}
             <div className={style.lookView} >
                 <img className={style.lookImage} src={look_img} alt={`look sugestion ${currentSugestion.main_item.name}`} />
@@ -118,11 +129,12 @@ export function LookSugestion ({ currentSugestion, onCloseWindow }) {
                     })}
                 </div>
                 <div className={style.asideTotal} >
-                    <p className={style.asideTotalPrice} > Total <br/> {ConverterParaReal(totalPrice)} </p>
-                    <button className={style.asideTotalBtn}
-                        onClick={()=>{ SaveSelection() }}
-                    >
-                        <i class="fa-solid fa-bag-shopping"></i> Adicionar
+                    <p className={style.asideText} title='Com base na peça principal, este valor pode mudar com as demais.' >
+                        Frete * <br/> {ConverterParaReal(SHIPPING_OP.value)}
+                    </p>
+                    <p className={style.asideText} > Total <br/> {ConverterParaReal(totalPrice)} </p>
+                    <button className={style.asideTotalBtn} onClick={()=>{ Checkout() }} >
+                        <i class="fa-solid fa-bag-shopping"></i> Comprar
                     </button>
                 </div>
             </div>

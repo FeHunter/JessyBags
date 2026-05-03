@@ -1,6 +1,8 @@
 import { supabase } from "./supabaseClient"
-import { GetImagesOnStorage, SelectOnTableWhere } from "./supabaseActions"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { GetImagesOnStorage, SelectOnTableWhere } from "./supabaseActions"
+import { SuapbaseCallEdgeFunction } from "./supabaseEdgeFunctionsCall"
+import PagesRoutes from "../../assets/PagesRoutes"
 
 export function GetUser () {
     const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
@@ -66,6 +68,33 @@ export async function GetProductUniqueImage ( bucketName = '', pathName = '') {
   const images = await GetImagesOnStorage(bucketName, pathName, 'image_0')
   if (!images || images.length === 0) return null
   return images[0]
+}
+
+/* CREATE CHECKOUT */
+export async function CreateCheckout (user , shippingOp = {}, OrderItens = []) {
+    if (!shippingOp) {
+        return { msg: 'Selecione uma opção para entrega.', status: false }
+    }
+    if (!OrderItens) {
+        return { msg: 'Itens do pedido não informados.', status: false }
+    }
+    if (!user){
+        return { msg: 'Usuário não encontrado.', status: false }
+    }
+    const payload = {
+        order_products: OrderItens, /* Array with objs: [ {id: 1, quantity: 2} ] */
+        shipping: shippingOp,
+        cep: user.profile.address.cep
+    }
+    try {
+        const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', payload )
+        // take user to payment page
+        console.log(data)
+        if (data) window.open(data.checkOutURL.url, '_self')
+    }catch (error) {
+        console.log(`Error: ${error.message}`)
+        return { msg: 'Algo deu errado ao gerar Checkout, tente novamente.', status: false }
+    }
 }
 
 /* FAVORITE ITEM */
