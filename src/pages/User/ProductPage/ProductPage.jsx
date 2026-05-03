@@ -11,6 +11,7 @@ import { LoadPageIndicator } from "../../../components/LoadIndicator/LoadPageInd
 import { ProductCard } from "../../../components/ProdcutCard/ProductCard";
 import { useCachedResource } from "../../../services/reactQuery/useCachedResource";
 import { uselookSugestContenxt } from "../../../contexts/LookSugestContext";
+import { CalculateDiscountWithSalesTags } from "../../../utils/utils";
 
 export function ProductPage (){
 
@@ -33,8 +34,13 @@ export function ProductPage (){
             if (item.segund_img) all_images.push(item.segund_img)
             setImages(all_images)
 
+            // Check product discount
+            const { price_discount } = CalculateDiscountWithSalesTags(item?.sales_tags, item?.price)
+            const discount = price_discount || item.price
+
+            // Set item to Context
             if (item.similar_to_look){
-                setSugestion({main_item: item, looks: item.similar_to_look})
+                setSugestion({main_item: {...item, price: discount}, looks: item.similar_to_look})
             }else {
                 setSugestion(null)
             }

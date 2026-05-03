@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import style from './ProductPageDetails.module.css'
-import { GetUser, SupabaseCartItem, SupabaseFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
+import { CreateCheckout, GetUser, SupabaseCartItem, SupabaseFavoriteItem } from '../../../../services/supabase/supabaseSiteAction'
 import { CalculateDiscountWithSalesTags, ConverterParaReal, SanitizePhoneNumber } from '../../../../utils/utils'
 import { SuapbaseCallEdgeFunction } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
 import { useNavigate } from 'react-router-dom'
@@ -53,7 +53,8 @@ export function ProductPageDetails ({item}){
     /* Use Effects */
     useEffect(()=>{
         if (!productPrice && item) {
-            setProductPrice( price_discount || item.price )
+            const discount = price_discount || item.price
+            setProductPrice( discount )
         }
     },[item])
     useEffect(()=>{
@@ -134,25 +135,12 @@ export function ProductPageDetails ({item}){
     const createCheckout = async () => {
         // Create a Checkout
         if (user){
-            //validate shipping option
-            if (!shippingOption) {
-                setWindows((prev)=> ({...prev, windowShippingOption: true}))
-                toast('Selecione uma opção para entrega.')
-                return
-            }
-            if (!selectedShippingOption && !userAddress){
-                toast('Algo de errado com o endereço ou frete, tente novamente.')
-                return
-            }
             setLoading(true)
             try {
-                // body to send: order_products, shipping, cep
                 const order_item = [{id: item.id, quantity: quantity}]
-                const data = await SuapbaseCallEdgeFunction('infinitePayCheckOut', {order_products: order_item, shipping: selectedShippingOption, cep: userAddress.cep})
-                if (data) window.open(data.checkOutURL.url, '_self')
+                const res = await CreateCheckout(user, selectedShippingOption, order_item)
             }catch (error) {
-                toast("Algo deu errado ao gerar Checkout, tente novamente.")
-                console.log(`Error: ${error.message}`)
+                toast("Erro com o checkout, tente novamente.")
             }finally {
                 setLoading(false)
             }
