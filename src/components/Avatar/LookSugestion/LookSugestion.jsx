@@ -10,10 +10,10 @@ import PagesRoutes from '../../../assets/PagesRoutes'
 import { LoadPageIndicator } from '../../LoadIndicator/LoadPageIndicator'
 
 // mock look test
-import look_img from '../../../assets/img/model_look_reference_compressed.png'
+import default_image from '../../../assets/img/default_img.jpg'
 
 export function LookSugestion ({ currentSugestion, onCloseWindow }) {
-    /* Expected on currentSugestion: { main_item: {…}, looks: Array(…), shippingOp: {…} }  */
+    /* Expected on currentSugestion: { main_item: {…}, looks: Array(…), shippingOp: {…}, look_image: '...' }  */
 
     const navigate = useNavigate()
     const { data: user } = GetUser()
@@ -35,30 +35,15 @@ export function LookSugestion ({ currentSugestion, onCloseWindow }) {
 
     /* FUNCTIONS */
     async function SetLooks () {
+        // Active all selections by default
         let looks = []
-        let loaded_db = []
-        if (user){
-            const res = await supabase.from('storeTest_outfit_bag').select('*, storeTest_itens(id, name, price, stock, cover_img)').eq('main_item_id', currentSugestion.main_item.id).eq('user_uid', user.id)
-            loaded_db = res.data || []
-        }
-        const context_opt = currentSugestion.looks
-        for (const item of context_opt) {
-            const dbItem = loaded_db.find(
-                item2 => item2.storeTest_itens.id === item.id
-            )
-            if (dbItem) {
-                looks.push({
-                    ...item,
-                    actived: true,
-                    stock: dbItem.storeTest_itens.stock
-                })
-            } else {
-                looks.push({
-                    ...item,
-                    actived: false,
-                    stock: await getItemStock(item.id)
-                })
-            }
+        for (const item of currentSugestion.looks){
+            const loaded_stock = await getItemStock(item.id)
+            looks.push({
+                ...item,
+                actived: loaded_stock > 0 ? true : false,
+                stock: loaded_stock
+            })
         }
         setFinalLook(looks)
     }
@@ -125,7 +110,7 @@ export function LookSugestion ({ currentSugestion, onCloseWindow }) {
             { loadingCheckout && <LoadPageIndicator iconType={'checkout'} text={'Preparando sua sacolinha...'} /> }
             {/* LOOK VIEW */}
             <div className={style.lookView} >
-                <img className={style.lookImage} src={look_img} alt={`look sugestion ${currentSugestion.main_item.name}`} />
+                <img className={style.lookImage} src={ currentSugestion.look_image || default_image} alt={`look sugestion ${currentSugestion.main_item.name}`} />
             </div>
             {/* ASIDE CONTENT - CHECKOUT */}
             <div className={style.sideContent} >

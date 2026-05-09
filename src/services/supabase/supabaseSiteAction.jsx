@@ -51,7 +51,9 @@ export function GetUser () {
 export async function GetProductImages (bucketName = '', pathName = '') {
     let obj = {
         cover_img: null,
-        images: null
+        segund_image: null,
+        images: null,
+        look_image: null,
     }
     // Cover Image
     const get_cover = await GetImagesOnStorage(bucketName, pathName, 'cover_')
@@ -59,6 +61,9 @@ export async function GetProductImages (bucketName = '', pathName = '') {
     // Cover Segung Image
     const get_segund_image = await GetImagesOnStorage(bucketName, pathName, 'segund_')
     if (get_segund_image) obj.segund_image = get_segund_image[0]
+    // Look Image
+    const get_look_image = await GetImagesOnStorage(bucketName, pathName, 'similar_look_image')
+    if (get_look_image) obj.look_image = get_look_image[0]
     // Images
     const get_images = await GetImagesOnStorage(bucketName, pathName, 'image_')
     if (get_images) obj.images = get_images

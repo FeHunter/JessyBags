@@ -50,6 +50,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
     const [attributes, setAttributes] = useState(null)
     // Similar To Look
     const [similarToLook, setSimilarToLook] = useState(toEdit.similar_to_look || [])
+    const [similarLookImage, setSimilarLookImage] = useState(null)
     // Validation
     const statusVerify = ['disponivel', 'sem estoque'] // Just like on the DB on supabase verify with constraint
     let schemaValidation = yup.object().shape({
@@ -76,6 +77,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
         if (images.cover_img) setCoverImg(images.cover_img)
         if (images.segund_image) setSegundImg(images.segund_image)
         if (images.images) setImages(images.images)
+        if (images.look_image) setSimilarLookImage(images.look_image)
     }
     const UploadProduct = async (values) => {
         // Add to DB
@@ -97,6 +99,8 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             inputCoverImg && formData.append('cover_img', inputCoverImg)
             // Segund image
             inputSegundImg && formData.append('segund_img', inputSegundImg)
+            // Similar Look Image
+            similarLookImage && formData.append('similar_to_look_image', similarLookImage)
             // images
             inputImages && inputImages.forEach((img) => {
                 formData.append('images', img)
@@ -377,7 +381,17 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                     </FormSection>
                     {/* Recomended products */}
                     <FormSection label="Produtos recomendados" startHidden={true} >
-                        <FormAddSimilarLook currentItem={toEdit} allProducts={allProducts} getSelections={(s) => { setSimilarToLook(s) }} />
+                        <FormAddSimilarLook
+                            currentItem={toEdit}
+                            allProducts={allProducts}
+                            getSelections={(s) => {
+                                setSimilarToLook(s)
+                            }}
+                            currentLookImg={similarLookImage}
+                            getLookImage={(img) => {
+                                if (img) setSimilarLookImage(img)
+                            }}
+                        />
                     </FormSection>
                 </div>
                 <ButtonToConfirm type="submit" icon={ toEdit && "Atualizar" || "Adicionar"} />

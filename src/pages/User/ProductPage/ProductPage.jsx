@@ -40,7 +40,7 @@ export function ProductPage (){
 
             // Set item to Context
             if (item.similar_to_look){
-                setSugestion({main_item: {...item, price: discount}, looks: item.similar_to_look})
+                setSugestion({main_item: {...item, price: discount}, looks: item.similar_to_look, look_image: item?.look_image})
             }else {
                 setSugestion(null)
             }

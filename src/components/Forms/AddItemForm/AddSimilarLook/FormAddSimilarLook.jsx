@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react'
 import style from './FormAddSimilarLook.module.css'
 import { toast } from 'react-toastify'
+import { FormInputImage } from '../../FormInputImage'
 
-export function FormAddSimilarLook ({ currentItem, allProducts, getSelections }) {
+export function FormAddSimilarLook ({ currentItem, currentLookImg, allProducts, getSelections, getLookImage }) {
 
     const MAXSELECTION = 4
     const [similarLook, setSimilarLook] = useState( currentItem.similar_to_look || [])
+    const [lookImg, setLookImg] = useState(null)
 
     useEffect(()=>{
         SetAllSelections()
-    },[similarLook])
+    },[similarLook, lookImg])
 
     function SetAllSelections () {
         getSelections(similarLook)
+        getLookImage(lookImg)
     }
 
     function AddSimilarProduct (e) {
@@ -49,7 +52,8 @@ export function FormAddSimilarLook ({ currentItem, allProducts, getSelections })
     return (
         <section className={style.container} >
             <p>Adicione até três produtos similares que combinam com esta peça para montar um look.</p>
-            <div>
+            <div className={style.content} >
+                <label htmlFor="product_list_of_recomended">Selecionar Peças:</label>
                 { allProducts &&
                     <select name="product_list_of_recomended" id="product_list_of_recomended"
                         onChange={(e)=>{ AddSimilarProduct(e) }}
@@ -63,6 +67,7 @@ export function FormAddSimilarLook ({ currentItem, allProducts, getSelections })
                     <p>Carregando produtos...</p>
                 }
             </div>
+
             <p>Produtos selecionados:</p>
             <div className={style.selectionList} >
                 { similarLook.length > 0 && similarLook.map((item, i)=> {
@@ -74,6 +79,19 @@ export function FormAddSimilarLook ({ currentItem, allProducts, getSelections })
                     )
                 })
                 }
+            </div>
+
+            <div className={style.content} >
+                <label htmlFor="cover_img">Imagem do Look *</label>
+                <FormInputImage
+                    name="cover_img"
+                    type="file"
+                    onChange={(event) => {
+                        setLookImg(event.target.files[0])
+                    }}
+                />
+                <img className={style.selectedImage} src={currentLookImg || URL.createObjectURL(lookImg) } alt={`look_img_for_${currentItem.name}`} />
+                <p>A imagem deve conter todas as peças selecionadas para maior fidelidade ao look sugerido.</p>
             </div>
         </section>
     )

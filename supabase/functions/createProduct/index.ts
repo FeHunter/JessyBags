@@ -3,7 +3,12 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { buildCorsHeader } from "../_shared/cors.ts";
 import { getAuthenticatedUser } from "../_shared/getAuthUser.ts";
-import { SaveCoverImage, SaveImages, SaveSegundImage } from "./SaveImages.ts";
+import {
+  SaveCoverImage,
+  SaveImages,
+  SaveLookImage,
+  SaveSegundImage,
+} from "./SaveImages.ts";
 import { AdminVerifiyUserPermission } from "../_shared/adminUserPermission.ts";
 
 const URL_SUPABASE = Deno.env.get("URL_SUPABASE");
@@ -24,6 +29,7 @@ type payload_values = {
   shipping_length: number;
   shipping_isFragile: boolean;
   similar_to_look: [];
+  similar_to_look_image: any;
 };
 
 type payload_tags = string[];
@@ -118,6 +124,7 @@ Deno.serve(async (req: Request) => {
     const body = JSON.parse(rawData);
     const coverImg = rawBody.get("cover_img") as File;
     const segundImg = rawBody.get("segund_img") as File;
+    const SimilarLookImage = rawBody.get("similar_to_look_image") as File;
     const images = rawBody.getAll("images") as File[];
 
     if (!body.values || !body.tags || !body.attributes) {
@@ -165,6 +172,16 @@ Deno.serve(async (req: Request) => {
     if (segundImg) {
       const saveSegundImage = await SaveSegundImage(segundImg, item_saved.id);
       if (!saveSegundImage) {
+        console.log("Error to save images");
+      }
+    }
+    // Save Look Image
+    if (SimilarLookImage) {
+      const saveSimilarLookImage = await SaveLookImage(
+        SimilarLookImage,
+        item_saved.id,
+      );
+      if (!saveSimilarLookImage) {
         console.log("Error to save images");
       }
     }
