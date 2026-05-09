@@ -12,11 +12,13 @@ import { DeleteImageOnStorage } from "../../../services/supabase/supabaseActions
 import { FormAddTag } from "./AddTags/FormAddTag"
 import { AttributesForm } from "../AttributesForm/AttributesForm"
 import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
-import { GetProductImages } from "../../../services/supabase/supabaseSiteAction"
+import { GetProductImages, GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { supabase } from "../../../services/supabase/supabaseClient"
 import { FormAddSimilarLook } from "./AddSimilarLook/FormAddSimilarLook"
 
 export function AddItemForm ({toEdit, allProducts, setReload}){
+
+    const { data: user } = GetUser()
 
     const [saving, setSaving] = useState(false)
     const [savingStatus, setSavingStatus] = useState('')
@@ -49,7 +51,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
     // Attributes
     const [attributes, setAttributes] = useState(null)
     // Similar To Look
-    const [similarToLook, setSimilarToLook] = useState(toEdit.similar_to_look || [])
+    const [similarToLook, setSimilarToLook] = useState(toEdit?.similar_to_look || [])
     const [similarLookImage, setSimilarLookImage] = useState(null)
     // Validation
     const statusVerify = ['disponivel', 'sem estoque'] // Just like on the DB on supabase verify with constraint
@@ -382,15 +384,14 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                     {/* Recomended products */}
                     <FormSection label="Produtos recomendados" startHidden={true} >
                         <FormAddSimilarLook
+                            user={user}
                             currentItem={toEdit}
                             allProducts={allProducts}
                             getSelections={(s) => {
                                 setSimilarToLook(s)
                             }}
                             currentLookImg={similarLookImage}
-                            getLookImage={(img) => {
-                                if (img) setSimilarLookImage(img)
-                            }}
+                            getLookImage={(img) => { setSimilarLookImage(img) }}
                         />
                     </FormSection>
                 </div>

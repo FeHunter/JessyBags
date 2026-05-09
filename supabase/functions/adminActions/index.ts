@@ -11,6 +11,7 @@ import { AdditionalButtons } from './additionalButtons.ts'
 import { SaveAboutMePost } from "./aboutMe.ts";
 import { TermsOfUse } from "./termsOfUse.ts";
 import { DeleteProductById } from "./deleteProduct.ts";
+import { DeleteImages } from './SaveImages.ts'
 
 const ACTIONS = [
   'verifypermission',
@@ -20,7 +21,8 @@ const ACTIONS = [
   'additional_buttons',
   'about_me_posts',
   'terms_of_use',
-  'delete_product_id'
+  'delete_product_id',
+  'delete_images'
 ]
 
 Deno.serve(async (req) => {
@@ -106,6 +108,11 @@ Deno.serve(async (req) => {
     if (action === 'delete_product_id'){
       const res = await DeleteProductById(body)
       console.log(`Item ID (${body.id}) was deleted`, res)
+    }
+
+    if (action === 'delete_images'){
+      const res = await DeleteImages(body.bucket_name, body.files_path, body.image_name)
+      console.log(`Deleted images from (${body.image_name}) was deleted`, res)
     }
 
     return new Response(JSON.stringify('ok'),

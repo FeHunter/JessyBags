@@ -108,3 +108,25 @@ export async function SaveHomePageImages (main_banner: File, small_banner: File)
   }
   return { main_banner_link, small_banner_link }
 }
+
+
+export async function DeleteImages (bucket_name: string, files_path: string, image_name: string) {
+
+    const { data: files, error: listError } = await supabase.storage.from(bucket_name).list(files_path)
+    if (listError) {
+        throw listError
+    }
+
+    const filesToDelete = files?.filter(file => file.name.includes(image_name)).map(file => `${files_path}/${file.name}`)
+    if (!filesToDelete || filesToDelete.length === 0) {
+      console.log('Files not found on delete image')
+      return
+    }
+
+    const { error: deleteError } = await supabase.storage.from(bucket_name).remove(filesToDelete)
+    if (deleteError) {
+        throw deleteError
+    }
+
+    return 'ok'
+}

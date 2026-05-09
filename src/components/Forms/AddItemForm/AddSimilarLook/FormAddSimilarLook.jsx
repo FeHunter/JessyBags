@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react'
 import style from './FormAddSimilarLook.module.css'
 import { toast } from 'react-toastify'
 import { FormInputImage } from '../../FormInputImage'
+import default_img from '../../../../assets/img/default_img.jpg'
+import { ButtonToDelete } from '../../../Buttons/Buttons'
+import { AdminCallEdgeFunctionActions } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
+import { APP_DB } from '../../../../AppSettings'
 
-export function FormAddSimilarLook ({ currentItem, currentLookImg, allProducts, getSelections, getLookImage }) {
+export function FormAddSimilarLook ({ user, currentItem, currentLookImg, allProducts, getSelections, getLookImage }) {
 
     const MAXSELECTION = 4
-    const [similarLook, setSimilarLook] = useState( currentItem.similar_to_look || [])
+    const [similarLook, setSimilarLook] = useState( currentItem?.similar_to_look || [])
     const [lookImg, setLookImg] = useState(null)
 
     useEffect(()=>{
@@ -47,6 +51,34 @@ export function FormAddSimilarLook ({ currentItem, currentLookImg, allProducts, 
         let upt = [...similarLook]
         upt.splice(index, 1)
         setSimilarLook(upt)
+    }
+
+    async function DeleteImage () {
+        try {
+            if (!user){
+                toast("Sessão de usuário não encontrada")
+                return
+            }
+            if (!currentItem){
+                toast("Produto não identificado. Recarregue a página e tente novamente.")
+                return
+            }
+            const body = {
+                bucket_name: APP_DB.supabase.bucket,
+                files_path: `produtos/${currentItem.id}`,
+                image_name: 'similar_look_image'
+            }
+            const res = await AdminCallEdgeFunctionActions('delete_images', user.email, body, null)
+            console.log(res)
+            if (res){
+                setLookImg(null)
+                getLookImage(null)
+                toast('Imagem removida com sucesso!')
+            }
+        }catch (err){
+            toast("Erro ao apagar imagem, tente novamente.")
+            console.log('Erro to delete image: ', err.message)
+        }
     }
 
     return (
@@ -90,7 +122,11 @@ export function FormAddSimilarLook ({ currentItem, currentLookImg, allProducts, 
                         setLookImg(event.target.files[0])
                     }}
                 />
-                <img className={style.selectedImage} src={currentLookImg || URL.createObjectURL(lookImg) } alt={`look_img_for_${currentItem.name}`} />
+                <img className={style.selectedImage} src={(lookImg && URL.createObjectURL(lookImg)) || currentLookImg || default_img } alt={`look_img_for_}`} />
+                
+                {/* Remove image */}
+                { currentLookImg &&  <ButtonToDelete lable='Remover foto' onClick={DeleteImage} /> }
+                
                 <p>A imagem deve conter todas as peças selecionadas para maior fidelidade ao look sugerido.</p>
             </div>
         </section>
