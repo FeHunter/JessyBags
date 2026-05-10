@@ -17,7 +17,7 @@ export function CardItem ({item, onClick, readQtd, itemRemove}){
 
     return (
         <div className={style.card}>
-            {(parseInt(item.stock) < 1) &&
+            {( (parseInt(item.stock) < 1) || item.status !== "disponivel" ) &&
                 <div className={style.statusWarning}>
                     Produto indisponível
                 </div>

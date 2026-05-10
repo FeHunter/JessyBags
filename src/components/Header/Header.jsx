@@ -28,7 +28,8 @@ export function Header() {
     const [USER_NAME, SET_USER_NAME] = useState(null)
     const [USER_PROFILE_IMG, SET_USER_PROFILE_IMG] = useState(null)
     const BAG_ICON = <img className={style.iconImg} src={bag_img} />
-    const FAV_ICON = <img className={style.iconImg} src={fav_img} />
+    const FAV_ICON = <i class="fa-regular fa-heart"></i>
+    // const FAV_ICON = <img className={style.iconImg} src={fav_img} />
         
     // USE EFFECTS
     useEffect(()=>{
@@ -138,7 +139,6 @@ export function Header() {
                     label='Favoritos'
                     title=''
                     icon={ FAV_ICON }
-                    // icon={ <i class="fa-regular fa-heart"></i> }
                     onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }}
                 />
                 <HeaderButtons
@@ -153,7 +153,6 @@ export function Header() {
                     label='Favoritos'
                     title=''
                     icon={ FAV_ICON }
-                    // icon={ <i class="fa-regular fa-heart"></i> }
                     onClick={()=>{ navigateTo(PagesRoutes.Favorites, PagesRoutes.LoginPage, true) }}
                 />
                 <HeaderButtons

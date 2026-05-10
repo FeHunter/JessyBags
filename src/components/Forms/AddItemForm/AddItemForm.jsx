@@ -15,6 +15,8 @@ import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
 import { GetProductImages, GetUser } from "../../../services/supabase/supabaseSiteAction"
 import { supabase } from "../../../services/supabase/supabaseClient"
 import { FormAddSimilarLook } from "./AddSimilarLook/FormAddSimilarLook"
+import { APP_DB } from "../../../AppSettings"
+import default_img from '../../../assets/img/default_img.jpg'
 
 export function AddItemForm ({toEdit, allProducts, setReload}){
 
@@ -79,7 +81,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
         if (images.cover_img) setCoverImg(images.cover_img)
         if (images.segund_image) setSegundImg(images.segund_image)
         if (images.images) setImages(images.images)
-        if (images.look_image) setSimilarLookImage(images.look_image)
+        setSimilarLookImage( toEdit.look_image || images.look_image)
     }
     const UploadProduct = async (values) => {
         // Add to DB
@@ -153,7 +155,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
         setSaving(true)
         const img_name = `image_${index}`
         try {
-            DeleteImageOnStorage('storeTest_Images', `produtos/${toEdit.id}/${img_name}`)
+            DeleteImageOnStorage(APP_DB.supabase.bucket, `produtos/${toEdit.id}/${img_name}`)
         }catch {
             setSaving(false)
         }finally {
@@ -176,7 +178,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
         return { length, width, height,  weight }
     }
 
-    const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
+    // const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     return (<>{ !saving &&
         <Formik
@@ -262,6 +264,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                                             <div className={style.imagePreviewContent}>
                                                 <img className={style.imgPreview} src={coverImg} alt={`img_cover_${toEdit.name}_preview`} />
                                             </div>
+                                            <ButtonToConfirm title='Deletar foto de capa' icon={'Remover'} type='button' onClick={()=>{ DeleteImage(i) }} />
                                         </div>
                                     </>}
                                 </div>
@@ -298,6 +301,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                                         <div className={style.imagePreviewContent}>
                                             <img className={style.imgPreview} src={segundImg} alt={`segund_img${toEdit.name}_preview`} />
                                         </div>
+                                        <ButtonToConfirm title='Deletar segunda imagem' icon={'Remover'} type='button' onClick={()=>{ DeleteImage(i) }} />
                                     </div>
                                 </>}
                                 </div>
@@ -333,7 +337,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                                     {images.map((img, i) => {
                                         return (<div className={style.imagePreviewContent}>
                                             <img className={style.imgPreview} key={`img_${i}_preview`} src={img} alt={`image_saved_${img}`} />
-                                            {/* <button className={style.deleteImgBtn} type="button" onClick={()=>{ DeleteImage(i) }} >Apagar</button> */}
+                                            <ButtonToConfirm title={`Deletar: image_${i+1}`} icon={'Remover'} type='button' onClick={()=>{ DeleteImage(i) }} />
                                         </div>)
                                     })}
                                 </div>

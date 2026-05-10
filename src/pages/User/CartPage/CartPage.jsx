@@ -153,7 +153,7 @@ export function CartPage() {
   const ValidateStockQuantity = (products = []) => {
     // Not the final validation, only to UI
     for (const p of products){
-      if (parseFloat(p.stock) < 1) return false
+      if (parseFloat(p.product.stock) < 1) return false
     }
     return true
   }
@@ -188,9 +188,11 @@ export function CartPage() {
           :
           <section className={style.CartPage}>
             <ToastContainer/>
+
+            {/* Cart - List */}
             <section className={style.sectionContentCart}>
               <p className={style.contentTitle}>
-                <i className="fa-solid fa-cart-shopping"></i> Carrinho:{" "}
+                <i className="fa-solid fa-cart-shopping"></i> Carrinho: &nbsp;
               </p>
               <div className={style.productList}>
                 {
@@ -208,6 +210,7 @@ export function CartPage() {
               </div>
             </section>
             
+            {/* CART- Order Resume */}
             <section className={style.orderResume}>
               <table className={style.orderResumeTable}>
                 <thead style={{ textAlign: "left" }}>
@@ -220,9 +223,10 @@ export function CartPage() {
                   {itens && itens.length > 0 ? (
                     itens.map((item, index) => {
                       const { total_off, discount, price_discount } = CalculateDiscountWithSalesTags(item.product?.sales_tags, item.product.price)
+                      const avaliable = ( (parseInt(item.product.stock) < 1) || item.product.status !== "disponivel" )
                       return (
                         <tr key={`table_row_${index}`}>
-                          <td style={{ borderBottom: "1px dashed gray" }}>
+                          <td style={{ borderBottom: "1px dashed gray", textDecoration: avaliable ? 'line-through' : 'none' }}>
                             {item.product.name} x {item.quantity}
                           </td>
                           <td
