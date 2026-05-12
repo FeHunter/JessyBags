@@ -54,7 +54,7 @@ export function Avatar () {
         // SET TALK
         setTimeout(() => {
             if (!loading && PATHNAME.includes('ProductPage') && currentSugestion){
-                setCurrentTalk(talks.sugestion)
+                if (currentTalk === '') setCurrentTalk(talks.sugestion)
             }else {
                 setCurrentTalk('')
             }

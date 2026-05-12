@@ -96,8 +96,10 @@ export function ProductPageDetails ({item}){
     useEffect(()=>{
         // Close shipping window
         if (userAddress && selectedShippingOption){
-            setSugestion({...sugestion, shippingOp: selectedShippingOption})
             setWindows({...windows, windowShippingOption: false})
+        }
+        if (sugestion?.looks && userAddress && selectedShippingOption){
+            setSugestion({...sugestion, shippingOp: selectedShippingOption})
         }
     },[userAddress, selectedShippingOption])
 
