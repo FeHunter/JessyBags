@@ -58,6 +58,7 @@
     font-family: 'cooper';
     font-size: 1.5em;
     width: 100%;
+    /* text-decoration: underline; */
 }
 .bannerButton {
     position: absolute;
@@ -136,6 +137,7 @@
     padding: 2% 1%;
     color: var(--text-color);
     text-align: left;
+    text-decoration: underline;
     background-color: transparent;
     border: none;
     border-bottom: 1px solid var(--box-shadow-color);
@@ -186,7 +188,8 @@
     .homePage {
         grid-template-rows: 35fr auto 30fr 5fr 25fr;
         height: auto;
-        gap: 30px;
+        /* gap: 50px; */
+        gap: 130px;
     }
     
     .serviceText1, .serviceText3 {

@@ -19,13 +19,13 @@ export function ReleasesSlider (){
     return (
         <section className={style.container}>
             <div className={style.header}>
+            <span className={style.highlightIcon}> <i class="fa-solid fa-star"></i> </span>
                 <button
                     className={style.AllProductsBTN}
                     onClick={()=>{ navigate('/Lista-De-Produtos/none') }}
                     title='Ver todos os produtos.'
                 >
-                    <h2 className={style.title}>Lançamentos</h2>
-                    <p>Ver todos...</p>
+                    <h2 className={style.title}>Últimas peças... ver mais.</h2>
                 </button>
             </div>
             <div className={style.body}>
