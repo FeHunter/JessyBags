@@ -13,7 +13,9 @@ const PagesRoutes =  {
     TermsOfUse: '/Termos-de-uso',
     // Adm Pages
     AdmPage: '/Admin',
-    RegisterProduct: '/AdicionarNovoProduto',
-    ShippingManager: '/Entregas'
+    RegisterProduct: '/Adicionar-Novo-Produto',
+    ShippingManager: '/Entregas',
+    // Sales Afiliates
+    SalesAfiliatesRegister: '/Parceiro-Afiliado',
 }
 export default PagesRoutes;

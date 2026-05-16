@@ -2,6 +2,7 @@ import './App.css'
 import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { history } from './history'
+import { Avatar } from './components/Avatar/Avatar'
 // Pages
 import PagesRoutes from './assets/PagesRoutes'
 import { AdmPage } from './pages/Adm/AdmPage'
@@ -21,7 +22,8 @@ import { ScrollToTop } from './utils/IphoneBlankScreenFix'
 import { useCachedResource } from './services/reactQuery/useCachedResource'
 import { TermsOfUse } from './pages/User/TermsOfUse/TermsOfUse'
 import { LookSugestProvider } from './contexts/LookSugestContext'
-import { Avatar } from './components/Avatar/Avatar'
+
+import { AfiliatesRegister } from './pages/SalesAfiliates/Register/AfiliatesRegister'
 
 function AppRoutes() {
   const location = useLocation()
@@ -56,6 +58,8 @@ function AppRoutes() {
         <Route path={PagesRoutes.AdmPage} element={<AdmPage />} />
         <Route path={PagesRoutes.RegisterProduct} element={<RegisterProductPage />} />
         <Route path={PagesRoutes.ShippingManager} element={<Shipping />} />
+        {/* SALES AFILIATES */}
+        {/* <Route path={PagesRoutes.SalesAfiliatesRegister} element={<AfiliatesRegister />} /> */}
       </Routes>
     </>
   )

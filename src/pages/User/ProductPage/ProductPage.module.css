@@ -20,13 +20,12 @@
     grid-area: product_details;
     display: grid;
     grid-template-columns: 100%;
-    grid-auto-rows: 80vh 50%;
+    grid-auto-rows: 70vh 50%;
     /* grid-auto-rows: 500px 50%; */
     grid-template-areas: 'images' 'details';
     padding: .5%;
     border-bottom: 1px solid var(--box-shadow-color);
     background: linear-gradient(320deg, var(--button-color) 8%, rgba(0, 0, 0, 0) 8%);
-    /* background: linear-gradient(320deg, var(--box-shadow-color) 20%, rgba(0, 0, 0, 0) 60%); */
 }
 .imageContent {
     grid-area: images;
