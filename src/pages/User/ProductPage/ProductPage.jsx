@@ -39,7 +39,8 @@ export function ProductPage (){
             const discount = price_discount || item.price
 
             // Set item to Context
-            if (item.similar_to_look){
+            console.log('Similar on prodcut: ', item.similar_to_look)
+            if (item.similar_to_look && item.similar_to_look.length > 0){
                 setSugestion({main_item: {...item, price: discount}, looks: item.similar_to_look, look_image: item?.look_image})
             }else {
                 setSugestion(null)

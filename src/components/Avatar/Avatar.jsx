@@ -53,7 +53,7 @@ export function Avatar () {
     useEffect(()=>{
         // SET TALK
         setTimeout(() => {
-            if (!loading && PATHNAME.includes('ProductPage') && currentSugestion){
+            if (!loading && PATHNAME.includes('ProductPage') && currentSugestion && currentSugestion.looks.length > 0){
                 if (currentTalk === '') setCurrentTalk(talks.sugestion)
             }else {
                 setCurrentTalk('')
