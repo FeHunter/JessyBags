@@ -28,8 +28,10 @@ export function ProductsList() {
         if (search.includes('promo:')){
             const sales_tag = search.split(':')[1]
             setSearchTerm(sales_tag)
-        }else{
+        }
+        if (search !== '' && search !== 'none'){
             setSearchParam(search)
+            setSearchTerm(search)
         }
     },[search])
     useEffect(() => {
