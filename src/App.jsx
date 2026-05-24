@@ -22,7 +22,6 @@ import { ScrollToTop } from './utils/IphoneBlankScreenFix'
 import { useCachedResource } from './services/reactQuery/useCachedResource'
 import { TermsOfUse } from './pages/User/TermsOfUse/TermsOfUse'
 import { LookSugestProvider } from './contexts/LookSugestContext'
-
 import { AfiliatesRegister } from './pages/SalesAfiliates/Register/AfiliatesRegister'
 
 function AppRoutes() {

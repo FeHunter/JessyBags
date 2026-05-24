@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>La Lune Brecho</title>
-    <link rel="icon" href="./src/assets/img/logo/lalune.jpg">
+    <link rel="icon" href="./src/assets/img/Avatar icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link
       rel="stylesheet"
@@ -19,6 +19,33 @@
     />
   </head>
   <body>
+
+    <!-- Google Analytics -->
+     <script type="module">
+      // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+      // TODO: Add SDKs for Firebase products that you want to use
+      // https://firebase.google.com/docs/web/setup#available-libraries
+
+      // Your web app's Firebase configuration
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+      const firebaseConfig = {
+        apiKey: "AIzaSyAMB6tOUDDyqulGoJoOLIYS-a9i_m5RoNw",
+        authDomain: "lalunejessybags.firebaseapp.com",
+        databaseURL: "https://lalunejessybags-default-rtdb.firebaseio.com",
+        projectId: "lalunejessybags",
+        storageBucket: "lalunejessybags.appspot.com",
+        messagingSenderId: "748327107861",
+        appId: "1:748327107861:web:10f2069491cf20ca1c3d1c",
+        measurementId: "G-GWE32ZBL62"
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+    </script>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
