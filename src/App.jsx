@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { history } from './history'
 import { Avatar } from './components/Avatar/Avatar'
+import { BannerCache } from './components/Banners/Cookies_Cache/BannerCache'
 // Pages
 import PagesRoutes from './assets/PagesRoutes'
 import { AdmPage } from './pages/Adm/AdmPage'
@@ -90,6 +91,7 @@ function App() {
       <LookSugestProvider> {/* Outfit Sugesttion */}
         <AppRoutes />
         <Avatar />
+        <BannerCache />
       </LookSugestProvider>
     </BrowserRouter>
   )
