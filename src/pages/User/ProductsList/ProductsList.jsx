@@ -25,13 +25,18 @@ export function ProductsList() {
     /* USE EFFECT */
     useEffect(()=>{
         // Verify search param
-        if (search.includes('promo:')){
-            const sales_tag = search.split(':')[1]
+        const thereIsAPromo = search.includes('promo:')
+        if (thereIsAPromo){
+            const sales_tag = `${search.split(':')[1]}`
             setSearchTerm(sales_tag)
-        }
-        if (search !== '' && search !== 'none'){
-            setSearchParam(search)
-            setSearchTerm(search)
+        }else {
+            if (typeof(search) === 'string' && search !== 'none'){
+                setSearchParam(search)
+                setSearchTerm(search)
+            }else {
+                setSearchParam('')
+                setSearchTerm('')
+            }
         }
     },[search])
     useEffect(() => {
