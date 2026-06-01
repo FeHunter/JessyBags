@@ -91,7 +91,7 @@ function App() {
       <LookSugestProvider> {/* Outfit Sugesttion */}
         <AppRoutes />
         <Avatar />
-        <BannerCache />
+        {/* <BannerCache /> */}
       </LookSugestProvider>
     </BrowserRouter>
   )
