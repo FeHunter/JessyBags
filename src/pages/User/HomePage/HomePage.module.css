@@ -188,8 +188,8 @@
     .homePage {
         grid-template-rows: 35fr auto 30fr 5fr 25fr;
         height: auto;
-        /* gap: 50px; */
-        gap: 130px;
+        gap: 70px;
+        /* gap: 130px; */
     }
     
     .serviceText1, .serviceText3 {

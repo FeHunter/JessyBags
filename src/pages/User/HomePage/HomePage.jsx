@@ -90,18 +90,12 @@ export function HomePage() {
                     </div>
                     {/* Highlights */}
                     <div className={style.highlightsContent}>
-                        { options.Highlights.title && 
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }} >
-                                <span className={style.highlightIcon}> <i class="fa-solid fa-star"></i> </span>
-                                <button className={style.highlightsContentTitleBtn} onClick={()=>{NavigateToProductList()}} >{options.Highlights.title}</button>
-                            </div>
-                        }
                         <div className={style.highlightsList}>
-                            {highlightsProducts &&  <HighlightsGrade itens={highlightsProducts} /> }
+                            {highlightsProducts &&  <HighlightsGrade text={options.Highlights.title} itens={highlightsProducts} /> }
                         </div>
                     </div>
                     {/* Off - sales */}
-                    {   (options.small_banner.title || options.small_banner.image) && 
+                    {   (options.small_banner.title) && 
                         <span className={style.smallBannerContent}>
                             <SmallBannerHomePage
                                 onClick={ ()=>{  options?.small_banner.promo_action && NavigateTo(options.small_banner?.promo_action) } }
