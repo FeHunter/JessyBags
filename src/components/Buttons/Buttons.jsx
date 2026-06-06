@@ -46,3 +46,7 @@ export function FieldNumber ({onClick, onChange, value, min, placeholder}){
     return <input className={style.FieldNumber}
         type="number" value={value} min={min} placeholder={placeholder} onClick={onClick} onChange={onChange}  />
 }
+
+export function ButtonTitle ({onClick, title, label, icon}) {
+    return <button className={style.buttonTitle} title={title} onClick={onClick} > {label} {icon} </button>
+}

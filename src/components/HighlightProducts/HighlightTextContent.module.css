@@ -19,19 +19,22 @@
     min-width: 80%;
     background-color: transparent;
     font-weight: bold;
+    font-size: 1.1em;
     color: var(--background-color);
     background-color: var(--border-color);
     border-radius: 5px;
     border: none;
-    border-bottom: 1px solid var(--border-color);
-    transition: .1s;
+    border: 2px solid transparent;
+    transition: .3s;
 }
 .button:hover {
     cursor: pointer;
+    padding-bottom: 5%;
     color: var(--border-color);
+    border-bottom: 2px solid var(--border-color);
     background-color: var(--background-color);
-    border-radius: 0;
-    transition: .3s;
+    border-radius: 2px;
+    transition: .2s;
 }
 
 @media screen and (min-width: 900px) {

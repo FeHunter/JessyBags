@@ -3,6 +3,7 @@ import style from './ReleasesSlider.module.css'
 import { useNavigate } from 'react-router-dom'
 import { ProductCard } from '../../ProdcutCard/ProductCard'
 import { useCachedResource } from '../../../services/reactQuery/useCachedResource'
+import { ButtonTitle } from '../../Buttons/Buttons'
 
 export function ReleasesSlider (){
 
@@ -19,14 +20,12 @@ export function ReleasesSlider (){
     return (
         <section className={style.container}>
             <div className={style.header}>
-            <span className={style.highlightIcon}> <i class="fa-solid fa-star"></i> </span>
-                <button
-                    className={style.AllProductsBTN}
+                <ButtonTitle
+                    icon={ <i class="fa-solid fa-forward"></i> }
+                    title={'Explorar todos os produtos'}
+                    label={'Explorar opções'}
                     onClick={()=>{ navigate('/Lista-De-Produtos/none') }}
-                    title='Ver todos os produtos.'
-                >
-                    <h2 className={style.title}>Últimas peças... ver mais.</h2>
-                </button>
+                />
             </div>
             <div className={style.body}>
                 {products && products.map((p, i) => {
