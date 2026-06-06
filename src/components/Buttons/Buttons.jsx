@@ -34,8 +34,8 @@ export function ButtonFormValidation ({isValid, label, onClick}){
     }</button>
 }
 
-export function ButtonWebLink ({label, icon, link}){
-    return <a className={style.buttonWebLink} href={link} target="_blank">{icon}{label}</a>
+export function ButtonWebLink ({label, icon, link, onClick}){
+    return <a className={style.buttonWebLink} onClick={onClick} href={link} target="_blank">{icon}{label}</a>
 }
 
 export function ButtonText ({label, icon, onClick}){

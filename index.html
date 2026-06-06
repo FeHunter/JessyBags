@@ -22,28 +22,32 @@
 
     <!-- Google Analytics -->
      <script type="module">
+
       // Import the functions you need from the SDKs you need
       import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
       import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
-      // TODO: Add SDKs for Firebase products that you want to use
-      // https://firebase.google.com/docs/web/setup#available-libraries
+      
+      // Verify user cookies selection
+      import { APP_DB } from './src/AppSettings.js'
+      const USER_COOKIES_SELECTION = localStorage.getItem(APP_DB.localStorage.cookieStore)
 
-      // Your web app's Firebase configuration
-      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-      const firebaseConfig = {
-        apiKey: "AIzaSyAMB6tOUDDyqulGoJoOLIYS-a9i_m5RoNw",
-        authDomain: "lalunejessybags.firebaseapp.com",
-        databaseURL: "https://lalunejessybags-default-rtdb.firebaseio.com",
-        projectId: "lalunejessybags",
-        storageBucket: "lalunejessybags.appspot.com",
-        messagingSenderId: "748327107861",
-        appId: "1:748327107861:web:10f2069491cf20ca1c3d1c",
-        measurementId: "G-GWE32ZBL62"
-      };
-
-      // Initialize Firebase
-      const app = initializeApp(firebaseConfig);
-      const analytics = getAnalytics(app);
+      if (USER_COOKIES_SELECTION === 'accepted') {
+          const firebaseConfig = {
+            apiKey: "AIzaSyAMB6tOUDDyqulGoJoOLIYS-a9i_m5RoNw",
+            authDomain: "lalunejessybags.firebaseapp.com",
+            databaseURL: "https://lalunejessybags-default-rtdb.firebaseio.com",
+            projectId: "lalunejessybags",
+            storageBucket: "lalunejessybags.appspot.com",
+            messagingSenderId: "748327107861",
+            appId: "1:748327107861:web:10f2069491cf20ca1c3d1c",
+            measurementId: "G-GWE32ZBL62"
+          };
+          // Initialize Firebase
+          const app = initializeApp(firebaseConfig);
+          const analytics = getAnalytics(app);
+      }else {
+        console.log('(Google Analytics) - Cookies options not allowed')
+      }
     </script>
 
     <div id="root"></div>
