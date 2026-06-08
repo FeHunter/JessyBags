@@ -8,6 +8,9 @@
     background: linear-gradient(220deg, var(--button-color) 10%, rgba(0, 0, 0, 0) 10%);
     border-top: 1px solid var(--box-shadow-color);
     padding: 50px 0 20px 0;
+    margin-top: 70px;
+    border-radius: 30px;
+    box-shadow: -3px -3px 5px var(--box-shadow-color);
 }
 
 .cardsContainer {

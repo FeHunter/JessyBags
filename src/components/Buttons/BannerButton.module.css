@@ -1,0 +1,54 @@
+.button {
+    position: absolute;
+    bottom: 2%;
+    width: 50%;
+    padding: 2%;
+    background-color: transparent;
+    border: none;
+    transition: .1s;
+    overflow: hidden;
+}
+.buttonText {
+    position: relative;
+    color: var(--background-color);
+    text-align: left;
+    font-size: 1.1em;
+    border-bottom: 2px solid var(--box-shadow-color);
+    transition: 1s;
+}
+.button:hover > .buttonText {
+    cursor: pointer;
+    color: var(--text-color);
+    padding-left: 5%;
+    border-bottom: 2px solid var(--text-color);
+    transition: .5s;
+}
+
+.background {
+    position: absolute;
+    display: flex;
+    transform: scale(0) translateY(-100%);
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    background-color: var(--background-color);
+    border-radius: 10px;
+    opacity: 0;
+    transition: .5s;
+}
+.button:hover > .background {
+    opacity: .9;
+    transform: scale(1) translateY(0);
+    transition: .2s;
+}
+
+@media screen and (min-width: 900px) {
+    .button {
+        padding: 1%;
+        margin: 1%;
+        width: 30%;
+        font-size: 1.3em;
+    }
+    .button:hover {
+        padding-left: 3%;
+    }
+}

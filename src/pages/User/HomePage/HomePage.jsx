@@ -10,6 +10,7 @@ import { SmallBannerHomePage } from "../../../components/Banners/Small_Banner_Ho
 import { HighlightsGrade } from "../../../components/HighlightProducts/HighlightsGrade"
 import { SupabaseGetImage } from '../../../services/supabase/supabaseGetImage'
 import { useNavigate } from "react-router-dom"
+import { BannerHomePage } from "../../../components/Banners/Banner_Desktop/BannerHomePage"
 
 export function HomePage() {
     
@@ -69,31 +70,26 @@ export function HomePage() {
             container={
                 <section className={style.homePage}>
                     {isLoading && <LoadPageIndicator/>}
+
                     {/* Main - Banner */}
-                    <div
-                        className={style.BannerContent}
-                        style={{ backgroundImage: `URL("${options.main_banner.image || bannerImg}")` }}
-                        // title={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
-                        alt={`Imagem destaque do site, com o seguinte texto por cima: ${options.main_banner.title}`}
-                    >
-                        <div className={style.bannerBlackBK}></div>
-                        <div className={style.bannerInformations}>
-                            <p className={style.bannerTitle} style={{ whiteSpace: 'pre-line' }} >{options.main_banner.title}</p>
-                            <button className={style.bannerButton} onClick={()=>{ NavigateTo(options.main_banner?.promo_action) }} >Ver mais...</button>
-                        </div>
-                    </div>
+                    <span className={style.BannerContent} >
+                        <BannerHomePage options={options} />
+                    </span>
+
                     {/* Services */}
                     <div className={style.servicesContent}>
                         <p className={style.serviceText1} >{options.services.service1}</p>
                         <p className={style.serviceText2} >{options.services.service2}</p>
                         <p className={style.serviceText3} >{options.services.service3}</p>
                     </div>
+
                     {/* Highlights */}
                     <div className={style.highlightsContent}>
                         <div className={style.highlightsList}>
                             {highlightsProducts &&  <HighlightsGrade text={options.Highlights.title} itens={highlightsProducts} /> }
                         </div>
                     </div>
+
                     {/* Off - sales */}
                     {   (options.small_banner.title) && 
                         <span className={style.smallBannerContent}>
@@ -104,6 +100,7 @@ export function HomePage() {
                             />
                         </span>
                     }
+                    
                     {/* Releases */}
                     <div
                         className={style.releasesContent}
