@@ -20,7 +20,8 @@
     transition: var(--transition-time);
     margin: 0.1%;
     background-color: var(--background-color);
-    border-radius: 5px;
+    border: 1px solid var(--box-shadow-color);
+    border-radius: 20px;
 }
 .prodcutCard:hover {
     box-shadow: 5px 5px 10px var(--box-shadow-color);
@@ -61,8 +62,8 @@
     overflow: hidden;
     background-position: center;
     background-size: cover;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
 }
 .defaultImage, .segundImage {
     width: 100%;
@@ -95,7 +96,6 @@
     font-size: 0.9em;
     color: white;
     border-radius: 10px;
-    /* background-color: black; */
 }
 
 
@@ -116,10 +116,13 @@
     font-size: 1em;
     border: none;
     background-color: transparent;
+    transition: 1s;
 }
 .productName:hover {
     cursor: pointer;
     text-decoration: underline;
+    padding-left: 5%;
+    transition: .5s;
 }
 .productPrice {
     text-align: left;
@@ -143,24 +146,38 @@
     display: flex;
     justify-content: space-around;
     gap: 5%;
-    width: 50%;
-    right: -.5%;
-    top: 51%;
+    width: 60%;
+    right: 0;
+    top: 50%;
     padding: 2% 1%;
     background-color: var(--background-color);
     border-bottom: 1px solid transparent;
     border-top-left-radius: 15px;
 }
 .button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 40px;
+    min-height: 25px;
+    padding: 1%;
     background-color: transparent;
-    border: none;
+    border-radius: 20px;
+    border: 2px solid var(--box-shadow-color);
+    box-shadow: 4px 4px 2px var(--box-shadow-color);
 }
 .button:hover {
     cursor: pointer;
+    border-left: 2px solid var(--border-color);
+    border-right: 2px solid var(--border-color);
+}
+.button:active {
+    border: 2px solid var(--border-color);
+    border-left: 2px solid var(--background-color);
+    border-right: 2px solid var(--background-color);
 }
 .button i {
     font-size: 1em;
-    /* color: gray; */
 }
 
 /* Animaitons */
@@ -205,12 +222,18 @@
         display: flex;
         justify-content: space-around;
         gap: 20px;
-        width: 25%;
+        width: 35%;
         right: 2%;
         bottom: 2%;
+        padding: 1%;
         left: auto;
         top: auto;
         border: 1px solid transparent;
+        /* border: 1px solid red; */
+    }
+    .button {
+        min-width: 50px;
+        min-height: 40px;
     }
     .button i {
         font-size: 1.3em;
