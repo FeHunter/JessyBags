@@ -15,25 +15,28 @@
 }
 
 .button {
+    min-height: 50px;
     padding: 2% 3%;
     min-width: 80%;
     background-color: transparent;
     font-weight: bold;
     font-size: 1.1em;
-    color: var(--background-color);
-    background-color: var(--border-color);
-    border-radius: 5px;
-    border: none;
-    border: 2px solid transparent;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    box-shadow: 4px 4px 5px var(--box-shadow-color);
+    border-radius: 20px;
+    border: 2px solid var(--box-shadow-color);
     transition: .3s;
 }
 .button:hover {
     cursor: pointer;
-    padding-bottom: 5%;
+    min-height: 70px;
+    font-size: 1.2em;
     color: var(--border-color);
-    border-bottom: 2px solid var(--border-color);
+    border-radius: 30px;
+    border-left: 2px solid var(--border-color);
+    border-right: 2px solid var(--border-color);
     background-color: var(--background-color);
-    border-radius: 2px;
     transition: .2s;
 }
 

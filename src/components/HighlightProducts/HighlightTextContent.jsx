@@ -12,7 +12,7 @@ export function HighlightTextContent ({ text }) {
     return (
         <div className={style.container}>
             <h2 className={style.itemTextText} > {text || ''} </h2>
-            <button className={style.button} onClick={NavigateToProductList} >Ver mais...</button>
+            <button className={style.button} onClick={NavigateToProductList} >Ver peças</button>
         </div>
     )
 }

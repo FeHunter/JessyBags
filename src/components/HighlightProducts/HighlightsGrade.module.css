@@ -34,9 +34,8 @@
     height: 100%;
     transition: .5s;
     overflow: hidden;
-    border: 2px solid var(--background-color);
-    border-top-right-radius: 10px;
-    border-top-left-radius: 10px;
+    border: 10px solid var(--background-color);
+    border-radius: 20px;
 }
 
 .item1:hover , .item2:hover, .item3:hover  {
@@ -74,11 +73,14 @@
     grid-template-columns: 60% 20% 20%;
     grid-template-rows: 100%;
     grid-template-areas: 'name btn1 btn2';
+    align-items: center;
     bottom: 0;
     min-height: 10%;
     width: 100%;
-    background-color: var(--background-color);
-    transition: .7s;    
+    padding: 1%;
+    background-color: rgba(255, 255, 255, .5);
+    backdrop-filter: blur(20px);
+    transition: .7s;
 }
 .name {
     grid-area: name;
@@ -94,17 +96,21 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: transparent;
-    border: none;
-    color: var(--text-color);
-    transition: .3s;
+    height: 80%;
+    min-height: 30px;
     padding: 2%;
-    border-bottom: 1px solid transparent;
+    margin: 0 2%;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    box-shadow: 2px 2px 2px var(--box-shadow-color);
+    transition: .3s;
 }
 .name:hover, .button1:hover , .button2:hover {
     cursor: pointer;
     transition: .1s;
-    border-bottom: 1px solid var(--border-color);
+    border: 1px solid var(--border-color);
 }
 
 @media screen and (min-width: 900px) {
@@ -121,15 +127,15 @@
         justify-content: space-between;
         /* border: 1px solid red; */
     }
-    .item1, .item2, .item3 {
+    .item1, .item3 {
         border: 5px solid var(--background-color);
-        border-radius: 10px;
+        border-radius: 25px;
         width: 100%;
         height: 100%;
     }
-    .item1:hover , .item2:hover, .item3:hover  {
-        border-radius: 10px;
-        box-shadow: 2px 2px 5px var(--box-shadow-color);
+    .item1:hover, .item3:hover  {
+        border-radius: 30px;
+        box-shadow: 4px 4px 5px var(--box-shadow-color);
     }
     .item2 {
         display: none;
@@ -139,9 +145,12 @@
         text-align: center;
     }
     .buttons {
-        grid-template-columns: 80% 10% 10%;
+        grid-template-columns: 70% 15% 15%;
         grid-template-rows: 100%;
         grid-template-areas: 'name btn1 btn2';
         min-height: 80px;
+    }
+    .name, .button1, .button2 {
+        height: 80%;
     }
 }
