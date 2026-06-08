@@ -72,7 +72,7 @@ export function Header() {
     }
 
     return (
-        <header className={style.header} style={isFixed ? { position: "fixed" } : {}} >
+        <header className={style.header} style={isFixed ? { position: "fixed", width: '95dvw', top: '.5%', left: '2.5%' } : {}} >
 
             <div className={style.searchContainer}>
                 {/* <span>

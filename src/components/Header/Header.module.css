@@ -4,14 +4,11 @@
     grid-template-columns: 50% 10% 40%;
     grid-template-rows: 100%;
     grid-template-areas: 'title search buttons';
-    /* grid-template-columns: 20% 40% 40%;
-    grid-template-rows: 100%;
-    grid-template-areas: 'search title buttons'; */
     width: 100dvw;
     height: 50px;
     background-color: var(--header-color);
-    box-shadow: 1px 1px 3px var(--box-shadow-color);
-    backdrop-filter: blur(2px);
+    box-shadow: 1px 1px 2px var(--box-shadow-color);
+    border-radius: 20px;
 }
 
 .titleContainer, .searchContainer, .buttonsContainerDesktop, .buttonsContainerMobile {
