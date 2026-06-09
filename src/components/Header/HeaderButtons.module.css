@@ -21,6 +21,11 @@
     transition: .2s;
 }
 
+.button:active  {
+    cursor: progress;
+    border: 2px solid transparent;
+}
+
 @media screen and (min-width: 900px) {
     .button {
         min-width: 50px;

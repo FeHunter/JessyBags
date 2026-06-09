@@ -81,10 +81,15 @@
     transition: .2s;
 }
 .productImage:hover > .segundImage {
-    cursor: pointer;
     transform: translateX(0) scale(1.05);
     opacity: 1;
     transition: .2s;
+}
+.productImage:hover {
+    cursor: pointer;
+}
+.productImage:active {
+    cursor: progress;
 }
 
 .label {
@@ -123,6 +128,9 @@
     text-decoration: underline;
     padding-left: 5%;
     transition: .5s;
+}
+.productName:active {
+    cursor: progress;
 }
 .productPrice {
     text-align: left;
@@ -172,6 +180,7 @@
     border-right: 2px solid var(--border-color);
 }
 .button:active {
+    cursor: progress;
     border: 2px solid var(--border-color);
     border-left: 2px solid var(--background-color);
     border-right: 2px solid var(--background-color);

@@ -26,6 +26,9 @@
     padding: .5%;
     border-bottom: 1px solid var(--box-shadow-color);
     background: linear-gradient(320deg, var(--button-color) 8%, rgba(0, 0, 0, 0) 8%);
+    border-bottom-right-radius: 25px;
+    border-bottom-left-radius: 25px;
+    box-shadow: 4px 4px 2px var(--box-shadow-color);
 }
 .imageContent {
     grid-area: images;

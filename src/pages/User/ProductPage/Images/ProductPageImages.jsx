@@ -41,7 +41,7 @@ export function ProductPageImages ({ images, name }) {
                         className={style.sliderImage}
                         alt={`img_${name}_${img}`}
                         src={img}
-                        onClick={()=>{ selectImg(img) }}
+                        onMouseEnter={()=>{ selectImg(img) }}
                     />
                 })
                 }

@@ -83,13 +83,15 @@
     align-items: center;
     gap: 5%;
     border: none;
-    padding: 1%;
+    padding: 2% 5%;
     background-color: transparent;
-    border-bottom: 1px solid transparent;
+    border: 2px solid transparent;
+    border-radius: 20px;
 }
 .favoriteBtn:hover {
     cursor: pointer;
-    border-bottom: 1px solid var(--button-border);
+    border: 2px solid var(--box-shadow-color);
+    box-shadow: 4px 4px 2px var(--box-shadow-color);
 }
 
 .buyBtn, .additionalBtn {
@@ -98,10 +100,10 @@
     padding: 4% 1%;
     color: var(--button-text-color);
     font-weight: bold;
-    border: 1px solid transparent;
     background-color: var(--button-color);
     transition: .1s;
-    border-radius: 5px;
+    border: 1px solid transparent;
+    border-radius: 15px;
 }
 .buyBtn:hover, .additionalBtn:hover {
     cursor: pointer;
@@ -123,14 +125,23 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 1%;
+    padding: 2% 5%;
     border: none;
     border-bottom: 1px solid transparent;
     background-color: transparent;
+    border-radius: 20px;
+    border: 2px solid var(--box-shadow-color);
+    box-shadow: 4px 4px 2px var(--box-shadow-color);
 }
 .shippingTaxBtn:hover, .shippingAddressBtn:hover {
     cursor: pointer;
-    border-bottom: 1px solid var(--button-border);
+    border: 2px solid var(--border-color);
+}
+
+/* Progress on press to all buttons */
+.favoriteBtn:active, .buyBtn:active, .additionalBtn:active, .shippingTaxBtn:active, .shippingAddressBtn:active {
+    cursor: progress;
+    border: 2px solid transparent;
 }
 
 /* Window - Shipping option */
@@ -180,6 +191,9 @@
     .buttonsContainer{
         padding: 1%;
         width: 70%;
+    }
+    .buyBtn, .additionalBtn {
+        box-shadow: 4px 4px 2px var(--box-shadow-color);
     }
 
     .windowShippingOption {

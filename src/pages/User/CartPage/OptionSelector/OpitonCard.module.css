@@ -6,13 +6,16 @@
         'icon carrie price'
         'iconTime delivery price'
     ;
-    background-color: var(--background-color);
-    border-radius: 5px;
-    border: 1px solid transparent;
     font-size: .9em;
+    padding: 1%;
+    background-color: var(--background-color);
+    border-radius: 20px;
+    border: 2px solid var(--box-shadow-color);
+    transition: .5s;
 }
 .optionCard:active {
-    border: 1px solid var(--border-color);
+    cursor: wait;
+    border: 2px solid transparent;
 }
 .opCardIcon, .opCardIconTime, .opCardPrice {
     display: flex;
@@ -46,6 +49,9 @@
 @media screen and (min-width: 900px) {
     .optionCard:hover {
         cursor: pointer;
-        border: 1px solid var(--border-color);
+        border-left: 2px solid var(--border-color);
+        border-right: 2px solid var(--border-color);
+        box-shadow: 4px 4px 2px var(--box-shadow-color);
+        transition: .3s;
     }
 }
