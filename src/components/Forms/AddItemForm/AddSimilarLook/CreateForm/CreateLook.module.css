@@ -1,0 +1,182 @@
+.container {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+        'text'
+        'clothes'
+        'image'
+        'buttons'
+    ;
+    height: 100%;
+    gap: 20px;
+    padding: 2% 1%;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+}
+
+/* ALL AREAS */
+.TextContainer, .addClothesContainer, .addImageLook, .buttonsContainer {
+    width: 100%;
+    height: 100%;
+    padding: 1%;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: .5s;
+}
+.TextContainer:hover, .addClothesContainer:hover, .addImageLook:hover, .buttonsContainer:hover {
+    background-color: var(--background-color);
+    border: 1px solid var(--box-shadow-color);
+    box-shadow: 4px 4px 5px var(--box-shadow-color);
+    transform: scale(1.01);
+    transition: .2s;
+}
+
+.warningText {
+    font-size: 1.2em;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Text Area */
+.TextContainer {
+    grid-area: text;
+}
+.textArea, .textAreaField {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* CLOTHES */
+.addClothesContainer {
+    grid-area: clothes;
+}
+/* CARD - Select clothes */
+.cardSelectClothes {
+    display: grid;
+    grid-template-columns: 80% 20%;
+    grid-auto-rows: 100%;
+    grid-template-areas: 'cardClothesSelect cardClothesQtd';
+    gap: 2px;
+    width: 100%;
+    margin: 2% 1%;
+    border: 2px solid var(--box-shadow-color);
+    border-radius: 5px;
+}
+.cardSelectClothesSelection, .cardSelectClothesQtd {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.cardSelectClothesSelection {
+    grid-area: cardClothesSelect;
+}
+.cardSelectClothesSelection select {
+    width: 100%;
+    min-height: 30px;
+    border: 2px solid var(--box-shadow-color);
+    border-radius: 10px;
+}
+.cardSelectClothesSelection select:hover {
+    cursor: pointer;
+    border-left: 2px solid var(--border-color);
+    border-right: 2px solid var(--border-color);
+}
+.cardSelectClothesQtd {
+    grid-area: cardClothesQtd;
+    align-items: center;
+}
+.cardSelectClothesQtdInput {
+    width: 80%;
+    text-align: center;
+    border: 1px solid var(--box-shadow-color);
+    border-radius: 10px;
+}
+
+/* View Current look on edition */
+.currentLookEdition {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 1%;
+}
+
+/* Card Clothes on look */
+.cardClothesOnLook {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1%;
+    border: 2px solid var(--box-shadow-color);
+}
+
+/* IMAGES */
+.addImageLook {
+    grid-area: image;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 2%;
+    width: 100%;
+    height: 100%;
+}
+.selectedImage {
+    width: 100%;
+    max-width: 200px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+}
+.removeImageBtn {
+    min-height: 50px;
+}
+
+/* BUTTONS container */
+.buttonsContainer {
+    grid-area: buttons;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 1% 0;
+    border-top: 1px solid var(--border-color);
+}
+
+@media screen and (min-width: 900px) {
+    .container {
+        display: grid;
+        grid-template-columns: 50% 50%;
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            'text text'
+            'clothes image'
+            'buttons buttons'
+        ;
+        gap: 0;
+        row-gap: 10px;
+    }
+    /* TEXT */
+    .TextContainer {
+        /* border: 1px solid red; */
+    }
+
+    .addClothesContainer {
+        padding: 1%;
+    }
+    .cardSelectClothes {
+        align-items: center;
+        min-height: 70px;
+    }
+    .addClothesSelect {
+        font-size: 1em;
+    }
+    .selectedImage {
+        width: 100px;
+        height: 200px;
+        max-width: 200px
+    }
+    .buttonsContainer {
+        border: transparent;
+    }
+}

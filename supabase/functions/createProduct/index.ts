@@ -1,5 +1,4 @@
 // TO-DO: Verify if user is admin - Fix to validate data
-
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { buildCorsHeader } from "../_shared/cors.ts";
 import { getAuthenticatedUser } from "../_shared/getAuthUser.ts";
@@ -10,6 +9,7 @@ import {
   SaveSegundImage,
 } from "./SaveImages.ts";
 import { AdminVerifiyUserPermission } from "../_shared/adminUserPermission.ts";
+import { SaveSugestionLook } from "./SaveSugestionLook.ts";
 
 const URL_SUPABASE = Deno.env.get("URL_SUPABASE");
 const SERVICE_ROLE_KEY_SUPABASE = Deno.env.get("SERVICE_ROLE_KEY_SUPABASE");
@@ -175,15 +175,30 @@ Deno.serve(async (req: Request) => {
         console.log("Error to save images");
       }
     }
-    // Save Look Image
-    if (SimilarLookImage) {
-      const saveSimilarLookImage = await SaveLookImage(
-        SimilarLookImage,
-        item_saved.id,
-      );
-      if (!saveSimilarLookImage) {
-        console.log("Error to save images");
+    // Save Look Image -> Return image url to save with obj of the sugestion_look
+    if (body.similar_look){
+
+      /*
+        Receive arrays with looks ids and images
+        1° save all images
+        2° save all img and save link with look_sugestion obj
+        3° save final obj with look + img on table 
+      */
+
+      // Save images
+      if (SimilarLookImage) {
+        const saveSimilarLookImage = await SaveLookImage(
+          SimilarLookImage,
+          item_saved.id,
+        );
+        if (!saveSimilarLookImage) {
+          console.log("Error to save images");
+        }
       }
+      
+      // Save on table
+      SaveSugestionLook(body.similar_look)
+
     }
 
     console.log("Ok");

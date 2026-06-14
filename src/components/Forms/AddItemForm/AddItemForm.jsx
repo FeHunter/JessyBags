@@ -17,6 +17,7 @@ import { supabase } from "../../../services/supabase/supabaseClient"
 import { FormAddSimilarLook } from "./AddSimilarLook/FormAddSimilarLook"
 import { APP_DB } from "../../../AppSettings"
 import default_img from '../../../assets/img/default_img.jpg'
+import { FormCreateLookSugestion } from "./AddSimilarLook/FormCreateLookSugestion"
 
 export function AddItemForm ({toEdit, allProducts, setReload}){
 
@@ -387,7 +388,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                     </FormSection>
                     {/* Recomended products */}
                     <FormSection label="Produtos recomendados" startHidden={true} >
-                        <FormAddSimilarLook
+                        {/* <FormAddSimilarLook
                             user={user}
                             currentItem={toEdit}
                             allProducts={allProducts}
@@ -396,6 +397,11 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                             }}
                             currentLookImg={similarLookImage}
                             getLookImage={(img) => { setSimilarLookImage(img) }}
+                        /> */}
+                        <FormCreateLookSugestion
+                            user={user}
+                            mainItem={toEdit}
+                            allProducts={allProducts}
                         />
                     </FormSection>
                 </div>
