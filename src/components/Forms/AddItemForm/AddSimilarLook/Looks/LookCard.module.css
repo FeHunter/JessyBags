@@ -1,0 +1,75 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5%;
+    max-width: 45%;
+    margin: 1%;
+    border: 1px solid var(--box-shadow-color);
+    border-radius: 10px;
+    box-shadow: 4px 4px 2px var(--box-shadow-color);
+}
+.title {
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    text-wrap: wrap;
+    margin-top: 5px;
+}
+
+.cardContainer {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-auto-rows: 50% 50%;
+    grid-template-areas:
+        'card1 card2'
+        'card3 card4'
+    ;
+    gap: 2px;
+}
+
+.card1, .card2, .card3, .card4 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: .5s;
+}
+.card1:hover, .card2:hover, .card3:hover, .card4:hover {
+    transform: scale(0.9);
+    transition: .2s;
+}
+.cardText {
+    text-align: center;
+    font-size: .8em;
+}
+.cardText:hover {
+    cursor: default;
+}
+
+.editButton {
+    z-index: 1;
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    top: 33%;
+    left: 33%;
+    background-color: var(--background-color);
+    border-radius: 50%;
+    border: 2px solid var(--box-shadow-color);
+    box-shadow: 4px 4px 2px var(--box-shadow-color);
+    transition: .5s;
+}
+.editButton:hover {
+    cursor: pointer;
+    background-color: var(--border-color);
+    transform: scale(1.3);
+    transition: .2s;
+}
+.editButton:hover > i {
+    color: var(--background-color);
+}

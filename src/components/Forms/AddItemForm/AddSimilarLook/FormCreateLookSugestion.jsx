@@ -8,6 +8,7 @@ import { AdminCallEdgeFunctionActions } from '../../../../services/supabase/supa
 import { APP_DB } from '../../../../AppSettings'
 import { FormSection } from '../../FormSection'
 import { CreateLook } from './CreateForm/CreateLook'
+import { LookCard } from './Looks/LookCard'
 
 export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
 
@@ -103,19 +104,15 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
                 <div className={style.content} >
                     { allProducts && <CreateLook mainItem={mainItem} MAXSELECTION={MAXSELECTION} allProducts={allProducts} /> || <p>Carregando produtos...</p> }
                 </div>
-
             </FormSection>
+            {/* Current Saved looks */}
             <FormSection label='Looks desta peça' startHidden={true} >
                 <p>Produtos selecionados:</p>
-                {
-                    looks.length > 0 && looks.map((look, i) => {
-                        return (
-                            <section key={`sugestion_look_${i}`} >
-                                <p>Look {i}</p>
-                            </section>
-                        )
-                    })
-                }
+                <div className={style.currentSavedLooks} >
+                    <LookCard MAXSELECTION={MAXSELECTION} title={'Jantar romantico a noite'} />
+                    <LookCard MAXSELECTION={MAXSELECTION} title={'Copa do mundo 2026'} />
+                    <LookCard MAXSELECTION={MAXSELECTION} title={'Balada com amigos'} />
+                </div>
             </FormSection>
         </section>
     )

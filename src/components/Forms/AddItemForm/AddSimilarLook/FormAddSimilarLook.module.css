@@ -41,6 +41,12 @@
     border-radius: 20px;
 }
 
+.currentSavedLooks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
 @media screen and (min-width: 900px) {
     .selectedImage {
         width: 200px;
