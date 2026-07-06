@@ -56,6 +56,16 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
         setEditItem(null)
         setEditLookImg(null)
     }
+    function handleAddLook (look) {
+        const index = looks.findIndex((item) => item.title === look.title)
+        if (index === -1){
+            looks.push(look)
+            console.log(looks)
+            return true
+        }
+        toast('Look já adicionado')
+        return null
+    }
 
     function RemoveProduct (index) {
         let upt = [...editItem]
@@ -106,7 +116,12 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
                         Adicione até {MAXSELECTION} produtos para composição do look.
                     </p>
                     { allProducts
-                        && <CreateLook mainItem={mainItem} MAXSELECTION={MAXSELECTION} allProducts={allProducts} />
+                        && <CreateLook
+                            allProducts={allProducts}
+                            mainItem={mainItem}
+                            MAXSELECTION={MAXSELECTION}
+                            handleAddLook={handleAddLook}
+                        />
                         || <p>Carregando produtos...</p>
                     }
                 </div>
@@ -115,9 +130,9 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
             <FormSection label='Looks desta peça' startHidden={true} >
                 <p>Produtos selecionados:</p>
                 <div className={style.currentSavedLooks} >
-                    <LookCard MAXSELECTION={MAXSELECTION} title={'Jantar romantico a noite'} />
-                    <LookCard MAXSELECTION={MAXSELECTION} title={'Copa do mundo 2026'} />
-                    <LookCard MAXSELECTION={MAXSELECTION} title={'Balada com amigos'} />
+                    { looks.length > 0 && looks.map((look, i) => {
+                        return <LookCard key={`look${i}_${look.title}`} MAXSELECTION={MAXSELECTION} look={look} />
+                    }) }
                 </div>
             </FormSection>
         </section>
