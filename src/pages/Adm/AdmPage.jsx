@@ -28,6 +28,7 @@ export function AdmPage() {
     const [user, setUser] = useState(null)
     const [isAdmin, setIsAdmin] = useState(true) // turn true for test
     const [visible, setVisible] = useState(1);
+    const [expand, setExpand] = useState(false)
 
     // USE EFFECTS
     useEffect( ()=>{
@@ -55,19 +56,22 @@ export function AdmPage() {
             <DefaultPageLayout
                 header={<Header />}
                 container={ <>
-                    <section className={style.admPage}>
+                    <section className={expand && style.admPageExpanded || style.admPage} >
                         <ToastContainer/>
-                        <div className={style.buttonArea}>
-                            <ButtonAdmHeader onClick={() => setVisible(0)} label={<><i class="fa-solid fa-house"></i>Configurações do Site</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(1)} label={<><i class="fa-solid fa-house"></i>Home Page</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(2)} label={<><i class="fa-solid fa-bag-shopping"></i>Adicionar Produto</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-note-sticky"></i>Produtos</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-solid fa-share-nodes"></i>Contato</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-circle-check"></i>Botões extras</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(7)} label={<><i class="fa-solid fa-tag"></i>Gestão de Promoções</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(8)} label={<><i class="fa-solid fa-dolly"></i>Gestão de Entregas</>} />
-                            <ButtonAdmHeader onClick={() => setVisible(9)} label={<><i class="fa-regular fa-handshake"></i>Termos para uso</>} />
+                        <div className={style.buttonArea} >
+                            <button className={style.expandButton} onClick={()=>{ setExpand(!expand) }} >  </button>
+                            <div className={style.buttonAreaBtns} >
+                                <ButtonAdmHeader onClick={() => setVisible(0)} label={<><i class="fa-solid fa-house"></i>Configurações do Site</>} />
+                                <ButtonAdmHeader onClick={() => setVisible(1)} label={<><i class="fa-solid fa-house"></i>Home Page</>} />
+                                <ButtonAdmHeader onClick={() => setVisible(2)} label={<><i class="fa-solid fa-bag-shopping"></i>Adicionar Produto</>} />
+                                <ButtonAdmHeader onClick={() => setVisible(3)} label={<><i class="fa-solid fa-note-sticky"></i>Produtos</>} />
+                                <ButtonAdmHeader onClick={() => setVisible(4)} label={<><i class="fa-solid fa-share-nodes"></i>Contato</>} />
+                                <ButtonAdmHeader onClick={() => setVisible(5)} label={<><i class="fa-regular fa-address-card"></i>Sobre a empresa/mim</>} />
+                                <ButtonAdmHeader onClick={() => setVisible(6)} label={<><i class="fa-regular fa-circle-check"></i>Botões extras</>} />
+                                <ButtonAdmHeader onClick={() => setVisible(7)} label={<><i class="fa-solid fa-tag"></i>Gestão de Promoções</>} />
+                                <ButtonAdmHeader onClick={() => setVisible(8)} label={<><i class="fa-solid fa-dolly"></i>Gestão de Entregas</>} />
+                                <ButtonAdmHeader onClick={() => setVisible(9)} label={<><i class="fa-regular fa-handshake"></i>Termos para uso</>} />
+                            </div>
                         </div>
                         <div className={style.formsArea}>
                             {visible === 0 && (

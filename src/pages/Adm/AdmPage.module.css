@@ -1,9 +1,11 @@
-.admPage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.admPage, .admPageExpanded {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto;
+    grid-template-areas: 'buttons' 'forms';
+    gap: 2%;
     width: 100%;
+    background-color: var(--background-color);
 }
 
 .buttonArea, .formsArea {
@@ -12,8 +14,26 @@
     padding: 1%;
     width: 100%;
 }
+.buttonArea {
+    grid-area: buttons;
+    display: grid;
+    grid-template-columns: auto 30px;
+    grid-template-rows: 100%;
+    grid-template-areas: 'btnButtons expandButton';
+}
+.buttonAreaBtns {
+    grid-area: btnButtons;
+    width: 95%;
+}
+.expandButton {
+    grid-area: expandButton;
+    background-color: var(--button-border);
+    border: none;
+    border-radius: 10px;
+}
 
 .formsArea {
+    grid-area: forms;
     align-items: center;
 }
 .formTitle {
@@ -28,16 +48,20 @@
 }
 
 @media screen and (min-width: 900px){
-    .admPage {
-        flex-direction: row;
-        align-items: baseline;
-        justify-content: space-evenly;
+    .admPage, .admPageExpanded {
+        grid-template-columns: 30% 70%;
+        grid-template-rows: 100%;
+        grid-template-areas: 'buttons forms';
+        transition: .5s;
+    }
+    .admPageExpanded {
+        grid-template-columns: 15% 75%;
+        transition: .5s;
     }
     .buttonArea{
-        width: 30%;
+        /* width: 30%; */
     }
     .formsArea {
         justify-content: center;
-        width: 60%;
     }
 }

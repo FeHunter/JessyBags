@@ -14,6 +14,7 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
     const [lookToEdit, setLookToEdit] = useState(toEdit || null)
     const [look, setLook] = useState([])
     const [lookObj, setLookObj] = useState({
+        look_id: '',
         title: '',
         description: '',
         clothes: new Array(MAXSELECTION).fill().map(()=>({id: 0, qtd: 1})),
@@ -22,18 +23,24 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
 
     // USE EFFECT
     useEffect(()=>{
-
         // set off loading
         setTimeout(() => {
             setLoading(false)
         }, 200);
-
         // check look to edition
         if (toEdit){
+            console.log(toEdit)
             setLookObj(toEdit)
         }
-
     },[])
+    useEffect(()=>{
+        // auto off loading
+        if (loading){
+            setTimeout(() => {
+                setLoading(false)
+            }, 100);
+        }
+    },[loading])
 
     const ClothesSelection = () => {
         const elements = []
@@ -48,6 +55,7 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
                                 const item = allProducts.find((item) => { return parseInt(item.id) === parseInt(e.target.value) })
                                 if (item){
                                     setLookObj( (prev) => {
+                                        console.log(prev)
                                         const clothes = [...prev.clothes]
                                         clothes[i].id = parseInt(item.id)
                                         clothes[i].name = item.name
@@ -97,18 +105,29 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
     }
 
     const handleSaveLook = () => {
-        setLoading(true)
-        handleAddLook(lookObj)
+        const lookToSave = lookObj
+        // Generate a new id
+        if (!toEdit){
+            lookToSave.look_id = IdGenerate()
+        }
+        // send look
+        handleAddLook(lookToSave)
         // reset values
-        setTimeout(() => {
-            setLookObj({
-                title: '',
-                description: '',
-                clothes: new Array(MAXSELECTION).fill().map(()=>({id: 0, qtd: 1})),
-                img: null 
-            })
-            setLoading(false)
-        }, 500);
+        setLookObj({
+            look_id: '',
+            title: '',
+            description: '',
+            clothes: new Array(MAXSELECTION).fill().map(()=>({id: 0, qtd: 1})),
+            img: null 
+        })
+        setLookToEdit(null)
+
+        setLoading(true)
+    }
+
+    const IdGenerate = (lookTitle) => {
+        const data = Date.now()
+        return `${lookTitle}-${data}`
     }
 
     return (

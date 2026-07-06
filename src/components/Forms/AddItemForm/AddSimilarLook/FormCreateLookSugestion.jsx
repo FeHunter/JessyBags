@@ -28,7 +28,7 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
         if (loading) {
             setTimeout(() => {
                 setLoading(false)
-            }, 150);
+            }, 200);
         }
     },[loading])
 
@@ -69,16 +69,22 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
         setEditLookImg(null)
     }
     function handleAddLook (look) {
-        setLoading(true)
-        const index = looks.findIndex((item) => item.title === look.title)
-        if (index === -1){
-            looks.push(look)
-            toast('Look adicionado!')
-        }else {
+        const index = looks.findIndex((item) => item.look_id == look.look_id)
+        // update
+        if (index != -1){
             looks[index] = look
             toast('Look Atualizado!')
+            setLoading(true)
+            return
         }
-        return true
+        // Create a new one
+        looks.push(look)
+        toast('Look adicionado!')
+        // reset
+        setToEdit(null)
+
+        setLoading(true)
+        return
     }
     function handleEditLook (index) {
         setLoading(true)
