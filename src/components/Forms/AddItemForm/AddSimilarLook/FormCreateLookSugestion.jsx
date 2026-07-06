@@ -14,12 +14,24 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
 
 
     const MAXSELECTION = 4
+    const [loading, setLoading] = useState(false)
     const [allLooks, setAllLooks] = useState([]) // All looks array
     const [looks, setLooks] = useState([]) // The arrays with the looks, espected obj with { clothes: [obj], title: string, description: string }
     const [selectedLook, setSelectedLook] = useState({ clothes: [], title: '', description: ''  }) // Current look array selected with the looks
+    const [toEdit, setToEdit] = useState(null)
     // Editing look
     const [editItem, setEditItem] = useState(null)
     const [editLookImg, setEditLookImg] = useState(null)
+
+
+    useEffect(()=>{
+        if (loading) {
+            setTimeout(() => {
+                setLoading(false)
+            }, 150);
+        }
+    },[loading])
+
 
     function AddLook () {
         if (!selectedLook || !editItem) {
@@ -57,14 +69,20 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
         setEditLookImg(null)
     }
     function handleAddLook (look) {
+        setLoading(true)
         const index = looks.findIndex((item) => item.title === look.title)
         if (index === -1){
             looks.push(look)
-            console.log(looks)
-            return true
+            toast('Look adicionado!')
+        }else {
+            looks[index] = look
+            toast('Look Atualizado!')
         }
-        toast('Look já adicionado')
-        return null
+        return true
+    }
+    function handleEditLook (index) {
+        setLoading(true)
+        setToEdit(looks[index])
     }
 
     function RemoveProduct (index) {
@@ -115,8 +133,9 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
                     <p style={{ width: '100%', fontSize: '1.2em', textAlign: 'center', margin: '1% 0%' }} >
                         Adicione até {MAXSELECTION} produtos para composição do look.
                     </p>
-                    { allProducts
+                    { (allProducts && !loading)
                         && <CreateLook
+                            toEdit={toEdit}
                             allProducts={allProducts}
                             mainItem={mainItem}
                             MAXSELECTION={MAXSELECTION}
@@ -130,8 +149,8 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
             <FormSection label='Looks desta peça' startHidden={true} >
                 <p>Produtos selecionados:</p>
                 <div className={style.currentSavedLooks} >
-                    { looks.length > 0 && looks.map((look, i) => {
-                        return <LookCard key={`look${i}_${look.title}`} MAXSELECTION={MAXSELECTION} look={look} />
+                    { !loading && looks.length > 0 && looks.map((look, i) => {
+                        return <LookCard key={`look${i}_${look.title}`} MAXSELECTION={MAXSELECTION} look={look} handleToEdit={()=>{ handleEditLook(i) }} />
                     }) }
                 </div>
             </FormSection>

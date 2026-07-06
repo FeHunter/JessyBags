@@ -8,9 +8,10 @@ import { FormInputImage } from '../../../FormInputImage'
 import default_img from '../../../../../assets/img/default_img.jpg'
 import { LoadIndicator } from '../../../../LoadIndicator/LoadIndicator'
 
-export function CreateLook ({ mainItem, MAXSELECTION, allProducts, handleAddLook }){
+export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handleAddLook }){
 
     const [loading, setLoading] = useState(true)
+    const [lookToEdit, setLookToEdit] = useState(toEdit || null)
     const [look, setLook] = useState([])
     const [lookObj, setLookObj] = useState({
         title: '',
@@ -19,33 +20,54 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, handleAddLook
         img: null 
     })
 
+    // USE EFFECT
     useEffect(()=>{
+
+        // set off loading
         setTimeout(() => {
             setLoading(false)
         }, 200);
+
+        // check look to edition
+        if (toEdit){
+            setLookObj(toEdit)
+        }
+
     },[])
 
     const ClothesSelection = () => {
         const elements = []
         for (let i=0; i < MAXSELECTION; i++){
+            const checkOptionValue = lookObj.clothes[i].id || 0
             elements.push(
                 <div key={`option_clothes_${i}`} className={style.cardSelectClothes} >
                     <div className={style.cardSelectClothesSelection} >
                         <label htmlFor={`select_${i}_op`}>{i + 1}° Opção</label>
-                        <select className={style.addClothesSelect} name="product_list_of_recomended" id={`select_${i}_op`}
+                        <select className={style.addClothesSelect} name="product_list_of_recomended" id={`select_${i}_op` } initialValue={checkOptionValue}
                             onChange={(e) => {
                                 const item = allProducts.find((item) => { return parseInt(item.id) === parseInt(e.target.value) })
-                                setLookObj( (prev) => {
-                                    const clothes = [...prev.clothes]
-                                    clothes[i].id = parseInt(item.id)
-                                    clothes[i].name = item.name
-                                    return { ...prev, clothes }
-                                } )
+                                if (item){
+                                    setLookObj( (prev) => {
+                                        const clothes = [...prev.clothes]
+                                        clothes[i].id = parseInt(item.id)
+                                        clothes[i].name = item.name
+                                        return { ...prev, clothes }
+                                    } )
+                                }else {
+                                    setLookObj( (prev) => {
+                                        const clothes = [...prev.clothes]
+                                        clothes[i].id = 0
+                                        clothes[i].name = ''
+                                        return { ...prev, clothes }
+                                    } )
+                                }
                             }}
                         >
                             <option value={0}>Selecione uma roupa</option>
                             { allProducts.map((item, i) => {
-                                const option = item.id != mainItem.id && <option value={item.id} key={`op_item_${i}`} > {item.name} | {item.price && ConverterParaReal(item.price)} </option> || null
+                                const option = item.id != mainItem.id
+                                    && <option value={item.id} key={`op_item_${i}`} selected={checkOptionValue == item.id ? 'selected' : ''} > {item.name} | {item.price && ConverterParaReal(item.price)} </option>
+                                    || null
                                 return option
                             }) }
                         </select>

@@ -1,11 +1,13 @@
 import { GetCharOfString } from '../../../../../utils/utils'
+import default_img from '../../../../../assets/img/default_img.jpg'
 import style from './LookCard.module.css'
 
-export function LookCard ({ MAXSELECTION, look }){
+export function LookCard ({ MAXSELECTION, look, handleToEdit }){
 
     const MAX_CHAR_TITLE = 15
     const MAX_CHAR = 15
     const local_img_url = look.img && URL.createObjectURL(look.img) || null
+    const default_img = "https://images.unsplash.com/photo-1564485377539-4af72d1f6a2f"
 
     const ItemCard = () => {
         const styles = [ style.card1, style.card2, style.card3, style.card4]
@@ -27,11 +29,15 @@ export function LookCard ({ MAXSELECTION, look }){
         return elements
     }
 
+    function callHandleToEdit () {
+        handleToEdit()
+    }
+
     return (
-       <section className={style.container} style={{ backgroundImage: `URL(${local_img_url})` }} >
+       <section className={style.container} style={{ backgroundImage: `URL(${local_img_url || default_img})` }} >
          <div className={style.cardContainer} >
             
-            <button className={style.editButton} type='button' title={`Editar look: ${look.title}`} > 
+            <button className={style.editButton} onClick={callHandleToEdit} type='button' title={`Editar look: ${look.title}`} > 
                 <i class="fa-solid fa-pen-to-square"></i>
             </button>
 
