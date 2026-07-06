@@ -10,8 +10,12 @@ import default_img from '../../../../../assets/img/default_img.jpg'
 export function CreateLook ({ mainItem, MAXSELECTION, allProducts }){
 
     const [look, setLook] = useState([])
-    const lookObj = { clothes: [], title: '', description: ''  } // on clothes espected a obj with { id: number, qtd: number }
-    const [img, setImg] = useState(null)
+    const [lookObj, setLookObj] = useState({
+        title: '',
+        description: '',
+        clothes: new Array(MAXSELECTION).fill().map(()=>({id: null, qtd: 1})),
+        img: null 
+    })
 
     const ClothesSelection = () => {
         const elements = []
@@ -20,7 +24,15 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts }){
                 <div key={`option_clothes_${i}`} className={style.cardSelectClothes} >
                     <div className={style.cardSelectClothesSelection} >
                         <label htmlFor={`select_${i}_op`}>{i + 1}° Opção</label>
-                        <select className={style.addClothesSelect} name="product_list_of_recomended" id={`select_${i}_op`} >
+                        <select className={style.addClothesSelect} name="product_list_of_recomended" id={`select_${i}_op`}
+                            onChange={(e) => {
+                                setLookObj( (prev) => {
+                                    const clothes = [...prev.clothes]
+                                    clothes[i].id = parseInt(e.target.value)
+                                    return { ...prev, clothes }
+                                } )
+                            }}
+                        >
                             <option value="none">Selecione uma roupa</option>
                             { allProducts.map((item, i) => {
                                 const option = item.id != mainItem.id && <option value={item.id} key={`op_item_${i}`} > {item.name} | {item.price && ConverterParaReal(item.price)} </option> || null
@@ -30,7 +42,16 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts }){
                     </div>
                     <div className={style.cardSelectClothesQtd}>
                         <label htmlFor={`select_qtd_${i}_op`}>Qtd</label>
-                        <input className={style.cardSelectClothesQtdInput} id={`select_qtd_${i}_op`} type='number' placeholder='0' min={1} max={1} />
+                        <input className={style.cardSelectClothesQtdInput} id={`select_qtd_${i}_op`} type='number' placeholder='0' min={1} max={1}
+                            value={lookObj.clothes[i].qtd}
+                            onChange={(e) => {
+                                setLookObj((prev) => {
+                                    const clothes = [...prev.clothes]
+                                    clothes[i].qtd = parseInt(e.target.value)
+                                    return { ...prev, clothes }
+                                })
+                            }}
+                        />
                     </div>
                 </div>
             )
@@ -43,21 +64,34 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts }){
         setImg(null)
     }
 
+    const handleSaveLook = () => {
+        console.log(lookObj)
+    }
+
     return (
         <section className={style.container} >
-
+            
             {/* TEXT */}
             <div className={style.TextContainer} >
-                <p className={style.warningText} >Adicione até {MAXSELECTION} produtos para composição do look.</p>
                 <Formik>
                     <section className={style.textArea} >
                         <div className={style.textAreaField}>
                             <label htmlFor="look_title"> Título para o Look </label>
-                            <FormInputField id='look_title' placeholder="Título do Look" />
+                            <FormInputField id='look_title' placeholder="Título do Look"
+                                value={lookObj.title}
+                                onChange={(e)=> {
+                                    setLookObj((prev) => ({ ...prev, title: e.target.value}) )
+                                }}
+                            />
                         </div>
                         <div className={style.textAreaField}>
                             <label htmlFor="look_description"> Descrição do Look </label>
-                            <FormInputField id='look_description' as='textarea' placeholder="Fale brevemente sobre o look..." />
+                            <FormInputField id='look_description' as='textarea' placeholder="Fale brevemente sobre o look..."
+                                value={lookObj.description}
+                                onChange={(e)=> {
+                                    setLookObj((prev) => ({ ...prev, description: e.target.value }))
+                                }}
+                            />
                         </div>
                     </section>
                 </Formik>
@@ -75,20 +109,20 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts }){
                     name="look_img"
                     type="file"
                     onChange={(event) => {
-                        setImg(event.target.files[0])
+                        setLookObj((prev) => ({ ...prev, img: event.target.files[0] }))
                     }}
                 />
-                <img className={style.selectedImage} src={(img && URL.createObjectURL(img)) || default_img } alt={`look_img_for_}`} />
+                <img className={style.selectedImage} src={(lookObj.img && URL.createObjectURL(lookObj.img)) || default_img } alt={`look_img_for_}`} />
                 
                 {/* Remove image */}
-                <span className={style.removeImageBtn}> { img &&  <ButtonToDelete lable='Remover foto' onClick={RemoveImage} /> } </span>
+                <span className={style.removeImageBtn}> { lookObj.img &&  <ButtonToDelete lable='Remover foto' onClick={RemoveImage} /> } </span>
                 <p>A imagem deve conter todas as peças selecionadas para maior fidelidade ao look sugerido.</p>
                 
             </div>
 
             {/* Buttons */}
             <div className={style.buttonsContainer} >
-                <ButtonToConfirm type={'button'} icon={'Adicionar Look'} title={`Salvar look: ${look.title}`} />
+                <ButtonToConfirm onClick={handleSaveLook} type={'button'} icon={'Adicionar Look'} title={`Salvar look: ${look.title}`} />
                 <ButtonToConfirm type={'button'} icon={'Remover Look'} title={`Remover look: ${look.title}`} />
             </div>
 

@@ -158,18 +158,6 @@
 }
 
 /* Animations */
-@keyframes slide-bg {
-  0% {
-    background-position: left center;
-  }
-  50% {
-    background-position: right center;
-  }
-  100% {
-    background-position: left center;
-  }
-}
-
 @keyframes pulseRotate {
     0% {
       transform: scale(1) rotate(0deg);

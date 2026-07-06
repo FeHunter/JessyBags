@@ -76,3 +76,16 @@
         font-size: 1.8em;
     }
 }
+
+/* ANIMATIONS */
+@keyframes slide-bg {
+  0% {
+    background-position: left center;
+  }
+  50% {
+    background-position: right center;
+  }
+  100% {
+    background-position: left center;
+  }
+}

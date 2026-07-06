@@ -102,7 +102,13 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
             {/* Add new look */}
             <FormSection label='Adicionar novo look' >
                 <div className={style.content} >
-                    { allProducts && <CreateLook mainItem={mainItem} MAXSELECTION={MAXSELECTION} allProducts={allProducts} /> || <p>Carregando produtos...</p> }
+                    <p style={{ width: '100%', fontSize: '1.2em', textAlign: 'center', margin: '1% 0%' }} >
+                        Adicione até {MAXSELECTION} produtos para composição do look.
+                    </p>
+                    { allProducts
+                        && <CreateLook mainItem={mainItem} MAXSELECTION={MAXSELECTION} allProducts={allProducts} />
+                        || <p>Carregando produtos...</p>
+                    }
                 </div>
             </FormSection>
             {/* Current Saved looks */}

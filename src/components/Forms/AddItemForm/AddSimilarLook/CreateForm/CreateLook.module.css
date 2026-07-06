@@ -24,19 +24,6 @@
     border-radius: 10px;
     transition: .5s;
 }
-.TextContainer:hover, .addClothesContainer:hover, .addImageLook:hover, .buttonsContainer:hover {
-    background-color: var(--background-color);
-    border: 1px solid var(--box-shadow-color);
-    box-shadow: 4px 4px 5px var(--box-shadow-color);
-    transform: scale(1.01);
-    transition: .2s;
-}
-
-.warningText {
-    font-size: 1.2em;
-    text-align: center;
-    border-bottom: 1px solid var(--border-color);
-}
 
 /* Text Area */
 .TextContainer {
@@ -149,8 +136,8 @@
         grid-template-columns: 50% 50%;
         grid-template-rows: auto auto auto;
         grid-template-areas:
-            'text text'
-            'clothes image'
+            'text clothes'
+            'image image'
             'buttons buttons'
         ;
         gap: 0;
