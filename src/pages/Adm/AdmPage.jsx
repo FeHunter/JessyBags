@@ -26,7 +26,7 @@ export function AdmPage() {
     // VARIABLES
     const navigate = useNavigate()
     const [user, setUser] = useState(null)
-    const [isAdmin, setIsAdmin] = useState(true) // turn true for test
+    const [isAdmin, setIsAdmin] = useState(false) 
     const [visible, setVisible] = useState(1);
     const [expand, setExpand] = useState(false)
 
