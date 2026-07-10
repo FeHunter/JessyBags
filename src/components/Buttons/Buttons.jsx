@@ -6,8 +6,8 @@ export function ButtonToBuy ({label, onClick, customStyle}){
     return <button className={customStyle && customStyle || style.buttonToBuy} onClick={onClick}>{label}</button>
 }
 
-export function ButtonToDelete ({onClick, lable}){
-    return <button className={style.buttonToDelete}type="button"  onClick={onClick}> <i class="fa-solid fa-trash"></i> {lable && lable} </button>
+export function ButtonToDelete ({onClick, lable, title}){
+    return <button className={style.buttonToDelete}type="button"  onClick={onClick} title={title} > <i class="fa-solid fa-trash"></i> {lable && lable} </button>
 }
 
 export function ButtonToConfirm ({icon, type, title, onClick}){
