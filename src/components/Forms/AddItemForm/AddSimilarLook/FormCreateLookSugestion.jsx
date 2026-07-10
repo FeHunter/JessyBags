@@ -32,14 +32,14 @@ export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProd
     },[loading])
     useEffect(()=>{
         // update current looks, using main item as reference
-        if (!mainItem) return
+        if (!mainItem.similar_to_look) return
         let upt_looks = [...mainItem.similar_to_look]
         upt_looks.forEach((look)=>{
             look.img = getLookImage(look.look_id)
             return look
         })
         setLooks(upt_looks)
-    },[mainItem])
+    },[])
     useEffect(()=>{
         // update father component with updates on looks
         handleLooks(looks)
@@ -89,7 +89,7 @@ export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProd
     }
     const getLookImage = (look_id) => {
         const img_url = mainItem.look_image.find((item) => item.id == look_id)
-        return img_url.url || null
+        return img_url?.url || null
     }
 
     return (

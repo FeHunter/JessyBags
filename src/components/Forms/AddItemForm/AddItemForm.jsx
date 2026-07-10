@@ -111,16 +111,20 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             })
             // Looks images
             if (looks.length >= 1) {
-                let looks = []
+                console.log('looks on save: ', looks)
+                let upt_looks = []
                 // add image to formData and remove form obj
                 for (const look of looks){
                     const { img } = look
-                    formData.append(`${look.look_id}`, img)
+                    // add or update img only if it's a file
+                    if (img != null && img instanceof File) {
+                        formData.append(`${look.look_id}`, img)
+                    }
                     delete look.img
-                    looks.push(look)
+                    upt_looks.push(look)
                 }
                 // add looks obj to formData
-                formData.append('looks', JSON.stringify(looks))
+                formData.append('looks', JSON.stringify(upt_looks))
             }
 
             // form values

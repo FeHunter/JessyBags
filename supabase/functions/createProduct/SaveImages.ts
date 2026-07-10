@@ -56,10 +56,17 @@ export async function SaveCoverImage(img: File, product_id: number) {
 export async function SaveLookImage(looksImgs: any[], product_id: number) {
 
   const images_links = [];
-  const image_folder = `produtos/${product_id}/looksImages`;
   
   // save all images
   for (const lookImg of looksImgs) {
+
+    if (!lookImg.img || !(lookImg.img instanceof File)) {
+      console.log("null img or not a File, no update needed.")
+      return
+    }
+
+    const image_folder = `produtos/${product_id}/looksImages_${lookImg.id}`;
+
     const { error } = await supabase.storage.from("storeTest_Images").upload(
       image_folder,
       lookImg.img,
