@@ -40,12 +40,23 @@ export function ProductPage (){
 
             // Set item to Context
             if (item.similar_to_look && item.similar_to_look.length > 0){
-                setSugestion({main_item: {...item, price: discount}, looks: item.similar_to_look, look_image: item?.look_image})
+                const looks_upt = [...item.similar_to_look]
+                looks_upt.forEach((item) => {
+                    item.img = getLookImage(item.look_id)
+                    return item
+                })
+                const looks_sugestions = {main_item: {...item, price: discount}, looks: looks_upt }
+                setSugestion(looks_sugestions)
             }else {
                 setSugestion(null)
             }
         }
     },[item])
+
+    const getLookImage = (look_id) => {
+        const img_url = item?.look_image.find((item) => item.id == look_id)
+        return img_url?.url || null
+    }
 
     return (
         <DefaultPageLayout

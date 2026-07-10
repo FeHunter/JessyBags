@@ -20,14 +20,20 @@ export function LookSugestion ({ currentSugestion, onCloseWindow }) {
 
     const SHIPPING_OP = currentSugestion.shippingOp
     const [loadingCheckout, setLoadingCheckout] = useState(false)
-    const [finalLook, setFinalLook] = useState(currentSugestion.looks || [])
+    const [finalLook, setFinalLook] = useState(currentSugestion.looks.clothes || [])
+    const [currentLookIndex, setCurrentLookIndex] = useState(0)
+    const [currentLook, setCurrentLook] = useState(currentSugestion.looks[currentLookIndex])
     const [totalPrice, setTotalPrice] = useState(0)
 
     /* USE EFFECTS */
     useEffect(()=>{
         CalculateTotalPriceUI()       
         SetLooks()
-    },[])
+    },[currentLook])
+    useEffect(()=>{
+        // Update current look
+        setCurrentLook(currentSugestion.looks[currentLookIndex])
+    },[currentLookIndex])
     useEffect(()=>{
         CalculateTotalPriceUI()
     },[finalLook])
@@ -37,19 +43,24 @@ export function LookSugestion ({ currentSugestion, onCloseWindow }) {
     async function SetLooks () {
         // Active all selections by default
         let looks = []
-        for (const item of currentSugestion.looks){
+        for (const item of currentLook.clothes){
             const loaded_stock = await getItemStock(item.id)
             looks.push({
                 ...item,
+                price: await getItemPrice(item.id),
                 actived: loaded_stock > 0 ? true : false,
                 stock: loaded_stock
             })
         }
         setFinalLook(looks)
     }
+    async function getItemPrice (id){
+        const loaded_item = await SelectOnTableWhere('storeTest_itens', 'price', 'id', id, true)
+        return parseFloat(loaded_item.price)
+    }
     async function getItemStock (id){
-        const loaded_stock = await SelectOnTableWhere('storeTest_itens', 'stock', 'id', id, true)
-        return parseInt(loaded_stock.stock) || 0
+        const loaded_item = await SelectOnTableWhere('storeTest_itens', 'stock', 'id', id, true)
+        return parseInt(loaded_item.stock) || 0
     }
     function CalculateTotalPriceUI () {
         let total = 0
@@ -102,6 +113,26 @@ export function LookSugestion ({ currentSugestion, onCloseWindow }) {
             navigate(PagesRoutes.LoginPage)
         }
     }
+    function changeLook (isLeft){
+        const min = 0
+        const max = (currentSugestion.looks.length -1 )
+        let index = currentLookIndex
+        if (isLeft){
+            if (index > min){
+                index -= 1
+            }else {
+                index = max
+            }
+        }
+        if (!isLeft){
+            if (index < max){
+                index += 1
+            }else {
+                index = min
+            }
+        }
+        setCurrentLookIndex(index)
+    }
 
     return (
         <section className={style.container} >
@@ -110,7 +141,9 @@ export function LookSugestion ({ currentSugestion, onCloseWindow }) {
             { loadingCheckout && <LoadPageIndicator iconType={'checkout'} text={'Preparando sua sacolinha...'} /> }
             {/* LOOK VIEW */}
             <div className={style.lookView} >
-                <img className={style.lookImage} src={ currentSugestion.look_image || default_image} alt={`look sugestion ${currentSugestion.main_item.name}`} />
+                <button className={style.buttonChangeLookLeft} onClick={()=>{ changeLook(true) }} > {`<`} </button>
+                <button className={style.buttonChangeLookRight} onClick={()=>{ changeLook(false) }} > {`>`} </button>
+                <img className={style.lookImage} src={ currentLook.img || default_image} alt={`look sugestion ${currentSugestion.main_item.name}`} />
             </div>
             {/* ASIDE CONTENT - CHECKOUT */}
             <div className={style.sideContent} >
