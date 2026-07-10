@@ -53,26 +53,37 @@ export async function SaveCoverImage(img: File, product_id: number) {
   return true;
 }
 
-export async function SaveLookImage(img: File, product_id: number) {
-  const image_folder = `produtos/${product_id}/similar_look_image`;
+export async function SaveLookImage(looksImgs: any[], product_id: number) {
 
-  const { error } = await supabase.storage.from("storeTest_Images").upload(
-    image_folder,
-    img,
-    {
-      contentType: img.type,
-      upsert: true,
-      cacheControl: "public, max-age=31536000",
-    },
-  );
-
-  if (error) {
-    console.log(`Erro upload storage: ${error.message}`);
-    return false;
+  const images_links = [];
+  const image_folder = `produtos/${product_id}/looksImages`;
+  
+  // save all images
+  for (const lookImg of looksImgs) {
+    const { error } = await supabase.storage.from("storeTest_Images").upload(
+      image_folder,
+      lookImg.img,
+      {
+        contentType: lookImg.img.type,
+        upsert: true,
+        cacheControl: "public, max-age=31536000",
+      },
+    );
+  
+    if (error) {
+      console.log(`Erro upload storage: ${error.message}`);
+      return false;
+    }
+    const { data } = supabase.storage.from("storeTest_Images").getPublicUrl(
+      image_folder,
+    );
+    if (data){
+      images_links.push({ id: lookImg.id, url: data.publicUrl });
+    }else {
+      console.log(`error to save image ${lookImg.id}`)
+    }
   }
-  const { data } = supabase.storage.from("storeTest_Images").getPublicUrl(
-    image_folder,
-  );
+
 
   // Update cover link on table
   const resp = await fetch(
@@ -85,7 +96,7 @@ export async function SaveLookImage(img: File, product_id: number) {
         "Content-Type": "application/json",
         Prefer: "return=representation",
       },
-      body: JSON.stringify({ look_image: data.publicUrl }),
+      body: JSON.stringify({ look_image: images_links }),
     },
   );
 

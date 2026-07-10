@@ -10,12 +10,12 @@ import { FormSection } from '../../FormSection'
 import { CreateLook } from './CreateForm/CreateLook'
 import { LookCard } from './Looks/LookCard'
 
-export function FormCreateLookSugestion ({ user, mainItem, allProducts, handleLooks }) {
+export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProducts, handleLooks }) {
 
     const MAXSELECTION = 4
     const [loading, setLoading] = useState(false)
     const [allLooks, setAllLooks] = useState([]) // All looks array
-    const [looks, setLooks] = useState([]) // The arrays with the looks, espected obj with { clothes: [obj], title: string, description: string }
+    const [looks, setLooks] = useState(currentLooks || []) // The arrays with the looks, espected obj with { clothes: [obj], title: string, description: string }
     const [selectedLook, setSelectedLook] = useState({ clothes: [], title: '', description: ''  }) // Current look array selected with the looks
     const [toEdit, setToEdit] = useState(null)
     // Editing look
@@ -31,9 +31,19 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts, handleLo
         }
     },[loading])
     useEffect(()=>{
+        // update current looks, using main item as reference
+        if (!mainItem) return
+        let upt_looks = [...mainItem.similar_to_look]
+        upt_looks.forEach((look)=>{
+            look.img = getLookImage(look.look_id)
+            return look
+        })
+        setLooks(upt_looks)
+    },[mainItem])
+    useEffect(()=>{
+        // update father component with updates on looks
         handleLooks(looks)
     },[looks, loading])
-
 
     function handleAddLook (look) {
         const index = looks.findIndex((item) => item.look_id == look.look_id)
@@ -76,6 +86,10 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts, handleLo
     const resetEditonForm = () => {
         setToEdit(null)
         setLoading(true)
+    }
+    const getLookImage = (look_id) => {
+        const img_url = mainItem.look_image.find((item) => item.id == look_id)
+        return img_url.url || null
     }
 
     return (

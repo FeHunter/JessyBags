@@ -54,10 +54,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
     // Attributes
     const [attributes, setAttributes] = useState(null)
     // Similar To Look
-    const [similarToLook, setSimilarToLook] = useState(toEdit?.similar_to_look || [])
-    const [similarLookImage, setSimilarLookImage] = useState(null)
-    const [looks, setLooks] = useState([])
-    const [looksImg, setLooksImg] = useState([])
+    const [looks, setLooks] = useState(toEdit?.similar_to_look || [])
     // Validation
     const statusVerify = ['disponivel', 'sem estoque'] // Just like on the DB on supabase verify with constraint
     let schemaValidation = yup.object().shape({
@@ -75,7 +72,10 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
     })
 
     useEffect(()=>{
-        if (toEdit) GetImages()
+        if (toEdit) {
+            GetImages()
+            setLooks(toEdit?.similar_to_look)
+        }
     },[toEdit])
 
 
@@ -84,7 +84,6 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
         if (images.cover_img) setCoverImg(images.cover_img)
         if (images.segund_image) setSegundImg(images.segund_image)
         if (images.images) setImages(images.images)
-        setSimilarLookImage( toEdit.look_image || images.look_image)
     }
     const UploadProduct = async (values) => {
         // Add to DB
@@ -106,17 +105,15 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             inputCoverImg && formData.append('cover_img', inputCoverImg)
             // Segund image
             inputSegundImg && formData.append('segund_img', inputSegundImg)
-            // Similar Look Image
-            similarLookImage && formData.append('similar_to_look_image', similarLookImage)
             // images
             inputImages && inputImages.forEach((img) => {
                 formData.append('images', img)
             })
             // Looks images
-            if (similarToLook.length >= 1) {
+            if (looks.length >= 1) {
                 let looks = []
                 // add image to formData and remove form obj
-                for (const look of similarToLook){
+                for (const look of looks){
                     const { img } = look
                     formData.append(`${look.look_id}`, img)
                     delete look.img
@@ -210,7 +207,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                 values.shipping_height = shipping_values.height
                 values.shipping_weight = shipping_values.weight
                 // Similar to look
-                values.similar_to_look = similarToLook
+                values.similar_to_look = looks
 
                 UploadProduct(values)
             }}
@@ -403,21 +400,12 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                     </FormSection>
                     {/* Recomended products */}
                     <FormSection label="Produtos recomendados" startHidden={true} >
-                        {/* <FormAddSimilarLook
-                            user={user}
-                            currentItem={toEdit}
-                            allProducts={allProducts}
-                            getSelections={(s) => {
-                                setSimilarToLook(s)
-                            }}
-                            currentLookImg={similarLookImage}
-                            getLookImage={(img) => { setSimilarLookImage(img) }}
-                        /> */}
                         <FormCreateLookSugestion
                             user={user}
+                            currentLooks={looks}
                             mainItem={toEdit}
                             allProducts={allProducts}
-                            handleLooks={(looks)=>{ setSimilarToLook(looks) }}
+                            handleLooks={(looks)=>{ setLooks(looks) }}
                         />
                     </FormSection>
                 </div>

@@ -162,7 +162,15 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
 
                     {/* Look Image */}
                     <div className={style.addImageLook} >
-                        <div className={style.imgInputBackground} style={{ backgroundImage: `URL(${(lookObj.img && URL.createObjectURL(lookObj.img)) || default_img})` }} >
+                        <div className={style.imgInputBackground} style={{
+                            backgroundImage: `url(${
+                                lookObj.img instanceof File
+                                    ? URL.createObjectURL(lookObj.img)
+                                    : typeof lookObj.img === 'string'
+                                        ? lookObj.img
+                                        : default_img
+                            })`
+                        }} >
                             <FormInputImage
                                 name="look_img"
                                 type="file"

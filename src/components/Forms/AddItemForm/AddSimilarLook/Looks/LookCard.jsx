@@ -7,8 +7,12 @@ export function LookCard ({ look, handleToEdit }){
     const MAX_CARDS_TO_SHOW = 4
     const MAX_CHAR_TITLE = 15
     const MAX_CHAR = 15
-    const local_img_url = look.img && URL.createObjectURL(look.img) || null
-    const default_img = "https://images.unsplash.com/photo-1564485377539-4af72d1f6a2f"
+    const local_img_url =
+        look.img instanceof File
+            ? URL.createObjectURL(look.img)
+            : typeof look.img === 'string'
+                ? look.img
+                : default_img
 
     const ItemCard = () => {
         const styles = [ style.card1, style.card2, style.card3, style.card4]
@@ -38,7 +42,7 @@ export function LookCard ({ look, handleToEdit }){
     }
 
     return (
-       <section className={style.container} style={{ backgroundImage: `URL(${local_img_url || default_img})` }} >
+       <section className={style.container} style={{ backgroundImage: `URL(${local_img_url})` }} >
          <div className={style.cardContainer} >
             
             <button className={style.editButton} onClick={callHandleToEdit} type='button' title={`Editar look: ${look.title}`} > 
