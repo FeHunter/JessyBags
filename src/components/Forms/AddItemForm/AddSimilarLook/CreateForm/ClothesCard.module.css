@@ -3,18 +3,39 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-width: 60px;
-    max-width: 60px;
-    height: 55px;
+    min-width: 65px;
+    max-width: 65px;
+    height: 60px;
     background-color: var(--background-color);
     border-radius: 5px;
     border: 2px solid var(--box-shadow-color);
     box-shadow: 2px 2px 4px var(--box-shadow-color);
 
-    text-align: center;
-    text-wrap: wrap;
-    font-size: .8em;
+    background-position: center;
+    background-size: cover;
+
+    transition: .5s;
 }
 .container:hover {
     cursor: pointer;
+    border: 2px solid var(--border-color);
+    transform: scale(.9);
+    transition: .2s;
+}
+
+.cardText {
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    text-wrap: wrap;
+    font-size: .8em;
+    backdrop-filter: blur(1px);
+}
+
+@media screen and (min-width: 900px) {
+    .container {
+        min-width: 90px;
+        max-width: 90px;
+        height: 80px;
+    }
 }

@@ -9,8 +9,10 @@ import default_img from '../../../../../assets/img/default_img.jpg'
 import { LoadIndicator } from '../../../../LoadIndicator/LoadIndicator'
 import { ClothesCard } from './ClothesCard'
 import { PopUpWindow } from '../../../../Windows/PopUp/PopUpWindow'
+import { toast } from 'react-toastify'
+import { bool } from 'yup'
 
-export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handleAddLook }){
+export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handleAddLook, handleRemoveLook, handleCancelEditon }){
 
     const [loading, setLoading] = useState(true)
     const [popUpWindow, setPopUpWindow] = useState({
@@ -18,13 +20,19 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
     })
     const [lookToEdit, setLookToEdit] = useState(toEdit || null)
     const [look, setLook] = useState([])
-    const [lookObj, setLookObj] = useState({
+    const LOOKOBJ = {
         look_id: '',
         title: '',
         description: '',
-        clothes: new Array(MAXSELECTION).fill().map(()=>({id: 0, qtd: 1})),
+        clothes: [],
+        // clothes: new Array(MAXSELECTION).fill().map(()=>({id: 0, qtd: 1})),
         img: null 
-    })
+    }
+    const [lookObj, setLookObj] = useState(LOOKOBJ)
+
+    // local search for products/clothes
+    const [inputSearch, setInputSearch] = useState('')
+    const [productList, setProductList] = useState(allProducts)
 
 
     // USE EFFECT
@@ -33,12 +41,16 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
         setTimeout(() => {
             setLoading(false)
         }, 200);
+        
+    },[])
+    useEffect(()=>{
         // check look to edition
         if (toEdit){
-            console.log(toEdit)
             setLookObj(toEdit)
+        }else {
+            setLookObj(LOOKOBJ)
         }
-    },[])
+    },[toEdit])
     useEffect(()=>{
         // auto off loading
         if (loading){
@@ -47,62 +59,51 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
             }, 100);
         }
     },[loading])
-
-    const ClothesSelection = () => {
-        const elements = []
-        for (let i=0; i < MAXSELECTION; i++){
-            const checkOptionValue = lookObj.clothes[i].id || 0
-            elements.push(
-                <div key={`option_clothes_${i}`} className={style.cardSelectClothes} >
-                    <div className={style.cardSelectClothesSelection} >
-                        <label htmlFor={`select_${i}_op`}>{i + 1}° Opção</label>
-                        <select className={style.addClothesSelect} name="product_list_of_recomended" id={`select_${i}_op` } initialValue={checkOptionValue}
-                            onChange={(e) => {
-                                const item = allProducts.find((item) => { return parseInt(item.id) === parseInt(e.target.value) })
-                                if (item){
-                                    setLookObj( (prev) => {
-                                        console.log(prev)
-                                        const clothes = [...prev.clothes]
-                                        clothes[i].id = parseInt(item.id)
-                                        clothes[i].name = item.name
-                                        return { ...prev, clothes }
-                                    } )
-                                }else {
-                                    setLookObj( (prev) => {
-                                        const clothes = [...prev.clothes]
-                                        clothes[i].id = 0
-                                        clothes[i].name = ''
-                                        return { ...prev, clothes }
-                                    } )
-                                }
-                            }}
-                        >
-                            <option value={0}>Selecione uma roupa</option>
-                            { allProducts.map((item, i) => {
-                                const option = item.id != mainItem.id
-                                    && <option value={item.id} key={`op_item_${i}`} selected={checkOptionValue == item.id ? 'selected' : ''} > {item.name} | {item.price && ConverterParaReal(item.price)} </option>
-                                    || null
-                                return option
-                            }) }
-                        </select>
-                    </div>
-                    <div className={style.cardSelectClothesQtd}>
-                        <label htmlFor={`select_qtd_${i}_op`}>Qtd</label>
-                        <input className={style.cardSelectClothesQtdInput} id={`select_qtd_${i}_op`} type='number' placeholder='0' min={1} max={1}
-                            value={lookObj.clothes[i].qtd}
-                            onChange={(e) => {
-                                setLookObj((prev) => {
-                                    const clothes = [...prev.clothes]
-                                    clothes[i].qtd = parseInt(e.target.value)
-                                    return { ...prev, clothes }
-                                })
-                            }}
-                        />
-                    </div>
-                </div>
-            )
+    useEffect(()=>{
+        // Search for products
+        if (allProducts && inputSearch.length > 0){
+            const filtered = allProducts.filter(item => item.name.toLocaleUpperCase().includes(inputSearch.toLocaleUpperCase()))
+            setProductList(filtered)
         }
-        return elements
+        if (inputSearch.length <= 0){
+            setProductList(allProducts)
+        }
+    },[inputSearch])
+
+    const AddClotheToLook = (item) => {
+        if (lookObj.clothes.length < MAXSELECTION) {
+            // check if item is already added on list
+            const check_item = isAlreadyAdded(item)
+            if (check_item){
+                toast('Item já adicionado ao look')
+                return
+            }
+            // default obj to add on the array { id: number, name: string, cover_img: string }
+            let upt_clothes = lookObj.clothes
+            upt_clothes.push({ id: item.id, name: item.name, cover_img: item.cover_img })
+            setLookObj((prev) => ({...prev, clothes: upt_clothes}))
+            setLoading(true)
+            setPopUpWindow((prev) => ({...prev, addClothe: false }) )
+            toast(`${GetCharOfString(item.name, 5)} adicionado ao Look!`)
+            return
+        }
+        toast('Quantidade de peças excedida!')
+        setPopUpWindow((prev) => ({...prev, addClothe: false }) )
+    }
+    const RemoveClotheFromLook = (item) => {
+        const index = lookObj.clothes.findIndex((list_item) => list_item.id == item.id)
+        let upt_clothes = lookObj.clothes
+        upt_clothes.splice(index, 1)
+        setLookObj((prev) => ({...prev, clothes: upt_clothes}))
+        toast(`${GetCharOfString(item.name, 5)} foi removido.`)
+        setLoading(true)
+    }
+
+    const isAlreadyAdded = (item) => {
+        if (lookObj.clothes.find((list_item) => { return list_item.id == item.id })){
+            return true
+        }
+        return false
     }
 
     const RemoveImage = () => {
@@ -114,7 +115,7 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
         const lookToSave = lookObj
         // Generate a new id
         if (!toEdit){
-            lookToSave.look_id = IdGenerate()
+            lookToSave.look_id = IdGenerate(lookToSave.title)
         }
         // send look
         handleAddLook(lookToSave)
@@ -193,16 +194,19 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
                             onClick={()=>{ setPopUpWindow((prev) => ({...prev, addClothe: true})) }}
                         > + </button>
                         <div className={style.clothesCard} >
-                            <ClothesCard clothe={{ title: 'camisa xyz...', img: default_img }} />
+                            { lookObj.clothes.map((item, i) => {
+                                if (item.id !== 0) {
+                                    return <ClothesCard key={`card_clothes_${i}`} clothe={item} onRemove={()=>{ RemoveClotheFromLook(item) }} />
+                                }
+                            })}
                         </div>
-                        {/* { ClothesSelection() } */}
                     </div>
 
                     {/* Buttons */}
                     <div className={style.buttonsContainer} >
                         <ButtonToConfirm onClick={handleSaveLook} type={'button'} icon={'Adicionar'} title={`Salvar look: ${look.title}`} />
-                        <ButtonToConfirm type={'button'} icon={'Cancelar'} title={`Cancelar edição`} />
-                        <ButtonToConfirm type={'button'} icon={'Apagar'} title={`Remover look: ${look.title}`} />
+                        <ButtonToConfirm onClick={handleCancelEditon} type={'button'} icon={'Cancelar'} title={`Cancelar edição`} />
+                        <ButtonToConfirm onClick={()=>{ handleRemoveLook(lookObj) }} type={'button'} icon={'Apagar'} title={`Remover look: ${look.title}`} />
                     </div>
                 
                 </>
@@ -215,14 +219,30 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
                 onClose={()=>{ setPopUpWindow((prev) => ({...prev, addClothe: false }) ) }}
                 customStyle={style.popUpWindowSelectClothes}
             >
-                <div className={style.containerSelectClothesList} >
-                    { allProducts && allProducts.map((item, i) => {
-                        return (
-                            <div className={style.CardOptionClothe} style={{ backgroundImage: `URL(${item.cover_img})` }} >
-                                <p className={style.CardOptionClotheText} >{GetCharOfString(item.name, 15)}</p>
-                            </div>
-                        )
-                    }) }
+                <div className={style.popUpWindowSelectContainer} >
+                    <div className={style.popUpWindowSelectHeader} >
+                        <input className={style.popUpWindowSelectHeaderInputSearch}
+                            type="text" name="searchClotheOnSelectionList" placeholder='Busca...'
+                            value={inputSearch}
+                            onChange={(e)=>{ setInputSearch(e.target.value) }}
+                        />
+                    </div>
+                    <div className={style.popUpWindowSelectBody} >
+                        { productList && productList.map((item, i) => {
+                            let style_avaliable_status = {}
+                            if (isAlreadyAdded(item)) {
+                                style_avaliable_status = {opacity: '.3',}
+                            }
+                            return (
+                                <div key={`card_to_select_clothes_${i}`} className={style.CardOptionClothe}
+                                    style={{ ...style_avaliable_status, backgroundImage: `URL(${item.cover_img})` }}
+                                    onClick={()=>{ AddClotheToLook(item) }}
+                                >
+                                    <p className={style.CardOptionClotheText} >{GetCharOfString(item.name, 15)}</p>
+                                </div>
+                            )
+                        }) }
+                    </div>
                 </div>
             </PopUpWindow>
 

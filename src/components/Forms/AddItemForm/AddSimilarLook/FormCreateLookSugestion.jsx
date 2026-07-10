@@ -33,41 +33,6 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
     },[loading])
 
 
-    function AddLook () {
-        if (!selectedLook || !editItem) {
-            toast("Selecione um produto para adicionar")
-            return
-        }
-        if (!editLookImg) {
-            toast("Adicione uma imagem para o look")
-            return
-        }
-        if (selectedLook.length >= MAXSELECTION){
-            toast('Limite alcançado, remova alguma peça para adicionar uma nova.')
-            return
-        }
-        // Check if product is already on arrays
-        let upt = [...selectedLook]
-        const id = editItem.id
-        const product = allProducts.find((item) => item.id == id)
-        if (upt.find((item) => item.id === product.id)){
-            toast('Produto já adicionado')
-            return
-        }
-
-        // obj to add 
-        const add_look = {
-            main_item_id: mainItem.id,
-            recommendation_item_id: e.id,
-            look_img: editLookImg,
-        }
-        upt.push(add_look)
-        console.log(add_look)
-
-        // reset edition input
-        setEditItem(null)
-        setEditLookImg(null)
-    }
     function handleAddLook (look) {
         const index = looks.findIndex((item) => item.look_id == look.look_id)
         // update
@@ -75,14 +40,15 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
             looks[index] = look
             toast('Look Atualizado!')
             setLoading(true)
+            resetEditonForm()
             return
         }
         // Create a new one
         looks.push(look)
         toast('Look adicionado!')
-        // reset
-        setToEdit(null)
 
+        resetEditonForm()
+        
         setLoading(true)
         return
     }
@@ -90,45 +56,24 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
         setLoading(true)
         setToEdit(looks[index])
     }
-
-    function RemoveProduct (index) {
-        let upt = [...editItem]
-        upt.splice(index, 1)
-        setEditItem(upt)
+    function handleRemoveLook (item) {
+        const index = looks.findIndex((list_item) => list_item.look_id == item.look_id)
+        if (index != -1){
+            let upt = looks
+            upt.splice(index, 1)
+            setLooks(upt)
+            toast('Look removido!')
+            setLoading(true)
+            resetEditonForm()
+            return
+        }
+        toast('Look não identificado.')
+        setLoading(true)
     }
 
-    async function DeleteImage () {
-        try {
-            if (!user){
-                toast("Sessão de usuário não encontrada")
-                return
-            }
-            if (!mainItem){
-                toast("Produto não identificado. Recarregue a página e tente novamente.")
-                return
-            }
-            const body = {
-                bucket_name: APP_DB.supabase.bucket,
-                files_path: `produtos/${mainItem.id}`,
-                image_name: 'similar_look_image'
-            }
-            const res = await AdminCallEdgeFunctionActions('delete_images', user.email, body, null)
-            console.log(res)
-            if (res){
-                setEditLookImg(null)
-                getLookImage(null)
-                toast('Imagem removida com sucesso!')
-            }
-        }catch (err){
-            toast("Erro ao apagar imagem, tente novamente.")
-            console.log('Erro to delete image: ', err.message)
-        }
-    }
-
-    function AddToLooks () {
-        if (!editItem || !editLookImg) {
-            toast('Selecione uma peça de sugestão')
-        }
+    const resetEditonForm = () => {
+        setToEdit(null)
+        setLoading(true)
     }
 
     return (
@@ -146,6 +91,8 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
                             mainItem={mainItem}
                             MAXSELECTION={MAXSELECTION}
                             handleAddLook={handleAddLook}
+                            handleRemoveLook={handleRemoveLook}
+                            handleCancelEditon={resetEditonForm}
                         />
                         || <p>Carregando produtos...</p>
                     }
@@ -156,7 +103,7 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
                 <p>Produtos selecionados:</p>
                 <div className={style.currentSavedLooks} >
                     { !loading && looks.length > 0 && looks.map((look, i) => {
-                        return <LookCard key={`look${i}_${look.title}`} MAXSELECTION={MAXSELECTION} look={look} handleToEdit={()=>{ handleEditLook(i) }} />
+                        return <LookCard key={`look${i}_${look.title}`} look={look} handleToEdit={()=>{ handleEditLook(i) }} />
                     }) }
                 </div>
             </FormSection>

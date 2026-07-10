@@ -2,8 +2,9 @@ import { GetCharOfString } from '../../../../../utils/utils'
 import default_img from '../../../../../assets/img/default_img.jpg'
 import style from './LookCard.module.css'
 
-export function LookCard ({ MAXSELECTION, look, handleToEdit }){
+export function LookCard ({ look, handleToEdit }){
 
+    const MAX_CARDS_TO_SHOW = 4
     const MAX_CHAR_TITLE = 15
     const MAX_CHAR = 15
     const local_img_url = look.img && URL.createObjectURL(look.img) || null
@@ -12,7 +13,10 @@ export function LookCard ({ MAXSELECTION, look, handleToEdit }){
     const ItemCard = () => {
         const styles = [ style.card1, style.card2, style.card3, style.card4]
         let elements = []
-        for (let i=0; i < MAXSELECTION; i++){
+        for (let i=0; i < look.clothes.length; i++){
+            if (i >= MAX_CARDS_TO_SHOW) {
+                return
+            }
             let content = null
             if (look.clothes[i].name) {
                 content = 

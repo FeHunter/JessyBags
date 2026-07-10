@@ -81,6 +81,7 @@
     column-gap: 10px;
     width: 100%;
     height: 100%;
+    min-height: 50px;
     border-radius: 10px;
     background-color: var(--background-color);
     box-shadow: inset -50px 0px 10px var(--box-shadow-color);
@@ -89,17 +90,44 @@
 .popUpWindowSelectClothes {
     width: 100%;
     height: 100%;
+    background-color: var(--background-color);
 }
-.containerSelectClothesList {
+.popUpWindowSelectContainer{
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-template-rows: auto 95%;
+    grid-template-areas: 'popWClothesHeader' 'popWClothesBody';
+    width: 100%;
+    height: 100%;
+}
+.popUpWindowSelectHeader {
+    grid-area: popWClothesHeader;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.popUpWindowSelectHeaderInputSearch {
+    width: 100%;
+    height: 80%;
+    padding: 1%;
+    border: 1px solid var(--box-shadow-color);
+    border-radius: 10px;
+}
+.popUpWindowSelectBody {
+    grid-area: popWClothesBody;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
+    overflow-y: auto;
+    height: 100%;
     gap: 5%;
-    padding: 1%;
+    padding: 2% 1%;
+    box-shadow: inset 0px 5px 10px gray;
 }
 .CardOptionClothe {
     width: 45%;
-    min-height: 80%;
+    height: 25%;
     background-position: center;
     background-size: cover;
     border: 2px solid var(--box-shadow-color);
@@ -122,48 +150,6 @@
     background-color: var(--background-color);
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
-}
-
-/* old */
-.cardSelectClothes {
-    display: grid;
-    grid-template-columns: 80% 20%;
-    grid-auto-rows: 100%;
-    grid-template-areas: 'cardClothesSelect cardClothesQtd';
-    gap: 2px;
-    width: 100%;
-    margin: 2% 1%;
-    border: 2px solid var(--box-shadow-color);
-    border-radius: 5px;
-}
-.cardSelectClothesSelection, .cardSelectClothesQtd {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-.cardSelectClothesSelection {
-    grid-area: cardClothesSelect;
-}
-.cardSelectClothesSelection select {
-    width: 100%;
-    min-height: 30px;
-    border: 2px solid var(--box-shadow-color);
-    border-radius: 10px;
-}
-.cardSelectClothesSelection select:hover {
-    cursor: pointer;
-    border-left: 2px solid var(--border-color);
-    border-right: 2px solid var(--border-color);
-}
-.cardSelectClothesQtd {
-    grid-area: cardClothesQtd;
-    align-items: center;
-}
-.cardSelectClothesQtdInput {
-    width: 80%;
-    text-align: center;
-    border: 1px solid var(--box-shadow-color);
-    border-radius: 10px;
 }
 
 /* View Current look on edition */
@@ -224,37 +210,37 @@
 @media screen and (min-width: 900px) {
     .container {
         display: grid;
-        grid-template-columns: 50% 50%;
+        grid-template-columns: 30% 70%;
         grid-template-rows: auto auto auto;
         grid-template-areas:
-            'text clothes'
-            'image image'
+            'image text'
+            'image clothes'
             'buttons buttons'
         ;
         gap: 0;
         row-gap: 10px;
     }
-    /* TEXT */
-    .TextContainer {
-        /* border: 1px solid red; */
+
+    /* Add clothes */
+    .clothesCard {
+        min-height: 80px;
+    }
+    .addClothesBtn {
+        width: 85%;
+        height: 70%;
     }
 
-    .addClothesContainer {
-        padding: 1%;
+    /* PopUp select clothes */
+    .popUpWindowSelectClothes {
+        width: 70%;
+        height: 90%;
     }
-    .cardSelectClothes {
-        align-items: center;
-        min-height: 70px;
+    .CardOptionClothe {
+        width: 30%;
+        height: 50%;
     }
-    .addClothesSelect {
-        font-size: 1em;
-    }
-    .selectedImage {
-        width: 100px;
-        height: 200px;
-        max-width: 200px
-    }
+
     .buttonsContainer {
-        border: transparent;
+        gap: 5%;
     }
 }

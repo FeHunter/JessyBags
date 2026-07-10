@@ -1,12 +1,13 @@
+import { GetCharOfString } from '../../../../../utils/utils'
 import style from './ClothesCard.module.css'
 
-export function ClothesCard ({ clothe }) {
+export function ClothesCard ({ clothe, onRemove }) {
 
-    console.log(clothe)
-    
     return (
-        <div className={style.container} style={{ backgroundImage: `URL(${clothe.img || null})` }} >
-            <p>{ clothe.title }</p>
+        <div className={style.container} style={{ backgroundImage: `URL(${clothe.cover_img || null})` }}
+            onClick={onRemove}
+        >
+            <p className={style.cardText} >{ GetCharOfString(clothe?.name, 10) }</p>
         </div>
     )
 }
