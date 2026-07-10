@@ -56,6 +56,8 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
     // Similar To Look
     const [similarToLook, setSimilarToLook] = useState(toEdit?.similar_to_look || [])
     const [similarLookImage, setSimilarLookImage] = useState(null)
+    const [looks, setLooks] = useState([])
+    const [looksImg, setLooksImg] = useState([])
     // Validation
     const statusVerify = ['disponivel', 'sem estoque'] // Just like on the DB on supabase verify with constraint
     let schemaValidation = yup.object().shape({
@@ -110,6 +112,20 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             inputImages && inputImages.forEach((img) => {
                 formData.append('images', img)
             })
+            // Looks images
+            if (similarToLook.length >= 1) {
+                let looks = []
+                // add image to formData and remove form obj
+                for (const look of similarToLook){
+                    const { img } = look
+                    formData.append(`${look.look_id}`, img)
+                    delete look.img
+                    looks.push(look)
+                }
+                // add looks obj to formData
+                formData.append('looks', JSON.stringify(looks))
+            }
+
             // form values
             formData.append('data', JSON.stringify({
                 values,
@@ -122,6 +138,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             // for (const [key, value] of formData.entries()) {
             //     console.log(key, value)
             // }
+
             const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL
             const res = await fetch(`${SUPABASE_URL}/functions/v1/createProduct`, {
                 method: 'POST',
@@ -178,8 +195,6 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
 
         return { length, width, height,  weight }
     }
-
-    // const default_img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     return (<>{ !saving &&
         <Formik
@@ -402,6 +417,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                             user={user}
                             mainItem={toEdit}
                             allProducts={allProducts}
+                            handleLooks={(looks)=>{ setSimilarToLook(looks) }}
                         />
                     </FormSection>
                 </div>

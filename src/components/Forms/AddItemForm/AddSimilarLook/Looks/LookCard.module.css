@@ -34,6 +34,7 @@
         'card3 card4'
     ;
     gap: 2px;
+    user-select: none;
 }
 
 .card1, .card2, .card3, .card4 {

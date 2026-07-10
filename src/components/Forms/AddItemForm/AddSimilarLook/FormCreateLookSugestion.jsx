@@ -10,8 +10,7 @@ import { FormSection } from '../../FormSection'
 import { CreateLook } from './CreateForm/CreateLook'
 import { LookCard } from './Looks/LookCard'
 
-export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
-
+export function FormCreateLookSugestion ({ user, mainItem, allProducts, handleLooks }) {
 
     const MAXSELECTION = 4
     const [loading, setLoading] = useState(false)
@@ -31,6 +30,9 @@ export function FormCreateLookSugestion ({ user, mainItem, allProducts }) {
             }, 200);
         }
     },[loading])
+    useEffect(()=>{
+        handleLooks(looks)
+    },[looks, loading])
 
 
     function handleAddLook (look) {

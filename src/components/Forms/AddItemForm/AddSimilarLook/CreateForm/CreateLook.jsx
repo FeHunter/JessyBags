@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import style from './CreateLook.module.css'
 import { ConverterParaReal, GetCharOfString } from '../../../../../utils/utils'
 import { FormInputField } from '../../../FormInputField'
-import { Form, Formik } from 'formik'
+import { FastField, Form, Formik } from 'formik'
 import { ButtonToConfirm, ButtonToDelete } from '../../../../Buttons/Buttons'
 import { FormInputImage } from '../../../FormInputImage'
 import default_img from '../../../../../assets/img/default_img.jpg'
@@ -117,7 +117,9 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
         if (!toEdit){
             lookToSave.look_id = IdGenerate(lookToSave.title)
         }
-        // send look
+        // validate data
+        if (validateBeforeAddLook(lookToSave)) return
+        // add look to list
         handleAddLook(lookToSave)
         // reset values
         setLookObj({
@@ -130,6 +132,21 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
         setLookToEdit(null)
 
         setLoading(true)
+    }
+
+    const handleToRemoveLook = () => {
+        if (lookObj.look_id) {
+            handleRemoveLook(lookObj)
+        }
+    }
+
+    const validateBeforeAddLook = (look) => {
+        let msg = ''
+        if (!look.title) msg = `Defina um título para o look!`
+        if (!look.img) msg = `Adicione uma imagem para o look.`
+        if (look.clothes.length < 1) msg = `Adicione ao menos uma peça.`
+        if (msg) toast(msg)
+        return msg ? true : false
     }
 
     const IdGenerate = (lookTitle) => {
@@ -192,7 +209,9 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
                         <p className={style.addClothesTitle} >Adicione as peças - Look/Sacolinha</p>
                         <button className={style.addClothesBtn} type='button'
                             onClick={()=>{ setPopUpWindow((prev) => ({...prev, addClothe: true})) }}
-                        > + </button>
+                        >
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </button>
                         <div className={style.clothesCard} >
                             { lookObj.clothes.map((item, i) => {
                                 if (item.id !== 0) {
@@ -204,9 +223,13 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
 
                     {/* Buttons */}
                     <div className={style.buttonsContainer} >
-                        <ButtonToConfirm onClick={handleSaveLook} type={'button'} icon={'Adicionar'} title={`Salvar look: ${look.title}`} />
-                        <ButtonToConfirm onClick={handleCancelEditon} type={'button'} icon={'Cancelar'} title={`Cancelar edição`} />
-                        <ButtonToConfirm onClick={()=>{ handleRemoveLook(lookObj) }} type={'button'} icon={'Apagar'} title={`Remover look: ${look.title}`} />
+                        <ButtonToConfirm onClick={handleSaveLook} type={'button'} icon={lookObj.look_id ? 'Atualizar' : 'Adicionar'} title={`Salvar look: ${look.title}`} />
+                        { lookToEdit &&
+                            <ButtonToConfirm onClick={handleCancelEditon} type={'button'} icon={'Cancelar'} title={`Cancelar edição`} />
+                        }
+                        { lookObj.look_id &&  
+                            <ButtonToConfirm onClick={handleToRemoveLook} type={'button'} icon={'Apagar'} title={`Remover look: ${look.title}`} />
+                        }
                     </div>
                 
                 </>
@@ -229,6 +252,8 @@ export function CreateLook ({ mainItem, MAXSELECTION, allProducts, toEdit, handl
                     </div>
                     <div className={style.popUpWindowSelectBody} >
                         { productList && productList.map((item, i) => {
+                            // check stock
+                            if (item.stock < 1) return
                             let style_avaliable_status = {}
                             if (isAlreadyAdded(item)) {
                                 style_avaliable_status = {opacity: '.3',}
