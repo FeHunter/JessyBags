@@ -130,7 +130,6 @@ Deno.serve(async (req: Request) => {
     const rawLooks = rawBody.get('looks')
     const looks = JSON.parse(rawLooks)
     let looksImgs = []
-    console.log('looks: ', looks)
     if (looks){
       for (const look of looks){
         looksImgs.push({
@@ -138,7 +137,6 @@ Deno.serve(async (req: Request) => {
           img: rawBody.get(`${look.look_id}`)
         })
       }
-      console.log('looks images: ', looksImgs)
     }
 
     if (!body.values || !body.tags || !body.attributes) {
@@ -191,6 +189,7 @@ Deno.serve(async (req: Request) => {
     }
     // Save Looks Images
     if (looksImgs.length > 0){
+      console.log(looksImgs)
       const saveSimilarLookImage = await SaveLookImage(looksImgs, item_saved.id);
       if (!saveSimilarLookImage) {
         console.log(`Error to save images`);

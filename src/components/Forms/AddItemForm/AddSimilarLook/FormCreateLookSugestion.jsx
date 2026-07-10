@@ -88,6 +88,7 @@ export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProd
         setLoading(true)
     }
     const getLookImage = (look_id) => {
+        if (!mainItem.look_image) return null
         const img_url = mainItem.look_image.find((item) => item.id == look_id)
         return img_url?.url || null
     }

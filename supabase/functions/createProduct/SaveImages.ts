@@ -61,8 +61,9 @@ export async function SaveLookImage(looksImgs: any[], product_id: number) {
   for (const lookImg of looksImgs) {
 
     if (!lookImg.img || !(lookImg.img instanceof File)) {
+      images_links.push(lookImg.img) // put the text url on links array
       console.log("null img or not a File, no update needed.")
-      return
+      continue
     }
 
     const image_folder = `produtos/${product_id}/looksImages_${lookImg.id}`;
@@ -87,10 +88,11 @@ export async function SaveLookImage(looksImgs: any[], product_id: number) {
     if (data){
       images_links.push({ id: lookImg.id, url: data.publicUrl });
     }else {
-      console.log(`error to save image ${lookImg.id}`)
+      console.log(`error to save image ${lookImg.id}`);
     }
   }
 
+  console.log('links to save: ', images_links);
 
   // Update cover link on table
   const resp = await fetch(
