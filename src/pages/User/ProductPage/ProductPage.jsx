@@ -55,7 +55,7 @@ export function ProductPage (){
 
     const getLookImage = (look_id) => {
         if (!item.look_image) return null
-        const img_url = item?.look_image.find((item) => item.id == look_id)
+        const img_url = item?.look_image.find((item) => item?.id == look_id)
         return img_url?.url || null
     }
 

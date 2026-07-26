@@ -10,7 +10,7 @@ import { FormSection } from '../../FormSection'
 import { CreateLook } from './CreateForm/CreateLook'
 import { LookCard } from './Looks/LookCard'
 
-export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProducts, handleLooks }) {
+export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProducts, handleLooks, handleToRemove }) {
 
     const MAXSELECTION = 4
     const [loading, setLoading] = useState(false)
@@ -21,6 +21,8 @@ export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProd
     // Editing look
     const [editItem, setEditItem] = useState(null)
     const [editLookImg, setEditLookImg] = useState(null)
+    // removed list
+    const [toRemove, setToRemove] = useState([])
 
 
     useEffect(()=>{
@@ -44,6 +46,10 @@ export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProd
         // update father component with updates on looks
         handleLooks(looks)
     },[looks, loading])
+    useEffect(()=>{
+        // return list to remove looks, this is used to images
+        handleToRemove(toRemove)
+    },[toRemove])
 
     function handleAddLook (look) {
         const index = looks.findIndex((item) => item.look_id == look.look_id)
@@ -71,6 +77,9 @@ export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProd
     function handleRemoveLook (item) {
         const index = looks.findIndex((list_item) => list_item.look_id == item.look_id)
         if (index != -1){
+            // add to list to remove
+            setToRemove([...toRemove, looks[index]])
+            // remove from current list
             let upt = looks
             upt.splice(index, 1)
             setLooks(upt)
@@ -89,7 +98,7 @@ export function FormCreateLookSugestion ({ user, currentLooks, mainItem, allProd
     }
     const getLookImage = (look_id) => {
         if (!mainItem.look_image) return null
-        const img_url = mainItem.look_image.find((item) => item.id == look_id)
+        const img_url = mainItem.look_image.find((item) => item?.id == look_id)
         return img_url?.url || null
     }
 

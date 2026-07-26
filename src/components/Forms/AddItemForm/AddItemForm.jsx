@@ -55,6 +55,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
     const [attributes, setAttributes] = useState(null)
     // Similar To Look
     const [looks, setLooks] = useState(toEdit?.similar_to_look || [])
+    const [looksImagesToRemove, setLooksImagesToRemove] = useState([]) // arrays with images to delete from storage
     // Validation
     const statusVerify = ['disponivel', 'sem estoque'] // Just like on the DB on supabase verify with constraint
     let schemaValidation = yup.object().shape({
@@ -111,20 +112,17 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             })
             // Looks images
             if (looks.length >= 1) {
-                console.log('looks on save: ', looks)
                 let upt_looks = []
                 // add image to formData and remove form obj
-                for (const look of looks){
-                    const { img } = look
-                    // add or update img only if it's a file
-                    if (img != null && img instanceof File) {
-                        formData.append(`${look.look_id}`, img)
+                for (const look of looks) {
+                    formData.append(`${look.look_id}`, look.img)
+                    if (look.img instanceof File) {
+                        delete look.img
                     }
-                    delete look.img
                     upt_looks.push(look)
                 }
-                // add looks obj to formData
                 formData.append('looks', JSON.stringify(upt_looks))
+                // // add looks obj to formData
             }
 
             // form values
@@ -150,6 +148,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             })
 
             if (res.ok) {
+                await DeleteLooksImage()
                 toast('Salvo com sucesso!')
             } else {
                 const err = await res.json()
@@ -180,6 +179,24 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
         }finally {
             setSaving(false)
             GetImages()
+        }
+    }
+    async function DeleteLooksImage () {
+        // Use the look_id that is the image file name on storage and delete the image
+        if (looksImagesToRemove){
+            // setSaving(true)
+            for (const item of looksImagesToRemove){
+                const file = `produtos/${toEdit.id}/looksImages_${item.look_id}`
+                try {
+                    DeleteImageOnStorage(APP_DB.supabase.bucket, file)
+                }catch {
+                    setSaving(false)
+                    toast("Erro deletar imagem do look")
+                    console.log('Error to delete: ', file)
+                }finally {
+                    setSaving(false)
+                }
+            }
         }
     }
     function ConvertShippingValeus (shipping_length, shipping_width, shipping_height, shipping_weight ) {
@@ -410,6 +427,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
                             mainItem={toEdit}
                             allProducts={allProducts}
                             handleLooks={(looks)=>{ setLooks(looks) }}
+                            handleToRemove={(toRemove) =>{ setLooksImagesToRemove(toRemove) }}
                         />
                     </FormSection>
                 </div>
