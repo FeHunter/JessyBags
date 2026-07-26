@@ -1,6 +1,8 @@
 import style from './ProductCommentCard.module.css'
 
-export function ProductCommentCard (){
+export function ProductCommentCard ({ rate }){
+
+    console.log(rate)
 
     const img = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
@@ -20,16 +22,15 @@ export function ProductCommentCard (){
             <div className={style.informations}>
                 <div className={style.userContainer}>
                     <span className={style.auxUserImg}> <i class="fa-solid fa-user"></i> </span>
-                    <p className={style.userName}>Nome do usuário</p>
+                    <p className={style.userName}> {rate?.user.name} </p>
                     {stars()}
                 </div>
-                <p className={style.date}>dd/mm/yyyy</p>
+                <p className={style.date}> {rate?.date} </p>
             </div>
             <div className={style.comments}>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo similique officia temporibus dolorem dolore, ipsum beatae quibusdam nam fugit eveniet laudantium optio veritatis illo porro tempore! Consequuntur aut a explicabo.</p>
+                <p> {rate?.comment} </p>
             </div>
             <div className={style.images}>
-                <img src={img} className={style.image} />
                 <img src={img} className={style.image} />
             </div>
         </div>

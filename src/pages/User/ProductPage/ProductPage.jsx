@@ -20,7 +20,7 @@ export function ProductPage (){
     // CACHE - CONTROL
     const { data: item, isLoading } = useCachedResource('get_product_full', {id})
     const [images, setImages] = useState(null)
-    const [isEvaluation, setIsEvaluation] = useState(false)
+    const [isEvaluation, setIsEvaluation] = useState(true)
 
     // Context
     const { setSugestion } = uselookSugestContenxt()
@@ -92,7 +92,7 @@ export function ProductPage (){
 
                     {isEvaluation &&
                         <article className={style.evaluationComments}>
-                            <h2 className={style.subTitle}>Avaliações e Comentários</h2>
+                            {/* <h2 className={style.subTitle}>Avaliações e Comentários</h2> */}
                             <EvaluationComments />
                         </article>
                     }
