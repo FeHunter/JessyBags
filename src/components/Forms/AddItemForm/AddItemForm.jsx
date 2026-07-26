@@ -183,12 +183,13 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
     }
     async function DeleteLooksImage () {
         // Use the look_id that is the image file name on storage and delete the image
-        if (looksImagesToRemove){
-            // setSaving(true)
+        if (looksImagesToRemove.length > 0){
+            setSaving(true)
             for (const item of looksImagesToRemove){
                 const file = `produtos/${toEdit.id}/looksImages_${item.look_id}`
                 try {
-                    DeleteImageOnStorage(APP_DB.supabase.bucket, file)
+                    // DeleteImageOnStorage(APP_DB.supabase.bucket, file)
+                    const res = await supabase.storage.from(APP_DB.supabase.bucket).remove(file)
                 }catch {
                     setSaving(false)
                     toast("Erro deletar imagem do look")
