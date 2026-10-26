@@ -1,1 +1,14 @@
-.card{display:grid;gap:1rem;padding:1rem;border:1px solid #dedbd8;border-radius:.75rem;background:white}.header{display:flex;justify-content:space-between;gap:1rem;align-items:center}.header p{margin:.35rem 0 0}.paid{color:#187547}.pending{color:#9a5400}.products{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}.products li{display:flex;align-items:center;justify-content:space-between;gap:.75rem}.products img{width:3.5rem;height:3.5rem;object-fit:cover}.products li span:first-of-type{flex:1}.actions{display:flex;flex-wrap:wrap;gap:.5rem}.actions button,.action,.dialog button{padding:.55rem .75rem;border:1px solid #bbb;border-radius:.4rem;background:white;color:inherit;text-decoration:none;cursor:pointer}.backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:1rem;background:#0008}.dialog{max-width:28rem;padding:1.5rem;border-radius:.75rem;background:#fff}.dialog button{margin:.5rem .5rem 0 0}
+.card { display: grid; gap: 1rem; padding: 1.25rem; border: 1px solid var(--border-color); border-radius: 16px; background: var(--surface-color); box-shadow: 0 5px 20px var(--box-shadow-color); }
+.header { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.header p { margin: .35rem 0 0; }
+.paid { color: #187547; }
+.pending { color: #9a5400; }
+.products { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.products li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.products img { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: 8px; }
+.products li span:first-of-type { flex: 1; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.actions button, .action, .dialog button { padding: .55rem .85rem; border: 1px solid var(--border-color); border-radius: 24px; background: var(--background-color); color: inherit; text-decoration: none; cursor: pointer; }
+.backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1rem; background: #0008; }
+.dialog { max-width: 28rem; padding: 1.5rem; border-radius: 16px; background: var(--surface-color); box-shadow: 0 1rem 3rem #0003; }
+.dialog button { margin: .5rem .5rem 0 0; }

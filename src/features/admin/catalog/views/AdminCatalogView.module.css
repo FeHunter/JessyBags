@@ -1,1 +1,11 @@
-.catalog{display:grid;grid-template-columns:minmax(260px, .8fr) minmax(320px, 1.4fr);gap:1.5rem;align-items:start}.listPanel,.editor{min-width:0}.listPanel>input{display:block;width:100%;margin:.5rem 0 1rem;padding:.7rem;border:1px solid #b7b7b7;border-radius:.5rem}.productList{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}.productList li{display:flex;gap:.35rem;align-items:stretch}.productList li>button:first-child{flex:1;display:flex;justify-content:space-between;text-align:left}.productList button,.dialog button{padding:.55rem .7rem;border:1px solid #bbb;border-radius:.4rem;background:#fff;cursor:pointer}.dialogBackdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:1rem;background:#0008}.dialog{max-width:28rem;padding:1.5rem;border-radius:.75rem;background:#fff;box-shadow:0 1rem 3rem #0003}.dialog button{margin:.5rem .5rem 0 0}@media(max-width:800px){.catalog{grid-template-columns:1fr}}
+.catalog { display: grid; grid-template-columns: minmax(260px, .8fr) minmax(320px, 1.4fr); gap: 1.5rem; align-items: start; }
+.listPanel, .editor { min-width: 0; padding: clamp(.85rem, 2vw, 1.25rem); border: 1px solid var(--border-color); border-radius: 14px; background: var(--surface-color); }
+.listPanel>input { display: block; width: 100%; margin: .5rem 0 1rem; padding: .7rem; border: 1px solid var(--border-color); border-radius: 10px; background: var(--background-color); color: var(--text-color); }
+.productList { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.productList li { display: flex; gap: .35rem; align-items: stretch; }
+.productList li>button:first-child { flex: 1; display: flex; justify-content: space-between; text-align: left; }
+.productList button, .dialog button { padding: .55rem .85rem; border: 1px solid var(--border-color); border-radius: 20px; color: var(--text-color); background: var(--background-color); cursor: pointer; }
+.dialogBackdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1rem; background: #0008; }
+.dialog { max-width: 28rem; padding: 1.5rem; border: 1px solid var(--border-color); border-radius: 16px; background: var(--surface-color); box-shadow: 0 1rem 3rem #0003; }
+.dialog button { margin: .5rem .5rem 0 0; }
+@media (max-width: 800px) { .catalog { grid-template-columns: 1fr; } }

@@ -53,3 +53,7 @@ Ajudar a explorar achados disponíveis com busca, filtro promocional e ordenaç�
 
 ## Responsividade e acessibilidade pendentes
 O CSS legado usa largura mínima de 200px para tags e fixa o painel desktop; validar overflow e sticky behavior em viewport tablet. Cards precisam de alt real para imagem de fundo e botões com estado/labels acessíveis.
+
+## Identidade compartilhada
+
+Aplicar os tokens e padrões responsivos definidos em [Design system global](../design-system.md); não manter paletas locais divergentes.

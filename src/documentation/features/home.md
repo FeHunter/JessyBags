@@ -12,7 +12,7 @@
 A rota renderiza `features/customers/home/views/HomeView`; repository e ViewModel são próprios. Query key `['content','home-config']` foi preservada. Alguns widgets/cards ainda usam integrações antigas.
 
 ## UI/UX
-Usar a seção Home do [wireframe de conteúdo](./content-design.md). Estados de conteúdo ausente devem cair em defaults seguros; imagens, textos e CTA devem ter descrições/labels acessíveis.
+Usar a seção Home do [wireframe de conteúdo](./content-design.md) e os [tokens globais de marca](../design-system.md). A paleta padrão do formulário de configurações deriva de `APP_SETTINGS.theme`; a paleta `color_pallet` publicada continua sendo uma personalização remota explícita. Estados de conteúdo ausente devem cair em defaults seguros; imagens, textos e CTA devem ter descrições/labels acessíveis.
 
 ## Aceite da migração
 Cada bloco opcional tolera configuração nula; clique da campanha mantém URL de busca/promo; a View não lê SDK; widgets de produto acessam apenas API pública de catálogo.

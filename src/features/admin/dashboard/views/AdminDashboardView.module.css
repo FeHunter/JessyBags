@@ -5,11 +5,11 @@
 .quickAction { padding: 0.7rem 1rem; border-radius: 8px; color: var(--button-text-color, #fff); background: var(--button-color, #583365); text-decoration: none; }
 .workspace { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 1rem; align-items: start; }
 .collapsed .workspace { grid-template-columns: 62px minmax(0, 1fr); }
-.navigation { position: sticky; top: 1rem; display: grid; gap: 0.35rem; padding: 0.6rem; border: 1px solid var(--border-color, #e5dfe6); border-radius: 12px; background: #fff; }
+.navigation { position: sticky; top: 1rem; display: grid; gap: 0.35rem; padding: 0.6rem; border: 1px solid var(--border-color, #d1bdd6); border-radius: 14px; background: var(--surface-color, #fbfaf8); }
 .collapseButton, .navItem { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; padding: 0.65rem; border: 0; border-radius: 8px; color: inherit; background: transparent; font: inherit; text-align: left; cursor: pointer; }
 .collapseButton { color: #756c77; font-family: Arial, sans-serif; font-size: 0.82rem; }
 .navItem i { width: 20px; color: var(--button-color, #583365); text-align: center; }
 .navItem span { font-size: 0.88rem; }
-.navItem:hover, .active { background: #f3eef5; }
-.content { min-width: 0; padding: clamp(0.75rem, 2vw, 1.5rem); border: 1px solid var(--border-color, #e5dfe6); border-radius: 12px; background: #fff; }
+.navItem:hover, .active { background: color-mix(in srgb, var(--button-color, #583365) 10%, var(--surface-color, #fbfaf8)); }
+.content { min-width: 0; padding: clamp(0.75rem, 2vw, 1.5rem); border: 1px solid var(--border-color, #d1bdd6); border-radius: 14px; background: var(--surface-color, #fbfaf8); }
 @media (max-width: 760px) { .workspace, .collapsed .workspace { grid-template-columns: 1fr; } .navigation { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); } .collapseButton { grid-column: 1 / -1; } .collapsed .navItem { justify-content: center; } }

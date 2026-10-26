@@ -43,3 +43,7 @@ A rota atual está desabilitada e o formulário é apenas visual: `onSubmit` can
 
 ## Próxima etapa
 Confirmar endpoint, dados pessoais necessários, elegibilidade, promessa de comissão/repasse, política de privacidade e responsável por análise. Então criar model/repository/ViewModel e persistência real; sem isso a tela deve continuar fora do router.
+
+## Identidade compartilhada
+
+Aplicar os tokens e padrões responsivos definidos em [Design system global](../design-system.md); não manter paletas locais divergentes.

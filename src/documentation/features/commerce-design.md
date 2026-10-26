@@ -68,3 +68,7 @@ Nunca mostrar aprovado só porque a página abriu. Para pendente, orientar retor
 - Loading, vazio, erro e sucesso são estados distintos e acessíveis (`role=status`/`alert` quando apropriado).
 - Botões têm nomes acessíveis, áreas de toque confortáveis e foco visível; modais anunciam título e mantêm foco.
 - Conteúdo financeiro e dados de pedido vêm do backend; interface é apresentação/solicitação.
+
+## Identidade compartilhada
+
+Aplicar os tokens e padrões responsivos definidos em [Design system global](../design-system.md); não manter paletas locais divergentes.

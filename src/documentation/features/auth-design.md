@@ -70,3 +70,7 @@ Manter a identidade editorial elegante da loja, tornando entrar/cadastrar uma ta
 
 ## Decisões futuras
 Adicionar recuperação de senha após definir o contrato. Especificar retorno OAuth/erro e proteger a conta via fluxo de sessão. Não adicionar consentimento de marketing sem requisito de produto.
+
+## Identidade compartilhada
+
+Aplicar os tokens e padrões responsivos definidos em [Design system global](../design-system.md); não manter paletas locais divergentes.

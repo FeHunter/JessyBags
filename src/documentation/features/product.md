@@ -17,7 +17,7 @@ Apresentar um produto em `/ProductPage/:id`, com imagens, descrição, preço, a
 Query key `['product','detail',id]`, recurso `get_product_full` com parâmetro `{ id }`. A tela define carregando, erro, não encontrado e produto carregado. `similar` e `similar_to_look` são listas opcionais; a ausência delas não oculta o detalhe.
 
 ## UI/UX
-Galeria e área de compra ficam lado a lado no desktop e empilhadas no mobile; descrição, recomendações e avaliações seguem abaixo. [product-design.md](./product-design.md) documenta o wireframe e estados. CSS de layout foi copiado e adaptado sem mudança intencional do visual.
+Galeria e área de compra ficam lado a lado no desktop e empilhadas no mobile; descrição, recomendações e avaliações seguem abaixo. [product-design.md](./product-design.md) documenta o wireframe e estados. A feature usa o [design system global](../design-system.md); o zoom hover da imagem principal permanece ativo somente para ponteiro fino, sem exigir hover em touch.
 
 ## Segurança e pendências
 Preço/estoque exibidos não autorizam a compra; backend revalida. Confirmar campos obrigatórios de `attributes`, formato de `similar`, estrutura de frete, status de avaliações e necessidade real do contexto de looks. Separar mutations e ações externas da View de detalhes.

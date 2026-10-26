@@ -5,6 +5,20 @@ export const APP_SETTINGS = freeze({
   app: freeze({
     name: 'La Lune Brechó',
   }),
+  /** Identidade visual padrão da loja; views consomem as variáveis CSS aplicadas na inicialização. */
+  theme: freeze({
+    backgroundColor: '#F5F3F0',
+    headerColor: '#F5F3F0',
+    surfaceColor: '#FBFAF8',
+    primaryColor: '#583365',
+    primarySoftColor: '#D1BDD6',
+    textColor: '#583365',
+    buttonTextColor: '#FFFFFF',
+    borderColor: '#D1BDD6',
+    shadowColor: '#EAE8E6',
+    fontFamily: 'Cinzel, serif',
+    bodyFontFamily: 'Arial, sans-serif',
+  }),
   storage: freeze({
     imagesBucket: 'storeTest_Images',
   }),

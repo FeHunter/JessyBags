@@ -1,6 +1,6 @@
 .field { display: flex; flex-direction: column; gap: 0.45rem; width: 100%; }
 .field label { font-size: 0.9rem; }
-.field input { width: 100%; min-height: 46px; padding: 0.7rem 0.85rem; border: 1px solid var(--border-color, #cfc8d1); border-radius: 7px; background: #fff; color: var(--text-color, #463a49); font: inherit; }
+.field input { width: 100%; min-height: 46px; padding: 0.7rem 0.85rem; border: 1px solid var(--border-color, #d1bdd6); border-radius: 10px; background: var(--surface-color, #fbfaf8); color: var(--text-color, #583365); font: inherit; }
 .field input:focus-visible { outline: 2px solid var(--button-color, #583365); outline-offset: 2px; }
 .field input[aria-invalid="true"] { border-color: #a32d45; }
 .error { color: #a32d45; font-size: 0.82rem; }

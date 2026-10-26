@@ -51,3 +51,7 @@ Termos: Header → título + nome da loja → cartões numerados de texto → Fo
 - Termos priorizam largura de leitura, títulos/numeração e espaçamento entre cláusulas.
 - Skeleton/erro de conteúdo não deve cobrir controles de navegação nem fingir que o conteúdo é vigente.
 - Lançamentos/destaques reutilizam cards de produto; estados e ações ainda precisam migrar para catálogo.
+
+## Identidade compartilhada
+
+Aplicar os tokens e padrões responsivos definidos em [Design system global](../design-system.md); não manter paletas locais divergentes.

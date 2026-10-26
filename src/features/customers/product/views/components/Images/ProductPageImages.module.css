@@ -7,6 +7,7 @@
     height: 100%;
 }
 .mainImageContent {
+    position: relative;
     grid-area: main_image;
     display: flex;
     align-items: center;
@@ -21,9 +22,6 @@
     height: 100%;
     border-radius: 50px;
     border: 3px solid var(--box-shadow-color);
-}
-.mainImage:hover {
-    cursor: crosshair;
 }
 .imagesSliderBtn {
     grid-area: btn_images;
@@ -79,4 +77,16 @@
         width: 80px;
         height: 80px;
     }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .mainImageContent { cursor: zoom-in; }
+    .mainImage { transition: transform 160ms ease-out; }
+    .zoomed { cursor: zoom-out; }
+    .mainImageZoomed { transform: scale(2); }
+    .zoomed .mainImage { cursor: zoom-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mainImage { transition: none; }
 }

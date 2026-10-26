@@ -2,41 +2,38 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    row-gap: 10px;
-    width: 95%;
-    min-height: 200px;
-    padding: 1%;
+    row-gap: .75rem;
+    width: 100%;
+    padding: clamp(.9rem, 2vw, 1.25rem);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-color);
+    box-shadow: 0 4px 16px var(--box-shadow-color);
 }
 .termCardTitle {
-    font-size: 1.2em;
-    text-indent: 10px;
-    padding: .5%;
+    font-size: 1.05em;
+    padding: .35rem .25rem;
     color: var(--text-color);
     border: none;
     background-color: transparent;
     border-bottom: 1px solid transparent;
     text-align: left;
-    transition: .1s;
+    transition: color .2s;
 }
 .termCardTitle:hover {
     cursor: pointer;
-    border-bottom: 1px solid var(--box-shadow-color);
-    transition: .3s;
+    color: var(--button-color);
 }
 .termCardText {
-    text-align: justify;
-    width: 95%;
-    margin-left: 5%;
-    padding: 1%;
-    height: 500px;
-    overflow: scroll;
-    border: 2px solid var(--box-shadow-color);
-    border-radius: 10px;
+    width: 100%;
+    padding: .25rem;
+    color: var(--text-color);
+    font-family: var(--font-family-body);
+    line-height: 1.7;
+    white-space: pre-line;
 }
 
 @media screen and (min-width: 900px) {
     /* CARD */
-    .termCard {
-        min-height: 150px;
-    }
+    .termCard { padding: 1.25rem 1.5rem; }
 }

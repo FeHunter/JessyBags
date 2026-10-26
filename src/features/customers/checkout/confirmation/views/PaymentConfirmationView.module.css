@@ -1,1 +1,4 @@
-.page{max-width:760px;min-height:55vh;margin:0 auto;padding:3rem 1rem}.page section{padding:2rem;border:1px solid #ddd;border-radius:.75rem;background:#fff}.page a{display:inline-block;margin:.75rem .75rem 0 0}.page button{padding:.6rem .8rem}
+.page { max-width: 760px; min-height: 55vh; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1rem; }
+.page section { padding: clamp(1.5rem, 5vw, 2.5rem); border: 1px solid var(--border-color); border-radius: 18px; background: var(--surface-color); box-shadow: 0 12px 36px var(--box-shadow-color); }
+.page a { display: inline-block; margin: .75rem .75rem 0 0; color: var(--button-color); }
+.page button { padding: .7rem 1rem; border: 0; border-radius: 24px; color: var(--button-text-color); background: var(--button-color); cursor: pointer; }

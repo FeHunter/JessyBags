@@ -32,3 +32,9 @@ O arquivo informado como `C:/dev/week_end_app/src/features/auth.zip` não estava
 - Preservar URLs e contratos de dados durante a migração, salvo mudança aprovada e documentada.
 - Nenhuma lógica de credenciais, autorização ou preço pode depender apenas da interface.
 
+
+## Design
+
+- [Design system global](./design-system.md) — tokens, shell compartilhado e padrões responsivos.
+- [Plano de recuperação visual](./design-recovery-plan.md) — análise do deploy, comparação e plano aplicado.
+

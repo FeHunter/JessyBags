@@ -59,3 +59,7 @@ Diferenciar operação administrativa da cotação no carrinho. Estados: carrega
 - Sidebar/abas são navegação semântica e indicam seção selecionada; teclado percorre controles na ordem visual.
 - Dados de clientes devem ser minimizados e não aparecer em telemetria/URL.
 - Permissão é aplicada no backend; frontend só reflete o resultado.
+
+## Identidade compartilhada
+
+Aplicar os tokens e padrões responsivos definidos em [Design system global](../design-system.md); não manter paletas locais divergentes.
