@@ -2,14 +2,15 @@ import { useNavigate } from 'react-router-dom'
 import style from './BannerHomePage.module.css'
 import { BannerButton } from '../../Buttons/BannerButton'
 
-export function BannerHomePage ({options}){
+export function BannerHomePage ({options, onClick}){
 
     const navigate = useNavigate()
 
     const bannerImg = "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"
 
     const handleNavigate = () => {
-        navigate(`/Lista-De-Produtos/promo:${options.main_banner?.promo_action}`)
+        if (onClick) onClick(options.main_banner?.promo_action)
+        else navigate(`/Lista-De-Produtos/promo:${options.main_banner?.promo_action}`)
     }
     
     return (

@@ -1,52 +1,11 @@
 import { supabase } from "./supabaseClient"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { GetImagesOnStorage, SelectOnTableWhere } from "./supabaseActions"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { GetImagesOnStorage } from "./supabaseActions"
 import { SuapbaseCallEdgeFunction } from "./supabaseEdgeFunctionsCall"
-import PagesRoutes from "../../assets/PagesRoutes"
+import { useCurrentUser } from '../../features/customers/auth'
 
-export function GetUser () {
-    const default_img = 'https://images.pexels.com/photos/28216688/pexels-photo-28216688.png'
-    return useQuery({
-        queryKey: ['user'],
-        queryFn: async () => {
-            const { data } = await supabase.auth.getSession()
-            if (!data.session) return null
-            const extra_data = await SelectOnTableWhere('storeTest_user','*','user_uid', data.session.user.id)
-            
-            // Get user Profile (NAME & PHOTO)
-            let defaultUserName = null
-            let defaultUserImage = null
-            if (data.session.user){
-                // User name
-                if (extra_data?.profile?.name){
-                    defaultUserName = extra_data.profile.name
-                }else if (data.session.user.user_metadata?.displayName) {
-                    defaultUserName = data.session.user.user_metadata.displayName
-                }else if (data.session.user.user_metadata?.name) {
-                    defaultUserName = data.session.user.user_metadata?.name
-                }else {
-                    defaultUserName = ''
-                }
-                // User profile photo
-                if (data.session.user?.app_metadata?.provider === 'google'){
-                    defaultUserImage = data.session.user?.user_metadata?.avatar_url
-                }else if (data.session.user?.app_metadata?.provider === 'email' && extra_data?.profile?.image_url){
-                    defaultUserImage = extra_data.profile.image_url || default_img
-                }
-            }
-
-            return {
-                ...data.session.user,
-                profile: extra_data,
-                defaultUserName,
-                defaultUserImage
-            }
-        },
-        staleTime: Infinity,
-        gcTime: 1000 * 60 * 60,
-        refetchOnWindowFocus: false
-    })
-}
+// Temporary compatibility export; session ownership lives in the auth feature.
+export const GetUser = useCurrentUser
 
 export async function GetProductImages (bucketName = '', pathName = '') {
     let obj = {
@@ -105,7 +64,7 @@ export async function CreateCheckout (user , shippingOp = {}, OrderItens = []) {
 /* FAVORITE ITEM */
 export function SupabaseFavoriteItem () {
 
-    const { data: user } = GetUser()
+    const { data: user } = useCurrentUser()
     const queryClient = useQueryClient()
 
     return useMutation({
@@ -177,7 +136,7 @@ export function SupabaseCartItem () {
     // toggleCart.isError
     // toggleCart.isSuccess
 
-    const { data: user } = GetUser()
+    const { data: user } = useCurrentUser()
     const queryClient = useQueryClient()
 
     return useMutation({

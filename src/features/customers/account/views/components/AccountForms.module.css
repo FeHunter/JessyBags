@@ -1,0 +1,10 @@
+.form { display: grid; gap: 1rem; padding: 0.5rem; }
+.photoRow { display: flex; align-items: center; gap: 1rem; }
+.avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; }
+.fileLabel { display: grid; gap: 0.4rem; font-family: Arial, sans-serif; font-size: 0.9rem; }
+.fileLabel input { max-width: 100%; }
+.formHint { color: #655b67; font-family: Arial, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+.addressForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.addressForm > p, .addressForm > button { grid-column: 1 / -1; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 600px) { .addressForm { grid-template-columns: 1fr; } .addressForm > p, .addressForm > button { grid-column: auto; } }

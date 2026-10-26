@@ -157,7 +157,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             }
 
             // Set Reload to father component reload itens
-            setReload(true)
+            setReload?.(true)
 
         }catch (error){
             console.log(error.message)
