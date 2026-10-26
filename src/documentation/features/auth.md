@@ -50,3 +50,6 @@ Migrado para `src/features/customers/auth`; `/Login` preservado. Sessão forneci
 - Definir recuperação de senha e proteção para rotas privadas administrativas/pagamento.
 - Confirmar confirmação de email e criação de perfil.
 - Comparar com a referência quando o ZIP estiver acessível. Ver [nota de referência](../auth-reference.md).
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

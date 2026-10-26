@@ -7,7 +7,7 @@ import { ButtonToConfirm } from '../../Buttons/Buttons'
 import { useEffect, useState } from 'react'
 import { UserFormContainer } from './userFormContainer'
 import { toast, ToastContainer } from 'react-toastify'
-import { supabase } from '../../../services/supabase/supabaseClient'
+import { supabase, supabaseUrl } from '../../../services/supabase/supabaseClient'
 import { LoadIndicator } from '../../LoadIndicator/LoadIndicator'
 
 export function UserProfileForm ({initialData}) {
@@ -71,9 +71,7 @@ export function UserProfileForm ({initialData}) {
             formData.append('phone', values.phone)
             if (newImg) formData.append('file', newImg)
 
-            const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
-
-            const resp = await fetch(`${SUPABASE_URL}/functions/v1/userProfileForm`, {
+            const resp = await fetch(`${supabaseUrl}/functions/v1/userProfileForm`, {
                 method: 'POST',
                 headers: {
                     Authorization: `Bearer ${session.access_token}`

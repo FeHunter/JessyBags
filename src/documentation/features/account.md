@@ -25,3 +25,6 @@ Layout de resumo, atalhos e edição de perfil/endereço em [commerce-design.md]
 
 ## Observações do código legado
 O comportamento anterior de fechar modal/atualizar endereço em `finally` foi corrigido: apenas sucesso invalida a sessão e fecha o editor. Chamadas novas usam `supabase.functions.invoke`, evitando URL hardcoded. O formulário de endereço não consulta ViaCEP automaticamente, reduzindo o envio de CEP a terceiro; o cliente preenche os campos manualmente.
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

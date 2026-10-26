@@ -17,3 +17,6 @@ Lista cronológica com status em destaque, cartão de pedido, detalhes essenciai
 ## Limitações
 
 Cancelamentos dependem de autorização e validação do backend. O cartão apresenta os campos disponíveis no registro de pedido e envio; novos estados devem ser alinhados ao contrato do servidor.
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

@@ -3,6 +3,7 @@ import { TextField } from '../../../../shared/ui/TextField'
 import { StorePageLayout } from '../../../../shared/layout/StorePageLayout'
 import { useAuthViewModel } from '../viewmodels/useAuthViewModel'
 import styles from './LoginView.module.css'
+import { APP_SETTINGS } from '../../../../shared/config/AppSettings'
 
 export function LoginView() {
   const auth = useAuthViewModel()
@@ -12,7 +13,7 @@ export function LoginView() {
     <StorePageLayout>
       <main className={styles.page}>
         <section className={styles.panel} aria-labelledby="auth-title">
-          <p className={styles.eyebrow}>La Lune Brechó</p>
+          <p className={styles.eyebrow}>{APP_SETTINGS.app.name}</p>
           <h1 id="auth-title">{registering ? 'Crie sua conta' : 'Boas-vindas de volta'}</h1>
           <p className={styles.description}>
             {registering ? 'Cadastre-se para acompanhar seus achados favoritos.' : 'Entre para acompanhar seus pedidos e favoritos.'}

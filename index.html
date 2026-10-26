@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>La Lune Brecho</title>
+    <title>La Lune Brechó</title>
     <link rel="icon" href="./src/assets/img/Avatar icon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link
@@ -28,22 +28,13 @@
       import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
       
       // Verify user cookies selection
-      import { APP_DB } from './src/AppSettings.js'
-      const USER_COOKIES_SELECTION = localStorage.getItem(APP_DB.localStorage.cookieStore)
+      import { APP_SETTINGS, getCookieConsent } from './src/shared/config/AppSettings.js'
+      const USER_COOKIES_SELECTION = getCookieConsent()
+      document.title = APP_SETTINGS.app.name
 
       if (USER_COOKIES_SELECTION === 'accepted') {
-          const firebaseConfig = {
-            apiKey: "AIzaSyAMB6tOUDDyqulGoJoOLIYS-a9i_m5RoNw",
-            authDomain: "lalunejessybags.firebaseapp.com",
-            databaseURL: "https://lalunejessybags-default-rtdb.firebaseio.com",
-            projectId: "lalunejessybags",
-            storageBucket: "lalunejessybags.appspot.com",
-            messagingSenderId: "748327107861",
-            appId: "1:748327107861:web:10f2069491cf20ca1c3d1c",
-            measurementId: "G-GWE32ZBL62"
-          };
           // Initialize Firebase
-          const app = initializeApp(firebaseConfig);
+          const app = initializeApp(APP_SETTINGS.firebase);
           const analytics = getAnalytics(app);
       }else {
         console.log('(Google Analytics) - Cookies options not allowed')

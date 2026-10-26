@@ -23,3 +23,6 @@ Dashboard responsivo com navegação lateral desktop e navegação em grade no m
 - `admin-catalog`: migrar criação/edição, upload, tags e exclusão com contrato de rollback.
 - `content-management`: mover formulários de home, sobre, contato, botões e termos.
 - `shipping-management`: migrar despacho/rastreamento sem misturar cálculo de frete da compra.
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

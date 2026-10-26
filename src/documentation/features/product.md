@@ -24,3 +24,6 @@ Preço/estoque exibidos não autorizam a compra; backend revalida. Confirmar cam
 
 ## Migração
 Rota em `features/customers/product/views/ProductView`. ViewModel consulta e prepara URLs de imagem; detalhes coordenam ações pelo ViewModel. Avaliações aguardam fonte de dados e exibem estado vazio. Produto similar ainda reutiliza cartão legado.
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

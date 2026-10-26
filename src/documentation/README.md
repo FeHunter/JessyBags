@@ -13,6 +13,7 @@ Esta pasta descreve a arquitetura MVVM, a migração concluída das rotas de `sr
 7. [Documentação por feature e wireframes](./features/README.md)
 8. [Referência de autenticação](./auth-reference.md)
 9. [Plano completo de reagrupamento e migração das features](./feature-reorganization-plan.md)
+10. [Projeto Supabase, schema, RLS e contratos por feature](./database/README.md)
 
 ## Escopo observado
 
@@ -30,3 +31,4 @@ O arquivo informado como `C:/dev/week_end_app/src/features/auth.zip` não estava
 - Componentes globais não importam features nem executam regras de negócio.
 - Preservar URLs e contratos de dados durante a migração, salvo mudança aprovada e documentada.
 - Nenhuma lógica de credenciais, autorização ou preço pode depender apenas da interface.
+

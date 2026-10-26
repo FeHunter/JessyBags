@@ -6,6 +6,7 @@ import PagesRoutes from "../../assets/PagesRoutes"
 import { FooterCard } from "./FooterCard"
 import { useCachedResource } from "../../services/reactQuery/useCachedResource"
 import { GetUser } from '../../services/supabase/supabaseSiteAction'
+import { getPublicStorageUrl } from '../../shared/lib/storageClient'
 
 export function Footer (){
 
@@ -68,7 +69,7 @@ export function Footer (){
                     title={'Pagamento Seguro'}
                     contents={[
                         <div className={style.legalCard}>
-                            <img className={style.legalIcons} src="https://jrxdgxvgbwkzclwryzmn.supabase.co/storage/v1/object/public/storeTest_Images/thirdparty/infinite_pay.png" alt="infinitePay" />
+                            <img className={style.legalIcons} src={getPublicStorageUrl('thirdparty/infinite_pay.png')} alt="InfinitePay" />
                             <p className={style.legalText}>Cartão de Crédito e Pix</p>
                         </div>
                     ]}

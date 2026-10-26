@@ -17,3 +17,6 @@ Resumo e total após os itens; cartões responsivos; controle de quantidade aces
 ## Limitações atuais
 
 Checkout e cotação permanecem sob a feature `checkout`, mas cálculo autoritativo de preço/estoque e idempotência precisam ser garantidos pelo backend. Cartões reutilizados ainda têm dependências legadas.
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

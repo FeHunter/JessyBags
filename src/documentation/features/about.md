@@ -17,3 +17,6 @@ Veja o wireframe Sobre em [content-design.md](./content-design.md): leitura em b
 ## Aceite
 Erro e falta de conteúdo são estados distintos; imagens têm alt vindo dos dados; View não importa serviço de dados.
 
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

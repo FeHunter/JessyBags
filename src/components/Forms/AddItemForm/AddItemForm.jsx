@@ -13,9 +13,9 @@ import { FormAddTag } from "./AddTags/FormAddTag"
 import { AttributesForm } from "../AttributesForm/AttributesForm"
 import { LoadIndicator } from "../../LoadIndicator/LoadIndicator"
 import { GetProductImages, GetUser } from "../../../services/supabase/supabaseSiteAction"
-import { supabase } from "../../../services/supabase/supabaseClient"
+import { supabase, supabaseUrl } from "../../../services/supabase/supabaseClient"
 import { FormAddSimilarLook } from "./AddSimilarLook/FormAddSimilarLook"
-import { APP_DB } from "../../../AppSettings"
+import { APP_SETTINGS } from "../../../shared/config/AppSettings"
 import default_img from '../../../assets/img/default_img.jpg'
 import { FormCreateLookSugestion } from "./AddSimilarLook/FormCreateLookSugestion"
 
@@ -81,7 +81,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
 
 
     const GetImages = async () => {
-        const images = await GetProductImages('storeTest_Images', `produtos/${toEdit.id}/`)
+        const images = await GetProductImages(APP_SETTINGS.storage.imagesBucket, `produtos/${toEdit.id}/`)
         if (images.cover_img) setCoverImg(images.cover_img)
         if (images.segund_image) setSegundImg(images.segund_image)
         if (images.images) setImages(images.images)
@@ -138,8 +138,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             //     console.log(key, value)
             // }
 
-            const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL
-            const res = await fetch(`${SUPABASE_URL}/functions/v1/createProduct`, {
+            const res = await fetch(`${supabaseUrl}/functions/v1/createProduct`, {
                 method: 'POST',
                 headers: {
                     Authorization: `Bearer ${session.access_token}`
@@ -173,7 +172,7 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
         setSaving(true)
         const img_name = `image_${index}`
         try {
-            DeleteImageOnStorage(APP_DB.supabase.bucket, `produtos/${toEdit.id}/${img_name}`)
+            DeleteImageOnStorage(APP_SETTINGS.storage.imagesBucket, `produtos/${toEdit.id}/${img_name}`)
         }catch {
             setSaving(false)
         }finally {
@@ -188,8 +187,8 @@ export function AddItemForm ({toEdit, allProducts, setReload}){
             for (const item of looksImagesToRemove){
                 const file = `produtos/${toEdit.id}/looksImages_${item.look_id}`
                 try {
-                    // DeleteImageOnStorage(APP_DB.supabase.bucket, file)
-                    const res = await supabase.storage.from(APP_DB.supabase.bucket).remove(file)
+                    // DeleteImageOnStorage(APP_SETTINGS.storage.imagesBucket, file)
+                    const res = await supabase.storage.from(APP_SETTINGS.storage.imagesBucket).remove(file)
                 }catch {
                     setSaving(false)
                     toast("Erro deletar imagem do look")

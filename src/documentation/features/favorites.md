@@ -21,3 +21,6 @@ A página usa título claro, lista compartilhada de cards e estados textuais sim
 
 ## Migração
 Rota conectada a `features/customers/favorites`. Legados reutilizados: `ListView` e `ProductCard`; página antiga removida. Algumas ações dentro dos cartões ainda usam integração legada.
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

@@ -25,3 +25,6 @@ A aba “Produtos” de `features/admin/dashboard/views/AdminDashboardView` usa 
 ## Observação do código legado
 `RegisterProductPage` referenciava `addNewProduct` sem definição; a prop foi removida, pois `AddItemForm` gerencia seu próprio submit. A rota exige `RequireAdmin`. A lista da aba Produtos não importa mais `EditProductPage`; a edição continua no `AddItemForm` legado até o contrato de escrita/upload ser migrado.
 
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

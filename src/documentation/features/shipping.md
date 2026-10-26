@@ -14,3 +14,6 @@ Cotação pendente, endereço inválido, sem serviços, erro externo, opção se
 
 ## Design/frontend
 Separação entre painel administrativo, catálogo admin e entregas está em [admin-design.md](./admin-design.md).
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

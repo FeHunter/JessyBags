@@ -32,3 +32,8 @@ O inventário detalhado do legado, destino e estado de cada pasta de `src/pages`
 
 
 
+
+## Contratos Supabase por feature
+
+O mapeamento de tabelas, RPCs, Edge Functions e limites de autorização por módulo está em [database/feature-data-map.md](../database/feature-data-map.md). O [inventário do projeto](../database/README.md) documenta schema e riscos RLS atuais.
+

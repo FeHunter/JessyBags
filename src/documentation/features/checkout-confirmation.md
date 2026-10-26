@@ -13,3 +13,6 @@ A tela não confia em `receipt_url` nem em status recebidos na query string. Enq
 ## Limitações
 
 A confirmação final depende da consistência do webhook/backend de pagamento. Acesso exige sessão autenticada.
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

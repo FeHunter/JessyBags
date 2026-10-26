@@ -17,3 +17,6 @@ Wireframe da página em [content-design.md](./content-design.md): título/nome e
 ## Aceite
 Preservar ordem e conteúdo exato; dados ausentes mostram estado explícito; edição refletida após invalidação de cache.
 
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

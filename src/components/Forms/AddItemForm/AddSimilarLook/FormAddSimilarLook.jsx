@@ -5,7 +5,7 @@ import { FormInputImage } from '../../FormInputImage'
 import default_img from '../../../../assets/img/default_img.jpg'
 import { ButtonToDelete } from '../../../Buttons/Buttons'
 import { AdminCallEdgeFunctionActions } from '../../../../services/supabase/supabaseEdgeFunctionsCall'
-import { APP_DB } from '../../../../AppSettings'
+import { APP_SETTINGS } from '../../../../shared/config/AppSettings'
 
 export function FormAddSimilarLook ({ user, currentItem, currentLookImg, allProducts, getSelections, getLookImage }) {
 
@@ -64,7 +64,7 @@ export function FormAddSimilarLook ({ user, currentItem, currentLookImg, allProd
                 return
             }
             const body = {
-                bucket_name: APP_DB.supabase.bucket,
+                bucket_name: APP_SETTINGS.storage.imagesBucket,
                 files_path: `produtos/${currentItem.id}`,
                 image_name: 'similar_look_image'
             }

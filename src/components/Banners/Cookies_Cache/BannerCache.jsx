@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { APP_DB } from '../../../AppSettings'
+import { APP_SETTINGS, getCookieConsent } from '../../../shared/config/AppSettings'
 import style from './BannerCache.module.css'
 import { PopUpWindow } from '../../Windows/PopUp/PopUpWindow'
 import { ButtonWebLink } from '../../Buttons/Buttons'
@@ -10,22 +10,22 @@ export function BannerCache () {
 
     const navigate = useNavigate()
     const [termsModal, setTermsModal] = useState(false)
-    const [USER_COOKIES_SELECTION, SET_USER_COOKIES_SELECTION] = useState(localStorage.getItem(APP_DB.localStorage.cookieStore))
+    const [USER_COOKIES_SELECTION, SET_USER_COOKIES_SELECTION] = useState(getCookieConsent)
 
     const text = {
         title: 'Aceitar Cookies / Uso de cache',
         text: 'Aceitar os usos de cookies/cache para um melhor desempenhos e usabilidade do site.',
-        terms: APP_DB.legal.cookieConsentTerms
+        terms: APP_SETTINGS.privacy.cookieConsentTerms
     }
 
     const AcceptTerms = () => {
         const op = 'accepted'
-        localStorage.setItem(APP_DB.localStorage.cookieStore, op)
+        localStorage.setItem(APP_SETTINGS.privacy.cookieConsentStorageKey, op)
         SET_USER_COOKIES_SELECTION(op)
     }
     const DeclineTerms = () => {
         const op = 'rejected'
-        localStorage.setItem(APP_DB.localStorage.cookieStore, op)
+        localStorage.setItem(APP_SETTINGS.privacy.cookieConsentStorageKey, op)
         SET_USER_COOKIES_SELECTION(op)
     }
 

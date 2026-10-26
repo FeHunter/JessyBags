@@ -60,6 +60,8 @@ Home, sobre e termos estão em `features/customers/home`, `features/customers/ab
 
 O inventário de origem/destino e as pendências por domínio estão em [feature-reorganization-plan.md](./feature-reorganization-plan.md). A árvore foi movida para os caminhos finais; a conclusão funcional ainda depende das pendências documentadas por feature.
 
+Configuração pública compartilhada do produto fica em `src/shared/config/AppSettings.js` (`APP_SETTINGS`): nome, bucket de imagens e chave/texto do consentimento. URL e chave publicável Supabase são lidas apenas em `src/shared/lib/supabaseClient.js`; URLs de Functions usam essa mesma URL exportada. Nomes de tabela, RPC e contratos de payload pertencem aos repositories, não à configuração global.
+
 ## Responsabilidades
 
 | Camada | Faz | Evita |

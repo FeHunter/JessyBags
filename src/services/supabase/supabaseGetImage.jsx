@@ -7,19 +7,6 @@ const IMAGE_SIZES = {
     high: { width: 1200, quality: 90 }
 }
 
-// export function SupabaseGetImage (path = '', size = "medium") {
-//   const config = IMAGE_SIZES[size] || IMAGE_SIZES.medium
-
-//   const { data } = supabase.storage.from('storeTest_Images').getPublicUrl(path, {
-//       transform: {
-//         width: config.width,
-//         quality: config.quality
-//       }
-//     })
-
-//   return data.publicUrl || ''
-// }
-
 export function SupabaseGetImage (url, size = 'medium') {
     const config = IMAGE_SIZES[size] || IMAGE_SIZES.medium
 

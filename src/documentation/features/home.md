@@ -17,3 +17,6 @@ Usar a seção Home do [wireframe de conteúdo](./content-design.md). Estados de
 ## Aceite da migração
 Cada bloco opcional tolera configuração nula; clique da campanha mantém URL de busca/promo; a View não lê SDK; widgets de produto acessam apenas API pública de catálogo.
 
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).

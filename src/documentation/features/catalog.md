@@ -24,3 +24,6 @@ O frontend mostra disponibilidade como conveniência; servidor valida preço/est
 
 ## Migração
 Migrada a listagem e consulta para `features/customers/catalog`. Fontes antigas: `pages/User/ProductsList`, `services/reactQuery/fetchResource`, `components/ListView`, `components/ProdcutCard`, `components/ProductList`. `fetchResource.jsx` é re-export transitório compartilhado.
+
+## Contratos Supabase
+Veja [base de dados por feature](../database/feature-data-map.md), [schema](../database/schema.md) e [RLS/funções](../database/security-and-functions.md).
