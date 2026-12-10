@@ -70,10 +70,10 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
             <SearchInput initialValue={searchParams} read={(value) => { setSearchBar(value) }} />
         </div>
         <div className={style.selectContainer}>
-          <label htmlFor='listType'> {isGrade &&  <i class="fa-solid fa-table-cells-large"></i> || <i class="fa-solid fa-list"></i>} </label>
+          <label htmlFor='listType'> {isGrade &&  <i className="fa-solid fa-table-cells-large"></i> || <i className="fa-solid fa-list"></i>} </label>
           <select
-            name="listType"
-            id="listType"
+            name='listType'
+            id='listType'
             className={style.selectType}
             onChange={(e) => setIsGrade(e.target.value === 'grade')}
           >
@@ -88,7 +88,12 @@ export function ListView({ list=[] , filteredList = [], getSearchValue, searchPa
         })}
       </div>
       <div className={style.footer} >
-        <p>Página {(listPosition / MAXTOSHOW) + 1} de {page}</p>
+        {/* Never show "Página 1 de 0": with no pages yet, show a loading
+            state instead of a broken pagination label. */}
+        {page > 0
+          ? <p>Página {(listPosition / MAXTOSHOW) + 1} de {page}</p>
+          : <p>Carregando produtos…</p>
+        }
         <div className={style.listNavegationButtons}>
           { pageBtn.length > 0 ? pageBtn.map((btn, index) => {
               return (
