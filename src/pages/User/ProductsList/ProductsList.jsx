@@ -105,7 +105,7 @@ export function ProductsList() {
                     <div className={style.sideFilters}>
                         {/* Clear sales filter */}
                         { sales_tags && !sales_tags.map(tag => tag.name ?? tag).join(" ").includes(searchTerm) &&
-                            <button className={style.clearSalesFilterBtn} onClick={()=>{setSearchTerm(') }} title="Limpar filtros de promoções" >
+                            <button className={style.clearSalesFilterBtn} onClick={()=>{setSearchTerm('') }} title="Limpar filtros de promoções" >
                                 <i className="fa-solid fa-xmark"></i>
                             </button>
                         }
