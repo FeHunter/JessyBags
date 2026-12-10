@@ -162,13 +162,21 @@ export function ProductPageDetails ({item}){
         window.open(url, '_blank')
     }
 
+    // Do not render placeholder details while the product is still
+    // loading: with no item yet this used to show "Nome do produto",
+    // R$NaN (via ConverterParaReal(null)) and "Sem estoque". The parent
+    // ProductPage already only renders this component once loaded;
+    // this guard keeps it safe if rendered directly. "Sem estoque"
+    // below now only appears for a loaded product with stock <= 0.
+    if (!item) return null
+
     return (
         <div className={style.details}>
             { loading && <LoadPageIndicator iconType={'checkout'} text={'Preparando seu pedido...'} /> }
             <ToastContainer/>
             {/* Name */}
             <h2 className={style.title}>
-                {item && item.name || 'Nome do produto'}
+                {item.name}
             </h2>
             <div className={style.priceDetails}>
                 {/* Price */}
@@ -225,7 +233,7 @@ export function ProductPageDetails ({item}){
                         }}>
                             { favorited
                                 && <> <i class="fa-solid fa-heart-circle-check"></i> Remover favorito </>
-                                || <> <i class="fa-regular fa-heart"></i> Favoritar </>
+                                || <> <i className="fa-regular fa-heart"></i> Favoritar </> 
                             } 
                         </button>
                         <button className={style.favoriteBtn} onClick={()=>{
@@ -237,8 +245,8 @@ export function ProductPageDetails ({item}){
                             }
                         }}>
                             { isOnCart !== 0
-                                && <> <i class="fa-solid fa-bag-shopping"></i> Remover do Carrinho </>
-                                || <> <i class="fa-solid fa-plus"></i> Adicionar ao Carrinho </>
+                                && <> <i className="fa-solid fa-bag-shopping"></i> Remover do Carrinho </>
+                                || <> <i className="fa-solid fa-plus"></i> Adicionar ao Carrinho </> 
                             } 
                         </button>
                         <button className={style.buyBtn} onClick={createCheckout} >
@@ -257,7 +265,7 @@ export function ProductPageDetails ({item}){
                         {/* Shipping */}
                         { user?.profile?.address && 
                             <button className={style.shippingTaxBtn} onClick={()=>{ setWindows((prev)=> ({...prev, windowShippingOption: true})) }} >
-                                <i class="fa-solid fa-truck-fast"></i>
+                                <i className="fa-solid fa-truck-fast"></i>
                                 {selectedShippingOption
                                     && `${selectedShippingOption.carrier} | ${ConverterParaReal(selectedShippingOption.value)}`
                                     || 'Calcular Frete'
@@ -266,7 +274,7 @@ export function ProductPageDetails ({item}){
                         }
                         { (user && !user?.profile?.address ) &&
                             <button className={style.shippingAddressBtn} onClick={()=>{ navigate(PagesRoutes.UserPage) }} >
-                                <i class="fa-solid fa-location-dot"></i>
+                                <i className="fa-solid fa-location-dot"></i>
                                 <p> Preencha seu endereço para calcular o frete </p>
                             </button>
                         }
