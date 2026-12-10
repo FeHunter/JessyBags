@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react"
 import style from "./ListWithPage.module.css"
 import { ButtonListChange } from "../Buttons/Buttons"
 
-export function ListWithPage({ items = [], itemsPerPage = 8, renderItem }) {
+export function ListWithPage({ items = [], itemsPerPage = 8, renderItem, isLoading = false }) {
     const [currentPage, setCurrentPage] = useState(1)
     const [pageButtons, setPageButtons] = useState([])
     const [paginatedItems, setPaginatedItems] = useState([])
@@ -26,6 +26,17 @@ export function ListWithPage({ items = [], itemsPerPage = 8, renderItem }) {
 
     const handlePageChange = (pageNumber) => {
         setCurrentPage(pageNumber)
+    }
+
+    // Never show "Página 1 de 0": with no items yet there is no page to
+    // show. Show a loading state while items arrive, and an empty state
+    // once loading is done with genuinely no results.
+    if (items.length === 0) {
+        return (
+            <div className={style.container}>
+                <p>{isLoading ? "Carregando produtos…" : "Nenhum produto encontrado."}</p>
+            </div>
+        )
     }
 
     return (
