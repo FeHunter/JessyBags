@@ -28,7 +28,7 @@ export function Header() {
     const [USER_NAME, SET_USER_NAME] = useState(null)
     const [USER_PROFILE_IMG, SET_USER_PROFILE_IMG] = useState(null)
     const BAG_ICON = <img className={style.iconImg} src={bag_img} />
-    const FAV_ICON = <i class="fa-regular fa-heart"></i>
+    const FAV_ICON = <i className="fa-regular fa-heart"></i>
     // const FAV_ICON = <img className={style.iconImg} src={fav_img} />
         
     // USE EFFECTS
@@ -54,9 +54,11 @@ export function Header() {
 
     //FUNCTIONS
     const SearchFor = () => {
-        // redirect to product page with search
-        if (inputSearch.length > 0 && inputSearch != ''){
-            navigate(`/Lista-De-Produtos/${inputSearch}`)
+        // redirect to product page with search (trimmed, so a stray
+        // space never becomes part of the search term)
+        const term = inputSearch.trim()
+        if (term.length > 0){
+            navigate(`/Lista-De-Produtos/${encodeURIComponent(term)}`)
         }
     }
     const navigateTo = (route, alternativeRoute, checkLogin) => {
@@ -132,7 +134,7 @@ export function Header() {
                 <HeaderButtons
                     label='Conta do usuário'
                     title={ user && USER_NAME || 'Fazer login' }
-                    icon={ user && <img src={USER_PROFILE_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    icon={ user && <img src={USER_PROFILE_IMG} className={style.profileImgIcon} /> || <i className="fa-solid fa-user"></i> }
                     onClick={()=>{ navigateTo(PagesRoutes.UserPage, PagesRoutes.LoginPage, true) }}
                 />
                 <HeaderButtons
@@ -164,7 +166,7 @@ export function Header() {
                 <HeaderButtons
                     label='Conta do usuário'
                     title=''
-                    icon={ user && <img src={USER_PROFILE_IMG} className={style.profileImgIcon} /> || <i class="fa-solid fa-user"></i> }
+                    icon={ user && <img src={USER_PROFILE_IMG} className={style.profileImgIcon} /> || <i className="fa-solid fa-user"></i> }
                     onClick={()=>{ navigateTo(PagesRoutes.UserPage, PagesRoutes.LoginPage, true) }}
                 />
             </div>
