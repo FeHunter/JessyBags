@@ -17,11 +17,19 @@ export function ReleasesSlider (){
         if (!isLoading) setProducts(data)
     }, [data, isLoading])
 
+    // Do not render an empty section (e.g. the "coleção de inverno"
+    // section on the home page) when there are no products to show.
+    // NOTE: the seasonal titles/copy shown around this section are
+    // DB-driven via home_config in Supabase and still need a DB update
+    // by Felipe ("Promoção de Outono" / "coleção de inverno" -> current
+    // season); this change only stops the empty section from rendering.
+    if (isLoading || !products || products.length === 0) return null
+
     return (
         <section className={style.container}>
             <div className={style.header}>
                 <ButtonTitle
-                    icon={ <i class="fa-solid fa-forward"></i> }
+                    icon={ <i className="fa-solid fa-forward"></i> }
                     title={'Explorar todos os produtos'}
                     label={'Explorar opções'}
                     onClick={()=>{ navigate('/Lista-De-Produtos/none') }}
