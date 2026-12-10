@@ -65,14 +65,23 @@ export function ProductPage (){
             container={
                 <section className={style.productPage}>
                     {isLoading && <LoadPageIndicator iconType={'product'} text={'Preparando...'} />}
-                    <article className={style.productDetails}>
-                        <div className={style.imageContent}>
-                            <ProductPageImages images={ images || [item?.cover_img] } name={item?.name} />
-                        </div>
-                        <div className={style.detailsContent}>
-                            <ProductPageDetails item={item} />
-                        </div>
-                    </article>
+                    {/* Do not render the details (name, price, stock) until
+                        the product has loaded: rendering them with a null
+                        item produced the "Nome do produto / R$NaN /
+                        Sem estoque" placeholder. */}
+                    {!isLoading && item &&
+                        <article className={style.productDetails}>
+                            <div className={style.imageContent}>
+                                <ProductPageImages images={ images || [item?.cover_img] } name={item?.name} />
+                            </div>
+                            <div className={style.detailsContent}>
+                                <ProductPageDetails item={item} />
+                            </div>
+                        </article>
+                    }
+                    {!isLoading && !item &&
+                        <p>Produto indisponível.</p>
+                    }
 
                     <article className={style.about}>
                         <h2 className={style.subTitle}>Descrição</h2>
@@ -102,4 +111,3 @@ export function ProductPage (){
         />
     )
 }
-
