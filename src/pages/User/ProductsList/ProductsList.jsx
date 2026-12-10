@@ -6,6 +6,7 @@ import { DefaultPageLayout } from "../../../components/default_page_layout/Defau
 import { ListView } from '../../../components/ListView/ListView'
 import { useParams } from "react-router-dom"
 import { useCachedResource, useCachedResourceFrontTableSelect } from "../../../services/reactQuery/useCachedResource"
+import { MatchesSearchTerm } from "../../../utils/utils"
 
 export function ProductsList() {
 
@@ -53,10 +54,10 @@ export function ProductsList() {
             return item.status === 'disponivel' && parseInt(item.stock) >= 1
         })
 
-        const lowerTerm = searchTerm.toLowerCase().trim()
-
-        // Filter - search term
-        if (lowerTerm && lowerTerm !== "default") {
+        // Filter - search term (accent-insensitive, stemmed: "bolsa"
+        // matches "Bolsinha", "calca" matches "Calça" — see
+        // MatchesSearchTerm in utils/utils.js)
+        if (searchTerm && searchTerm.trim() !== "" && searchTerm.trim().toLowerCase() !== "default") {
             result = result.filter(item => {
                 const sales_tagsText = Array.isArray(item.sales_tags)
                     ? item.sales_tags.map(tag => tag.tag_name ?? tag).join(" ")
@@ -70,9 +71,8 @@ export function ProductsList() {
                 ]
                 .filter(Boolean)
                 .join(" ")
-                .toLowerCase()
 
-                return searchableText.includes(lowerTerm)
+                return MatchesSearchTerm(searchableText, searchTerm)
             })
         }
 
@@ -105,8 +105,8 @@ export function ProductsList() {
                     <div className={style.sideFilters}>
                         {/* Clear sales filter */}
                         { sales_tags && !sales_tags.map(tag => tag.name ?? tag).join(" ").includes(searchTerm) &&
-                            <button className={style.clearSalesFilterBtn} onClick={()=>{setSearchTerm('') }} title="Limpar filtros de promoções" >
-                                <i class="fa-solid fa-xmark"></i>
+                            <button className={style.clearSalesFilterBtn} onClick={()=>{setSearchTerm(') }} title="Limpar filtros de promoções" >
+                                <i className="fa-solid fa-xmark"></i>
                             </button>
                         }
                         {/* Sales tags buttons */}
