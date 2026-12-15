@@ -106,10 +106,12 @@ export function ProductCard ({ item, card_list = false }) {
           className={style.segundImage}
           style={{ opacity: image2 ? '1' : '0' }}
           src={image2}
+          sizes="(max-width: 768px) calc(100vw - 32px), 960px"
           alt={`Segunda imagem sobre o produto ${item?.name}`}
           onClick={goToDetails}
         />}
       </div>
+      {/* ABOUT */}
       <div className={style.prodcutInfos}>
         <button className={style.productName} title={item?.name} onClick={goToDetails}>
           {item && GetChar(item.name, 20)}
@@ -120,6 +122,7 @@ export function ProductCard ({ item, card_list = false }) {
             &nbsp;
             {ConverterParaReal( productPrice )}
         </p>
+        {/* BUTTONS */}
         <div className={style.buttons}>
           <button className={style.button} title={`${!favorited ? 'Favoritar' : 'Remover dos favoritos'}: ${item?.name}`} onClick={Favorite}>
             { favorited && <i class="fa-solid fa-heart-circle-check"></i> || <i class="fa-regular fa-heart"></i> }

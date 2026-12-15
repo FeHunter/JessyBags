@@ -20,7 +20,7 @@ export function ProductPage (){
     // CACHE - CONTROL
     const { data: item, isLoading } = useCachedResource('get_product_full', {id})
     const [images, setImages] = useState(null)
-    const [isEvaluation, setIsEvaluation] = useState(true)
+    const [isEvaluation, setIsEvaluation] = useState(false)
 
     // Context
     const { setSugestion } = uselookSugestContenxt()

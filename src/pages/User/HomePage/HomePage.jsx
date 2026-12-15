@@ -65,7 +65,16 @@ export function HomePage() {
     return (
         <DefaultPageLayout
             header={
-                <Header />
+                <>
+                    <div style={{
+                        display: 'flex', justifyContent: 'center', alignItems: 'center',
+                        padding: '10px', backgroundColor: '#583365',
+                        color: 'white', fontWeight: 'bold',
+                    }}>
+                        Garimpos especiais + Envio para todo o Brasil
+                    </div>
+                    <Header />
+                </>
             }
             container={
                 <section className={style.homePage}>
