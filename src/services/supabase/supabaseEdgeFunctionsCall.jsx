@@ -1,4 +1,4 @@
-import { supabase } from "./supabaseClient"
+import { supabase, supabaseUrl } from "./supabaseClient"
 
 export async function SuapbaseCallEdgeFunction (function_name, body) {
     /* Make a call to supabase Edge Functions and return the values/response */
@@ -52,9 +52,7 @@ export async function AdminCallEdgeFunctionActions (_action, _user_email, _body,
       return
     }
 
-    const SUPABASE_URL = 'https://jrxdgxvgbwkzclwryzmn.supabase.co'
-
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/adminActions`, {
+    const res = await fetch(`${supabaseUrl}/functions/v1/adminActions`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${session.access_token}`,

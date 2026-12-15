@@ -1,0 +1,16 @@
+export const paths = {
+  home: '/',
+  login: '/Login',
+  account: '/Minha-Conta',
+  about: '/Sobre',
+  product: '/ProductPage/:id',
+  cart: '/Carrinho',
+  paymentConfirmed: '/Pagamento-Confirmado',
+  orders: '/Minhas-Compras',
+  favorites: '/Favoritos',
+  products: '/Lista-De-Produtos/:search',
+  terms: '/Termos-de-uso',
+  admin: '/Admin',
+  registerProduct: '/Adicionar-Novo-Produto',
+  shippingManager: '/Entregas',
+}

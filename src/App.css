@@ -1,29 +1,4 @@
-/*
-Cores 
-1 Bege Claro              #F5F5DC
-2 Bege Amarelado Claro    #EED9B6
-3 Creme                   #FFFDD0
-4 Terracota               #D96A5E
-5 Verde Musgo Suave       #556B2F
-
-#FFFFFF 
-#F9E4C6
-#E6B89C
-#F4D1B5
-#5B4B3A
-#D6B1A0
-
-La Lune colors
-#583365
-#ffffff
-#ffffff
-#d1bdd6
-#ededed
-#7b5093
-
-last used shadow color: #eae8e6
-
-*/
+/* Identidade La Lune: defaults de carregamento espelham APP_SETTINGS.theme. */
 
 @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
@@ -37,15 +12,18 @@ last used shadow color: #eae8e6
 }
 
 :root {
-  --background-color: #ffffff;       /* Fundo principal branco, clean e elegante */
-  --header-color: #ffffff;           /* Bege claro e suave para o cabeçalho */
-  --button-border: #a5a1a5;          /* Cinza pêssego suave para bordas de botões */
-  --button-color: #7f5946;           /* Marrom médio elegante para o botão */
-  --button-text-color: #ffffff;      /* Dourado rosado para o texto do botão */
-  --text-color: #5B4B3A;             /* Marrom suave e sofisticado para o texto */
-  --i-color: #6E4B3A;
-  --box-shadow-color: #a5a1a56e;
-  --border-color: #a5a1a5;
+  --background-color: #F5F3F0;
+  --header-color: #F5F3F0;
+  --surface-color: #FBFAF8;
+  --button-border: #D1BDD6;
+  --button-color: #583365;
+  --button-text-color: #FFFFFF;
+  --text-color: #583365;
+  --i-color: #583365;
+  --box-shadow-color: #EAE8E6;
+  --border-color: #D1BDD6;
+  --font-family: "Cinzel", serif;
+  --font-family-body: Arial, sans-serif;
   --min-width: 900px;
 }
 
@@ -57,7 +35,7 @@ last used shadow color: #eae8e6
   font-size: 1em;
   scroll-behavior: smooth;
   font-weight: 480;
-  font-family: "Cinzel", serif;
+  font-family: var(--font-family);
   /* font-family: 'cooper'; */
   /* font-family: "Libre Baskerville", serif; */
 }
@@ -69,9 +47,29 @@ html, body, section {
   scroll-behavior: smooth;
 }
 
+body {
+  min-width: 320px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
 button:focus {
-  /* outline: 1px solid var(--border-color); */
-  outline: 1px solid rgba(0, 0, 0, .1);
+  outline: none;
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--button-color);
+  outline-offset: 3px;
+}
+
+:where(input, select, textarea) {
+  color: var(--text-color);
+  accent-color: var(--button-color);
+}
+
+::selection {
+  color: var(--button-text-color);
+  background: var(--button-color);
 }
 
 i {

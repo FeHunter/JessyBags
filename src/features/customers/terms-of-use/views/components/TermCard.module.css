@@ -1,0 +1,39 @@
+.termCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    row-gap: .75rem;
+    width: 100%;
+    padding: clamp(.9rem, 2vw, 1.25rem);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-color);
+    box-shadow: 0 4px 16px var(--box-shadow-color);
+}
+.termCardTitle {
+    font-size: 1.05em;
+    padding: .35rem .25rem;
+    color: var(--text-color);
+    border: none;
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    text-align: left;
+    transition: color .2s;
+}
+.termCardTitle:hover {
+    cursor: pointer;
+    color: var(--button-color);
+}
+.termCardText {
+    width: 100%;
+    padding: .25rem;
+    color: var(--text-color);
+    font-family: var(--font-family-body);
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+@media screen and (min-width: 900px) {
+    /* CARD */
+    .termCard { padding: 1.25rem 1.5rem; }
+}

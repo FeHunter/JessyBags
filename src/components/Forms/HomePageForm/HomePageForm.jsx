@@ -10,6 +10,7 @@ import { DeleteImageOnStorage, SelectOnTableWhere } from "../../../services/supa
 import { Loading } from "../../../assets/Loading"
 import { AdminCallEdgeFunctionActions } from "../../../services/supabase/supabaseEdgeFunctionsCall"
 import { useCachedResource } from "../../../services/reactQuery/useCachedResource"
+import { APP_SETTINGS } from "../../../shared/config/AppSettings"
 
 export function HomePageForm({user}) {
 
@@ -94,7 +95,7 @@ export function HomePageForm({user}) {
     const DeleteImageFromDB = async (img_name) => {
         try {
             setLoading(true)
-            DeleteImageOnStorage('storeTest_Images', `site/homepage/${img_name}`)
+            DeleteImageOnStorage(APP_SETTINGS.storage.imagesBucket, `site/homepage/${img_name}`)
             LoadDataFromDB()
         }catch (error) {
             console.log(`Erro: ${error.message}`)

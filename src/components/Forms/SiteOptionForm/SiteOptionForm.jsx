@@ -9,6 +9,7 @@ import { ButtonToConfirm } from '../../Buttons/Buttons'
 import { AdminCallEdgeFunctionActions } from '../../../services/supabase/supabaseEdgeFunctionsCall'
 import { useCachedResource } from '../../../services/reactQuery/useCachedResource'
 import { LoadIndicator } from '../../LoadIndicator/LoadIndicator'
+import { APP_SETTINGS } from '../../../shared/config/AppSettings'
 
 export function SiteOptionForm ({user}) {
 
@@ -16,15 +17,16 @@ export function SiteOptionForm ({user}) {
     const [loading, setLoading] = useState(false)
     const { data } = useCachedResource('home_config')
 
+    const { theme } = APP_SETTINGS
     const [options, setOptions] = useState({
-        site_name: 'Nome do site',
+        site_name: APP_SETTINGS.app.name,
         colors: {
-            main_color: '#7f5946',
-            bk_color: '#ffffff',
-            hd_color: '#ffffff',
-            btn_txt_color: '#7f5946',
-            shadow_color: '#a5a1a56e',
-            borders_color: '#a5a1a5',
+            main_color: theme.primaryColor,
+            bk_color: theme.backgroundColor,
+            hd_color: theme.headerColor,
+            btn_txt_color: theme.buttonTextColor,
+            shadow_color: theme.shadowColor,
+            borders_color: theme.borderColor,
         }
     })
     // Mental map for colors and variables
